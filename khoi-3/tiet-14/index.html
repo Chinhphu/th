@@ -575,6 +575,7 @@
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         }
         .team-mood-tag {
+            white-space: nowrap;
             display: inline-flex;
             align-items: center;
             gap: 4px;
@@ -2273,7 +2274,7 @@
                     const selected = (selectedVal === name) ? ' selected' : '';
                     return `<option value="${safe}"${selected}>${safe}${mark}</option>`;
                 }).join('');
-                return `<option value="">-- Chọn tên hoặc bấm 🎲 --</option>${opts}`;
+                return `<option value="">-- Chọn tên --</option>${opts}`;
             }
 
             function populateAllStudentSelects() {
@@ -2555,7 +2556,7 @@
                 };
                 const styleMeta = hasHero
                     ? (metaMap[expr] || metaMap.confident)
-                    : { statusLabel: '⏳ Chưa vào truyện', borderColor: '#94a3b8', tagBg: '#f1f5f9', tagColor: '#475569' };
+                    : { statusLabel: '⏳ Chưa chơi', borderColor: '#94a3b8', tagBg: '#f1f5f9', tagColor: '#475569' };
                 if (!hasHero) {
                     // Tổ chưa chơi tập nào: thanh tâm trạng rỗng, không hiển mức giả
                     moodInfo.pct = 0;
@@ -2740,7 +2741,7 @@
 
                 const stageLabel = sess.phase === 'gate'
                     ? 'CHỜ ĐỊNH DANH NHÂN VẬT'
-                    : (sess.phase === 'ending' ? 'KẾT CỤC TẬP TRUYỆN' : `CHẶNG ${sess.stageIdx + 1} / ${ep.stages.length}`);
+                    : (sess.phase === 'ending' ? 'KẾT CỤC' : `CHẶNG ${sess.stageIdx + 1} / ${ep.stages.length}`);
 
                 const heroGender = sess.heroGender || getStudentGender(sess.heroName);
                 const heroShort = sess.heroShortName || getStudentShortName(sess.heroName);
@@ -3056,6 +3057,9 @@
                 renderTeamsSidebar();
                 keepScroll(() => { renderGateSlide(); renderVnSlide(); });
                 saveState();
+                // Đưa nút "Vào Tập" vào tầm nhìn (màn 1366×768)
+                const goBtn = document.querySelector('#gateSlideBody .vn-btn-gold');
+                if (goBtn) goBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             };
 
             window.enterVnStory = function () {
