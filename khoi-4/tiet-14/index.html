@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bài 8: Định dạng văn bản trên trang chiếu (Tiết 1) – Vòng Quay Nhà Thiết Kế | Tin học 4</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
 
     <link rel="stylesheet" href="../../shared/css/core.css">
     <script src="../../shared/js/prevent-reload.js"></script>
@@ -164,33 +165,33 @@
 
         .top-nav {
             background: var(--k4-navy);
-            border-radius: 18px;
-            padding: 10px 14px 10px 56px;
-            margin-bottom: 14px;
+            border-radius: 16px;
+            padding: 8px 12px 8px 54px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 6px 10px;
         }
-        .top-lesson-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .top-lesson-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .class-pill {
             background: #1e293b;
             color: #ffd84d;
             border: 1.5px solid #475569;
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 999px;
             font-weight: 800;
-            font-size: 0.94rem;
+            font-size: 0.88rem;
         }
-        .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; }
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 5px; overflow: visible; }
         .nav-tab {
             background: #1e293b;
             color: #cbd5e1;
-            padding: 8px 13px;
-            border-radius: 10px;
+            padding: 6px 10px;
+            border-radius: 9px;
             font-weight: 800;
-            font-size: 0.94rem;
+            font-size: 0.88rem;
         }
         .nav-tab.active { background: var(--k4-orange); color: #ffffff; }
 
@@ -1115,7 +1116,7 @@
 
                     <div class="practice-self-box">
                         <div style="font-weight:900;font-size:1.14rem;color:#9a3412;margin-bottom:4px;">🏫 Vận dụng sáng tạo (Đơn #6 / Mốc 4):</div>
-                        <div style="font-weight:700;font-size:1.04rem;color:#451a03;">Tự tạo trang <strong>Giới thiệu bản thân</strong> (Họ tên + Tên trường) với cỡ chữ lớn, kiểu chữ <strong>B / I</strong> và màu sắc hài hòa, nổi bật trên nền trang chiếu nhé!</div>
+                        <div style="font-weight:700;font-size:1.04rem;color:#451a03;">Thực hành định dạng trang <strong>Giới thiệu bản thân</strong> (Họ tên &amp; Tên trường có sẵn trong tệp) với cỡ chữ lớn, kiểu chữ <strong>B / I</strong> và màu sắc hài hòa, nổi bật trên nền trang chiếu nhé!</div>
                     </div>
 
                     <div class="summary-card-grid grid-3" id="summaryCardsBox"></div>
@@ -1301,7 +1302,7 @@
                 summaryQuizResults: {},
                 logs: [],
                 studentTeamMap: {},
-                reviewOverrides: {},
+                studentOverrides: {},
                 manualOffsetByStation: {},
                 appliedLiveByClient: {},
                 appliedLiveByTeam: {}
@@ -1468,7 +1469,7 @@
                 if (restored && restored.started) {
                     state = Object.assign({}, state, restored);
                     if (!state.studentTeamMap) state.studentTeamMap = {};
-                    if (!state.reviewOverrides) state.reviewOverrides = {};
+                    if (!state.studentOverrides) state.studentOverrides = {};
                     if (!state.manualOffsetByStation) state.manualOffsetByStation = {};
                     if (!state.appliedLiveByClient) state.appliedLiveByClient = {};
                     if (!state.appliedLiveByTeam) state.appliedLiveByTeam = {};
@@ -1898,6 +1899,7 @@
                     setTimeout(() => {
                         downloadLocks[btnId] = false;
                         if (btn) btn.disabled = false;
+                        if (btnId === 'btnTvDlOrder') renderTvPanel();
                     }, 3500);
                 });
             }
@@ -2071,6 +2073,13 @@
                 }).join('');
             }
 
+            function stripRuleNamePrefix(d) {
+                const raw = String((d && d.message) || '').trim();
+                const name = String((d && d.name) || '').trim();
+                if (name && raw.startsWith(name + ':')) return raw.slice(name.length + 1).trim();
+                return raw;
+            }
+
             function handleLabDemoPptxGraded(out) {
                 if (!out || !out.ok) {
                     window.showToast((out && out.error) || '⚠️ Không đọc được tệp .pptx!', 'warn');
@@ -2093,7 +2102,7 @@
                             return (r.details || []).map(d => `
                                 <div class="grader-check-row ${d.passed ? 'pass' : 'fail'}">
                                     <span>${d.passed ? '✅' : '❌'} [${esc(m.shortTab)}] ${esc(d.name)}</span>
-                                    <span style="font-size:0.88rem;">${esc(d.message)}</span>
+                                    <span style="font-size:0.88rem;">${esc(stripRuleNamePrefix(d))}</span>
                                 </div>`).join('');
                         }).join('')}
                     `;
@@ -2192,6 +2201,7 @@
                 state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
                 if (selEl) selEl.value = '';
                 renderTeamsSidebar();
+                updateArenaTurnBadge();
                 renderTvPanel();
                 saveState();
             }
@@ -2235,6 +2245,7 @@
             }
 
             function renderTvPanel() {
+                updateArenaTurnBadge();
                 const demo = isPracticeDemoActive();
                 const ord = getActiveOrder();
                 if (!ord) return;
@@ -2341,7 +2352,7 @@
                         ${(r.details || []).map(d => `
                             <div class="grader-check-row ${d.passed ? 'pass' : 'fail'}">
                                 <span>${d.passed ? '✅' : '❌'} ${esc(d.name)}</span>
-                                <span style="font-size:0.88rem;">${esc(d.message)}</span>
+                                <span style="font-size:0.88rem;">${esc(stripRuleNamePrefix(d))}</span>
                             </div>`).join('')}
                     `;
                 }

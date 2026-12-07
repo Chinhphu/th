@@ -69,8 +69,8 @@ window.QUESTS_DATA = {
       titleStyle: { fontSizePt: 24, bold: false, italic: false, color: "000000", fontName: "Arial", align: "ctr", bullet: false },
       bodyStyle: { fontSizePt: 20, bold: false, italic: false, color: "1F2937", fontName: "Arial", align: "l", bullet: false },
       lines: [
-        "Họ và tên: (Gõ tên của em)",
-        "Trường: (Gõ tên trường của em)"
+        "Họ và tên: Trần Minh Khôi",
+        "Trường: Tiểu học Thân Yêu"
       ]
     }
   ],
@@ -88,16 +88,28 @@ window.QUESTS_DATA = {
         title: "Cảnh đẹp quê hương",
         titleCss: "font-size:1.35rem;font-weight:900;font-style:italic;color:#ea580c;",
         body: ["Nguyễn Thu An - Lớp 4A2"],
-        bodyCss: "font-size:1rem;font-weight:800;color:#2563eb;"
+        bodyCss: "font-size:1rem;font-weight:500;color:#2563eb;"
       },
       checklist: [
-        "Bôi đen tiêu đề “Cảnh đẹp quê hương” (Trang 1): chỉnh cỡ chữ lớn (≥ 36), bật B + I và đổi màu Đỏ hoặc Cam",
-        "Bôi đen dòng tác giả ở dưới (Trang 1): đổi sang màu Xanh dương"
+        "Bôi đen tiêu đề “Cảnh đẹp quê hương” ở Trang 1: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), đổi màu Đỏ hoặc Cam.",
+        "Bôi đen dòng “Nguyễn Thu An - Lớp 4A2” ở Trang 1: đổi sang màu Xanh dương."
+      ],
+      stepGuides: [
+        {
+          ruleIds: ["m1_title"],
+          html: '<div class="k4-step-line"><b>Bôi đen tiêu đề</b> <span class="ss-quote">Cảnh đẹp quê hương</span> ở <b>Trang 1</b>:</div>' +
+                '<div class="k4-step-sub">Chỉnh cỡ chữ <span class="ss-quote">36 trở lên</span> · bấm <span class="ss-kbd">B</span> (Đậm) và <span class="ss-kbd">I</span> (Nghiêng) · đổi màu <span class="k4-color-chip red">Đỏ</span> hoặc <span class="k4-color-chip orange">Cam</span>.</div>'
+        },
+        {
+          ruleIds: ["m1_author"],
+          html: '<div class="k4-step-line"><b>Bôi đen dòng</b> <span class="ss-quote">Nguyễn Thu An - Lớp 4A2</span> ở <b>Trang 1</b>:</div>' +
+                '<div class="k4-step-sub">Bấm nút màu chữ <span class="ss-kbd">A</span> → chọn màu <span class="k4-color-chip blue">Xanh dương</span>.</div>'
+        }
       ],
       rules: [
         {
           id: "m1_title",
-          name: "Tiêu đề Trang 1 nổi bật",
+          name: "Tiêu đề Trang 1: cỡ 36 trở lên, Đậm (B), Nghiêng (I), màu Đỏ/Cam",
           type: "slide_para_format",
           slideIndex: 0,
           target: "title",
@@ -128,16 +140,22 @@ window.QUESTS_DATA = {
         title: "Trường em thân yêu",
         titleCss: "font-size:1.3rem;font-weight:900;font-style:italic;color:#dc2626;",
         body: ["Sân trường rộng rãi nhiều cây xanh", "Thư viện có nhiều sách hay", "Phòng Tin học sạch đẹp hiện đại"],
-        bodyCss: "font-size:0.95rem;font-weight:700;color:#475569;"
+        bodyCss: "font-size:0.95rem;font-weight:500;color:#1e293b;text-align:left;"
       },
       checklist: [
-        "Chuyển sang Trang 2, bôi đen tiêu đề “Trường em thân yêu”",
-        "Bấm cả nút B (Đậm) và I (Nghiêng), chỉnh cỡ chữ ≥ 32 và đổi màu chữ nổi bật (khác đen)"
+        "Sang Trang 2, bôi đen tiêu đề “Trường em thân yêu”: chỉnh cỡ chữ 32 trở lên, bấm cả nút B (Đậm) và nút I (Nghiêng), đổi màu chữ nổi bật khác màu đen (như Đỏ, Cam, Xanh dương, Xanh lá, Tím)."
+      ],
+      stepGuides: [
+        {
+          ruleIds: ["m2_title_style"],
+          html: '<div class="k4-step-line">Chuyển sang <b>Trang 2</b>, bôi đen tiêu đề <span class="ss-quote">Trường em thân yêu</span>:</div>' +
+                '<div class="k4-step-sub">Chỉnh cỡ chữ <span class="ss-quote">32 trở lên</span> · bấm cả <span class="ss-kbd">B</span> (Đậm) và <span class="ss-kbd">I</span> (Nghiêng) · đổi màu nổi bật khác đen (như <span class="k4-color-chip red">Đỏ</span>, <span class="k4-color-chip orange">Cam</span>, <span class="k4-color-chip blue">Xanh dương</span>, <span class="k4-color-chip green">Xanh lá</span>, Tím).</div>'
+        }
       ],
       rules: [
         {
           id: "m2_title_style",
-          name: "Tiêu đề Trang 2 đậm, nghiêng, cỡ ≥ 32 & có màu",
+          name: "Tiêu đề Trang 2: cỡ 32 trở lên, Đậm (B), Nghiêng (I) & màu nổi bật",
           type: "slide_para_format",
           slideIndex: 1,
           target: "title",
@@ -154,22 +172,34 @@ window.QUESTS_DATA = {
       pageNo: 2,
       icon: "•≡",
       shortTab: "Mốc 3",
-      title: "Trang 2: Tạo Gạch đầu dòng (Bullets)",
+      title: "Trang 2: Tạo gạch đầu dòng (Bullets)",
       reward: 100,
       samplePreview: {
         title: "Trường em thân yêu",
         titleCss: "font-size:1.25rem;font-weight:900;font-style:italic;color:#dc2626;",
         body: ["• Sân trường rộng rãi nhiều cây xanh", "• Thư viện có nhiều sách hay", "• Phòng Tin học sạch đẹp hiện đại"],
-        bodyCss: "font-size:0.96rem;font-weight:800;color:#16a34a;text-align:left;"
+        bodyCss: "font-size:0.96rem;font-weight:500;color:#16a34a;text-align:left;"
       },
       checklist: [
-        "Bôi đen cả 3 dòng giới thiệu ở Trang 2 → bấm nút Bullets (•≡) để tạo gạch đầu dòng",
-        "Đổi 3 dòng gạch đầu dòng sang màu Xanh lá (hoặc Xanh dương)"
+        "Ở Trang 2, bôi đen cả 3 dòng giới thiệu bên dưới → bấm nút Bullets (•≡) ở dải lệnh Home (nhóm Paragraph) để tạo chấm đầu dòng.",
+        "Giữ nguyên cả 3 dòng đó ở Trang 2 → đổi màu chữ sang Xanh lá hoặc Xanh dương."
+      ],
+      stepGuides: [
+        {
+          ruleIds: ["m3_bullets"],
+          html: '<div class="k4-step-line">Ở <b>Trang 2</b>, bôi đen <b>cả 3 dòng giới thiệu</b> bên dưới:</div>' +
+                '<div class="k4-step-sub">Bấm nút <span class="ss-kbd">•≡ Bullets</span> (dải lệnh <b>Home</b> → nhóm <b>Paragraph</b>) để tạo chấm đầu dòng.</div>'
+        },
+        {
+          ruleIds: ["m3_body_color"],
+          html: '<div class="k4-step-line">Giữ nguyên <b>cả 3 dòng</b> vừa chọn ở <b>Trang 2</b>:</div>' +
+                '<div class="k4-step-sub">Đổi màu chữ sang <span class="k4-color-chip green">Xanh lá</span> hoặc <span class="k4-color-chip blue">Xanh dương</span>.</div>'
+        }
       ],
       rules: [
         {
           id: "m3_bullets",
-          name: "Gạch đầu dòng Bullets (≥ 3 dòng)",
+          name: "Gạch đầu dòng Bullets (đủ cả 3 dòng)",
           type: "slide_para_format",
           slideIndex: 1,
           target: "body",
@@ -178,7 +208,7 @@ window.QUESTS_DATA = {
         },
         {
           id: "m3_body_color",
-          name: "Màu chữ Xanh lá hoặc Xanh dương",
+          name: "Đủ 3 dòng màu Xanh lá hoặc Xanh dương",
           type: "slide_para_format",
           slideIndex: 1,
           target: "body",
@@ -193,38 +223,50 @@ window.QUESTS_DATA = {
       pageNo: 3,
       icon: "🏫",
       shortTab: "Mốc 4",
-      title: "Trang 3: Tự giới thiệu bản thân",
+      title: "Trang 3: Trang “Giới thiệu bản thân”",
       reward: 100,
       samplePreview: {
         title: "Giới thiệu bản thân",
         titleCss: "font-size:1.28rem;font-weight:900;color:#ea580c;",
         body: ["Họ và tên: Trần Minh Khôi", "Trường: Tiểu học Thân Yêu"],
-        bodyCss: "font-size:1rem;font-weight:800;font-style:italic;color:#2563eb;text-align:left;"
+        bodyCss: "font-size:1rem;font-weight:500;font-style:italic;color:#2563eb;text-align:left;"
       },
       checklist: [
-        "Sang Trang 3, gõ Họ và tên + Tên trường của em (thay dòng mẫu, có dấu tiếng Việt)",
-        "Định dạng đẹp cho Trang 3: cỡ chữ lớn (≥ 28), có dùng B hoặc I và đổi màu chữ nổi bật"
+        "Sang Trang 3, bôi đen tiêu đề “Giới thiệu bản thân”: chỉnh cỡ chữ 32 trở lên, bấm nút B (Đậm) và đổi màu chữ nổi bật khác màu đen (như Đỏ, Cam, Xanh dương, Xanh lá, Tím).",
+        "Bôi đen cả 2 dòng Họ tên và Trường bên dưới ở Trang 3: bấm nút I (Nghiêng) và đổi sang màu chữ nổi bật khác màu đen."
+      ],
+      stepGuides: [
+        {
+          ruleIds: ["m4_title_fmt"],
+          html: '<div class="k4-step-line">Chuyển sang <b>Trang 3</b>, bôi đen tiêu đề <span class="ss-quote">Giới thiệu bản thân</span>:</div>' +
+                '<div class="k4-step-sub">Chỉnh cỡ chữ <span class="ss-quote">32 trở lên</span> · bấm <span class="ss-kbd">B</span> (Đậm) · đổi màu nổi bật khác đen (như <span class="k4-color-chip red">Đỏ</span>, <span class="k4-color-chip orange">Cam</span>, <span class="k4-color-chip blue">Xanh dương</span>, <span class="k4-color-chip green">Xanh lá</span>, Tím).</div>'
+        },
+        {
+          ruleIds: ["m4_body_fmt"],
+          html: '<div class="k4-step-line">Ở <b>Trang 3</b>, bôi đen <b>cả 2 dòng Họ tên và Trường</b> bên dưới (chữ đã có sẵn, không cần gõ):</div>' +
+                '<div class="k4-step-sub">Bấm <span class="ss-kbd">I</span> (Nghiêng) · đổi sang màu chữ nổi bật khác đen theo ý thích.</div>'
+        }
       ],
       rules: [
         {
-          id: "m4_intro_text",
-          name: "Gõ Họ tên & Tên trường có dấu",
-          type: "slide_text_check",
+          id: "m4_title_fmt",
+          name: "Tiêu đề Trang 3: cỡ 32 trở lên, In đậm (B) & màu nổi bật",
+          type: "slide_para_format",
           slideIndex: 2,
-          target: "body",
-          minLines: 2,
-          minChars: 12,
-          requireVietnamese: true,
-          disallowSubstrings: ["go ten cua em", "go ten truong"]
+          target: "title",
+          minSizePt: 32,
+          requireBold: true,
+          requireNonBlackColor: true
         },
         {
-          id: "m4_intro_fmt",
-          name: "Định dạng cỡ ≥ 28, kiểu B/I & màu nổi bật",
-          type: "slide_style_variety",
+          id: "m4_body_fmt",
+          name: "2 dòng Họ tên & Trường: In nghiêng (I) & màu nổi bật",
+          type: "slide_para_format",
           slideIndex: 2,
-          minLargeSizePt: 28,
-          requireAnyBoldOrItalic: true,
-          requireColoredText: true
+          target: "body",
+          minMatchedParas: 2,
+          requireItalic: true,
+          requireNonBlackColor: true
         }
       ]
     }
@@ -258,11 +300,11 @@ window.QUESTS_DATA = {
         title: "Cảnh đẹp quê hương",
         titleCss: "font-size:1.35rem;font-weight:900;font-style:italic;color:#ea580c;",
         body: ["Nguyễn Thu An - Lớp 4A2"],
-        bodyCss: "font-size:1rem;font-weight:800;color:#2563eb;"
+        bodyCss: "font-size:1rem;font-weight:500;color:#2563eb;"
       },
       tasks: [
-        "Bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ ≥ 36, bật B + I và đổi màu Đỏ hoặc Cam.",
-        "Bôi đen dòng tác giả bên dưới: đổi sang màu Xanh dương."
+        "Bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), đổi màu Đỏ hoặc Cam.",
+        "Bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: đổi sang màu Xanh dương."
       ],
       starterSlides: [
         {
@@ -273,7 +315,7 @@ window.QUESTS_DATA = {
         }
       ],
       rules: [
-        { id: "o1_title", name: "Tiêu đề cỡ ≥ 36, B + I, màu Đỏ/Cam", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 36, requireBold: true, requireItalic: true, allowedColorGroups: ["RED", "ORANGE"] },
+        { id: "o1_title", name: "Tiêu đề cỡ 36 trở lên, Đậm (B), Nghiêng (I), màu Đỏ/Cam", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 36, requireBold: true, requireItalic: true, allowedColorGroups: ["RED", "ORANGE"] },
         { id: "o1_body", name: "Dòng tác giả màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "body", allowedColorGroups: ["BLUE"] }
       ]
     },
@@ -287,11 +329,11 @@ window.QUESTS_DATA = {
         title: "Trường em thân yêu",
         titleCss: "font-size:1.35rem;font-weight:900;font-style:italic;color:#dc2626;",
         body: ["Nơi chắp cánh ước mơ tuổi thơ"],
-        bodyCss: "font-size:1rem;font-weight:800;font-style:italic;color:#2563eb;"
+        bodyCss: "font-size:1rem;font-weight:500;font-style:italic;color:#2563eb;"
       },
       tasks: [
-        "Bôi đen tiêu đề “Trường em thân yêu”: bật cả B (Đậm) và I (Nghiêng), cỡ ≥ 36, màu Đỏ hoặc Cam.",
-        "Bôi đen câu giới thiệu bên dưới: bật In nghiêng (I) và đổi sang màu Xanh dương."
+        "Bôi đen tiêu đề “Trường em thân yêu”: chỉnh cỡ chữ 36 trở lên, bấm cả nút B (Đậm) và nút I (Nghiêng), đổi màu Đỏ hoặc Cam.",
+        "Bôi đen dòng “Nơi chắp cánh ước mơ tuổi thơ” bên dưới: bấm nút I (Nghiêng) và đổi sang màu Xanh dương."
       ],
       starterSlides: [
         {
@@ -302,8 +344,8 @@ window.QUESTS_DATA = {
         }
       ],
       rules: [
-        { id: "o2_title", name: "Tiêu đề B + I, cỡ ≥ 36, màu Đỏ/Cam", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 36, requireBold: true, requireItalic: true, allowedColorGroups: ["RED", "ORANGE"] },
-        { id: "o2_body", name: "Câu dưới In nghiêng (I) & màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "body", requireItalic: true, allowedColorGroups: ["BLUE"] }
+        { id: "o2_title", name: "Tiêu đề cỡ 36 trở lên, Đậm (B), Nghiêng (I), màu Đỏ/Cam", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 36, requireBold: true, requireItalic: true, allowedColorGroups: ["RED", "ORANGE"] },
+        { id: "o2_body", name: "Dòng dưới In nghiêng (I) & màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "body", requireItalic: true, allowedColorGroups: ["BLUE"] }
       ]
     },
     {
@@ -316,11 +358,11 @@ window.QUESTS_DATA = {
         title: "Danh thắng Việt Nam",
         titleCss: "font-size:1.3rem;font-weight:900;color:#2563eb;",
         body: ["• Vịnh Hạ Long", "• Hồ Hoàn Kiếm", "• Sông Hương"],
-        bodyCss: "font-size:0.98rem;font-weight:800;color:#16a34a;text-align:left;"
+        bodyCss: "font-size:0.98rem;font-weight:500;color:#16a34a;text-align:left;"
       },
       tasks: [
-        "Bôi đen tiêu đề “Danh thắng Việt Nam”: cỡ ≥ 32, bật In đậm (B) và đổi màu Xanh dương.",
-        "Bôi đen 3 dòng địa danh bên dưới: bật Gạch đầu dòng (Bullets •≡) và đổi sang màu Xanh lá."
+        "Bôi đen tiêu đề “Danh thắng Việt Nam”: chỉnh cỡ chữ 32 trở lên, bấm nút B (Đậm) và đổi màu Xanh dương.",
+        "Bôi đen cả 3 dòng địa danh bên dưới: bấm nút Bullets (•≡) ở nhóm Paragraph và đổi sang màu Xanh lá."
       ],
       starterSlides: [
         {
@@ -331,8 +373,8 @@ window.QUESTS_DATA = {
         }
       ],
       rules: [
-        { id: "o3_title", name: "Tiêu đề cỡ ≥ 32, B, màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 32, requireBold: true, allowedColorGroups: ["BLUE"] },
-        { id: "o3_bullets", name: "3 địa danh bật Bullets & màu Xanh lá", type: "slide_para_format", slideIndex: 0, target: "body", minMatchedParas: 3, requireBullet: true, allowedColorGroups: ["GREEN"] }
+        { id: "o3_title", name: "Tiêu đề cỡ 32 trở lên, In đậm (B), màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 32, requireBold: true, allowedColorGroups: ["BLUE"] },
+        { id: "o3_bullets", name: "Đủ 3 địa danh bật Bullets & màu Xanh lá", type: "slide_para_format", slideIndex: 0, target: "body", minMatchedParas: 3, requireBullet: true, allowedColorGroups: ["GREEN"] }
       ]
     },
     {
@@ -345,11 +387,11 @@ window.QUESTS_DATA = {
         title: "Chăm ngoan học giỏi",
         titleCss: "font-size:1.35rem;font-weight:900;text-decoration:underline;color:#2563eb;",
         body: ["Tập thể lớp 4 thân yêu"],
-        bodyCss: "font-size:1rem;font-weight:800;color:#ea580c;"
+        bodyCss: "font-size:1rem;font-weight:500;color:#ea580c;"
       },
       tasks: [
-        "Bôi đen tiêu đề “Chăm ngoan học giỏi”: cỡ ≥ 36, bật In đậm (B) + Gạch chân (U), màu Xanh dương.",
-        "Bôi đen dòng “Tập thể lớp 4 thân yêu”: đổi sang màu Cam hoặc Đỏ."
+        "Bôi đen tiêu đề “Chăm ngoan học giỏi”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút U (Gạch chân), đổi màu Xanh dương.",
+        "Bôi đen dòng “Tập thể lớp 4 thân yêu” bên dưới: đổi sang màu Cam hoặc Đỏ."
       ],
       starterSlides: [
         {
@@ -360,7 +402,7 @@ window.QUESTS_DATA = {
         }
       ],
       rules: [
-        { id: "o4_title", name: "Tiêu đề cỡ ≥ 36, B + U, màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 36, requireBold: true, requireUnderline: true, allowedColorGroups: ["BLUE"] },
+        { id: "o4_title", name: "Tiêu đề cỡ 36 trở lên, Đậm (B), Gạch chân (U), màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 36, requireBold: true, requireUnderline: true, allowedColorGroups: ["BLUE"] },
         { id: "o4_body", name: "Dòng dưới màu Cam hoặc Đỏ", type: "slide_para_format", slideIndex: 0, target: "body", allowedColorGroups: ["ORANGE", "RED"] }
       ]
     },
@@ -374,11 +416,11 @@ window.QUESTS_DATA = {
         title: "Nội quy phòng Tin học",
         titleCss: "font-size:1.3rem;font-weight:900;color:#dc2626;",
         body: ["• Ngồi đúng tư thế", "• Giữ trật tự lắng nghe", "• Tắt máy đúng cách"],
-        bodyCss: "font-size:0.98rem;font-weight:800;color:#2563eb;text-align:left;"
+        bodyCss: "font-size:0.98rem;font-weight:500;color:#2563eb;text-align:left;"
       },
       tasks: [
-        "Bôi đen tiêu đề “Nội quy phòng Tin học”: cỡ ≥ 32, bật In đậm (B), màu Đỏ hoặc Cam.",
-        "Bôi đen 3 dòng nội quy: bật Gạch đầu dòng (Bullets •≡) và đổi sang màu Xanh dương."
+        "Bôi đen tiêu đề “Nội quy phòng Tin học”: chỉnh cỡ chữ 32 trở lên, bấm nút B (Đậm) và đổi màu Đỏ hoặc Cam.",
+        "Bôi đen cả 3 dòng nội quy bên dưới: bấm nút Bullets (•≡) ở nhóm Paragraph và đổi sang màu Xanh dương."
       ],
       starterSlides: [
         {
@@ -389,37 +431,37 @@ window.QUESTS_DATA = {
         }
       ],
       rules: [
-        { id: "o5_title", name: "Tiêu đề cỡ ≥ 32, B, màu Đỏ/Cam", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 32, requireBold: true, allowedColorGroups: ["RED", "ORANGE"] },
-        { id: "o5_bullets", name: "3 dòng nội quy bật Bullets & màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "body", minMatchedParas: 3, requireBullet: true, allowedColorGroups: ["BLUE"] }
+        { id: "o5_title", name: "Tiêu đề cỡ 32 trở lên, In đậm (B), màu Đỏ/Cam", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 32, requireBold: true, allowedColorGroups: ["RED", "ORANGE"] },
+        { id: "o5_bullets", name: "Đủ 3 dòng nội quy bật Bullets & màu Xanh dương", type: "slide_para_format", slideIndex: 0, target: "body", minMatchedParas: 3, requireBullet: true, allowedColorGroups: ["BLUE"] }
       ]
     },
     {
       id: "ord6",
       code: "Đơn #6",
       icon: "🌟",
-      title: "Tự giới thiệu bản thân",
+      title: "Trang “Giới thiệu bản thân”",
       fileName: "Don6_GioiThieuBanThan.pptx",
       samplePreview: {
         title: "Giới thiệu bản thân",
         titleCss: "font-size:1.3rem;font-weight:900;color:#ea580c;",
         body: ["Họ và tên: Lê Minh Anh", "Trường: Tiểu học Thân Yêu"],
-        bodyCss: "font-size:1rem;font-weight:800;font-style:italic;color:#2563eb;text-align:left;"
+        bodyCss: "font-size:1rem;font-weight:500;font-style:italic;color:#2563eb;text-align:left;"
       },
       tasks: [
-        "Xóa chữ mẫu, gõ Họ và tên + Tên trường (có dấu tiếng Việt, ít nhất 2 dòng).",
-        "Tự định dạng thật đẹp: cỡ chữ lớn ≥ 28, có dùng B hoặc I và đổi màu chữ nổi bật."
+        "Bôi đen tiêu đề “Giới thiệu bản thân”: chỉnh cỡ chữ 32 trở lên, bấm nút B (Đậm) và đổi màu chữ nổi bật khác màu đen (như Đỏ, Cam, Xanh dương, Xanh lá, Tím).",
+        "Bôi đen cả 2 dòng Họ tên và Trường bên dưới (chữ đã có sẵn, không cần gõ): bấm nút I (Nghiêng) và đổi màu chữ nổi bật khác màu đen theo ý thích."
       ],
       starterSlides: [
         {
           slideTitle: "Giới thiệu bản thân",
           titleStyle: { fontSizePt: 22, bold: false, italic: false, color: "000000", fontName: "Arial", align: "ctr", bullet: false },
           bodyStyle: { fontSizePt: 20, bold: false, italic: false, color: "1F2937", fontName: "Arial", align: "l", bullet: false },
-          lines: ["Họ và tên: (Gõ tên của em)", "Trường: (Gõ tên trường của em)"]
+          lines: ["Họ và tên: Lê Minh Anh", "Trường: Tiểu học Thân Yêu"]
         }
       ],
       rules: [
-        { id: "o6_text", name: "Gõ Họ tên & Tên trường có dấu", type: "slide_text_check", slideIndex: 0, target: "body", minLines: 2, minChars: 12, requireVietnamese: true, disallowSubstrings: ["go ten cua em", "go ten truong"] },
-        { id: "o6_fmt", name: "Định dạng cỡ ≥ 28, B/I & màu nổi bật", type: "slide_style_variety", slideIndex: 0, minLargeSizePt: 28, requireAnyBoldOrItalic: true, requireColoredText: true }
+        { id: "o6_title", name: "Tiêu đề cỡ 32 trở lên, In đậm (B) & màu nổi bật", type: "slide_para_format", slideIndex: 0, target: "title", minSizePt: 32, requireBold: true, requireNonBlackColor: true },
+        { id: "o6_body", name: "2 dòng Họ tên & Trường In nghiêng (I) & màu nổi bật", type: "slide_para_format", slideIndex: 0, target: "body", minMatchedParas: 2, requireItalic: true, requireNonBlackColor: true }
       ]
     }
   ],
@@ -486,12 +528,12 @@ window.QUESTS_DATA = {
     },
     {
       id: "c6",
-      question: "Khi thực hành gõ Họ tên và Tên trường lên trang chiếu, định dạng thế nào là hợp lý nhất?",
+      question: "Khi định dạng trang chiếu Giới thiệu bản thân, cách trình bày nào hợp lý nhất?",
       options: [
         "A. Mỗi chữ một màu chói mắt, cỡ chữ siêu nhỏ",
         "B. Cỡ chữ đủ lớn, màu hài hòa nổi bật trên nền trang chiếu",
-        "C. Viết không dấu cho nhanh",
-        "D. Chỉ chọn màu chữ trùng màu nền"
+        "C. Chỉ chọn màu chữ trùng màu nền",
+        "D. Không cần chọn văn bản trước khi bấm nút lệnh"
       ],
       correctIdx: 1,
       points: 100

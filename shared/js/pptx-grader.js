@@ -680,6 +680,31 @@ ${slideRelsEntries}
                 }
             }
 
+            // Map clrMap aliases (tx1/tx2/bg1/bg2 -> dk1/dk2/lt1/lt2) từ slideMaster nếu có
+            const masterFile = zipReader.getFileNames().find(f => /^ppt\/slideMasters\/slideMaster\d+\.xml$/i.test(f));
+            const clrMapDefaults = { bg1: 'lt1', tx1: 'dk1', bg2: 'lt2', tx2: 'dk2' };
+            if (masterFile) {
+                const masterText = await zipReader.extractFileText(masterFile);
+                if (masterText) {
+                    const masterDoc = parser.parseFromString(masterText, 'application/xml');
+                    const clrMapEl = getDescendantsByLocalName(masterDoc, 'clrMap')[0];
+                    if (clrMapEl) {
+                        ['bg1', 'tx1', 'bg2', 'tx2', 'accent1', 'accent2', 'accent3', 'accent4', 'accent5', 'accent6', 'hlink', 'folHlink'].forEach(alias => {
+                            const mapped = clrMapEl.getAttribute(alias);
+                            if (mapped && themeColors[mapped] && !themeColors[alias]) {
+                                themeColors[alias] = themeColors[mapped];
+                            }
+                        });
+                    }
+                }
+            }
+            Object.keys(clrMapDefaults).forEach(alias => {
+                const targetSlot = clrMapDefaults[alias];
+                if (!themeColors[alias] && themeColors[targetSlot]) {
+                    themeColors[alias] = themeColors[targetSlot];
+                }
+            });
+
             // 3. Media files
             const mediaFiles = zipReader.getFileNames().filter(f => f.startsWith('ppt/media/'));
 
@@ -800,6 +825,21 @@ ${slideRelsEntries}
                     const paraText = tAll.map(t => t.textContent || '').join('').trim();
                     if (!paraText) return;
 
+                    // Đếm số dòng hiển thị thật nếu HS dùng Shift+Enter (<a:br/>) trong cùng đoạn văn
+                    const visualSegments = [''];
+                    if (pEl.children) {
+                        for (let ci = 0; ci < pEl.children.length; ci++) {
+                            const ch = pEl.children[ci];
+                            if (ch.localName === 'br') {
+                                visualSegments.push('');
+                            } else if (ch.localName === 'r' || ch.localName === 'fld') {
+                                const segTxt = getDescendantsByLocalName(ch, 't').map(t => t.textContent || '').join('');
+                                visualSegments[visualSegments.length - 1] += segTxt;
+                            }
+                        }
+                    }
+                    const visualLineCount = Math.max(1, visualSegments.filter(s => s.trim().length > 0).length);
+
                     const pPr = getFirstChildByLocalName(pEl, 'pPr');
                     const hasBuNone = !!(pPr && getFirstChildByLocalName(pPr, 'buNone'));
                     const hasExplicitBullet = !!(pPr && (
@@ -889,9 +929,10 @@ ${slideRelsEntries}
                         anyUnderline: underlineWeight > 0,
                         colorGroup: dominantColor,
                         colorGroups,
-                        hasNonBlackColor: colorGroups.some(g => g !== 'BLACK' && g !== 'WHITE'),
+                        hasNonBlackColor: colorGroups.some(g => g !== 'BLACK' && g !== 'WHITE' && g !== 'GRAY'),
                         fontNames: Array.from(fontNameSet),
-                        hasBullet
+                        hasBullet,
+                        visualLineCount
                     };
                     shapeParagraphs.push(pInfo);
                     paragraphs.push(pInfo);
@@ -999,13 +1040,13 @@ ${slideRelsEntries}
                     return {
                         ...base,
                         passed: true,
-                        message: `${rule.name}: Đã tạo ${actual} trang chiếu (yêu cầu ≥ ${minSlides} trang).`
+                        message: `${rule.name}: Đã tạo ${actual} trang chiếu (cần ít nhất ${minSlides} trang).`
                     };
                 }
                 return {
                     ...base,
                     passed: false,
-                    message: `${rule.name}: Hiện mới có ${actual} trang chiếu, cần tạo thêm bằng nút New Slide (yêu cầu ≥ ${minSlides} trang).`
+                    message: `${rule.name}: Hiện mới có ${actual} trang chiếu, cần tạo thêm bằng nút New Slide (cần ít nhất ${minSlides} trang).`
                 };
             }
 
@@ -1028,8 +1069,9 @@ ${slideRelsEntries}
                 if (cleanText.length < minChars) {
                     errs.push(`Trang ${pageNo} chưa có đủ nội dung chữ`);
                 }
-                if (rule.minLines && targetParas.length < rule.minLines) {
-                    errs.push(`Trang ${pageNo} mới có ${targetParas.length} dòng (cần ≥ ${rule.minLines} dòng)`);
+                const totalVisualLines = targetParas.reduce((sum, p) => sum + (p.visualLineCount || 1), 0);
+                if (rule.minLines && totalVisualLines < rule.minLines) {
+                    errs.push(`Trang ${pageNo} mới có ${totalVisualLines} dòng (cần ít nhất ${rule.minLines} dòng)`);
                 }
                 if (rule.requireVietnamese && cleanText.length >= minChars && !VIETNAMESE_DIACRITIC_RE.test(cleanText)) {
                     errs.push(`Trang ${pageNo} chưa có dấu tiếng Việt (nhớ bật Unikey chữ V)`);
@@ -1083,10 +1125,10 @@ ${slideRelsEntries}
                     const errs = [];
                     const effSize = Math.max(Number(p.fontSizePt) || 0, Number(p.maxFontSizePt) || 0);
                     if (rule.minSizePt && effSize < rule.minSizePt) {
-                        errs.push(`cỡ chữ mới là ${Math.round(effSize)} (cần ≥ ${rule.minSizePt})`);
+                        errs.push(`cỡ chữ mới là ${Math.round(effSize)} (cần từ ${rule.minSizePt} trở lên)`);
                     }
                     if (rule.maxSizePt && effSize > rule.maxSizePt) {
-                        errs.push(`cỡ chữ đang là ${Math.round(effSize)} (cần ≤ ${rule.maxSizePt})`);
+                        errs.push(`cỡ chữ đang là ${Math.round(effSize)} (cần từ ${rule.maxSizePt} trở xuống)`);
                     }
                     if (rule.requireBold === true && !p.bold) {
                         errs.push('chưa bật In đậm (B)');
@@ -1103,7 +1145,7 @@ ${slideRelsEntries}
                             errs.push(`chưa đổi sang màu ${PptxGraderEngine.formatColorLabels(rule.allowedColorGroups)}`);
                         }
                     } else if (rule.requireNonBlackColor && !p.hasNonBlackColor) {
-                        errs.push('chưa đổi màu chữ nổi bật (đang là màu đen)');
+                        errs.push('chưa đổi màu chữ nổi bật (đang là màu đen hoặc xám)');
                     }
                     if (rule.requireBullet === true && !p.hasBullet) {
                         errs.push('chưa bật Gạch đầu dòng (Bullets)');
@@ -1157,7 +1199,7 @@ ${slideRelsEntries}
                 if (rule.minLargeSizePt) {
                     const maxSz = paras.reduce((m, p) => Math.max(m, Number(p.maxFontSizePt) || Number(p.fontSizePt) || 0), 0);
                     if (maxSz < rule.minLargeSizePt) {
-                        errs.push(`chưa chỉnh cỡ chữ lớn (cao nhất mới là ${Math.round(maxSz)}, cần ≥ ${rule.minLargeSizePt})`);
+                        errs.push(`chưa chỉnh cỡ chữ lớn (cao nhất mới là ${Math.round(maxSz)}, cần từ ${rule.minLargeSizePt} trở lên)`);
                     }
                 }
                 if (rule.requireAnyBoldOrItalic) {
@@ -1166,7 +1208,7 @@ ${slideRelsEntries}
                 }
                 if (rule.requireColoredText) {
                     const hasClr = paras.some(p => p.hasNonBlackColor);
-                    if (!hasClr) errs.push('chưa đổi màu chữ nổi bật (đang là màu đen)');
+                    if (!hasClr) errs.push('chưa đổi màu chữ nổi bật (đang là màu đen hoặc xám)');
                 }
                 if (errs.length === 0) {
                     return {

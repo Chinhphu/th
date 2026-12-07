@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thực Hành PowerPoint: Định Dạng Văn Bản (Bài 8 - Tiết 1) – Tin Học 4</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ea580c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="../../shared/css/core.css">
     <script src="../../shared/js/prevent-reload.js"></script>
     <script src="../../assets/data/students_all_2026_2027.js"></script>
@@ -232,52 +233,14 @@
             const STEPS = QDATA.pptxMilestones || [];
             const STARTER_NAME = QDATA.starterFileName || 'CanhDepQueHuong_Bai8.pptx';
 
-            // Ánh xạ trực tiếp với ruleIds chấm .pptx → máy tự bật ✅ / ❌ lên từng bước (không cần bấm tick)
-            const STEP_GUIDES = {
-                m1: [
-                    {
-                        ruleIds: ['m1_title'],
-                        html: '<div class="k4-step-line"><b>Bôi đen tiêu đề</b> <span class="ss-quote">Cảnh đẹp quê hương</span> ở <b>Trang 1</b>:</div>' +
-                              '<div class="k4-step-sub">Chỉnh cỡ chữ <span class="ss-quote">≥ 36</span> · bấm <span class="ss-kbd">B</span> + <span class="ss-kbd">I</span> · đổi màu <span class="k4-color-chip red">Đỏ</span> hoặc <span class="k4-color-chip orange">Cam</span>.</div>'
-                    },
-                    {
-                        ruleIds: ['m1_author'],
-                        html: '<div class="k4-step-line"><b>Bôi đen dòng tác giả</b> bên dưới ở <b>Trang 1</b>:</div>' +
-                              '<div class="k4-step-sub">Bấm nút màu chữ <span class="ss-kbd">A</span> → chọn màu <span class="k4-color-chip blue">Xanh dương</span>.</div>'
-                    }
-                ],
-                m2: [
-                    {
-                        ruleIds: ['m2_title_style'],
-                        html: '<div class="k4-step-line">Chuyển sang <b>Trang 2</b>, bôi đen tiêu đề <span class="ss-quote">Trường em thân yêu</span>:</div>' +
-                              '<div class="k4-step-sub">Bấm cả <span class="ss-kbd">B</span> và <span class="ss-kbd">I</span> · cỡ chữ <span class="ss-quote">≥ 32</span> · đổi màu chữ nổi bật (khác đen).</div>'
-                    }
-                ],
-                m3: [
-                    {
-                        ruleIds: ['m3_bullets'],
-                        html: '<div class="k4-step-line">Ở <b>Trang 2</b>, bôi đen <b>cả 3 dòng giới thiệu</b> bên dưới:</div>' +
-                              '<div class="k4-step-sub">Bấm nút <span class="ss-kbd">•≡ Bullets</span> (dải lệnh <b>Home</b>) để tạo gạch đầu dòng.</div>'
-                    },
-                    {
-                        ruleIds: ['m3_body_color'],
-                        html: '<div class="k4-step-line">Giữ nguyên 3 dòng vừa chọn ở <b>Trang 2</b>:</div>' +
-                              '<div class="k4-step-sub">Đổi màu chữ sang <span class="k4-color-chip green">Xanh lá</span> hoặc <span class="k4-color-chip blue">Xanh dương</span>.</div>'
-                    }
-                ],
-                m4: [
-                    {
-                        ruleIds: ['m4_intro_text'],
-                        html: '<div class="k4-step-line">Chuyển sang <b>Trang 3</b>, xóa chữ mẫu và <b>gõ có dấu tiếng Việt</b>:</div>' +
-                              '<div class="k4-step-sub">Dòng 1: <b>Họ và tên</b> của em.<br>Dòng 2: <b>Tên trường</b> của em.</div>'
-                    },
-                    {
-                        ruleIds: ['m4_intro_fmt'],
-                        html: '<div class="k4-step-line"><b>Định dạng đẹp</b> cho <b>Trang 3</b> theo ý thích:</div>' +
-                              '<div class="k4-step-sub">Cỡ chữ lớn <span class="ss-quote">≥ 28</span> · dùng <span class="ss-kbd">B</span> hoặc <span class="ss-kbd">I</span> · đổi màu chữ nổi bật.</div>'
-                    }
-                ]
-            };
+            function formatRuleHint(ruleObj) {
+                const raw = String((ruleObj && ruleObj.message) || '').trim();
+                const name = String((ruleObj && ruleObj.name) || '').trim();
+                if (name && raw.startsWith(name + ':')) {
+                    return raw.slice(name.length + 1).trim();
+                }
+                return raw;
+            }
 
             let progress = {
                 activeIdx: 0,
@@ -360,13 +323,14 @@
                 }).join('');
 
                 // Tách đôi hướng dẫn: dưới nút tải CHỈ 1 dòng ngắn về Enable Editing
-                const starterHtml = progress.activeIdx === 0
+                // Giữ trạng thái đã tải sau khi chấm/render lại để HS không tải trùng (1).pptx
+                const starterHtml = (progress.activeIdx === 0 && !progress.downloadedStarter)
                     ? `<div style="margin-bottom:8px;">
                         <button type="button" class="ss-dl-btn" id="btnDlStarter">📊 1. Tải bài về máy (${STARTER_NAME})</button>
                         ${window.StudentShell.renderDownloadGuideHtml('PowerPoint')}
                        </div>`
                     : `<div class="k4-continue">
-                        <span>📊 Làm tiếp ngay trên tệp <b>${STARTER_NAME}</b> đang mở nhé!</span>
+                        <span>✅ Đã tải <b>${STARTER_NAME}</b> — làm tiếp ngay trên tệp đang mở trong PowerPoint nhé!</span>
                         <button type="button" class="k4-link" id="btnRedownloadStarter">Tải lại tệp gốc nếu lỡ xóa</button>
                        </div>`;
 
@@ -383,9 +347,11 @@
                        </div>`
                     : '';
 
-                const stepItems = STEP_GUIDES[cur.id] || [];
+                const stepItems = Array.isArray(cur.stepGuides) ? cur.stepGuides : [];
+                let hasStepFailVisible = false;
                 const stepsHtml = stepItems.map((st, i) => {
                     const g = getStepGradeState(cur.id, st.ruleIds);
+                    if (g.status === 'fail') hasStepFailVisible = true;
                     const badge = g.status === 'pass' ? '✓' : (g.status === 'fail' ? '✕' : (i + 1));
                     const errHtml = g.status === 'fail'
                         ? g.errors.map(msg => `<div class="ss-step-err">❌ ${msg}</div>`).join('')
@@ -409,9 +375,13 @@
                                 : (passedAll ? '<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;">🏆 CHỨNG NHẬN NHÀ THIẾT KẾ XUẤT SẮC (4/4 Mốc • 400 Xu)!</div>' : '')}
                         </div>`;
                 } else if (res) {
+                    const fallbackErrHtml = (!hasStepFailVisible && Array.isArray(res.messages) && res.messages.length)
+                        ? `<div style="margin-bottom:6px;font-size:0.94rem;">${res.messages.map(m => `<div>${m}</div>`).join('')}</div>`
+                        : '';
                     verdictHtml = `
                         <div class="k4-verdict fail" id="k4VerdictBox">
-                            🔧 Xem mục <b>❌</b> ở trên → sửa trong PowerPoint → bấm <span class="ss-kbd">Ctrl + S</span> → thả lại tệp nhé!
+                            ${fallbackErrHtml}
+                            🔧 ${hasStepFailVisible ? 'Xem mục <b>❌</b> ở trên → sửa trong PowerPoint' : 'Sửa lại trong PowerPoint'} → bấm <span class="ss-kbd">Ctrl + S</span> → thả lại tệp nhé!
                         </div>`;
                 }
 
@@ -446,8 +416,8 @@
 
                 const dlStarter = document.getElementById('btnDlStarter');
                 if (dlStarter) {
-                    window.StudentShell.bindSafeDownloadButton(dlStarter, () => {
-                        GRADER.downloadStarterPptx();
+                    window.StudentShell.bindSafeDownloadButton(dlStarter, async () => {
+                        await GRADER.downloadStarterPptx();
                         progress.downloadedStarter = true;
                         persist(false);
                     }, {
@@ -456,9 +426,13 @@
                     });
                 }
 
-                document.getElementById('btnRedownloadStarter')?.addEventListener('click', () => {
+                document.getElementById('btnRedownloadStarter')?.addEventListener('click', async () => {
                     if (window.confirm('Tải lại tệp gốc ban đầu (CHƯA sửa)? Bài con đang làm sẽ không bị mất nếu không mở nhầm tệp mới.')) {
-                        GRADER.downloadStarterPptx();
+                        try {
+                            await GRADER.downloadStarterPptx();
+                        } catch (err) {
+                            if (typeof window.showToast === 'function') window.showToast(`❌ Không tải được tệp: ${err.message || err}`, 'bad');
+                        }
                     }
                 });
 
@@ -485,7 +459,7 @@
                 }
             }
 
-            // Chấm lũy tiến cả 4 mốc trong 1 lần thả tệp (mốc đã xanh luôn giữ xanh)
+            // Chấm lũy tiến: chấm mốc hiện tại + công nhận ngay các mốc HS đã làm vượt ĐẠT (KHÔNG báo đỏ các mốc chưa làm!)
             async function gradeUploadedPptx(file) {
                 const out = await GRADER.gradeAllMilestones(file);
                 if (!out.ok) {
@@ -493,17 +467,26 @@
                     return;
                 }
                 const holder = window.StudentShell.getProfile().activeStudent;
+                const curStep = STEPS[progress.activeIdx];
+                const curId = curStep ? curStep.id : '';
                 const newlyPassed = [];
 
                 STEPS.forEach(m => {
                     const r = out.results[m.id];
+                    if (!r) return;
                     const wasPass = isPassed(m.id);
                     const ruleMap = {};
-                    (r.details || []).forEach(d => { ruleMap[d.id] = { passed: !!d.passed, message: d.message }; });
+                    (r.details || []).forEach(d => {
+                        ruleMap[d.id] = { passed: !!d.passed, message: formatRuleHint(d) };
+                    });
                     const messages = (r.details || []).map(d => `${d.passed ? '✅' : '❌'} ${d.message}`);
                     if (wasPass) {
                         progress.results[m.id].fileName = out.fileName;
                         progress.results[m.id].slidesPreview = out.slidesPreview || [];
+                        return;
+                    }
+                    const alreadyAttempted = !!progress.results[m.id];
+                    if (m.id !== curId && !r.pass && !alreadyAttempted) {
                         return;
                     }
                     progress.results[m.id] = {
@@ -516,6 +499,7 @@
                     };
                     if (r.pass) newlyPassed.push(m.shortTab);
                 });
+                progress.downloadedStarter = true;
                 progress.lastFileName = out.fileName;
 
                 const cur = STEPS[progress.activeIdx];
@@ -551,6 +535,8 @@
                 },
                 onProfileUpdated: () => {
                     progress.activeIdx = 0;
+                    progress.downloadedStarter = false;
+                    progress.lastFileName = '';
                     progress.results = {};
                     loadSaved();
                     renderAll();
@@ -563,16 +549,30 @@
                         const m = STEPS.find(x => x.id === d.id);
                         if (!m) return;
                         if (!progress.results[m.id] || (d.pass && !progress.results[m.id].pass)) {
+                            const cloudRules = Array.isArray(d.rules) && d.rules.length
+                                ? d.rules
+                                : [d.pass ? '✅ Đã đạt từ máy trước' : '❌ Đang làm dở từ máy trước'];
+                            const ruleMap = {};
+                            (m.rules || []).forEach((mr, idx) => {
+                                const line = cloudRules[idx] || cloudRules.find(txt => mr.name && String(txt).includes(mr.name));
+                                if (line) {
+                                    const passed = d.pass || String(line).trim().startsWith('✅');
+                                    const cleanMsg = String(line).replace(/^[✅❌]\s*/, '').replace(mr.name + ':', '').trim();
+                                    ruleMap[mr.id] = { passed, message: cleanMsg || String(line) };
+                                }
+                            });
                             progress.results[m.id] = {
                                 pass: !!d.pass,
                                 fileName: d.fileName || STARTER_NAME,
-                                messages: Array.isArray(d.rules) && d.rules.length ? d.rules : [d.pass ? '✅ Đã đạt từ máy trước' : '❌ Đang làm dở từ máy trước'],
+                                messages: cloudRules,
+                                ruleMap,
                                 slidesPreview: []
                             };
                             restoredAny = true;
                         }
                     });
                     if (!restoredAny) return false;
+                    progress.downloadedStarter = true;
                     const firstTodo = STEPS.findIndex(x => !isPassed(x.id));
                     progress.activeIdx = firstTodo >= 0 ? firstTodo : 0;
                     window.StudentShell.saveProgress(progress);
