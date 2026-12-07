@@ -23,7 +23,7 @@
         { key: 'K1_T09', code: '109', grade: 1, tiet: '09', path: 'khoi-1/tiet-09', title: 'Tiết 09: Đoàn tàu vui nhộn – Tiếp sức đếm quả', type: 'game', hasStudentPage: false },
         { key: 'K1_T10', code: '110', grade: 1, tiet: '10', path: 'khoi-1/tiet-10', title: 'Tiết 10: Đoàn tàu bất tận – Về ga kho báu', type: 'game', hasStudentPage: false },
 
-        // ================= KHỐI 2 (12 TIẾT ĐÃ PHÁT HÀNH) =================
+        // ================= KHỐI 2 (13 TIẾT ĐÃ PHÁT HÀNH) =================
         { key: 'K2_T02', code: '202', grade: 2, tiet: '02', path: 'khoi-2/tiet-02', title: 'Tiết 02: Hàng phím cơ sở – Thi đấu Lớp 2', type: 'typing', hasStudentPage: false },
         { key: 'K2_T03', code: '203', grade: 2, tiet: '03', path: 'khoi-2/tiet-03', title: 'Tiết 03: Thực hành hàng phím cơ sở', type: 'typing', hasStudentPage: false },
         { key: 'K2_T04', code: '204', grade: 2, tiet: '04', path: 'khoi-2/tiet-04', title: 'Tiết 04: Bài 3 – Hàng phím trên', type: 'typing', hasStudentPage: false },
@@ -36,6 +36,7 @@
         { key: 'K2_T11', code: '211', grade: 2, tiet: '11', path: 'khoi-2/tiet-11', title: 'Tiết 11: Bài 7 – Vui học Tiếng Anh cùng máy tính (Tiết 1)', type: 'quiz', hasStudentPage: false },
         { key: 'K2_T12', code: '212', grade: 2, tiet: '12', path: 'khoi-2/tiet-12', title: 'Tiết 12: Bài 7 – Vui học Tiếng Anh cùng máy tính (Tiết 2)', type: 'quiz', hasStudentPage: true },
         { key: 'K2_T13', code: '213', grade: 2, tiet: '13', path: 'khoi-2/tiet-13', title: 'Tiết 13: Ôn tập luyện chuột & gõ bàn phím', type: 'typing', hasStudentPage: false },
+        { key: 'K2_T14', code: '214', grade: 2, tiet: '14', path: 'khoi-2/tiet-14', title: 'Tiết 14: Bài 8 – Em lập trình hoạt hình & Ôn tập tổng hợp', type: 'typing', hasStudentPage: false },
 
         // ================= KHỐI 3 (13 TIẾT ĐÃ PHÁT HÀNH) =================
         { key: 'K3_T02', code: '302', grade: 3, tiet: '02', path: 'khoi-3/tiet-02', title: 'Tiết 02: Bài 1 – Thông tin và quyết định (Tiết 2)', type: 'story', hasStudentPage: false },
