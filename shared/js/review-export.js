@@ -101,10 +101,10 @@
             .review-toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
             .review-search { flex:1; min-width:210px; padding:8px 12px; border:2px solid #cbd5e1; border-radius:10px; font-size:.94rem; font-weight:700; color:#0f172a; }
             .review-table-wrap { width:100%; overflow-x:auto; max-height:52vh; overflow-y:auto; border:1.5px solid #e2e8f0; border-radius:12px; }
-            #reviewTeamsGrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:10px; margin-top:10px; }
+            #reviewTeamsGrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-top:10px; }
             .review-team-box { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f8fafc; border:2px solid #cbd5e1; border-radius:12px; padding:8px 10px; font-weight:800; }
-            .review-team-box label { font-size:.9rem; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .review-team-box input { width:104px; min-width:96px; padding:4px 8px; border:2px solid #0284c7; border-radius:8px; font-weight:900; font-size:1rem; text-align:center; color:#0f172a; }
+            .review-team-box label { font-size:.92rem; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .review-team-box input { width:92px; min-width:86px; padding:4px 6px; border:2px solid #0284c7; border-radius:8px; font-weight:900; font-size:.98rem; text-align:center; color:#0f172a; flex-shrink:0; }
             .review-filter-btn { padding:7px 14px; border-radius:999px; border:2px solid #cbd5e1; background:#fff; color:#334155; font-weight:800; cursor:pointer; }
             .review-filter-btn.active { background:#14213d; color:#ffd84d; border-color:#14213d; }
             .review-table { width:100%; border-collapse:collapse; font-size:.92rem; }
@@ -313,7 +313,7 @@
                             </div>
                         </td>
                         <td>
-                            <input class="smas-edit-input" name="smas_${idx}" aria-label="Nhận xét SMAS cho ${escHtml(ev.name)}" type="text" value="${escHtml(ev.smas).replace(/"/g, '&quot;')}" onchange="setStudentSmasOverride(decodeURIComponent('${encName}'), this.value)">
+                            <input class="smas-edit-input" name="smas_${ev.idx}" aria-label="Nhận xét SMAS cho ${escHtml(ev.name)}" type="text" value="${escHtml(ev.smas).replace(/"/g, '&quot;')}" onchange="setStudentSmasOverride(decodeURIComponent('${encName}'), this.value)">
                         </td>
                     </tr>`;
             }).join('');

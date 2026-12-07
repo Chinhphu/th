@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triển Lãm Paint Lớp 5: Hoàn Thiện &amp; Bình Chọn – Tin Học 5 (Tiết 16)</title>
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/sfx.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/student-shell.js"></script>
+    <script src="../../shared/js/art-gallery.js"></script>
+    <script src="quests.js"></script>
+    <style>
+        body { background: #eaf5f2 !important; }
+
+        .p16-stack { display: flex; flex-direction: column; gap: 14px; }
+        .p16-step-card {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 15px 16px;
+            box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+        }
+        .p16-step-card.done { border-color: #22c55e; background: #f0fdf4; }
+        .p16-step-card.voting-live { border-color: #ec4899; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18); }
+
+        .p16-step-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .p16-step-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .p16-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #0f766e;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .p16-step-card.done .p16-num { background: #16a34a; }
+        .p16-step-card.voting-live .p16-num { background: #db2777; }
+        .p16-step-title { margin: 0; font-size: 1.08rem; font-weight: 900; color: #0f172a; line-height: 1.3; }
+        .p16-pill {
+            background: #dcfce7;
+            color: #166534;
+            border: 1.5px solid #86efac;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+        .p16-pill.pink { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+
+        .p16-draft-box {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #f0fdfa;
+            border: 2px solid #5eead4;
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+        .p16-draft-thumb {
+            width: 150px;
+            height: 94px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            cursor: zoom-in;
+            flex-shrink: 0;
+        }
+        .p16-link-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .p16-link {
+            background: transparent;
+            color: #2563eb;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-decoration: underline;
+            padding: 4px 2px;
+            border: 0;
+        }
+        .p16-picker-drawer {
+            margin-top: 10px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px;
+        }
+        .p16-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .p16-picker-item {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .p16-picker-item img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: contain;
+            background: #f8fafc;
+            border-radius: 7px;
+            border: 1px solid #e2e8f0;
+        }
+        .p16-picker-btn {
+            width: 100%;
+            min-height: 36px;
+            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.84rem;
+        }
+
+        .p16-warn-note {
+            margin-top: 10px;
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #78350f;
+            line-height: 1.5;
+        }
+        .p16-warn-note div + div { margin-top: 4px; }
+
+        .p16-tips-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .p16-tip-row {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-left: 5px solid #0f766e;
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1.48;
+        }
+
+        .p16-title-input {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px;
+            border-radius: 13px;
+            border: 2.5px solid #94a3b8;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #0f172a;
+            background: #ffffff;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .p16-title-input:focus { border-color: #0f766e; box-shadow: 0 0 0 3px rgba(22, 184, 154, 0.22); }
+
+        .p16-dropzone {
+            border: 3px dashed #0d9488;
+            background: #f0fdfa;
+            border-radius: 16px;
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+        .p16-dropzone:hover, .p16-dropzone.dragover { background: #ccfbf1; border-color: #0f766e; }
+        .p16-dropzone.uploading { opacity: 0.7; pointer-events: none; }
+        .p16-dropzone-title { font-size: 1.04rem; font-weight: 900; color: #0f766e; margin-top: 4px; }
+        .p16-dropzone-guide { font-size: 0.92rem; font-weight: 800; color: #334155; margin-top: 6px; line-height: 1.5; }
+
+        .p16-feedback {
+            margin-top: 10px;
+            border-radius: 14px;
+            padding: 11px 14px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+        .p16-feedback.ok { background: #dcfce7; border: 2.5px solid #22c55e; color: #14532d; }
+        .p16-feedback.warn { background: #fff7ed; border: 2.5px solid #f97316; color: #9a3412; }
+        .p16-feedback.err { background: #fef2f2; border: 2.5px solid #ef4444; color: #991b1b; }
+        .p16-feedback.info { background: #eff6ff; border: 2px solid #60a5fa; color: #1e3a8a; }
+
+        .p16-preview-img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            background: #ffffff;
+            cursor: zoom-in;
+            display: block;
+            margin: 8px auto 0;
+        }
+        .p16-bypass-btn {
+            margin-top: 10px;
+            width: 100%;
+            min-height: 48px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 2.5px solid #9a3412;
+            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 900;
+            box-shadow: 0 4px 0 #9a3412;
+        }
+        .p16-cancel-btn {
+            margin-top: 8px;
+            width: 100%;
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        /* ================= BƯỚC 4: TRIỂN LÃM & BÌNH CHỌN ẨN DANH ================= */
+        .p16-wait-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 2.5px dashed #94a3b8;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #475569;
+        }
+        .p16-refresh-btn {
+            min-height: 42px;
+            padding: 7px 14px;
+            border-radius: 11px;
+            background: #e2e8f0;
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 0.88rem;
+            border: 2px solid #94a3b8;
+        }
+
+        .p16-vote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .p16-art-card {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+        .p16-art-card.selected {
+            border-color: #db2777;
+            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.22);
+            background: #fdf2f8;
+        }
+        .p16-art-card.mine {
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+        .p16-art-thumb-wrap {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: #f1f5f9;
+            cursor: zoom-in;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .p16-art-thumb-wrap img { width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
+        .p16-art-code {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 900;
+        }
+        .p16-zoom-hint {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+        .p16-art-body { padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .p16-art-title { font-size: 0.96rem; font-weight: 900; color: #0f172a; line-height: 1.35; }
+        .p16-art-author { font-size: 0.84rem; font-weight: 800; color: #475569; }
+        .p16-heart-btn {
+            margin-top: auto;
+            width: 100%;
+            min-height: 48px;
+            border-radius: 13px;
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.96rem;
+            font-weight: 900;
+            box-shadow: 0 4px 0 #cbd5e1;
+        }
+        .p16-heart-btn.active {
+            background: linear-gradient(180deg, #f43f5e 0%, #db2777 100%);
+            color: #ffffff;
+            border-color: #9d174d;
+            box-shadow: 0 4px 0 #9d174d;
+        }
+        .p16-heart-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #9d174d; }
+        .p16-mine-tag {
+            margin-top: auto;
+            text-align: center;
+            padding: 9px 10px;
+            border-radius: 12px;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #92400e;
+            font-size: 0.86rem;
+            font-weight: 900;
+        }
+
+        .p16-submit-vote-bar {
+            margin-top: 14px;
+            background: #fdf2f8;
+            border: 2.5px solid #f472b6;
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .p16-vote-submit-btn {
+            width: 100%;
+            min-height: 54px;
+            padding: 12px 18px;
+            border-radius: 15px;
+            border: 2.5px solid #9d174d;
+            background: linear-gradient(180deg, #ec4899 0%, #db2777 100%);
+            color: #ffffff;
+            font-size: 1.08rem;
+            font-weight: 900;
+            box-shadow: 0 5px 0 #9d174d;
+        }
+        .p16-vote-submit-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #9d174d; }
+
+        .p16-award-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+        .p16-award-chip {
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 900;
+        }
+        .p16-award-chip.fan { background: #fce7f3; color: #9d174d; border: 1.5px solid #f472b6; }
+        .p16-award-chip.gv { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; }
+    </style>
+</head>
+
+<body>
+    <div id="studentAppRoot"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const QDATA = window.QUESTS_DATA || {};
+            const PROJECT_KEY = QDATA.projectKey || 'K5_PAINT_1516';
+            const PTS = QDATA.points || { submitFinal: 100, castVote: 50 };
+
+            let progress = {
+                downloadedPrev: false,
+                artTitle: '',
+                submittedFinal: false,
+                submitCount: 0,
+                displayTime: '',
+                previewDataUrl: '',
+                suspectPhoto: false,
+                fileName: '',
+                performer: '',
+                voted: false,
+                votedIds: []
+            };
+
+            let prevLookup = {
+                loading: false,
+                checked: false,
+                exactMatch: null,
+                memberMatches: [],
+                allDrafts: [],
+                showClassPicker: false
+            };
+
+            let serverPhase = 'drawing'; // drawing | locked | voting | revealed
+            let serverMaxVotes = 2;
+            let galleryItems = [];
+            let shuffledClientOrder = [];
+            let selectedVoteIds = [];
+            let pendingSuspect = null;
+            let transientError = '';
+            let isUploading = false;
+            let isSubmittingVote = false;
+            let phasePollTimer = null;
+            let lastScrolledToVoting = false;
+
+            const esc = (s) => window.ArtGallery ? window.ArtGallery.esc(s) : String(s || '');
+
+            function shuffleArray(arr) {
+                const copy = arr.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const t = copy[i]; copy[i] = copy[j]; copy[j] = t;
+                }
+                return copy;
+            }
+
+            function loadSaved() {
+                const saved = window.StudentShell.loadProgress();
+                if (saved && typeof saved === 'object') {
+                    progress = Object.assign({
+                        downloadedPrev: false,
+                        artTitle: '',
+                        submittedFinal: false,
+                        submitCount: 0,
+                        displayTime: '',
+                        previewDataUrl: '',
+                        suspectPhoto: false,
+                        fileName: '',
+                        performer: '',
+                        voted: false,
+                        votedIds: []
+                    }, saved);
+                    if (Array.isArray(progress.votedIds)) {
+                        selectedVoteIds = progress.votedIds.slice();
+                    }
+                }
+            }
+
+            function persist(syncNetwork) {
+                window.StudentShell.saveProgress(progress);
+                if (syncNetwork) window.StudentShell.notifySync(350);
+                else window.StudentShell.updateStatus();
+            }
+
+            function buildStageItemsForHub() {
+                const prof = window.StudentShell.getProfile();
+                const holder = progress.performer || prof.activeStudent || prof.primaryStudent;
+                return [
+                    {
+                        id: 'paint_final_t16',
+                        label: 'Hoàn thiện & Nộp tranh Paint (Tiết 16)',
+                        shortLabel: 'Nộp tranh',
+                        performer: holder,
+                        done: !!progress.submittedFinal,
+                        pass: !!progress.submittedFinal,
+                        passed: !!progress.submittedFinal,
+                        score: progress.submittedFinal ? PTS.submitFinal : 0,
+                        fileName: progress.fileName || '',
+                        note: progress.artTitle ? `Tên tranh: ${progress.artTitle}` : 'Đã nộp tranh chính thức'
+                    },
+                    {
+                        id: 'paint_vote_t16',
+                        label: 'Tham gia Triển lãm & Bình chọn ẩn danh',
+                        shortLabel: 'Bình chọn',
+                        performer: prof.activeStudent || holder,
+                        done: !!progress.voted,
+                        pass: !!progress.voted,
+                        passed: !!progress.voted,
+                        score: progress.voted ? PTS.castVote : 0,
+                        note: progress.voted ? `Đã thả ${progress.votedIds.length} tim bình chọn` : ''
+                    }
+                ];
+            }
+
+            function getTotalScoreForHub() {
+                return (progress.submittedFinal ? PTS.submitFinal : 0) + (progress.voted ? PTS.castVote : 0);
+            }
+
+            function getSummaryMetricForHub() {
+                if (progress.submittedFinal && progress.voted) return `🏆 Hoàn tất tranh & bình chọn (+${getTotalScoreForHub()} Xu)`;
+                if (progress.voted) return `❤️ Đã bình chọn (+${getTotalScoreForHub()} Xu)`;
+                if (progress.submittedFinal) return `✅ Đã nộp tranh (+${PTS.submitFinal} Xu)`;
+                return '🎨 Đang hoàn thiện tranh...';
+            }
+
+            function getPreferredPrevDraft() {
+                if (prevLookup.exactMatch) return prevLookup.exactMatch;
+                if (prevLookup.memberMatches.length > 0) return prevLookup.memberMatches[0];
+                return null;
+            }
+
+            async function loadPrevWeekDrafts() {
+                const prof = window.StudentShell.getProfile();
+                if (!prof.groupId) return;
+                prevLookup.loading = true;
+                renderAll();
+                try {
+                    const res = await window.ArtGallery.findMyArtwork({
+                        projectKey: PROJECT_KEY,
+                        classId: prof.classId,
+                        clientId: prof.groupId,
+                        members: prof.members
+                    });
+                    if (res && res.status === 'success') {
+                        prevLookup.exactMatch = res.exactMatch || null;
+                        prevLookup.memberMatches = Array.isArray(res.memberMatches) ? res.memberMatches : [];
+                        prevLookup.allDrafts = Array.isArray(res.allDrafts) ? res.allDrafts : [];
+                        const pref = getPreferredPrevDraft();
+                        if (pref && !progress.artTitle && pref.title) {
+                            progress.artTitle = pref.title;
+                        }
+                        if (res.exactMatch && res.exactMatch.stage === 'final' && !progress.submittedFinal) {
+                            progress.submittedFinal = true;
+                            progress.previewDataUrl = res.exactMatch.previewDataUrl || '';
+                            progress.displayTime = res.exactMatch.displayDate || '';
+                            persist(false);
+                        }
+                    }
+                } catch (_) {}
+                prevLookup.loading = false;
+                prevLookup.checked = true;
+                renderAll();
+            }
+
+            async function downloadDraftAsPng(draft) {
+                const prof = window.StudentShell.getProfile();
+                const res = await window.ArtGallery.getFullArtwork({
+                    projectKey: PROJECT_KEY,
+                    classId: prof.classId,
+                    clientId: draft.clientId,
+                    driveFileId: draft.driveFileId
+                });
+                const dataUrl = (res && res.status === 'success' && res.dataUrl) ? res.dataUrl : draft.previewDataUrl;
+                if (!dataUrl) throw new Error('Không tải được ảnh tranh tuần trước!');
+                const safeTeam = window.ArtGallery.sanitizeFileSegment(prof.teamName || draft.teamName || 'To');
+                const safeName = window.ArtGallery.sanitizeFileSegment(prof.stationName || draft.stationName || 'Nhom');
+                const dlName = (res && res.fileName) ? res.fileName : `TranhPaint_${safeTeam}_${safeName}.png`;
+                await window.ArtGallery.downloadDataUrlAsPng(dataUrl, dlName);
+                progress.downloadedPrev = true;
+                persist(false);
+                if (typeof window.showToast === 'function') {
+                    window.showToast(`📥 Đã tải ${dlName} vào Downloads! Mở Paint → Ctrl + O để vẽ tiếp nhé!`, 'ok', 4200);
+                }
+            }
+
+            async function performFinalUpload(processed, bypassed) {
+                const prof = window.StudentShell.getProfile();
+                const titleInput = document.getElementById('p16TitleInput');
+                const artTitle = String((titleInput ? titleInput.value : progress.artTitle) || '').trim().slice(0, 80);
+                progress.artTitle = artTitle;
+                isUploading = true;
+                transientError = '';
+                pendingSuspect = null;
+                renderAll();
+
+                try {
+                    const res = await window.ArtGallery.submitArtwork({
+                        projectKey: PROJECT_KEY,
+                        classId: prof.classId,
+                        clientId: prof.groupId,
+                        teamName: prof.teamName,
+                        stationName: prof.stationName,
+                        members: prof.members,
+                        performer: prof.activeStudent || prof.primaryStudent,
+                        lessonKey: 'K5_T16',
+                        title: artTitle,
+                        stage: 'final',
+                        processedImage: processed,
+                        bypassed: !!bypassed
+                    });
+
+                    if (res && res.status === 'locked') {
+                        serverPhase = res.phase || 'locked';
+                        transientError = `🔒 ${res.message || 'Thầy/Cô đã khóa cổng nộp tranh!'}`;
+                        if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+                    } else if (!res || res.status !== 'success') {
+                        throw new Error((res && res.message) || 'Máy chủ chưa nhận được tranh.');
+                    } else {
+                        progress.submittedFinal = true;
+                        progress.submitCount = Number(res.submitCount) || (progress.submitCount + 1);
+                        progress.displayTime = res.displayTime || new Date().toLocaleTimeString('vi-VN');
+                        progress.previewDataUrl = processed.previewDataUrl;
+                        progress.suspectPhoto = !!processed.suspectPhoto;
+                        progress.fileName = processed.fileName || '';
+                        progress.performer = prof.activeStudent || prof.primaryStudent;
+
+                        if (window.SFX && window.SFX.win) window.SFX.win();
+                        if (window.confetti) window.confetti({ particleCount: 60, spread: 75 });
+                        if (typeof window.showToast === 'function') {
+                            window.showToast(`🎉 Đã nộp tranh chính thức (+${PTS.submitFinal} Xu)! Chờ Thầy/Cô mở Triển lãm bình chọn nhé!`, 'ok', 4200);
+                        }
+                        persist(true);
+                    }
+                } catch (err) {
+                    transientError = `❌ Chưa gửi được tranh: ${err.message || err}. Em bấm chọn lại tệp nhé!`;
+                    if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+                } finally {
+                    isUploading = false;
+                    renderAll();
+                }
+            }
+
+            async function handleImagePicked(processed) {
+                transientError = '';
+                pendingSuspect = null;
+
+                if (processed.isBlank) {
+                    transientError = '📄 Bức tranh còn gần như trắng trơn! Em vẽ thêm màu trong Paint, bấm [Ctrl + S] rồi nộp lại nhé!';
+                    if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+                    renderAll();
+                    return;
+                }
+                if (processed.suspectPhoto) {
+                    pendingSuspect = processed;
+                    if (window.SFX && window.SFX.click) window.SFX.click();
+                    renderAll();
+                    const warnEl = document.getElementById('p16SuspectBox');
+                    if (warnEl) warnEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+                await performFinalUpload(processed, false);
+            }
+
+            let lastGallerySig = '';
+
+            function buildGallerySig(phase, maxV, items) {
+                return `${phase}|${maxV}|` + (items || []).map(x => `${x.clientId}:${x.title}:${x.voteCount || 0}:${x.teacherPick ? 1 : 0}`).join(',');
+            }
+
+            async function pollGalleryPhase(forceFull) {
+                const prof = window.StudentShell.getProfile();
+                if (!prof.groupId) return;
+                try {
+                    // Trong lúc vẽ / khóa: chỉ hỏi pha siêu nhẹ (includePreview: false); khi mở voting / revealed mới tải ảnh!
+                    const needImages = forceFull || serverPhase === 'voting' || serverPhase === 'revealed';
+                    let res = await window.ArtGallery.listArtworks({
+                        projectKey: PROJECT_KEY,
+                        classId: prof.classId,
+                        view: 'student',
+                        clientId: prof.groupId,
+                        includePreview: needImages
+                    });
+                    if (!res || res.status !== 'success') return;
+
+                    const nextPhase = (res.config && res.config.phase) || 'drawing';
+                    const nextMax = (res.config && Number(res.config.maxVotes)) || 2;
+                    const phaseChanged = nextPhase !== serverPhase;
+                    serverPhase = nextPhase;
+                    serverMaxVotes = Math.max(1, Math.min(3, nextMax));
+
+                    // Nếu vừa chuyển sang voting hoặc revealed mà lượt này chưa tải ảnh -> gọi ngay 1 lần lấy đủ ảnh
+                    if ((serverPhase === 'voting' || serverPhase === 'revealed') && !needImages) {
+                        res = await window.ArtGallery.listArtworks({
+                            projectKey: PROJECT_KEY,
+                            classId: prof.classId,
+                            view: 'student',
+                            clientId: prof.groupId,
+                            includePreview: true
+                        });
+                        if (!res || res.status !== 'success') return;
+                    }
+
+                    if (serverPhase === 'voting' || serverPhase === 'revealed') {
+                        const incoming = Array.isArray(res.items) ? res.items : [];
+                        // Xáo trộn thứ tự 1 lần cố định trên máy HS này khi mở Triển lãm để tránh thiên vị đầu trang
+                        if (serverPhase === 'voting') {
+                            const incomingIds = incoming.map(x => x.clientId);
+                            const existingValid = shuffledClientOrder.filter(id => incomingIds.includes(id));
+                            const newlyAdded = shuffleArray(incomingIds.filter(id => !existingValid.includes(id)));
+                            shuffledClientOrder = existingValid.concat(newlyAdded);
+                            const byId = new Map(incoming.map(x => [x.clientId, x]));
+                            galleryItems = shuffledClientOrder.map(id => byId.get(id)).filter(Boolean);
+                        } else {
+                            galleryItems = incoming.slice().sort((a, b) => (b.voteCount || 0) - (a.voteCount || 0));
+                        }
+
+                        if (Array.isArray(res.myVotes) && res.myVotes.length > 0 && !progress.voted) {
+                            progress.voted = true;
+                            progress.votedIds = res.myVotes.slice();
+                            selectedVoteIds = res.myVotes.slice();
+                            persist(false);
+                        }
+                    }
+
+                    const nextSig = buildGallerySig(serverPhase, serverMaxVotes, galleryItems);
+                    const contentChanged = nextSig !== lastGallerySig;
+                    lastGallerySig = nextSig;
+
+                    if (phaseChanged || forceFull || contentChanged) {
+                        renderAll();
+                        if (serverPhase === 'voting' && !lastScrolledToVoting) {
+                            lastScrolledToVoting = true;
+                            if (window.SFX && window.SFX.win) window.SFX.win();
+                            if (typeof window.showToast === 'function') {
+                                window.showToast(`🗳️ Thầy/Cô đã mở Triển lãm! Hãy ngắm tranh và thả tim ❤️ bình chọn nhé!`, 'ok', 4500);
+                            }
+                            setTimeout(() => {
+                                const sec = document.getElementById('p16Step4Voting');
+                                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }, 200);
+                        }
+                        if (serverPhase !== 'voting') lastScrolledToVoting = false;
+                    }
+                } catch (_) {}
+            }
+
+            function startPhasePolling() {
+                if (phasePollTimer) clearInterval(phasePollTimer);
+                pollGalleryPhase(false);
+                phasePollTimer = setInterval(() => {
+                    if (!isUploading && !isSubmittingVote) pollGalleryPhase(false);
+                }, 5500);
+            }
+
+            function getEffectiveMaxVotes() {
+                const othersCount = galleryItems.filter(it => !it.isMine).length;
+                if (othersCount <= 0) return 0;
+                return Math.min(serverMaxVotes, othersCount);
+            }
+
+            function toggleHeartSelection(targetClientId) {
+                if (serverPhase !== 'voting') return;
+                const item = galleryItems.find(x => x.clientId === targetClientId);
+                if (!item || item.isMine) return;
+                const maxV = getEffectiveMaxVotes();
+                const idx = selectedVoteIds.indexOf(targetClientId);
+                if (idx >= 0) {
+                    selectedVoteIds.splice(idx, 1);
+                    if (window.SFX && window.SFX.click) window.SFX.click();
+                } else {
+                    if (selectedVoteIds.length >= maxV) {
+                        if (typeof window.showToast === 'function') {
+                            window.showToast(`💡 Nhóm em đã chọn đủ ${maxV} tim rồi! Bấm bỏ chọn 1 bức nếu muốn đổi nhé.`, 'warn', 3200);
+                        }
+                        return;
+                    }
+                    selectedVoteIds.push(targetClientId);
+                    if (window.SFX && window.SFX.correct) window.SFX.correct();
+                }
+                renderAll();
+            }
+
+            async function submitMyVotes() {
+                const maxV = getEffectiveMaxVotes();
+                if (!selectedVoteIds.length) {
+                    if (typeof window.showToast === 'function') window.showToast('⚠️ Em hãy chọn ít nhất 1 bức tranh yêu thích nhé!', 'warn');
+                    return;
+                }
+                if (selectedVoteIds.length < maxV) {
+                    const ok = window.confirm(`Nhóm em mới chọn ${selectedVoteIds.length}/${maxV} bức tranh. Em muốn gửi luôn hay bấm Cancel để chọn thêm?`);
+                    if (!ok) return;
+                }
+                const prof = window.StudentShell.getProfile();
+                isSubmittingVote = true;
+                renderAll();
+                try {
+                    const res = await window.ArtGallery.submitVote({
+                        projectKey: PROJECT_KEY,
+                        classId: prof.classId,
+                        voterClientId: prof.groupId,
+                        teamName: prof.teamName,
+                        stationName: prof.stationName,
+                        members: prof.members,
+                        votedIds: selectedVoteIds.slice()
+                    });
+                    if (!res || res.status !== 'success') {
+                        throw new Error((res && res.message) || 'Không gửi được phiếu bình chọn!');
+                    }
+                    progress.voted = true;
+                    progress.votedIds = Array.isArray(res.votedIds) ? res.votedIds.slice() : selectedVoteIds.slice();
+                    selectedVoteIds = progress.votedIds.slice();
+                    if (window.SFX && window.SFX.win) window.SFX.win();
+                    if (window.confetti) window.confetti({ particleCount: 65, spread: 80 });
+                    if (typeof window.showToast === 'function') {
+                        window.showToast(`🗳️ Đã gửi phiếu bình chọn thành công (+${PTS.castVote} Xu)! Chờ Thầy/Cô công bố kết quả trên TV nhé!`, 'ok', 4200);
+                    }
+                    persist(true);
+                } catch (err) {
+                    if (typeof window.showToast === 'function') window.showToast(`❌ ${err.message || err}`, 'bad');
+                } finally {
+                    isSubmittingVote = false;
+                    renderAll();
+                }
+            }
+
+            function renderStep1Html() {
+                const pref = getPreferredPrevDraft();
+                let body = '';
+                if (prevLookup.loading) {
+                    body = `<div class="p16-feedback info">☁️ Đang tìm bức tranh tuần trước của nhóm trên Mây...</div>`;
+                } else if (pref) {
+                    const isExact = !!prevLookup.exactMatch;
+                    body = `
+                        <div class="p16-draft-box">
+                            ${pref.previewDataUrl ? `<img src="${pref.previewDataUrl}" class="p16-draft-thumb" id="p16PrevThumb" alt="Tranh tuần trước">` : ''}
+                            <div style="flex:1;min-width:190px;">
+                                <div style="font-size:0.96rem;font-weight:900;color:#0f766e;">
+                                    ${isExact ? '✅ Tìm thấy bản nháp tuần trước của nhóm!' : '✨ Tìm thấy tranh tuần trước có bạn trong nhóm!'}
+                                </div>
+                                <div style="font-size:0.88rem;font-weight:800;color:#334155;margin-top:3px;">
+                                    ${pref.title ? `Tên tranh: “${esc(pref.title)}” · ` : ''}${esc(pref.stationName)}${pref.displayDate ? ` (${esc(pref.displayDate)})` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="ss-dl-btn ${progress.downloadedPrev ? 'downloaded' : ''}" id="btnDlPrevDraft">
+                            ${progress.downloadedPrev ? '✅ Đã tải tranh tuần trước vào Downloads' : '📥 1. Tải tranh dang dở về vẽ tiếp (.png)'}
+                        </button>`;
+                } else {
+                    body = `
+                        <div class="p16-feedback info" style="margin-top:0;margin-bottom:10px;">
+                            💡 Chưa thấy bản nháp tự khớp với danh sách bạn hôm nay. Em có thể tìm lại tranh tuần trước của lớp (nếu đổi bạn ngồi chung) hoặc tải khung trắng vẽ mới!
+                        </div>
+                        <button type="button" class="ss-dl-btn" id="btnDlBlankNew">📥 1. Tải khung tranh trắng mới về máy (.png)</button>`;
+                }
+
+                const pickerHtml = prevLookup.showClassPicker ? `
+                    <div class="p16-picker-drawer">
+                        <div style="font-size:0.92rem;font-weight:900;color:#0f172a;">🖼️ Chọn đúng bức tranh tuần trước của nhóm em (${prevLookup.allDrafts.length} tranh):</div>
+                        ${prevLookup.allDrafts.length ? `
+                            <div class="p16-picker-grid">
+                                ${prevLookup.allDrafts.map((d, i) => `
+                                    <div class="p16-picker-item">
+                                        <img src="${d.previewDataUrl}" alt="Bản nháp ${i + 1}">
+                                        <div style="font-size:0.84rem;font-weight:900;color:#0f172a;">${esc(d.title || 'Chưa đặt tên')}</div>
+                                        <div style="font-size:0.78rem;font-weight:700;color:#64748b;">${esc(d.teamName)} · ${esc(d.stationName)}</div>
+                                        <button type="button" class="p16-picker-btn" data-pick-idx="${i}">📥 Tải tranh này</button>
+                                    </div>`).join('')}
+                            </div>` : '<div style="font-size:0.88rem;color:#64748b;margin-top:6px;">Lớp chưa có bản nháp nào từ Tiết 15.</div>'}
+                    </div>` : '';
+
+                return `
+                    <section class="p16-step-card ${progress.downloadedPrev ? 'done' : ''}">
+                        <div class="p16-step-head">
+                            <div class="p16-step-title-wrap">
+                                <span class="p16-num">${progress.downloadedPrev ? '✓' : '1'}</span>
+                                <h2 class="p16-step-title">Tải lại tranh tuần trước &amp; mở bằng Paint</h2>
+                            </div>
+                            <span class="p16-pill">PNG gốc rõ nét</span>
+                        </div>
+                        ${body}
+                        <div class="p16-link-row">
+                            <button type="button" class="p16-link" id="btnToggleClassPicker">
+                                ${prevLookup.showClassPicker ? '▲ Ẩn danh sách tranh tuần trước' : `🔍 Đổi bạn ngồi chung? Tìm tranh tuần trước của lớp (${prevLookup.allDrafts.length})`}
+                            </button>
+                            ${pref ? '<button type="button" class="p16-link" id="btnDlBlankFallback">📄 Hoặc tải khung tranh trắng mới</button>' : ''}
+                        </div>
+                        ${pickerHtml}
+                        <div class="p16-warn-note">
+                            <div>⚠️ <b>Không nháy đúp vào tệp ảnh</b> (dễ mở nhầm phần mềm xem ảnh Photos).</div>
+                            <div>👉 Mở <b>Paint</b> → bấm <span class="ss-kbd">Ctrl + O</span> → chọn mục <b>Downloads</b> → mở tệp vừa tải!</div>
+                        </div>
+                    </section>`;
+            }
+
+            function renderStep2Html() {
+                const tipsHtml = (QDATA.upgradeTips || []).map(t => `
+                    <div class="p16-tip-row" style="border-left-color:${t.color};background:${t.bg};">
+                        <span style="color:${t.color};">${t.icon} ${esc(t.title)}:</span> ${esc(t.shortLine)}
+                    </div>`).join('');
+                return `
+                    <section class="p16-step-card">
+                        <div class="p16-step-head">
+                            <div class="p16-step-title-wrap">
+                                <span class="p16-num">2</span>
+                                <h2 class="p16-step-title">Nâng cấp &amp; Hoàn thiện tác phẩm</h2>
+                            </div>
+                            <span class="p16-pill">📖 Mẹo SGK Hình 45–54</span>
+                        </div>
+                        <div class="p16-tips-list">${tipsHtml}</div>
+                        <div style="font-size:0.9rem;font-weight:800;color:#115e59;background:#f0fdfa;padding:8px 11px;border-radius:10px;border:1.5px solid #99f6e4;">
+                            🖱️ Tuần này nhớ <b>đổi bạn khác cầm chuột</b> (chọn tên ở thanh vàng trên cùng) để ai cũng được thực hành nhé!
+                        </div>
+                    </section>`;
+            }
+
+            function renderStep3Html() {
+                const locked = serverPhase !== 'drawing';
+                let body = '';
+                if (locked) {
+                    body = `
+                        <div class="p16-feedback info" style="margin-top:0;">
+                            🔒 <b>Thầy/Cô đã khóa cổng nộp tranh</b> để chuyển sang Triển lãm bình chọn!
+                            ${progress.submittedFinal ? ' (Tranh của nhóm em đã được nộp thành công ✅)' : ''}
+                        </div>`;
+                } else {
+                    let feedbackHtml = '';
+                    if (isUploading) {
+                        feedbackHtml = `<div class="p16-feedback ok">☁️ Đang gửi tranh chính thức lên Triển lãm của lớp... Chờ 2 giây nhé!</div>`;
+                    } else if (transientError) {
+                        feedbackHtml = `<div class="p16-feedback err">${transientError}</div>`;
+                    } else if (pendingSuspect) {
+                        feedbackHtml = `
+                            <div class="p16-feedback warn" id="p16SuspectBox">
+                                <div>⚠️ <b>Khoan đã!</b> Hệ thống thấy ảnh này giống <b>ảnh tải trên mạng</b> (rất nhiều sắc màu ảnh chụp).</div>
+                                <div style="margin-top:4px;font-weight:700;">Nếu đúng là tranh nhóm em <b>TỰ VẼ 100% trên Paint</b>, hãy nhờ Thầy/Cô xem qua rồi bấm xác nhận bên dưới:</div>
+                                <img src="${pendingSuspect.previewDataUrl}" class="p16-preview-img" id="p16SuspectImg" alt="Ảnh kiểm tra">
+                                <button type="button" class="p16-bypass-btn" id="btnConfirmBypass16">✅ Nhóm em tự vẽ 100% trên Paint — Vẫn nộp để Thầy/Cô duyệt</button>
+                                <button type="button" class="p16-cancel-btn" id="btnCancelBypass16">↩ Chọn tệp tranh Paint khác</button>
+                            </div>`;
+                    } else if (progress.submittedFinal) {
+                        feedbackHtml = `
+                            <div class="p16-feedback ok">
+                                <div>🎉 <b>Đã nộp tranh chính thức thành công (+${PTS.submitFinal} Xu)!</b>${progress.displayTime ? ` (${esc(progress.displayTime)})` : ''}</div>
+                                <div style="font-size:0.88rem;font-weight:700;margin-top:3px;">Em vẫn có thể vẽ thêm → <b>Ctrl + S</b> → nộp đè bản đẹp hơn trước khi Thầy/Cô khóa cổng!</div>
+                            </div>
+                            ${progress.previewDataUrl ? `<img src="${progress.previewDataUrl}" class="p16-preview-img" id="p16FinalImg" alt="Tranh đã nộp">` : ''}`;
+                    }
+
+                    body = `
+                        <input type="text" id="p16TitleInput" class="p16-title-input" maxlength="80" value="${esc(progress.artTitle)}" placeholder="Đặt tên tác phẩm triển lãm (không bắt buộc)...">
+                        <div id="p16Dropzone" class="p16-dropzone ${isUploading ? 'uploading' : ''}">
+                            <div style="font-size:2rem;line-height:1.1;">🖼️✨</div>
+                            <div class="p16-dropzone-title">${progress.submittedFinal ? 'Bấm chọn hoặc kéo thả để cập nhật bản đẹp hơn' : 'Bấm chọn hoặc kéo thả tệp tranh hoàn chỉnh vào đây'}</div>
+                            <div class="p16-dropzone-guide">Bấm <span class="ss-kbd">Ctrl + S</span> trong Paint → Chọn tệp ở mục <b>[Downloads]</b>.</div>
+                        </div>
+                        ${feedbackHtml}`;
+                }
+
+                return `
+                    <section class="p16-step-card ${progress.submittedFinal ? 'done' : ''}">
+                        <div class="p16-step-head">
+                            <div class="p16-step-title-wrap">
+                                <span class="p16-num">${progress.submittedFinal ? '✓' : '3'}</span>
+                                <h2 class="p16-step-title">Nộp tranh chính thức lên Triển lãm</h2>
+                            </div>
+                            <span class="p16-pill">+${PTS.submitFinal} Xu</span>
+                        </div>
+                        ${body}
+                    </section>`;
+            }
+
+            function renderStep4Html() {
+                if (serverPhase === 'drawing' || serverPhase === 'locked') {
+                    return `
+                        <section class="p16-step-card" id="p16Step4Voting">
+                            <div class="p16-step-head">
+                                <div class="p16-step-title-wrap">
+                                    <span class="p16-num">4</span>
+                                    <h2 class="p16-step-title">Triển lãm Ẩn danh &amp; Bình chọn</h2>
+                                </div>
+                                <span class="p16-pill pink">+${PTS.castVote} Xu</span>
+                            </div>
+                            <div class="p16-wait-strip">
+                                <span>🔒 ${serverPhase === 'locked' ? 'Thầy/Cô đang duyệt tranh — Sắp mở Triển lãm bình chọn rồi!' : 'Chờ cả lớp nộp tranh xong, Thầy/Cô sẽ mở Triển lãm bình chọn tại đây!'}</span>
+                                <button type="button" class="p16-refresh-btn" id="btnCheckPhaseNow">🔄 Kiểm tra ngay</button>
+                            </div>
+                        </section>`;
+                }
+
+                if (serverPhase === 'voting') {
+                    const maxV = getEffectiveMaxVotes();
+                    const cardsHtml = galleryItems.length ? galleryItems.map(it => {
+                        const isSel = selectedVoteIds.includes(it.clientId);
+                        return `
+                            <div class="p16-art-card ${it.isMine ? 'mine' : (isSel ? 'selected' : '')}">
+                                <div class="p16-art-thumb-wrap" data-zoom-id="${esc(it.clientId)}">
+                                    <img src="${it.previewDataUrl}" alt="${esc(it.title)}">
+                                    <span class="p16-art-code">${esc(it.displayCode)}</span>
+                                    <span class="p16-zoom-hint">🔍 Phóng to</span>
+                                </div>
+                                <div class="p16-art-body">
+                                    <div class="p16-art-title">${esc(it.title)}</div>
+                                    ${it.isMine
+                                        ? `<div class="p16-mine-tag">⭐ Tranh của nhóm mình (không tự bầu)</div>`
+                                        : `<button type="button" class="p16-heart-btn ${isSel ? 'active' : ''}" data-vote-id="${esc(it.clientId)}">${isSel ? '❤️ Đã thả tim' : '🤍 Chọn tranh này'}</button>`}
+                                </div>
+                            </div>`;
+                    }).join('') : `<div class="p16-feedback info">Chưa có bức tranh nào trong Triển lãm.</div>`;
+
+                    return `
+                        <section class="p16-step-card voting-live ${progress.voted ? 'done' : ''}" id="p16Step4Voting">
+                            <div class="p16-step-head">
+                                <div class="p16-step-title-wrap">
+                                    <span class="p16-num">${progress.voted ? '✓' : '4'}</span>
+                                    <h2 class="p16-step-title">🗳️ Triển Lãm Ẩn Danh — Thả ${maxV} Tim Đẹp Nhất!</h2>
+                                </div>
+                                <span class="p16-pill pink">${selectedVoteIds.length}/${maxV} ❤️</span>
+                            </div>
+                            <div style="font-size:0.92rem;font-weight:800;color:#831843;background:#fdf2f8;padding:9px 12px;border-radius:12px;border:1.5px solid #f9a8d4;">
+                                👀 Bấm vào ảnh để <b>phóng to ngắm kỹ</b> → thả đúng <b>${maxV} trái tim ❤️</b> cho ${maxV} bức tranh đẹp &amp; sáng tạo nhất → bấm nút gửi bên dưới!
+                            </div>
+                            <div class="p16-vote-grid">${cardsHtml}</div>
+                            <div class="p16-submit-vote-bar">
+                                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;color:#831843;">
+                                    <span>❤️ Nhóm em đã chọn: <b>${selectedVoteIds.length} / ${maxV}</b> bức tranh</span>
+                                    ${progress.voted ? '<span style="color:#15803d;">✅ Đã gửi phiếu (có thể đổi chọn &amp; gửi lại trước khi hết giờ)</span>' : ''}
+                                </div>
+                                <button type="button" class="p16-vote-submit-btn" id="btnSubmitVotes" ${isSubmittingVote || !selectedVoteIds.length ? 'disabled' : ''}>
+                                    ${isSubmittingVote ? '⏳ Đang gửi phiếu bình chọn...' : (progress.voted ? `🔄 Cập nhật phiếu bình chọn (${selectedVoteIds.length}/${maxV} ❤️)` : `🗳️ Gửi phiếu bình chọn (${selectedVoteIds.length}/${maxV} ❤️) · +${PTS.castVote} Xu`)}
+                                </button>
+                            </div>
+                        </section>`;
+                }
+
+                // serverPhase === 'revealed'
+                const revealedCards = galleryItems.map(it => `
+                    <div class="p16-art-card ${it.isMine ? 'mine' : ''}">
+                        <div class="p16-art-thumb-wrap" data-zoom-id="${esc(it.clientId)}">
+                            <img src="${it.previewDataUrl}" alt="${esc(it.title)}">
+                            <span class="p16-art-code">${esc(it.displayCode)} · ${esc(it.teamName)}</span>
+                        </div>
+                        <div class="p16-art-body">
+                            <div class="p16-art-title">${esc(it.title)}</div>
+                            <div class="p16-art-author">👥 ${esc(it.stationName)}</div>
+                            <div class="p16-award-chips">
+                                <span class="p16-award-chip fan">❤️ ${it.voteCount || 0} tim</span>
+                                ${it.teacherPick ? '<span class="p16-award-chip gv">🏅 Thầy/Cô bình chọn</span>' : ''}
+                            </div>
+                        </div>
+                    </div>`).join('');
+
+                return `
+                    <section class="p16-step-card done" id="p16Step4Voting">
+                        <div class="p16-step-head">
+                            <div class="p16-step-title-wrap">
+                                <span class="p16-num">🏆</span>
+                                <h2 class="p16-step-title">Kết Quả Triển Lãm Tranh Lớp 5</h2>
+                            </div>
+                            <span class="p16-pill">🎉 Đã công bố tác giả!</span>
+                        </div>
+                        <div class="p16-vote-grid">${revealedCards}</div>
+                    </section>`;
+            }
+
+            function renderAll() {
+                const root = document.getElementById('ss-stage-wrap');
+                if (!root) return;
+
+                root.innerHTML = `
+                    <div class="ss-split-tip">
+                        <span>💡 Mẹo: Bấm <span class="ss-kbd">Win + ⬅️</span> đặt trang này bên trái, mở <b>Microsoft Paint</b> bên phải!</span>
+                    </div>
+                    <div class="p16-stack">
+                        ${renderStep1Html()}
+                        ${renderStep2Html()}
+                        ${renderStep3Html()}
+                        ${renderStep4Html()}
+                    </div>
+                `;
+
+                // Bind Bước 1
+                const pref = getPreferredPrevDraft();
+                const btnDlPrev = document.getElementById('btnDlPrevDraft');
+                if (btnDlPrev && pref) {
+                    window.StudentShell.bindSafeDownloadButton(btnDlPrev, () => downloadDraftAsPng(pref), {
+                        doneLabel: '✅ Đã tải tranh tuần trước vào Downloads',
+                        redownloadText: '📥 Tải lại tranh nếu lỡ xóa'
+                    });
+                }
+                const btnDlBlankNew = document.getElementById('btnDlBlankNew');
+                if (btnDlBlankNew) {
+                    window.StudentShell.bindSafeDownloadButton(btnDlBlankNew, async () => {
+                        const prof = window.StudentShell.getProfile();
+                        await window.ArtGallery.downloadBlankCanvasPng({ teamName: prof.teamName, stationName: prof.stationName });
+                        progress.downloadedPrev = true;
+                        persist(false);
+                    }, {
+                        doneLabel: '✅ Đã tải khung tranh trắng vào Downloads',
+                        redownloadText: '📥 Tải lại khung trắng'
+                    });
+                }
+                document.getElementById('btnDlBlankFallback')?.addEventListener('click', async () => {
+                    const prof = window.StudentShell.getProfile();
+                    await window.ArtGallery.downloadBlankCanvasPng({ teamName: prof.teamName, stationName: prof.stationName });
+                    progress.downloadedPrev = true;
+                    persist(false);
+                    renderAll();
+                });
+                document.getElementById('btnToggleClassPicker')?.addEventListener('click', () => {
+                    prevLookup.showClassPicker = !prevLookup.showClassPicker;
+                    renderAll();
+                });
+                document.getElementById('p16PrevThumb')?.addEventListener('click', () => {
+                    if (pref) window.ArtGallery.openLightbox(pref.previewDataUrl, pref.title || 'Bản nháp tuần trước', `${pref.teamName} · ${pref.stationName}`);
+                });
+                root.querySelectorAll('[data-pick-idx]').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const d = prevLookup.allDrafts[Number(btn.dataset.pickIdx)];
+                        if (!d) return;
+                        btn.disabled = true;
+                        btn.textContent = '⏳ Đang tải...';
+                        try {
+                            await downloadDraftAsPng(d);
+                            if (d.title && !progress.artTitle) progress.artTitle = d.title;
+                            prevLookup.showClassPicker = false;
+                            renderAll();
+                        } catch (err) {
+                            if (typeof window.showToast === 'function') window.showToast(`❌ ${err.message || err}`, 'bad');
+                            btn.disabled = false;
+                            btn.textContent = '📥 Tải tranh này';
+                        }
+                    });
+                });
+
+                // Bind Bước 3
+                const titleInput = document.getElementById('p16TitleInput');
+                if (titleInput) {
+                    titleInput.addEventListener('input', () => {
+                        progress.artTitle = titleInput.value.slice(0, 80);
+                        persist(false);
+                    });
+                }
+                const dz = document.getElementById('p16Dropzone');
+                if (dz && window.ArtGallery) {
+                    window.ArtGallery.setupImageDropzone(dz, {
+                        onError: (msg) => { transientError = msg; renderAll(); },
+                        onProcessed: (processed) => handleImagePicked(processed)
+                    });
+                }
+                document.getElementById('btnConfirmBypass16')?.addEventListener('click', () => {
+                    if (pendingSuspect) performFinalUpload(pendingSuspect, true);
+                });
+                document.getElementById('btnCancelBypass16')?.addEventListener('click', () => {
+                    pendingSuspect = null;
+                    renderAll();
+                });
+                document.getElementById('p16FinalImg')?.addEventListener('click', () => {
+                    window.ArtGallery.openLightbox(progress.previewDataUrl, progress.artTitle || 'Tranh chính thức của nhóm', 'Đã nộp lên Triển lãm Lớp 5');
+                });
+                document.getElementById('p16SuspectImg')?.addEventListener('click', () => {
+                    if (pendingSuspect) window.ArtGallery.openLightbox(pendingSuspect.previewDataUrl, 'Xem trước ảnh vừa chọn', pendingSuspect.suspectReason);
+                });
+
+                // Bind Bước 4
+                document.getElementById('btnCheckPhaseNow')?.addEventListener('click', () => pollGalleryPhase(true));
+                root.querySelectorAll('[data-vote-id]').forEach(btn => {
+                    btn.addEventListener('click', () => toggleHeartSelection(btn.dataset.voteId));
+                });
+                root.querySelectorAll('[data-zoom-id]').forEach(el => {
+                    el.addEventListener('click', () => {
+                        const it = galleryItems.find(x => x.clientId === el.dataset.zoomId);
+                        if (!it) return;
+                        const sub = serverPhase === 'revealed'
+                            ? `${it.teamName} · ${it.stationName} · ❤️ ${it.voteCount || 0} tim${it.teacherPick ? ' · 🏅 Thầy/Cô bình chọn' : ''}`
+                            : 'Triển lãm Ẩn danh Lớp 5 — Bấm Esc hoặc ✖ để quay lại thả tim';
+                        window.ArtGallery.openLightbox(it.previewDataUrl, `${it.displayCode}: ${it.title}`, sub);
+                    });
+                });
+                document.getElementById('btnSubmitVotes')?.addEventListener('click', submitMyVotes);
+            }
+
+            window.StudentShell.mount({
+                lessonKey: 'K5_T16',
+                lessonPath: 'khoi-5/tiet-16',
+                lessonTitle: 'Bài 8A: Làm quen với phần mềm đồ họa (Tiết 2) – Hoàn thiện & Triển lãm',
+                defaultClass: '5_1',
+                layout: 'split-screen',
+                activityType: 'paint',
+                getStageItems: buildStageItemsForHub,
+                getTotalScore: getTotalScoreForHub,
+                getSummaryMetric: getSummaryMetricForHub,
+                onStart: () => {
+                    loadSaved();
+                    renderAll();
+                    loadPrevWeekDrafts();
+                    startPhasePolling();
+                },
+                onProfileUpdated: () => {
+                    progress = {
+                        downloadedPrev: false,
+                        artTitle: '',
+                        submittedFinal: false,
+                        submitCount: 0,
+                        displayTime: '',
+                        previewDataUrl: '',
+                        suspectPhoto: false,
+                        fileName: '',
+                        performer: '',
+                        voted: false,
+                        votedIds: []
+                    };
+                    selectedVoteIds = [];
+                    pendingSuspect = null;
+                    transientError = '';
+                    shuffledClientOrder = [];
+                    lastGallerySig = '';
+                    loadSaved();
+                    renderAll();
+                    loadPrevWeekDrafts();
+                    pollGalleryPhase(true);
+                },
+                onCloudResume: (cloud) => {
+                    const details = Array.isArray(cloud && cloud.details) ? cloud.details : [];
+                    let changed = false;
+                    details.forEach(d => {
+                        if (d && d.id === 'paint_final_t16' && d.pass && !progress.submittedFinal) {
+                            progress.submittedFinal = true;
+                            changed = true;
+                        }
+                        if (d && d.id === 'paint_vote_t16' && d.pass && !progress.voted) {
+                            progress.voted = true;
+                            changed = true;
+                        }
+                    });
+                    if (changed) {
+                        persist(false);
+                        renderAll();
+                        return true;
+                    }
+                    return false;
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
