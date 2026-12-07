@@ -104,7 +104,7 @@
             #reviewTeamsGrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:10px; margin-top:10px; }
             .review-team-box { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f8fafc; border:2px solid #cbd5e1; border-radius:12px; padding:8px 10px; font-weight:800; }
             .review-team-box label { font-size:.9rem; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .review-team-box input { width:78px; padding:4px 8px; border:2px solid #0284c7; border-radius:8px; font-weight:900; font-size:1rem; text-align:center; color:#0f172a; }
+            .review-team-box input { width:104px; min-width:96px; padding:4px 8px; border:2px solid #0284c7; border-radius:8px; font-weight:900; font-size:1rem; text-align:center; color:#0f172a; }
             .review-filter-btn { padding:7px 14px; border-radius:999px; border:2px solid #cbd5e1; background:#fff; color:#334155; font-weight:800; cursor:pointer; }
             .review-filter-btn.active { background:#14213d; color:#ffd84d; border-color:#14213d; }
             .review-table { width:100%; border-collapse:collapse; font-size:.92rem; }
@@ -313,7 +313,7 @@
                             </div>
                         </td>
                         <td>
-                            <input class="smas-edit-input" type="text" value="${escHtml(ev.smas).replace(/"/g, '&quot;')}" onchange="setStudentSmasOverride(decodeURIComponent('${encName}'), this.value)">
+                            <input class="smas-edit-input" name="smas_${idx}" aria-label="Nhận xét SMAS cho ${escHtml(ev.name)}" type="text" value="${escHtml(ev.smas).replace(/"/g, '&quot;')}" onchange="setStudentSmasOverride(decodeURIComponent('${encName}'), this.value)">
                         </td>
                     </tr>`;
             }).join('');

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xưởng Vẽ Paint: Bản Nháp Triển Lãm – Tin Học 5 (Tiết 15)</title>
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/sfx.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/student-shell.js"></script>
+    <script src="../../shared/js/art-gallery.js"></script>
+    <script src="quests.js"></script>
+    <style>
+        body { background: #eaf5f2 !important; }
+
+        .p15-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .p15-step-card {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 15px 16px;
+            box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+        }
+        .p15-step-card.done {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+        .p15-step-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .p15-step-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .p15-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #0f766e;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .p15-step-card.done .p15-num {
+            background: #16a34a;
+        }
+        .p15-step-title {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.3;
+        }
+        .p15-pill {
+            background: #dcfce7;
+            color: #166534;
+            border: 1.5px solid #86efac;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .p15-warn-note {
+            margin-top: 10px;
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #78350f;
+            line-height: 1.55;
+        }
+        .p15-warn-note div + div { margin-top: 4px; }
+
+        .p15-ideas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .p15-idea {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 9px 11px;
+        }
+        .p15-idea-head {
+            font-size: 0.94rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 3px;
+        }
+        .p15-idea-desc {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #475569;
+            line-height: 1.45;
+        }
+
+        .p15-tools-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+        .p15-tool-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+        }
+        .p15-tip-small {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #334155;
+            background: #f0fdfa;
+            border-left: 4px solid #16b89a;
+            border-radius: 8px;
+            padding: 8px 11px;
+            line-height: 1.5;
+        }
+
+        .p15-title-input {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px;
+            border-radius: 13px;
+            border: 2.5px solid #94a3b8;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #0f172a;
+            background: #ffffff;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .p15-title-input:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(22, 184, 154, 0.22);
+        }
+
+        .p15-dropzone {
+            border: 3px dashed #0d9488;
+            background: #f0fdfa;
+            border-radius: 16px;
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+        .p15-dropzone:hover, .p15-dropzone.dragover {
+            background: #ccfbf1;
+            border-color: #0f766e;
+        }
+        .p15-dropzone.uploading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .p15-dropzone-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #0f766e;
+            margin-top: 4px;
+        }
+        .p15-dropzone-guide {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #334155;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .p15-feedback {
+            margin-top: 12px;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+        .p15-feedback.warn {
+            background: #fff7ed;
+            border: 2.5px solid #f97316;
+            color: #9a3412;
+        }
+        .p15-feedback.err {
+            background: #fef2f2;
+            border: 2.5px solid #ef4444;
+            color: #991b1b;
+        }
+        .p15-feedback.ok {
+            background: #dcfce7;
+            border: 2.5px solid #22c55e;
+            color: #14532d;
+        }
+
+        .p15-preview-box {
+            margin-top: 12px;
+            background: #ffffff;
+            border: 2.5px solid #86efac;
+            border-radius: 14px;
+            padding: 12px;
+        }
+        .p15-preview-img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: zoom-in;
+            display: block;
+            margin: 8px auto 0;
+        }
+        .p15-bypass-btn {
+            margin-top: 10px;
+            width: 100%;
+            min-height: 48px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 2.5px solid #9a3412;
+            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 900;
+            box-shadow: 0 4px 0 #9a3412;
+        }
+        .p15-bypass-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #9a3412;
+        }
+        .p15-cancel-btn {
+            margin-top: 8px;
+            width: 100%;
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="studentAppRoot"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const QDATA = window.QUESTS_DATA || {};
+            const PROJECT_KEY = QDATA.projectKey || 'K5_PAINT_1516';
+            const REWARD = (QDATA.points && QDATA.points.draftLab) || 100;
+
+            let progress = {
+                downloadedCanvas: false,
+                artTitle: '',
+                submitted: false,
+                submitCount: 0,
+                displayTime: '',
+                previewDataUrl: '',
+                driveFileId: '',
+                suspectPhoto: false,
+                fileName: '',
+                performer: ''
+            };
+
+            let pendingSuspect = null; // Giữ tạm ảnh bị cảnh báo nghi ảnh mạng chờ HS chọn sửa hay bypass
+            let transientError = '';
+            let isUploading = false;
+
+            function esc(s) {
+                return window.ArtGallery ? window.ArtGallery.esc(s) : String(s || '');
+            }
+
+            function loadSaved() {
+                const saved = window.StudentShell.loadProgress();
+                if (saved && typeof saved === 'object') {
+                    progress = Object.assign({
+                        downloadedCanvas: false,
+                        artTitle: '',
+                        submitted: false,
+                        submitCount: 0,
+                        displayTime: '',
+                        previewDataUrl: '',
+                        driveFileId: '',
+                        suspectPhoto: false,
+                        fileName: '',
+                        performer: ''
+                    }, saved);
+                }
+            }
+
+            function persist(syncNetwork) {
+                // Không nhét bản PNG nặng vào localStorage; chỉ lưu preview nhỏ (< 42KB)
+                window.StudentShell.saveProgress(progress);
+                if (syncNetwork) window.StudentShell.notifySync(350);
+                else window.StudentShell.updateStatus();
+            }
+
+            function buildStageItemsForHub() {
+                const prof = window.StudentShell.getProfile();
+                return [{
+                    id: 'paint_draft_t15',
+                    label: 'Bản nháp tranh Paint (Tiết 15)',
+                    shortLabel: 'Bản nháp Paint',
+                    performer: progress.performer || prof.activeStudent || prof.primaryStudent,
+                    done: !!progress.submitted,
+                    pass: !!progress.submitted,
+                    passed: !!progress.submitted,
+                    score: progress.submitted ? REWARD : 0,
+                    fileName: progress.fileName || '',
+                    note: progress.artTitle ? `Tên tranh: ${progress.artTitle}` : 'Đã lưu bản nháp lên Mây'
+                }];
+            }
+
+            function getTotalScoreForHub() {
+                return progress.submitted ? REWARD : 0;
+            }
+
+            function getSummaryMetricForHub() {
+                if (progress.submitted) return `☁️ Đã lưu bản nháp (+${REWARD} Xu)`;
+                if (progress.downloadedCanvas) return '🎨 Đang vẽ bản nháp...';
+                return '⏳ Chưa nộp bản nháp';
+            }
+
+            function getDefaultCanvasFileName() {
+                const prof = window.StudentShell.getProfile();
+                const t = window.ArtGallery.sanitizeFileSegment(prof.teamName || 'To');
+                const n = window.ArtGallery.sanitizeFileSegment(prof.stationName || 'Nhom');
+                return `TranhPaint_${t}_${n}.png`;
+            }
+
+            async function performUpload(processed, bypassed) {
+                const prof = window.StudentShell.getProfile();
+                const titleInput = document.getElementById('p15TitleInput');
+                const artTitle = String((titleInput ? titleInput.value : progress.artTitle) || '').trim().slice(0, 80);
+                progress.artTitle = artTitle;
+                isUploading = true;
+                transientError = '';
+                pendingSuspect = null;
+                renderAll();
+
+                try {
+                    const res = await window.ArtGallery.submitArtwork({
+                        projectKey: PROJECT_KEY,
+                        classId: prof.classId,
+                        clientId: prof.groupId,
+                        teamName: prof.teamName,
+                        stationName: prof.stationName,
+                        members: prof.members,
+                        performer: prof.activeStudent || prof.primaryStudent,
+                        lessonKey: 'K5_T15',
+                        title: artTitle,
+                        stage: 'draft',
+                        processedImage: processed,
+                        bypassed: !!bypassed
+                    });
+
+                    if (!res || res.status !== 'success') {
+                        throw new Error((res && res.message) || 'Máy chủ chưa nhận được bản nháp.');
+                    }
+
+                    progress.submitted = true;
+                    progress.submitCount = Number(res.submitCount) || (progress.submitCount + 1);
+                    progress.displayTime = res.displayTime || new Date().toLocaleTimeString('vi-VN');
+                    progress.previewDataUrl = processed.previewDataUrl;
+                    progress.driveFileId = res.driveFileId || '';
+                    progress.suspectPhoto = !!processed.suspectPhoto;
+                    progress.fileName = processed.fileName || '';
+                    progress.performer = prof.activeStudent || prof.primaryStudent;
+
+                    if (window.SFX && window.SFX.win) window.SFX.win();
+                    if (window.confetti) window.confetti({ particleCount: 55, spread: 70 });
+                    if (typeof window.showToast === 'function') {
+                        window.showToast(`☁️ Đã lưu bản nháp lên Mây (+${REWARD} Xu)! Tuần sau mở lại vẽ tiếp nhé!`, 'ok', 4200);
+                    }
+                    persist(true);
+                } catch (err) {
+                    transientError = `❌ Chưa gửi được bản nháp lên Mây: ${err.message || err}. Em bấm chọn lại tệp để gửi lại nhé!`;
+                    if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+                } finally {
+                    isUploading = false;
+                    renderAll();
+                }
+            }
+
+            async function handleImagePicked(processed) {
+                transientError = '';
+                pendingSuspect = null;
+
+                if (processed.isBlank) {
+                    transientError = '📄 Bức tranh còn gần như trắng trơn! Nhóm em nhớ vẽ vài nét màu trong Paint, bấm [Ctrl + S] rồi nộp lại nhé!';
+                    if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+                    renderAll();
+                    return;
+                }
+
+                if (processed.suspectPhoto) {
+                    pendingSuspect = processed;
+                    if (window.SFX && window.SFX.click) window.SFX.click();
+                    renderAll();
+                    const warnEl = document.getElementById('p15SuspectBox');
+                    if (warnEl) warnEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    return;
+                }
+
+                await performUpload(processed, false);
+            }
+
+            async function tryRestoreDraftFromCloud() {
+                if (progress.submitted && progress.previewDataUrl) return;
+                const prof = window.StudentShell.getProfile();
+                if (!prof.groupId) return;
+                try {
+                    const res = await window.ArtGallery.findMyArtwork({
+                        projectKey: PROJECT_KEY,
+                        classId: prof.classId,
+                        clientId: prof.groupId,
+                        members: prof.members
+                    });
+                    const found = res && res.exactMatch;
+                    if (found && found.previewDataUrl) {
+                        progress.submitted = true;
+                        progress.artTitle = found.title || progress.artTitle;
+                        progress.previewDataUrl = found.previewDataUrl;
+                        progress.driveFileId = found.driveFileId || '';
+                        progress.displayTime = found.displayDate || '';
+                        persist(false);
+                        renderAll();
+                        if (typeof window.showToast === 'function') {
+                            window.showToast('☁️ Đã tìm thấy bản nháp nhóm em vừa nộp trên Mây!', 'ok', 3500);
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            function renderAll() {
+                const root = document.getElementById('ss-stage-wrap');
+                if (!root) return;
+                const fileName = getDefaultCanvasFileName();
+                const ideasHtml = (QDATA.themeIdeas || []).map(t => `
+                    <div class="p15-idea">
+                        <div class="p15-idea-head">${t.icon} ${esc(t.title)}</div>
+                        <div class="p15-idea-desc">${esc(t.hint)}</div>
+                    </div>`).join('');
+
+                const toolsHtml = (QDATA.paintTools || []).map(t => `
+                    <span class="p15-tool-chip" style="border-color:${t.color};background:${t.bg};color:${t.color};">${t.icon} ${esc(t.title.replace(/\s*\([^)]*\)/, ''))}</span>`).join('');
+
+                let feedbackHtml = '';
+                if (isUploading) {
+                    feedbackHtml = `<div class="p15-feedback ok">☁️ Đang gửi bản nháp lên Mây cho Thầy/Cô... Em chờ 2 giây nhé!</div>`;
+                } else if (transientError) {
+                    feedbackHtml = `<div class="p15-feedback err">${transientError}</div>`;
+                } else if (pendingSuspect) {
+                    feedbackHtml = `
+                        <div class="p15-feedback warn" id="p15SuspectBox">
+                            <div>⚠️ <b>Khoan đã!</b> Hệ thống thấy ảnh này có rất nhiều sắc màu giống <b>ảnh tải trên mạng</b>.</div>
+                            <div style="margin-top:4px;font-weight:700;">Nếu đây đúng là bức tranh nhóm em <b>TỰ VẼ 100% trên Paint</b>, hãy nhờ Thầy/Cô nhìn qua rồi bấm nút xác nhận bên dưới:</div>
+                            <img src="${pendingSuspect.previewDataUrl}" class="p15-preview-img" id="p15SuspectImg" alt="Ảnh đang kiểm tra">
+                            <button type="button" class="p15-bypass-btn" id="btnConfirmBypass">✅ Nhóm em tự vẽ 100% trên Paint — Vẫn nộp để Thầy/Cô duyệt</button>
+                            <button type="button" class="p15-cancel-btn" id="btnCancelBypass">↩ Chọn tệp tranh Paint khác</button>
+                        </div>`;
+                } else if (progress.submitted) {
+                    feedbackHtml = `
+                        <div class="p15-feedback ok">
+                            <div>🎉 <b>Đã lưu bản nháp lên Mây thành công (+${REWARD} Xu)!</b>${progress.displayTime ? ` (${esc(progress.displayTime)})` : ''}</div>
+                            <div style="font-size:0.9rem;font-weight:700;margin-top:3px;">
+                                ${progress.suspectPhoto ? '⚠️ Đã gửi kèm ghi chú nhờ Thầy/Cô xem trực tiếp. ' : ''}Tuần sau (Tiết 16) nhóm em chỉ việc tải đúng bức tranh này về vẽ tiếp! <i>(Còn giờ vẫn có thể vẽ thêm trong Paint → Ctrl + S → thả lại để cập nhật bản mới hơn.)</i>
+                            </div>
+                        </div>
+                        ${progress.previewDataUrl ? `
+                            <div class="p15-preview-box">
+                                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:0.92rem;font-weight:900;color:#0f766e;">
+                                    <span>🖼️ Bản nháp đang lưu trên Mây${progress.artTitle ? `: “${esc(progress.artTitle)}”` : ''}</span>
+                                    <span style="font-size:0.82rem;color:#64748b;">(Bấm ảnh để phóng to)</span>
+                                </div>
+                                <img src="${progress.previewDataUrl}" class="p15-preview-img" id="p15SubmittedImg" alt="Bản nháp đã lưu">
+                            </div>` : ''}`;
+                }
+
+                root.innerHTML = `
+                    <div class="ss-split-tip">
+                        <span>💡 Mẹo: Bấm <span class="ss-kbd">Win + ⬅️</span> đặt trang này bên trái, mở <b>Microsoft Paint</b> bên phải!</span>
+                    </div>
+
+                    <div class="p15-stack">
+                        <!-- BƯỚC 1: TẢI KHUNG TRANH & MỞ PAINT -->
+                        <section class="p15-step-card ${progress.downloadedCanvas ? 'done' : ''}">
+                            <div class="p15-step-head">
+                                <div class="p15-step-title-wrap">
+                                    <span class="p15-num">${progress.downloadedCanvas ? '✓' : '1'}</span>
+                                    <h2 class="p15-step-title">Tải khung tranh trắng &amp; mở bằng Paint</h2>
+                                </div>
+                                <span class="p15-pill">800 × 500 PNG</span>
+                            </div>
+                            <button type="button" class="ss-dl-btn ${progress.downloadedCanvas ? 'downloaded' : ''}" id="btnDlBlankCanvas">
+                                ${progress.downloadedCanvas ? `✅ Đã tải ${esc(fileName)} vào Downloads` : `📥 1. Tải khung tranh trắng về máy (.png)`}
+                            </button>
+                            <div class="p15-warn-note">
+                                <div>⚠️ <b>Không nháy đúp vào tệp ảnh</b> (Windows sẽ mở nhầm phần mềm xem ảnh Photos).</div>
+                                <div>👉 Mở phần mềm <b>Paint</b> → bấm <span class="ss-kbd">Ctrl + O</span> → chọn mục <b>Downloads</b> → mở tệp vừa tải!</div>
+                            </div>
+                        </section>
+
+                        <!-- BƯỚC 2: KHÁM PHÁ PAINT & VẼ BẢN NHÁP -->
+                        <section class="p15-step-card">
+                            <div class="p15-step-head">
+                                <div class="p15-step-title-wrap">
+                                    <span class="p15-num">2</span>
+                                    <h2 class="p15-step-title">Vẽ bản nháp theo chủ đề tự do</h2>
+                                </div>
+                                <span class="p15-pill">🎨 Sáng tạo tự do</span>
+                            </div>
+                            <div class="p15-ideas">${ideasHtml}</div>
+                            <div class="p15-tools-strip">${toolsHtml}</div>
+                            <div class="p15-tip-small">
+                                🖱️ <b>Thay phiên nhau cầm chuột</b> (chọn tên bạn đang vẽ ở thanh vàng trên cùng). Hôm nay vẽ phác thảo khung hình &amp; màu chính — <b>Tiết 16 sẽ vẽ hoàn thiện và bình chọn cả lớp!</b>
+                            </div>
+                        </section>
+
+                        <!-- BƯỚC 3: ĐẶT TÊN & NỘP BẢN NHÁP LÊN MÂY -->
+                        <section class="p15-step-card ${progress.submitted ? 'done' : ''}">
+                            <div class="p15-step-head">
+                                <div class="p15-step-title-wrap">
+                                    <span class="p15-num">${progress.submitted ? '✓' : '3'}</span>
+                                    <h2 class="p15-step-title">Lưu &amp; Nộp bản nháp lên Mây</h2>
+                                </div>
+                                <span class="p15-pill">+${REWARD} Xu</span>
+                            </div>
+                            <input
+                                type="text"
+                                id="p15TitleInput"
+                                class="p15-title-input"
+                                maxlength="80"
+                                value="${esc(progress.artTitle)}"
+                                placeholder="Đặt tên bức tranh (không bắt buộc, VD: Ngôi nhà mơ ước)...">
+                            <div id="p15Dropzone" class="p15-dropzone ${isUploading ? 'uploading' : ''}">
+                                <div style="font-size:2rem;line-height:1.1;">☁️🖼️</div>
+                                <div class="p15-dropzone-title">${progress.submitted ? 'Bấm chọn hoặc kéo thả tệp để cập nhật bản nháp mới hơn' : 'Bấm chọn hoặc kéo thả tệp tranh Paint vào đây'}</div>
+                                <div class="p15-dropzone-guide">Bấm <span class="ss-kbd">Ctrl + S</span> trong Paint → Chọn tệp ở mục <b>[Downloads]</b>.</div>
+                            </div>
+                            ${feedbackHtml}
+                        </section>
+                    </div>
+                `;
+
+                const dlBtn = document.getElementById('btnDlBlankCanvas');
+                if (dlBtn) {
+                    window.StudentShell.bindSafeDownloadButton(dlBtn, async () => {
+                        const prof = window.StudentShell.getProfile();
+                        await window.ArtGallery.downloadBlankCanvasPng({
+                            teamName: prof.teamName,
+                            stationName: prof.stationName,
+                            fileName: getDefaultCanvasFileName()
+                        });
+                        progress.downloadedCanvas = true;
+                        persist(false);
+                    }, {
+                        doneLabel: `✅ Đã tải ${fileName} vào Downloads`,
+                        redownloadText: '📥 Tải lại khung trắng nếu lỡ xóa'
+                    });
+                }
+
+                const titleInput = document.getElementById('p15TitleInput');
+                if (titleInput) {
+                    titleInput.addEventListener('input', () => {
+                        progress.artTitle = titleInput.value.slice(0, 80);
+                        persist(false);
+                    });
+                }
+
+                const dz = document.getElementById('p15Dropzone');
+                if (dz && window.ArtGallery) {
+                    window.ArtGallery.setupImageDropzone(dz, {
+                        onError: (msg) => {
+                            transientError = msg;
+                            renderAll();
+                        },
+                        onProcessed: (processed) => handleImagePicked(processed)
+                    });
+                }
+
+                document.getElementById('btnConfirmBypass')?.addEventListener('click', () => {
+                    if (pendingSuspect) performUpload(pendingSuspect, true);
+                });
+                document.getElementById('btnCancelBypass')?.addEventListener('click', () => {
+                    pendingSuspect = null;
+                    renderAll();
+                });
+
+                document.getElementById('p15SubmittedImg')?.addEventListener('click', () => {
+                    window.ArtGallery.openLightbox(progress.previewDataUrl, progress.artTitle || 'Bản nháp của nhóm', 'Đã lưu trên Mây — sẵn sàng vẽ tiếp ở Tiết 16');
+                });
+                document.getElementById('p15SuspectImg')?.addEventListener('click', () => {
+                    if (pendingSuspect) window.ArtGallery.openLightbox(pendingSuspect.previewDataUrl, 'Xem trước ảnh vừa chọn', pendingSuspect.suspectReason);
+                });
+            }
+
+            window.StudentShell.mount({
+                lessonKey: 'K5_T15',
+                lessonPath: 'khoi-5/tiet-15',
+                lessonTitle: 'Bài 8A: Làm quen với phần mềm đồ họa (Tiết 1) – Vẽ nháp Paint',
+                defaultClass: '5_1',
+                layout: 'split-screen',
+                activityType: 'paint',
+                getStageItems: buildStageItemsForHub,
+                getTotalScore: getTotalScoreForHub,
+                getSummaryMetric: getSummaryMetricForHub,
+                onStart: () => {
+                    loadSaved();
+                    renderAll();
+                    tryRestoreDraftFromCloud();
+                },
+                onProfileUpdated: () => {
+                    progress = {
+                        downloadedCanvas: false,
+                        artTitle: '',
+                        submitted: false,
+                        submitCount: 0,
+                        displayTime: '',
+                        previewDataUrl: '',
+                        driveFileId: '',
+                        suspectPhoto: false,
+                        fileName: '',
+                        performer: ''
+                    };
+                    pendingSuspect = null;
+                    transientError = '';
+                    loadSaved();
+                    renderAll();
+                    tryRestoreDraftFromCloud();
+                },
+                onCloudResume: (cloud) => {
+                    if (cloud && Number(cloud.score) > 0 && !progress.submitted) {
+                        progress.submitted = true;
+                        persist(false);
+                        renderAll();
+                        tryRestoreDraftFromCloud();
+                        return true;
+                    }
+                    return false;
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

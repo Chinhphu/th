@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin học 5 – Bài 8A: Làm quen với phần mềm đồ họa (Tiết 1)</title>
+
+    <link rel="stylesheet" href="../shared/style.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/sfx.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/demon-mode.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/review-export.js"></script>
+    <script src="../../shared/js/art-gallery.js"></script>
+    <script src="quests.js"></script>
+
+    <style>
+        :root {
+            --k5-mint: #16b89a;
+            --k5-mint-dark: #0f8a73;
+            --k5-blue: #2563eb;
+            --k5-blue-dark: #1d4ed8;
+            --k5-coral: #ef4444;
+            --k5-gold: #f59e0b;
+            --k5-dark: #0f172a;
+            --k5-slate: #1e293b;
+            --k5-bg: #eaf5f2;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            user-select: none;
+        }
+        input, textarea, select { user-select: text; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: var(--k5-bg);
+            color: var(--k5-slate);
+            overflow-x: hidden;
+            overflow-y: auto;
+            font-size: 18px;
+        }
+        button { cursor: pointer; border: 0; touch-action: manipulation; }
+        button:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+        .btn-hamburger-toggle {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #38bdf8;
+            border: 2px solid #334155;
+            font-size: 22px;
+            font-weight: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100020;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ================= SETUP ================= */
+        #setup-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, #0f172a 0%, #17243c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 5000;
+            overflow-y: auto;
+        }
+        .setup-card {
+            background: #ffffff;
+            border: 4px solid var(--k5-mint);
+            border-radius: 26px;
+            padding: 34px 36px;
+            width: 100%;
+            max-width: 620px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+        .setup-badge {
+            display: inline-block;
+            background: #ecfdf5;
+            color: var(--k5-mint-dark);
+            border: 2px solid #6ee7b7;
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.96rem;
+            margin-bottom: 12px;
+        }
+        .setup-card h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 2.8vw, 2.25rem); color: var(--k5-dark); font-weight: 900; line-height: 1.25; }
+        .setup-sub { color: #475569; font-weight: 700; font-size: 1.04rem; margin: 0 0 22px; }
+        .setup-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 15px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .setup-row label { font-weight: 800; font-size: 1.05rem; color: var(--k5-dark); }
+        .setup-row select, .setup-row input {
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 2px solid #94a3b8;
+            font-weight: 800;
+            font-size: 1.02rem;
+            background: #ffffff;
+            min-width: 195px;
+        }
+        .btn-start-lesson {
+            margin-top: 14px;
+            width: 100%;
+            padding: 15px 24px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--k5-mint), #0d9488);
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 900;
+            box-shadow: 0 6px 0 var(--k5-mint-dark);
+        }
+
+        /* ================= MAIN LAYOUT ================= */
+        #game-screen { display: none; width: 100%; height: 100vh; overflow: hidden; }
+        #game-screen.active { display: flex; }
+
+        .side {
+            width: 350px;
+            min-width: 350px;
+            max-width: 350px;
+            flex-shrink: 0;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 16px 14px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-right: 3px solid rgba(255, 255, 255, 0.12);
+            transition: width 0.25s ease, min-width 0.25s ease, padding 0.25s ease, opacity 0.2s ease;
+        }
+        .side.collapsed {
+            width: 0 !important;
+            min-width: 0 !important;
+            max-width: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            overflow: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        .sidebar-header { padding-left: 52px; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+        .sidebar-header-title { font-size: 1.12rem; font-weight: 900; color: #38bdf8; }
+        .sidebar-header-sub { font-size: 0.85rem; font-weight: 700; color: #94a3b8; }
+        .team-count-ctrl { display: flex; gap: 6px; }
+        .btn-mini-ctrl { flex: 1; padding: 7px 10px; border-radius: 10px; background: #1e293b; border: 1.5px solid #334155; color: #e2e8f0; font-weight: 800; font-size: 0.88rem; }
+
+        .tcard { background: #1e293b; border: 2.5px solid #334155; border-radius: 15px; padding: 11px 13px; margin-bottom: 8px; }
+        .tcard.active { background: #172554; border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+        .tcard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .tcard-name { font-size: 20px; font-weight: 900; color: #ffffff; }
+        .turn-pill { display: inline-block; background: var(--k5-mint); color: #ffffff; font-size: 0.74rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
+        .tcard-score { font-size: 25px; font-weight: 900; color: #facc15; padding: 2px 8px; border-radius: 8px; cursor: text; }
+        .tcard-score:hover { background: rgba(250, 204, 21, 0.14); }
+        .tcard-score-input { width: 92px; font-size: 20px; font-weight: 900; text-align: right; border: 2px solid #38bdf8; border-radius: 8px; padding: 2px 6px; color: #0f172a; }
+        .tcard-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; }
+        .btn-noise { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1.5px solid #ef4444; border-radius: 8px; padding: 3px 9px; font-weight: 800; font-size: 0.82rem; }
+
+        .demon-sidebar-box { background: #1e1b4b; border: 2px solid #9333ea; border-radius: 15px; padding: 10px 12px; }
+        .demon-sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; font-weight: 900; color: #e9d5ff; font-size: 0.96rem; margin-bottom: 8px; }
+        .demon-sidebar-box.active-turn { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45); }
+        .demon-row-item { background: #2e1065; border-radius: 10px; padding: 7px 9px; margin-bottom: 6px; font-size: 0.86rem; }
+        .demon-row-item.slime { background: #064e3b; }
+        .demon-row-actions { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+        .btn-demon-action { border-radius: 6px; padding: 3px 7px; font-size: 0.78rem; font-weight: 800; color: #ffffff; }
+        .btn-demon-action.punish { background: #dc2626; }
+        .btn-demon-action.explode { background: #7e22ce; border: 1px solid #c084fc; color: #fef08a; }
+        .btn-demon-action.remove { background: #334155; margin-left: auto; }
+        .btn-sb-tool { width: 100%; padding: 10px 12px; border-radius: 11px; font-weight: 800; font-size: 0.94rem; }
+
+        /* ================= STAGE ================= */
+        .stage-wrap { flex: 1; min-width: 0; height: 100vh; overflow-y: auto; overflow-x: hidden; padding: 12px 18px 140px; }
+        .top-nav {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 10px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: padding-left 0.25s ease;
+        }
+        .side.collapsed + .stage-wrap .top-nav { padding-left: 62px; }
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; }
+        .nav-tab { background: #f1f5f9; color: #475569; padding: 8px 13px; border-radius: 10px; font-weight: 800; font-size: 0.94rem; }
+        .nav-tab.active { background: var(--k5-mint); color: #ffffff; }
+
+        .slide-view { display: none; animation: fadeSlide 0.2s ease; }
+        .slide-view.active { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .stage-card { background: #ffffff; border: 3px solid #cbd5e1; border-radius: 22px; padding: 24px 28px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06); }
+        .slide-title { margin: 0 0 12px; font-size: clamp(1.85rem, 2.6vw, 2.45rem); font-weight: 900; color: var(--k5-dark); line-height: 1.25; }
+        .sgk-badge { display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; color: var(--k5-mint-dark); border: 2px solid #6ee7b7; border-radius: 999px; padding: 5px 14px; font-weight: 900; font-size: 0.94rem; margin-bottom: 12px; }
+
+        .student-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            min-height: 58px;
+            overflow: visible;
+        }
+        .student-bar-label { font-weight: 900; font-size: 1.04rem; color: var(--k5-dark); }
+        .student-select { flex: 1; min-width: 220px; padding: 9px 14px; border-radius: 12px; border: 2px solid #94a3b8; font-weight: 800; font-size: 1.04rem; background: #ffffff; }
+        .btn-gacha { width: 48px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; font-size: 1.5rem; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #b45309; }
+        .btn-eval { padding: 9px 15px; border-radius: 12px; font-weight: 900; font-size: 0.96rem; color: #ffffff; }
+        .btn-eval.ok { background: #16a34a; box-shadow: 0 3px 0 #15803d; }
+        .btn-eval.warn { background: #f59e0b; color: #451a03; box-shadow: 0 3px 0 #b45309; }
+
+        /* ================= SLIDE 1: KHỞI ĐỘNG THIỆP SINH NHẬT ================= */
+        .hook-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; align-items: stretch; }
+        .card-svg-box {
+            background: linear-gradient(145deg, #fffbeb, #fef3c7);
+            border: 3px solid #f59e0b;
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .hook-q-box {
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .hook-story { font-size: 1.18rem; font-weight: 800; color: #0f172a; line-height: 1.55; margin: 0 0 14px; }
+        .quiz-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+        .opt-btn { width: 100%; text-align: left; padding: 13px 16px; border-radius: 14px; background: #ffffff; color: #0f172a; border: 2.5px solid #cbd5e1; font-weight: 800; font-size: 1.08rem; line-height: 1.35; }
+        .opt-btn:hover:not(:disabled) { background: #eff6ff; border-color: var(--k5-blue); }
+        .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .explain-box { margin-top: 12px; background: #dcfce7; color: #14532d; padding: 11px 14px; border-radius: 12px; font-weight: 800; font-size: 1.04rem; line-height: 1.5; }
+
+        /* ================= SLIDE 3: KHÁM PHÁ PAINT + ĐẤU NHANH ================= */
+        .paint-mock {
+            background: #f8fafc;
+            border: 3px solid #64748b;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .paint-mock-titlebar {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 7px 14px;
+            font-size: 0.92rem;
+            font-weight: 900;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .paint-mock-ribbon {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #e2e8f0;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        .paint-zone-btn {
+            border-radius: 12px;
+            padding: 10px 12px;
+            border: 2.5px dashed #94a3b8;
+            background: #ffffff;
+            text-align: left;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+        }
+        .paint-zone-btn.active {
+            border-style: solid;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+        }
+        .paint-swatch-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+        .paint-swatch { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid rgba(15, 23, 42, 0.25); }
+        .paint-canvas-area {
+            margin: 12px;
+            min-height: 86px;
+            background: #ffffff;
+            border: 2.5px dashed #0f766e;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 900;
+            color: #0f766e;
+            font-size: 1.06rem;
+        }
+        .paint-canvas-area.active { border-style: solid; background: #f0fdfa; }
+
+        .tool-reveal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+        .tool-reveal-card {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-top: 6px solid var(--k5-mint);
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .tool-reveal-card.locked { border-style: dashed; background: #f8fafc; }
+        .tool-reveal-card.locked .tr-desc { display: none; }
+        .tool-reveal-card.locked::after {
+            content: '👆 Chọn HS rồi bấm mở';
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #0f766e;
+            background: #ccfbf1;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .tr-head { font-size: 1.08rem; font-weight: 900; color: #0f172a; margin-bottom: 5px; }
+        .tr-desc { font-size: 0.95rem; font-weight: 700; color: #334155; line-height: 1.48; }
+
+        .q-tabs-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 12px; }
+        .q-tab-btn {
+            padding: 11px 6px;
+            border-radius: 14px;
+            background: #eef2ff;
+            border: 2.5px solid #6366f1;
+            font-weight: 900;
+            font-size: 0.98rem;
+            color: #3730a3;
+        }
+        .q-tab-btn.active { background: #3730a3; color: #ffffff; border-color: #1e1b4b; }
+        .q-tab-btn.done-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .q-tab-btn.done-fail { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .q-stage-box { background: #f8fafc; border: 2.5px solid #cbd5e1; border-radius: 18px; padding: 16px 18px; }
+        .q-stage-question { font-size: 1.28rem; font-weight: 900; color: #0f172a; line-height: 1.45; margin-bottom: 10px; }
+
+        /* ================= SLIDE 4: XƯỞNG VẼ NHÁP PAINT ================= */
+        .demo-banner { background: #e0f2fe; border: 2px dashed #38bdf8; color: #075985; border-radius: 14px; padding: 10px 14px; font-weight: 900; margin-bottom: 12px; font-size: 1rem; }
+        .btn-dl { padding: 11px 18px; border-radius: 13px; background: #2563eb; color: #ffffff; font-weight: 900; font-size: 1rem; box-shadow: 0 4px 0 #1d4ed8; }
+        .btn-dl.purple { background: #7c3aed; box-shadow: 0 4px 0 #5b21b6; }
+        .btn-dl.green { background: #16a34a; box-shadow: 0 4px 0 #15803d; }
+        .btn-dl.slate { background: #334155; box-shadow: 0 4px 0 #0f172a; }
+
+        .steps-banner-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .step-b-item {
+            background: #f0fdfa;
+            border: 2px solid #5eead4;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #134e4a;
+            line-height: 1.45;
+        }
+        .ideas-tv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+        .idea-tv-card {
+            background: #fffbeb;
+            border: 2px solid #fcd34d;
+            border-radius: 14px;
+            padding: 10px 13px;
+        }
+        .idea-tv-card h4 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 900; color: #92400e; }
+        .idea-tv-card p { margin: 0; font-size: 0.92rem; font-weight: 700; color: #475569; line-height: 1.4; }
+
+        .gallery-head-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+        .art-grid-live {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+        .art-card-tv {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+        }
+        .art-card-tv.hidden-art { opacity: 0.55; border-style: dashed; border-color: #94a3b8; }
+        .art-card-tv.suspect-art { border-color: #f97316; box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.25); }
+        .art-thumb-wrap {
+            position: relative;
+            background: #f1f5f9;
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+        .art-thumb-wrap img { width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
+        .art-badge-code {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 900;
+        }
+        .art-badge-suspect {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ea580c;
+            color: #ffffff;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 900;
+        }
+        .art-card-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+        .art-title-line { font-size: 1rem; font-weight: 900; color: #0f172a; cursor: text; }
+        .art-title-inline { width: 100%; padding: 5px 8px; border-radius: 8px; border: 2px solid #2563eb; font-size: 0.94rem; font-weight: 800; }
+        .art-meta-line { font-size: 0.86rem; font-weight: 800; color: #475569; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+        .art-actions-row { display: flex; gap: 6px; margin-top: 2px; }
+        .art-mini-btn { flex: 1; padding: 6px 8px; border-radius: 9px; font-size: 0.82rem; font-weight: 800; background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; }
+        .art-mini-btn.hide-on { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+        .art-empty-box {
+            grid-column: 1 / -1;
+            background: #f8fafc;
+            border: 3px dashed #94a3b8;
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-align: center;
+            color: #475569;
+            font-weight: 800;
+            font-size: 1.12rem;
+        }
+
+        /* TV Fallback Panel */
+        .tv-mission-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+        .tv-mission-btn {
+            text-align: left;
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 15px;
+            padding: 12px 14px;
+        }
+        .tv-mission-btn.active { background: #ecfdf5; border-color: #16b89a; box-shadow: 0 0 0 2px rgba(22, 184, 154, 0.25); }
+        .tv-mission-btn.done { background: #dcfce7; border-color: #16a34a; }
+        .dropzone-card {
+            background: #eff6ff;
+            border: 3px dashed #3b82f6;
+            border-radius: 18px;
+            padding: 20px 18px;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        .dropzone-card.dragover { background: #dbeafe; border-color: #1d4ed8; }
+
+        /* ================= SLIDE 5: GHI NHỚ ================= */
+        .summary-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+        .summary-card { background: #ffffff; border: 2.5px solid #cbd5e1; border-top: 7px solid #16b89a; border-radius: 18px; padding: 16px 18px; text-align: left; }
+        .sc-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 900; font-size: 0.84rem; margin-bottom: 8px; }
+        .sc-title { font-size: 1.3rem; font-weight: 900; margin-bottom: 6px; }
+        .sc-desc { font-size: 1.12rem; font-weight: 700; color: #334155; line-height: 1.55; }
+        .summary-card.locked-recall { cursor: pointer; background: #f8fafc; border-style: dashed; }
+        .summary-card.locked-recall .sc-desc { display: none; }
+        .summary-card.locked-recall::after { content: '👆 Bấm mở sau khi học sinh tự nhắc lại'; display: inline-block; margin-top: 8px; font-size: 0.96rem; font-weight: 800; color: var(--k5-mint-dark); background: #ecfdf5; padding: 6px 12px; border-radius: 999px; }
+
+        /* ================= SLIDE 6: BẢNG VÀNG VERTICAL STACK ================= */
+        .rankings-box { width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 14px; margin: 12px auto 22px; }
+        .rank-card { display: flex; align-items: center; justify-content: space-between; border-radius: 20px; padding: 16px 26px; border: 3px solid #cbd5e1; background: #ffffff; }
+        .rank-card.rank-1 { border-color: #facc15; background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%); }
+        .rank-card.rank-2 { border-color: #94a3b8; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .rank-card.rank-3 { border-color: #fb923c; background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); }
+        .rank-left { display: flex; align-items: center; gap: 14px; }
+        .rank-medal { font-size: 44px; line-height: 1; }
+        .rank-badge { background: var(--k5-dark); color: #ffffff; padding: 5px 14px; border-radius: 999px; font-weight: 900; font-size: 0.95rem; }
+        .rank-mid { text-align: center; }
+        .rank-team-name { font-size: 30px; font-weight: 900; color: var(--k5-dark); }
+        .rank-title { font-size: 1rem; font-weight: 900; color: #b45309; }
+        .rank-right { text-align: right; font-size: 36px; font-weight: 900; color: var(--k5-blue-dark); }
+        .rank-unit { font-size: 1rem; font-weight: 800; color: #64748b; margin-left: 4px; }
+
+        /* ================= MODALS & FOOTER ================= */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.76); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99999; }
+        .modal-backdrop.open { display: flex; }
+        .gacha-box { background: #ffffff; border: 5px solid #f59e0b; border-radius: 28px; padding: 32px 36px; max-width: 640px; width: 100%; text-align: center; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45); }
+        .gacha-name { font-size: clamp(2.1rem, 4.4vw, 3.4rem); font-weight: 900; color: var(--k5-blue-dark); margin: 16px 0; min-height: 74px; display: flex; align-items: center; justify-content: center; background: #eff6ff; border-radius: 18px; padding: 12px 18px; border: 3px dashed #93c5fd; }
+
+        .demon-modal-box { background: #0f172a; border: 3px solid #9333ea; border-radius: 22px; padding: 22px 24px; width: min(560px, 94vw); max-height: 82vh; display: flex; flex-direction: column; color: #ffffff; }
+        .demon-vertical-list { overflow-y: auto; flex: 1; margin: 12px 0; padding-right: 4px; }
+        .demon-vrow { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 10px; margin-bottom: 6px; background: #1e293b; }
+        .demon-vrow.is-demon { background: #3b0764; border: 1px solid #c084fc; }
+
+        .footer-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+        .btn-nav-step { padding: 12px 22px; border-radius: 14px; font-weight: 900; font-size: 1.06rem; background: var(--k5-mint); color: #ffffff; box-shadow: 0 4px 0 var(--k5-mint-dark); }
+        .btn-nav-step.secondary { background: #e2e8f0; color: var(--k5-dark); box-shadow: 0 4px 0 #94a3b8; }
+
+        @media (max-width: 1100px) {
+            .hook-grid, .summary-card-grid, .steps-banner-3, .ideas-tv-grid, .tv-mission-grid { grid-template-columns: 1fr; }
+            .tool-reveal-grid { grid-template-columns: repeat(2, 1fr); }
+            .q-tabs-6 { grid-template-columns: repeat(3, 1fr); }
+            .quiz-grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <button id="btn-hamburger" class="btn-hamburger-toggle" type="button" onclick="toggleSidebar()" title="Thu gọn / Mở bảng điểm">◀</button>
+
+    <!-- SETUP -->
+    <div id="setup-screen">
+        <div class="setup-card">
+            <div class="setup-badge">TIN HỌC KHỐI 5 • TIẾT 15</div>
+            <h1>🎨 BÀI 8A: LÀM QUEN VỚI PHẦN MỀM ĐỒ HỌA (TIẾT 1)</h1>
+            <p class="setup-sub">Khám phá phần mềm Paint &amp; Vẽ bản nháp tranh triển lãm lớp 5</p>
+
+            <div class="setup-row">
+                <label for="classSel">Lớp giảng dạy:</label>
+                <select id="classSel"></select>
+            </div>
+            <div class="setup-row">
+                <label for="teamCountSel">Số tổ Loài Người (2 - 6 tổ):</label>
+                <select id="teamCountSel">
+                    <option value="2">2 Tổ</option>
+                    <option value="3">3 Tổ</option>
+                    <option value="4" selected>4 Tổ</option>
+                    <option value="5">5 Tổ</option>
+                    <option value="6">6 Tổ</option>
+                </select>
+            </div>
+            <div class="setup-row">
+                <label for="startScoreInput">Điểm sàn khởi đầu:</label>
+                <input id="startScoreInput" type="number" min="0" step="50" value="1000">
+            </div>
+
+            <button class="btn-start-lesson" type="button" onclick="startLesson()">VÀO XƯỞNG VẼ 🚀</button>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div id="game-screen">
+        <aside class="side" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-header-title" id="sidebarClassLabel">Lớp 5/1</div>
+                <div class="sidebar-header-sub">Nhấp tổ để chuyển lượt</div>
+            </div>
+
+            <div class="team-count-ctrl">
+                <button class="btn-mini-ctrl" type="button" onclick="changeTeamCount(-1)">[- Bớt Tổ]</button>
+                <button class="btn-mini-ctrl" type="button" onclick="changeTeamCount(1)">[+ Thêm Tổ]</button>
+            </div>
+
+            <div id="teamCardsContainer"></div>
+
+            <!-- PHE QUỶ ĐỘC QUYỀN KHỐI 5 -->
+            <div class="demon-sidebar-box" id="demonSidebarBox">
+                <div class="demon-sidebar-head" onclick="switchToDemonTurn()" title="Nhấp vào đây để chuyển sang Lượt Phe Quỷ">
+                    <span>😈 PHE QUỶ <span id="demonTurnPill" style="display:none;background:#facc15;color:#3b0764;padding:1px 6px;border-radius:6px;font-size:0.75rem;">🎯 LƯỢT</span></span>
+                    <button type="button" class="btn-demon-action" style="background:#7e22ce;" onclick="event.stopPropagation();openDemonManagerModal()">+ Quản lí</button>
+                </div>
+                <div id="demonRosterList"></div>
+            </div>
+
+            <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid #334155;">
+                <button class="btn-sb-tool" type="button" style="background:#1e293b;color:#e2e8f0;border:1.5px solid #475569;" onclick="openDemonManagerModal()">😈 Phe Quỷ</button>
+                <button class="btn-sb-tool" type="button" style="background:#1e293b;color:#e2e8f0;border:1.5px solid #475569;" onclick="openAddStudentModal()">➕ Thêm Học Sinh</button>
+                <button class="btn-sb-tool" type="button" style="background:#f59e0b;color:#0f172a;" onclick="goSlide(6)">🏆 Tổng Kết &amp; CSV</button>
+                <button class="btn-sb-tool" type="button" style="background:#ef4444;color:#ffffff;" onclick="resetLessonSession()">🔄 Dạy Lớp Mới</button>
+            </div>
+        </aside>
+
+        <main class="stage-wrap">
+            <div class="top-nav">
+                <div class="top-lesson-meta" style="font-weight:900;font-size:1.05rem;color:var(--k5-dark);cursor:pointer;" onclick="handleSecretTitleClick()" title="Nhấp 4 lần để mở Phe Quỷ">
+                    🎨 Bài 8A: Làm quen với phần mềm đồ họa (Tiết 1)
+                </div>
+                <div class="nav-tabs">
+                    <button class="nav-tab active" data-slide="1" onclick="goSlide(1)">1. Khởi động</button>
+                    <button class="nav-tab" data-slide="2" onclick="goSlide(2)">2. Ghi bài</button>
+                    <button class="nav-tab" data-slide="3" onclick="goSlide(3)">3. Khám phá Paint</button>
+                    <button class="nav-tab" data-slide="4" onclick="goSlide(4)">4. Xưởng Vẽ Nháp</button>
+                    <button class="nav-tab" data-slide="5" onclick="goSlide(5)">5. Ghi nhớ</button>
+                    <button class="nav-tab" data-slide="6" onclick="goSlide(6)">6. Bảng vàng</button>
+                    <button class="nav-tab" data-slide="7" onclick="goSlide(7)">7. Chốt sổ &amp; CSV</button>
+                </div>
+            </div>
+
+            <!-- SLIDE 1: KHỞI ĐỘNG & HÌNH 41 SGK -->
+            <section class="slide-view active" id="slide-1">
+                <div class="stage-card">
+                    <div class="sgk-badge">📖 Hình 41 - Trang 39 (SGK) • Khởi động ~3 phút</div>
+                    <h2 class="slide-title">🎂 Bí Mật Tạo Tấm Thiệp &amp; Tranh Số Trên Máy Tính</h2>
+
+                    <div class="student-bar">
+                        <span class="student-bar-label">🙋 Bạn phát biểu:</span>
+                        <select class="student-select" id="sel-warmup"></select>
+                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-warmup', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-warmup', 'Khởi động: Ý tưởng phần mềm đồ họa', 'T')">✔ ĐÚNG (Mức T)</button>
+                        <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-warmup', 'Khởi động: Ý tưởng phần mềm đồ họa', 'H')">📝 Cần gợi ý (Mức H)</button>
+                    </div>
+
+                    <div class="hook-grid">
+                        <div class="card-svg-box">
+                            <svg viewBox="0 0 380 264" width="100%" style="max-width:356px;border-radius:16px;background:#ffffff;border:3px solid #fbbf24;" aria-label="Tấm thiệp chúc mừng sinh nhật">
+                                <rect x="0" y="0" width="380" height="264" fill="#fffbeb"/>
+                                <!-- Bóng bay trái (dạt sát mép trái, không đè chữ) -->
+                                <circle cx="34" cy="44" r="18" fill="#ef4444"/>
+                                <path d="M34 62 Q28 96 42 126" stroke="#64748b" stroke-width="2" fill="none"/>
+                                <circle cx="60" cy="30" r="16" fill="#3b82f6"/>
+                                <path d="M60 46 Q56 88 46 126" stroke="#64748b" stroke-width="2" fill="none"/>
+                                <!-- Bóng bay phải (dạt sát mép phải, không đè chữ) -->
+                                <circle cx="346" cy="44" r="18" fill="#10b981"/>
+                                <path d="M346 62 Q352 96 338 126" stroke="#64748b" stroke-width="2" fill="none"/>
+                                <circle cx="320" cy="30" r="16" fill="#f59e0b"/>
+                                <path d="M320 46 Q324 88 334 126" stroke="#64748b" stroke-width="2" fill="none"/>
+                                <!-- Ngôi sao trên đỉnh -->
+                                <polygon points="190,10 194,21 206,21 196,28 200,39 190,32 180,39 184,28 174,21 186,21" fill="#f59e0b"/>
+                                <!-- Khung chữ trung tâm thoáng, không đè bóng hay nến -->
+                                <rect x="82" y="46" width="216" height="34" rx="17" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/>
+                                <text x="190" y="68" text-anchor="middle" font-size="16" font-weight="900" fill="#db2777">CHÚC MỪNG SINH NHẬT!</text>
+                                <!-- Nến & Bánh kem tách thoáng bên dưới -->
+                                <rect x="163" y="114" width="8" height="22" rx="3" fill="#3b82f6"/>
+                                <ellipse cx="167" cy="107" rx="5" ry="7" fill="#f97316"/>
+                                <rect x="186" y="110" width="8" height="26" rx="3" fill="#10b981"/>
+                                <ellipse cx="190" cy="103" rx="5" ry="7" fill="#f97316"/>
+                                <rect x="209" y="114" width="8" height="22" rx="3" fill="#ef4444"/>
+                                <ellipse cx="213" cy="107" rx="5" ry="7" fill="#f97316"/>
+                                <rect x="142" y="136" width="96" height="36" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+                                <rect x="120" y="168" width="140" height="58" rx="10" fill="#fbcfe8" stroke="#db2777" stroke-width="3"/>
+                                <text x="190" y="248" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">📖 Minh họa Hình 41 (SGK Trang 39)</text>
+                            </svg>
+                            <div style="font-size:0.96rem;font-weight:800;color:#92400e;text-align:center;">
+                                👆 Cả lớp giơ <b>1 – 2 – 3 – 4 ngón tay</b> chọn đáp án A, B, C hay D!
+                            </div>
+                        </div>
+
+                        <div class="hook-q-box">
+                            <p class="hook-story" id="warmupStoryText"></p>
+                            <div style="font-size:1.15rem;font-weight:900;color:#1d4ed8;margin-bottom:4px;" id="warmupQuestionText"></div>
+                            <div class="quiz-grid-2" id="warmupOptionsBox"></div>
+                            <div id="warmupExplainBox"></div>
+                        </div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <span style="font-weight:800;color:#475569;">💡 Sau khi chốt câu hỏi, mời cả lớp mở vở ghi bài 1 lần duy nhất!</span>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(2)">Sang trang Ghi bài ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: GHI BÀI VÀO VỞ (GHI 1 LẦN DUY NHẤT — TIẾT 1) -->
+            <section class="slide-view" id="slide-2">
+                <div class="stage-card" style="text-align:center;">
+                    <div class="notebook clean" id="notebook-slide-2">
+                        <button type="button" class="btn-fs-toggle" onclick="window.toggleNotebookFullscreen('#notebook-slide-2')" title="Chế độ toàn màn hình chép bài">⛶</button>
+                        <button type="button" class="btn-fs-close" onclick="window.toggleNotebookFullscreen('#notebook-slide-2')" title="Thu nhỏ (Esc)">✖</button>
+
+                        <div class="nb-date currentDateDisplay">Thứ ..., ngày ... tháng ... năm 2026</div>
+                        <div class="nb-subject">Tin học</div>
+                        <div class="nb-title">BÀI 8A: LÀM QUEN VỚI PHẦN MỀM ĐỒ HỌA (TIẾT 1)</div>
+                        <div class="nb-content">Phần mềm đồ họa (Paint) có các công cụ chọn, vẽ hình, viết chữ, tô màu → giúp vẽ và chỉnh sửa hình ảnh dễ dàng.</div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(1)">◀ Quay lại Khởi động</button>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(3)">Cất vở &amp; Khám phá Paint ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: KHÁM PHÁ GIAO DIỆN PAINT (HÌNH 42) + ĐẤU NHANH 6 CÂU -->
+            <section class="slide-view" id="slide-3">
+                <div class="stage-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+                        <div>
+                            <div class="sgk-badge" style="margin-bottom:4px;">📖 Hình 42 &amp; Luyện tập SGK • ~7 phút</div>
+                            <h2 class="slide-title" style="margin:0;">🧰 Khám Phá Paint &amp; Đấu Nhanh Luyện Tập</h2>
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                            <div class="badge" id="quizTurnBadge" style="background:#ecfdf5;border:2px solid #16b89a;color:#0f8a73;font-size:1.02rem;padding:7px 15px;border-radius:999px;font-weight:900;">🎯 Đang tới lượt: Tổ 1</div>
+                        </div>
+                    </div>
+
+                    <!-- MÔ PHỎNG 3 VÙNG PAINT HÌNH 42 -->
+                    <div class="paint-mock">
+                        <div class="paint-mock-titlebar">
+                            <span>🎨 Untitled - Microsoft Paint (Minh họa 3 vùng Hình 42 SGK)</span>
+                            <span>— ▢ ✕</span>
+                        </div>
+                        <div class="paint-mock-ribbon">
+                            <button type="button" class="paint-zone-btn" id="zoneBtn-tools" onclick="selectPaintZone('tools')" style="border-color:#2563eb;">
+                                <div style="font-weight:900;color:#2563eb;font-size:1rem;">🧰 1. Hộp công cụ (Tools &amp; Shapes)</div>
+                                <div style="font-size:0.9rem;font-weight:800;color:#334155;margin-top:4px;">⬚ Select · ✏️ Bút · 🪣 Fill · 🅰️ Text · ⭕ ▭ ⭐ ╱</div>
+                            </button>
+                            <button type="button" class="paint-zone-btn" id="zoneBtn-colors" onclick="selectPaintZone('colors')" style="border-color:#db2777;">
+                                <div style="font-weight:900;color:#db2777;font-size:1rem;">🎨 2. Hộp màu (Colors)</div>
+                                <div class="paint-swatch-row">
+                                    <span class="paint-swatch" style="background:#0f172a;"></span>
+                                    <span class="paint-swatch" style="background:#ef4444;"></span>
+                                    <span class="paint-swatch" style="background:#f97316;"></span>
+                                    <span class="paint-swatch" style="background:#facc15;"></span>
+                                    <span class="paint-swatch" style="background:#22c55e;"></span>
+                                    <span class="paint-swatch" style="background:#06b6d4;"></span>
+                                    <span class="paint-swatch" style="background:#2563eb;"></span>
+                                    <span class="paint-swatch" style="background:#a855f7;"></span>
+                                    <span class="paint-swatch" style="background:#ec4899;"></span>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="paint-canvas-area" id="zoneBtn-canvas" onclick="selectPaintZone('canvas')">
+                            🖼️ 3. Trang vẽ — Nhấp từng vùng (1, 2, 3) để xem công dụng!
+                        </div>
+                    </div>
+                    <div id="paintZoneExplain" style="background:#f0fdfa;border:2px solid #5eead4;border-radius:12px;padding:9px 14px;font-weight:800;color:#115e59;margin-bottom:12px;font-size:1.02rem;"></div>
+
+                    <!-- 4 NHÓM CÔNG CỤ CHÍNH (MỞ KHI CÓ HS PHÁT BIỂU) -->
+                    <div class="student-bar" style="margin-bottom:12px;">
+                        <span class="student-bar-label">🙋 Bạn trả lời:</span>
+                        <select class="student-select" id="sel-quiz"></select>
+                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-quiz', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-quiz', 'Khám phá công cụ Paint', 'T')">✔ Phát biểu tốt (Mức T)</button>
+                    </div>
+
+                    <div class="tool-reveal-grid" id="toolRevealGrid"></div>
+
+                    <!-- 6 CÂU HỎI ĐẤU NHANH THEO TỔ (+50 XU) -->
+                    <div style="font-size:1.12rem;font-weight:900;color:#0f172a;margin:4px 0 8px;">⚡ Đấu Nhanh Luyện Tập (+50 Xu/câu đúng · Giơ 1–2–3–4 ngón tay biểu quyết)</div>
+                    <div class="q-tabs-6" id="quickQuizTabs"></div>
+                    <div id="quickQuizStage"></div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(2)">◀ Xem lại Ghi bài</button>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(4)">Mở Xưởng Vẽ Nháp Paint ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: XƯỞNG VẼ BẢN NHÁP PAINT (PHÒNG MÁY LIVE & TV FALLBACK) -->
+            <section class="slide-view" id="slide-4">
+                <div class="stage-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                        <div>
+                            <div class="sgk-badge" style="margin-bottom:4px;">🎨 Vận dụng Trải nghiệm • Thực hành Paint ~18–20 phút</div>
+                            <h2 class="slide-title" style="margin:0;">🖼️ Xưởng Vẽ Bản Nháp Triển Lãm Lớp 5</h2>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                            <button type="button" class="badge" id="tvPracticeDemoBtn" onclick="toggleTvPracticeDemo()" style="display:none;background:#e0f2fe;border:2px solid #38bdf8;color:#075985;font-size:0.95rem;padding:8px 14px;border-radius:999px;font-weight:900;">🎬 GV làm mẫu: TẮT</button>
+                            <div class="badge" id="practiceTurnBadge" style="background:#ecfdf5;border:2px solid #16b89a;color:#0f8a73;font-size:1.02rem;padding:8px 16px;border-radius:999px;font-weight:900;">🎯 Đang tới lượt: Tổ 1</div>
+                        </div>
+                    </div>
+
+                    <!-- MODE PHÒNG MÁY: HƯỚNG DẪN + TƯỜNG BẢN NHÁP LIVE -->
+                    <div id="labPanel" style="display:none;">
+                        <div class="demo-banner">
+                            👁️ Chế độ Phòng máy: Học sinh vào cổng <b>/vao/</b> → làm theo 3 bước dọc → nộp bản nháp lên Mây (+100 Xu/nhóm) để <b>Tiết 16 mở vẽ tiếp &amp; bình chọn cả lớp!</b>
+                        </div>
+
+                        <div class="steps-banner-3">
+                            <div class="step-b-item"><b>① Tải khung tranh trắng</b><br>Vào <b>/vao/</b> → bấm tải tệp <code>.png</code> (800×500) về <b>Downloads</b>.</div>
+                            <div class="step-b-item"><b>② Mở bằng Paint (Không nháy đúp!)</b><br>Mở <b>Paint</b> → bấm <b>Ctrl + O</b> → chọn <b>Downloads</b> → vẽ bản nháp tự do.</div>
+                            <div class="step-b-item"><b>③ Lưu &amp; Nộp lên Mây (4 phút cuối)</b><br>Bấm <b>Ctrl + S</b> trong Paint → đặt tên tranh → thả tệp nộp (+100 Xu)!</div>
+                        </div>
+
+                        <div class="ideas-tv-grid" id="labIdeasGrid"></div>
+
+                        <div class="gallery-head-bar">
+                            <div style="font-weight:900;font-size:1.1rem;color:#0f172a;">
+                                🖼️ Tường Bản Nháp Đã Lưu Mây: <span id="labDraftCount" style="color:#0f766e;">0 nhóm</span>
+                                <span id="labLastSyncTxt" style="font-size:0.86rem;font-weight:700;color:#64748b;margin-left:8px;"></span>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="button" class="btn-dl" id="btnLabBlankSample" onclick="downloadTeacherBlankSample()">📥 Tải khung trắng làm mẫu</button>
+                                <button type="button" class="btn-dl slate" onclick="refreshLabGallery(true)">🔄 Cập nhật tranh</button>
+                                <button type="button" class="btn-dl purple" onclick="openLiveBoard()">📡 Bảng Đua Live</button>
+                                <button type="button" class="btn-dl green" onclick="syncDraftScoresToTeams()">✅ Chốt điểm nộp nháp</button>
+                            </div>
+                        </div>
+
+                        <div class="art-grid-live" id="labArtGrid">
+                            <div class="art-empty-box">☁️ Chưa có nhóm nào nộp bản nháp. Khi học sinh nộp từ máy, tranh sẽ tự động xuất hiện ở đây!</div>
+                        </div>
+                    </div>
+
+                    <!-- MODE 1 LAPTOP + 1 TV: THỰC HÀNH PAINT TRÊN MÁY GIÁO VIÊN -->
+                    <div id="tvPanel">
+                        <div class="demo-banner" id="tvPracticeDemoBanner" style="display:none;">
+                            🎬 Lượt Thầy/Cô làm mẫu: không cần chọn học sinh, không cộng điểm Tổ.
+                        </div>
+
+                        <div class="tv-mission-grid" id="tvMissionGrid"></div>
+
+                        <div class="student-bar" id="tvPracticeStudentBar">
+                            <span class="student-bar-label">🧑‍🎨 Đại diện lên máy vẽ Paint:</span>
+                            <select class="student-select" id="sel-practice"></select>
+                            <button class="btn-gacha" type="button" onclick="openGachaModal('sel-practice', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                            <button type="button" class="btn-dl" id="btnTvBlankSample" onclick="downloadTeacherBlankSample()">📥 Tải khung tranh trắng (.png)</button>
+                        </div>
+
+                        <div class="steps-banner-3" style="margin-bottom:8px;">
+                            <div class="step-b-item"><b>① Mở Paint</b> → bấm <b>Ctrl + O</b> → chọn tệp khung trắng ở <b>Downloads</b>.</div>
+                            <div class="step-b-item"><b>② Vẽ nhanh</b> bằng hình khối, cọ vẽ &amp; Thùng sơn tô màu.</div>
+                            <div class="step-b-item"><b>③ Lưu &amp; Chiếu</b> → bấm <b>Ctrl + S</b> → thả tệp vào khung bên dưới!</div>
+                        </div>
+
+                        <div class="dropzone-card" id="tvArtDropzone">
+                            <div style="font-size:2.2rem;line-height:1.1;">🖼️</div>
+                            <div style="font-size:1.12rem;font-weight:900;color:#1d4ed8;margin-top:4px;">Bấm chọn hoặc kéo thả tệp tranh Paint (.png/.jpg) vào đây để chiếu &amp; chấm</div>
+                            <div style="font-size:0.94rem;font-weight:800;color:#475569;margin-top:4px;">Hoàn thành nhiệm vụ: +100 Xu cho tổ đang tới lượt</div>
+                        </div>
+
+                        <div id="tvArtResultBox" style="display:none;margin-top:12px;"></div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(3)">◀ Về Khám phá Paint</button>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(5)">Chốt kiến thức 5 phút cuối ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: GHI NHỚ (5 PHÚT CUỐI ACTIVE RECALL) -->
+            <section class="slide-view" id="slide-5">
+                <div class="stage-card">
+                    <div class="sgk-badge">🧠 CHỐT KIẾN THỨC 5 PHÚT CUỐI • HỌC SINH TỰ NHẮC LẠI TRƯỚC KHI MỞ THẺ</div>
+                    <h2 class="slide-title">📌 3 Bí Kíp Họa Sĩ Nhí Ghi Nhớ</h2>
+
+                    <div class="student-bar">
+                        <span class="student-bar-label">🙋 Bạn nhắc lại:</span>
+                        <select class="student-select" id="sel-summary"></select>
+                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-summary', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-summary', 'Chốt bài: Nhắc lại kiến thức Paint', 'T')">✔ ĐÚNG (Mức T)</button>
+                        <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-summary', 'Chốt bài: Nhắc lại kiến thức Paint', 'H')">📝 Cần gợi ý (Mức H)</button>
+                    </div>
+
+                    <div class="summary-card-grid" id="summaryCardsBox"></div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(4)">◀ Quay lại Xưởng Vẽ</button>
+                        <button class="btn-nav-step" type="button" style="background:#f59e0b;color:#0f172a;box-shadow:0 4px 0 #b45309;" onclick="goSlide(6)">🏆 Xem Bảng Vàng ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 6: BẢNG VÀNG VINH DANH -->
+            <section class="slide-view" id="slide-6">
+                <div class="stage-card" style="text-align:center;">
+                    <div class="sgk-badge">🏆 VINH DANH CÁC TỔ LOÀI NGƯỜI • ĐỒNG HẠNG CHUẨN</div>
+                    <h2 class="slide-title">🎉 Bảng Vàng Xưởng Vẽ Lớp 5 🎉</h2>
+                    <div id="winnerBanner" style="font-size:1.3rem;font-weight:900;color:#b45309;background:#fef3c7;border:2.5px solid #f59e0b;border-radius:16px;padding:12px 20px;max-width:920px;margin:0 auto 16px;"></div>
+                    <div class="rankings-box" id="leaderboardList"></div>
+                    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:20px;">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(5)">◀ Quay lại Ghi nhớ</button>
+                        <button class="btn-nav-step" id="btn-slide6-review" type="button" onclick="goSlide(7)">📋 Rà soát TT27 &amp; Chốt sổ ▶</button>
+                        <button class="btn-nav-step" id="btn-slide6-export" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="exportLessonCsv()">📥 Xuất CSV Báo Cáo &amp; Lưu Drive</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: RÀ SOÁT TT27, SMAS & CHỐT SỔ CSV -->
+            <section class="slide-view" id="slide-7">
+                <div class="stage-card">
+                    <div class="sgk-badge">📋 BƯỚC CUỐI DÀNH CHO GIÁO VIÊN • CHỐT ĐIỂM &amp; ĐÁNH GIÁ THÔNG TƯ 27 / SMAS</div>
+                    <h2 class="slide-title">✅ Rà Soát Điểm Các Tổ &amp; Đánh Giá Học Sinh</h2>
+                    <div class="review-panel">
+                        <div class="review-panel-head"><h3>🛡️ 1. Rà soát điểm các tổ (Sửa trực tiếp trước khi xuất CSV)</h3></div>
+                        <div class="review-teams-grid" id="reviewTeamsGrid"></div>
+                    </div>
+                    <div class="review-panel">
+                        <div class="review-panel-head">
+                            <h3>👩‍🎓 2. Bảng đánh giá Thông tư 27 &amp; Nhận xét SMAS</h3>
+                            <span class="review-stats-pill" id="reviewStudentStats">0/0 em</span>
+                        </div>
+                        <div class="review-toolbar">
+                            <input type="text" id="reviewSearchInput" class="review-search" placeholder="🔍 Tìm tên học sinh hoặc tên tổ..." oninput="renderReviewSlide()">
+                            <button type="button" class="review-filter-btn active" data-rfilter="all" onclick="setReviewFilter('all')">Tất cả</button>
+                            <button type="button" class="review-filter-btn" data-rfilter="active" onclick="setReviewFilter('active')">Đã tham gia</button>
+                            <button type="button" class="review-filter-btn" data-rfilter="idle" onclick="setReviewFilter('idle')">Chưa phát biểu</button>
+                            <button type="button" class="review-filter-btn" onclick="resetAllStudentOverrides()">↺ Đặt lại đánh giá</button>
+                        </div>
+                        <div class="review-table-wrap">
+                            <table class="review-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:46px;">STT</th>
+                                        <th>Họ và Tên · Tổ / Nhiệm vụ</th>
+                                        <th style="width:74px;text-align:center;">Lượt</th>
+                                        <th style="width:170px;">Xếp loại TT27</th>
+                                        <th>Nhận xét SMAS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reviewStudentsTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(6)">◀ Quay lại Bảng vàng</button>
+                        <button class="btn-nav-step" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="exportLessonCsv()">📥 Xuất CSV Chuẩn SMAS &amp; Lưu Drive</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- GIANT GACHA MODAL -->
+    <div class="modal-backdrop" id="gachaModal" onclick="if(event.target===this)closeGachaModal()">
+        <div class="gacha-box">
+            <div style="font-size:1.25rem;font-weight:900;color:#b45309;" id="gachaModalTitle">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
+            <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
+            <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nhé (không mất lượt)!</div>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                <button class="btn-nav-step" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="confirmGachaStudent()">✅ Chốt bạn này</button>
+                <button class="btn-nav-step secondary" type="button" onclick="closeGachaModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM HỌC SINH -->
+    <div class="modal-backdrop" id="addStudentModal" onclick="if(event.target===this)closeAddStudentModal()">
+        <div class="gacha-box" style="max-width:520px;border-color:var(--k5-mint);">
+            <h3 style="margin:0 0 10px;font-size:1.45rem;font-weight:900;">➕ Thêm Học Sinh Vào Danh Sách</h3>
+            <textarea id="addStudentInput" rows="5" placeholder="Nhập tên học sinh (mỗi em 1 dòng)..." style="width:100%;padding:12px;border-radius:14px;border:2px solid #94a3b8;font-size:1.05rem;font-weight:700;margin-bottom:16px;"></textarea>
+            <div style="display:flex;justify-content:center;gap:10px;">
+                <button class="btn-nav-step" type="button" onclick="saveNewStudents()">Lưu danh sách</button>
+                <button class="btn-nav-step secondary" type="button" onclick="closeAddStudentModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PHE QUỶ (1 DANH SÁCH XẾP DỌC + 1 NÚT XONG) -->
+    <div class="modal-backdrop" id="demon-manager-modal" onclick="if(event.target===this)closeDemonManagerModal()">
+        <div class="demon-modal-box">
+            <h3 style="margin:0;font-size:1.3rem;font-weight:900;color:#e9d5ff;">😈 Quản Lý Phe Quỷ (Khối 5)</h3>
+            <div class="demon-vertical-list" id="demonVerticalList"></div>
+            <button type="button" class="btn-nav-step" style="width:100%;background:#16a34a;box-shadow:none;" onclick="closeDemonManagerModal()">✅ Xong</button>
+        </div>
+    </div>
+
+    <!-- MODAL TRỪNG PHẠT 1-CHẠM -->
+    <div class="modal-backdrop" id="demon-punish-modal" onclick="if(event.target===this)closeDemonPunishModal()">
+        <div class="demon-modal-box" style="max-width:440px;border-color:#f59e0b;">
+            <h3 style="margin:0 0 12px;font-size:1.22rem;font-weight:900;color:#facc15;" id="demonPunishTargetTitle">⚡ Phạt vi phạm</h3>
+            <button type="button" class="opt-btn" style="background:#7f1d1d;color:#fff;border-color:#ef4444;margin-bottom:8px;" onclick="executeDemonPunish(100, 'Mất trật tự / Nói leo')">🗣️ Mất trật tự / Nói leo (-100 Xu)</button>
+            <button type="button" class="opt-btn" style="background:#7f1d1d;color:#fff;border-color:#ef4444;margin-bottom:8px;" onclick="executeDemonPunish(100, 'Không làm bài / Ngồi chơi')">✍️ Không thực hành / Ngồi chơi (-100 Xu)</button>
+            <button type="button" class="opt-btn" style="background:#581c87;color:#fef08a;border-color:#c084fc;margin-bottom:10px;" onclick="executeDemonPunish(150, 'Cố tình quậy phá / Vẽ bậy')">🤡 Cố tình quậy phá / Vẽ bậy (-150 Xu)</button>
+            <button type="button" class="btn-nav-step secondary" style="width:100%;" onclick="closeDemonPunishModal()">Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const GRADE = '5';
+            const LESSON_NO = '15';
+            const LESSON_KEY = 'K5_T15';
+            const LESSON_TITLE = 'Tin học 5 · Bài 8A (Tiết 1): Làm quen với phần mềm đồ họa';
+            const STORAGE_PREFIX = 'bgtieu_hoc_k5_tiet_15_';
+            const QDATA = window.QUESTS_DATA || {};
+            const PROJECT_KEY = QDATA.projectKey || 'K5_PAINT_1516';
+            const PTS = QDATA.points || { quickQuiz: 50, draftLab: 100, tvPractice: 100 };
+
+            let state = {
+                started: false,
+                classId: '5_1',
+                startingScore: 1000,
+                currentSlide: 1,
+                sidebarCollapsed: false,
+                teams: [],
+                activeTeamIdx: 0, // 99 = Phe Quỷ
+                students: [],
+                doneStudents: [],
+                demons: [],
+                warmupAnswered: null, // { selectedIdx, correct, studentName }
+                activePaintZone: 'tools',
+                toolsRevealed: {},
+                activeQuizIdx: 0,
+                quizResults: {},
+                quizDemo: false,
+                tvPracticeDemo: false,
+                activeTvMissionId: 'tv1',
+                tvMissionResults: {},
+                summaryRevealed: [false, false, false],
+                logs: [],
+                studentTeamMap: {},
+                studentOverrides: {},
+                manualOffsetByStation: {},
+                appliedLiveByClient: {},
+                appliedLiveByTeam: {}
+            };
+
+            let sessionManager = null;
+            let editingTeamIdx = null;
+            let gachaTargetSelectId = null;
+            let gachaIsTeamTurn = false;
+            let gachaPickedName = '';
+            let gachaTimer = null;
+            let punishTargetDemonName = null;
+            let secretClicks = 0;
+            let quizDemoPreview = null;
+            let labArtItems = [];
+            let labPollTimer = null;
+            let editingArtClientId = null;
+            let tvLastPreview = null;
+            let downloadLock = false;
+
+            const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const jsq = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+            function getTeamHubRole() {
+                return (window.TeamHub && typeof window.TeamHub.getRole === 'function') ? window.TeamHub.getRole() : 'legacy';
+            }
+            function isTeamStationMode() { return getTeamHubRole() === 'team'; }
+            function isLabTeacher() { return getTeamHubRole() === 'teacher'; }
+            function isDemonTurn() { return state.activeTeamIdx === 99; }
+            function getActiveTeam() { return isDemonTurn() ? { id: 99, name: '😈 Phe Quỷ', isDemon: true } : (state.teams[state.activeTeamIdx] || state.teams[0]); }
+            function formatClassDisplay(classId) { return `Lớp ${String(classId || '5_1').replace('_', '/')}`; }
+
+            function buildStorageKey(classId) {
+                if (window.TeamHub && typeof window.TeamHub.buildStorageKey === 'function') {
+                    return window.TeamHub.buildStorageKey(STORAGE_PREFIX, classId);
+                }
+                return `${STORAGE_PREFIX}${String(classId || '5_1').replace(/[^a-zA-Z0-9_-]/g, '-')}_state`;
+            }
+
+            function initTeams(count, startingScore) {
+                const n = Math.max(2, Math.min(6, Number(count) || 4));
+                const score = Math.max(0, Number(startingScore) || 1000);
+                return Array.from({ length: n }, (_, i) => ({ id: i + 1, name: `Tổ ${i + 1}`, score }));
+            }
+
+            async function loadStudentsForClass(classId) {
+                try {
+                    const list = await window.loadLessonStudents(classId, '../../assets/data/');
+                    if (Array.isArray(list) && list.length > 0) return list.map(s => s.displayName || s.name);
+                } catch (_) {}
+                const fallback = window.getClassStudents ? window.getClassStudents(classId, '5_1') : [];
+                return fallback.length > 0 ? fallback : Array.from({ length: 10 }, (_, i) => `Học sinh ${i + 1}`);
+            }
+
+            function saveState() { if (sessionManager) sessionManager.save(state); }
+
+            function initSetupClassPicker() {
+                const sel = document.getElementById('classSel');
+                if (sel && typeof window.renderAllClassOptions === 'function') {
+                    sel.innerHTML = window.renderAllClassOptions('5_1');
+                    sel.value = '5_1';
+                    sel.dataset.allClassesEnhanced = 'true';
+                } else if (sel) {
+                    sel.innerHTML = ['5_1', '5_2', '5_3', '5_4', '5_5'].map(c => `<option value="${c}">Lớp ${c.replace('_', '/')}</option>`).join('');
+                }
+                if (window.TeamHub && typeof window.TeamHub.mountSetup === 'function') {
+                    window.TeamHub.mountSetup({
+                        lessonKey: LESSON_KEY,
+                        lessonTitle: LESSON_TITLE,
+                        storagePrefix: STORAGE_PREFIX,
+                        hasStudentPage: true
+                    });
+                }
+            }
+
+            function applyLiveSubmissionsToLesson(items, opts = {}) {
+                if (!window.TeamHub || typeof window.TeamHub.applyLiveSubmissions !== 'function') return;
+                const hiddenIds = new Set(labArtItems.filter(a => a.hidden).map(a => a.clientId));
+                const filtered = Array.isArray(items) ? items.filter(it => !hiddenIds.has(it.clientId)) : [];
+                if (!filtered.length) return;
+                window.TeamHub.applyLiveSubmissions(state, filtered, {
+                    stageLabel: 'Xưởng Vẽ Paint Live (Tiết 15)',
+                    defaultItemLabel: 'Bản nháp tranh Paint',
+                    silent: !!opts.silent,
+                    onNotify: (msg, type) => window.showToast(msg, type),
+                    onAfterApply: () => {
+                        renderTeamsSidebar();
+                        populateAllStudentSelects();
+                        saveState();
+                        if (state.currentSlide === 6) renderLeaderboard();
+                        else if (state.currentSlide === 7) renderReviewSlide();
+                    }
+                });
+            }
+
+            function buildTeamHubRuntimeConfig() {
+                return {
+                    lessonKey: LESSON_KEY,
+                    lessonTitle: LESSON_TITLE,
+                    storagePrefix: STORAGE_PREFIX,
+                    classId: state.classId,
+                    hasStudentPage: true,
+                    activityType: 'paint',
+                    onDemoModeChanged: () => renderPracticeSlide(),
+                    getStageItems: () => (QDATA.tvMissions || []).map(m => {
+                        const r = state.tvMissionResults[m.id];
+                        return { id: m.id, label: m.title, shortLabel: m.icon, done: !!r, pass: !!(r && r.pass), score: (r && r.pass) ? PTS.tvPractice : 0, student: (r && r.studentName) || '' };
+                    }),
+                    getTotalScore: () => 0,
+                    getSummaryMetric: () => `${labArtItems.filter(a => !a.hidden).length} bản nháp Paint ☁️`,
+                    onApplySubmissions: (items, opts) => applyLiveSubmissionsToLesson(items, opts),
+                    onLiveUpdated: (items) => {
+                        if (isLabTeacher() && (state.currentSlide === 6 || state.currentSlide === 7) && Array.isArray(items) && items.length > 0) {
+                            applyLiveSubmissionsToLesson(items, { silent: true });
+                        }
+                    }
+                };
+            }
+
+            window.startLesson = async function () {
+                if (window.TeamHub && typeof window.TeamHub.readSetupProfile === 'function') {
+                    const check = window.TeamHub.readSetupProfile();
+                    if (check && check.valid === false) return;
+                }
+                if (isTeamStationMode()) {
+                    if (typeof window.allowPageReload === 'function') window.allowPageReload();
+                    window.location.href = 'hoc-sinh.html' + (window.location.search || '');
+                    return;
+                }
+
+                const classId = document.getElementById('classSel').value || '5_1';
+                const teamCount = Number(document.getElementById('teamCountSel').value) || 4;
+                const rawStart = document.getElementById('startScoreInput').value;
+                const startingScore = (rawStart === '' || Number.isNaN(Number(rawStart))) ? 1000 : Math.max(0, Math.round(Number(rawStart)));
+
+                state.classId = classId;
+                state.startingScore = startingScore;
+                state.teams = initTeams(teamCount, startingScore);
+                state.activeTeamIdx = 0;
+
+                sessionManager = window.createSessionStateManager({
+                    storageKey: buildStorageKey(classId),
+                    defaultState: state,
+                    autoRestoreMsg: `⚡ Đã tự động khôi phục dữ liệu phiên trước của ${formatClassDisplay(classId)}!`
+                });
+
+                const restored = sessionManager.restore();
+                if (restored && restored.started) {
+                    state = Object.assign({}, state, restored);
+                    ['toolsRevealed', 'quizResults', 'tvMissionResults', 'studentTeamMap', 'studentOverrides', 'manualOffsetByStation', 'appliedLiveByClient', 'appliedLiveByTeam'].forEach(k => {
+                        if (!state[k] || typeof state[k] !== 'object') state[k] = {};
+                    });
+                    if (!Array.isArray(state.summaryRevealed)) state.summaryRevealed = [false, false, false];
+                } else {
+                    state.students = await loadStudentsForClass(classId);
+                    state.started = true;
+                    saveState();
+                }
+
+                document.getElementById('setup-screen').style.display = 'none';
+                document.getElementById('game-screen').classList.add('active');
+                document.getElementById('btn-hamburger').style.display = 'inline-flex';
+                document.getElementById('sidebarClassLabel').textContent = formatClassDisplay(state.classId);
+
+                if (window.TeamHub && typeof window.TeamHub.initRuntime === 'function') {
+                    window.TeamHub.initRuntime(buildTeamHubRuntimeConfig());
+                }
+
+                window.updateVietnameseDate();
+                bindTvDropzone();
+                renderAll();
+                goSlide(state.currentSlide || 1, true);
+                if (window.SFX) window.SFX.click();
+            };
+
+            window.toggleSidebar = function () {
+                state.sidebarCollapsed = !state.sidebarCollapsed;
+                applySidebarState();
+                saveState();
+            };
+
+            function applySidebarState() {
+                const side = document.getElementById('sidebar');
+                const btn = document.getElementById('btn-hamburger');
+                side.classList.toggle('collapsed', !!state.sidebarCollapsed);
+                btn.textContent = state.sidebarCollapsed ? '☰' : '◀';
+                btn.title = state.sidebarCollapsed ? 'Mở Sidebar' : 'Thu gọn Sidebar';
+            }
+
+            function stopLabPolling() {
+                if (labPollTimer) { clearInterval(labPollTimer); labPollTimer = null; }
+            }
+
+            function startLabPolling() {
+                stopLabPolling();
+                if (!isLabTeacher()) return;
+                refreshLabGallery(false);
+                labPollTimer = setInterval(() => {
+                    if (state.currentSlide === 4 && !editingArtClientId) refreshLabGallery(false);
+                }, 7000);
+            }
+
+            window.goSlide = function (n, skipSave) {
+                const slideNum = Math.max(1, Math.min(7, Number(n) || 1));
+                state.currentSlide = slideNum;
+                document.querySelectorAll('.slide-view').forEach(el => el.classList.remove('active'));
+                const target = document.getElementById(`slide-${slideNum}`);
+                if (target) target.classList.add('active');
+                document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.slide) === slideNum));
+
+                if (slideNum === 1) renderWarmup();
+                if (slideNum === 3) renderDiscoverSlide();
+                if (slideNum === 4) {
+                    renderPracticeSlide();
+                    if (isLabTeacher()) startLabPolling();
+                } else {
+                    stopLabPolling();
+                }
+                if (slideNum === 5) renderSummaryScreen();
+                if (slideNum === 6 || slideNum === 7) {
+                    if (isLabTeacher() && window.TeamHub && typeof window.TeamHub.getLiveItems === 'function') {
+                        const liveItems = window.TeamHub.getLiveItems();
+                        if (liveItems.length > 0) applyLiveSubmissionsToLesson(liveItems, { silent: true });
+                    }
+                    if (slideNum === 6) renderLeaderboard();
+                    if (slideNum === 7) renderReviewSlide();
+                }
+                if (!skipSave) saveState();
+                const stageEl = document.querySelector('.stage-wrap');
+                if (stageEl) stageEl.scrollTop = 0;
+            };
+
+            /* ================= SIDEBAR, ĐIỂM TỔ & PHE QUỶ ================= */
+            window.switchTeamTurn = function (idx) {
+                if (idx === 99) { window.switchToDemonTurn(); return; }
+                if (idx < 0 || idx >= state.teams.length) return;
+                state.activeTeamIdx = idx;
+                editingTeamIdx = null;
+                renderTeamsSidebar();
+                renderDemonSidebar();
+                updateTurnBadges();
+                window.showToast(`🎯 Đã chuyển lượt sang ${state.teams[idx].name}!`, 'info');
+                if (window.SFX) window.SFX.click();
+                saveState();
+            };
+
+            window.switchToDemonTurn = function () {
+                if (state.demons.filter(d => d.status !== 'slime').length === 0) {
+                    window.showToast('😈 Chưa có học sinh hoạt động trong Phe Quỷ!', 'warn');
+                    openDemonManagerModal();
+                    return;
+                }
+                state.activeTeamIdx = 99;
+                renderTeamsSidebar();
+                renderDemonSidebar();
+                updateTurnBadges();
+                window.showToast('😈 Đã chuyển sang Lượt Phe Quỷ!', 'warn');
+                saveState();
+            };
+
+            window.changeTeamCount = function (delta) {
+                const nextCount = state.teams.length + delta;
+                if (nextCount < 2 || nextCount > 6) {
+                    window.showToast('⚠️ Lớp học hỗ trợ linh hoạt từ 2 đến 6 tổ!', 'warn');
+                    return;
+                }
+                if (delta > 0) state.teams.push({ id: nextCount, name: `Tổ ${nextCount}`, score: state.startingScore || 1000 });
+                else {
+                    state.teams.pop();
+                    if (!isDemonTurn() && state.activeTeamIdx >= state.teams.length) state.activeTeamIdx = state.teams.length - 1;
+                }
+                renderTeamsSidebar();
+                updateTurnBadges();
+                if (state.currentSlide === 6) renderLeaderboard();
+                saveState();
+            };
+
+            window.startInlineScoreEdit = function (e, idx) {
+                e.stopPropagation();
+                editingTeamIdx = idx;
+                renderTeamsSidebar();
+                const input = document.getElementById(`score-input-${idx}`);
+                if (input) { input.focus(); input.select(); }
+            };
+
+            window.commitInlineScoreEdit = function (idx, rawValue) {
+                const parsed = Number(rawValue);
+                if (!Number.isNaN(parsed) && parsed >= 0 && state.teams[idx]) {
+                    const oldScore = state.teams[idx].score;
+                    state.teams[idx].score = Math.round(parsed);
+                    const delta = state.teams[idx].score - oldScore;
+                    if (delta !== 0) {
+                        if (window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
+                            window.TeamHub.recordManualOffset(state, state.teams[idx].name, delta);
+                        }
+                        logEvent('Sửa điểm', state.teams[idx].name, 'Giáo viên', 'Điều chỉnh trực tiếp', 'Hợp lệ', delta);
+                    }
+                }
+                editingTeamIdx = null;
+                renderTeamsSidebar();
+                if (state.currentSlide === 6) renderLeaderboard();
+                if (state.currentSlide === 7) renderReviewSlide();
+                saveState();
+            };
+
+            window.handleScoreKey = function (e, idx) {
+                if (e.key === 'Enter') { e.preventDefault(); commitInlineScoreEdit(idx, e.target.value); }
+                else if (e.key === 'Escape') { editingTeamIdx = null; renderTeamsSidebar(); }
+            };
+
+            window.applyNoisePenalty = function (e, idx) {
+                e.stopPropagation();
+                const team = state.teams[idx];
+                const prevScore = team.score;
+                const penalty = Math.round(team.score * 0.1);
+                team.score = Math.max(0, team.score - penalty);
+                const actualDeduct = prevScore - team.score;
+                if (actualDeduct > 0 && window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
+                    window.TeamHub.recordManualOffset(state, team.name, -actualDeduct);
+                }
+                if (window.SFX) window.SFX.penalty();
+                if (actualDeduct > 0 && typeof window.announcePointDeduction === 'function') {
+                    window.announcePointDeduction(team.name, actualDeduct, 'xu', { skipSound: true });
+                }
+                window.showToast(`📢 [${team.name}] Mất trật tự / ồn ào: Trừ 10% (-${penalty} Xu), còn ${team.score} Xu! 🤫`, 'bad');
+                logEvent('Phạt ồn (-10%)', team.name, 'Cả tổ', 'Giữ trật tự phòng máy', 'Phạt 10%', -penalty);
+                renderTeamsSidebar();
+                if (state.currentSlide === 6) renderLeaderboard();
+                if (state.currentSlide === 7) renderReviewSlide();
+                saveState();
+            };
+
+            function renderTeamsSidebar() {
+                document.getElementById('teamCardsContainer').innerHTML = state.teams.map((t, idx) => {
+                    const isTurn = !isDemonTurn() && idx === state.activeTeamIdx;
+                    const scoreMarkup = (editingTeamIdx === idx)
+                        ? `<input id="score-input-${idx}" class="tcard-score-input" type="number" min="0" value="${t.score}" onclick="event.stopPropagation()" onkeydown="handleScoreKey(event, ${idx})" onblur="commitInlineScoreEdit(${idx}, this.value)">`
+                        : `<div class="tcard-score" onclick="startInlineScoreEdit(event, ${idx})" title="Nhấp để sửa điểm">${t.score}</div>`;
+                    return `
+                        <div class="tcard ${isTurn ? 'active' : ''}" onclick="switchTeamTurn(${idx})" style="cursor:pointer;">
+                            <div class="tcard-top">
+                                <div>
+                                    <div class="tcard-name">${isTurn ? '🎯' : '🚩'} ${esc(t.name)}</div>
+                                    ${isTurn ? '<span class="turn-pill">👉 ĐANG TỚI LƯỢT</span>' : ''}
+                                </div>
+                                ${scoreMarkup}
+                            </div>
+                            <div class="tcard-bottom">
+                                <span style="font-size:0.84rem;font-weight:800;color:#94a3b8;">Xu Xưởng Vẽ</span>
+                                <button class="btn-noise" type="button" onclick="applyNoisePenalty(event, ${idx})">🤫 -10%</button>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            function updateTurnBadges() {
+                const team = getActiveTeam();
+                const qb = document.getElementById('quizTurnBadge');
+                if (qb) qb.textContent = state.quizDemo ? '🎬 Làm mẫu (không cộng điểm)' : `🎯 Đang tới lượt: ${team.name}`;
+                const pb = document.getElementById('practiceTurnBadge');
+                if (pb) pb.textContent = (isLabTeacher() ? '💻 Phòng máy Live' : (state.tvPracticeDemo ? '🎬 GV làm mẫu' : `🎯 Đang tới lượt: ${team.name}`));
+            }
+
+            function distributePenaltyToHumans(totalAmount) {
+                const amt = Math.max(0, Math.round(totalAmount));
+                if (!amt || !state.teams.length) return 0;
+                const perTeam = Math.floor(amt / state.teams.length);
+                state.teams.forEach(t => { t.score += perTeam; });
+                return perTeam;
+            }
+
+            function applyArenaOutcome(studentName, content, isPass, baseReward, stageLabel) {
+                const demonRec = state.demons.find(d => d.name === studentName && d.status !== 'slime');
+                if (isDemonTurn() || demonRec) {
+                    const d = demonRec || state.demons.find(x => x.status !== 'slime');
+                    if (d) {
+                        if (isPass) {
+                            const earned = Math.min(Math.round(baseReward * 0.5), Math.max(0, 1000 - d.score));
+                            d.score = Math.min(1000, d.score + earned);
+                            logEvent(stageLabel, '😈 Phe Quỷ', d.name, content, `Đúng (+${earned} Xu, trần 1000)`, earned, 'H');
+                            if (window.SFX) window.SFX.correct();
+                            window.showToast(`😈 ${d.name} trả lời đúng (+${earned} Xu chuộc tội, tối đa 1000 Xu)!`, 'ok');
+                        } else {
+                            d.violations += 1;
+                            const pen = 100;
+                            d.score = Math.max(0, d.score - pen);
+                            const shared = distributePenaltyToHumans(pen);
+                            logEvent(stageLabel, '😈 Phe Quỷ', d.name, content, `Sai (-${pen} Xu, +${shared} Xu/tổ)`, -pen, 'H');
+                            if (d.violations >= 3 || d.score < 800) {
+                                explodeDemonStudent(d.name);
+                                return;
+                            }
+                            if (window.SFX) window.SFX.penalty();
+                            if (typeof window.announcePointDeduction === 'function') window.announcePointDeduction(d.name, pen, 'xu', { skipSound: true });
+                            window.showToast(`😈 ${d.name} trả lời sai (-${pen} Xu)! Chia đều +${shared} Xu/tổ Loài Người!`, 'bad');
+                        }
+                    }
+                    state.activeTeamIdx = 0;
+                } else {
+                    const team = getActiveTeam();
+                    if (isPass) {
+                        team.score += baseReward;
+                        if (window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
+                            window.TeamHub.recordManualOffset(state, team.name, baseReward);
+                        }
+                        logEvent(stageLabel, team.name, studentName, content, `Đạt (+${baseReward} Xu)`, baseReward, 'T');
+                        if (window.SFX) window.SFX.correct();
+                        if (window.confetti) window.confetti({ particleCount: 45, spread: 65 });
+                    } else {
+                        logEvent(stageLabel, team.name, studentName, content, 'Chưa đúng (0 Xu)', 0, 'H');
+                        if (window.SFX) window.SFX.wrong();
+                    }
+                    state.studentTeamMap[studentName] = team.name;
+                    state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
+                }
+                renderTeamsSidebar();
+                renderDemonSidebar();
+                updateTurnBadges();
+            }
+
+            window.handleSecretTitleClick = function () {
+                secretClicks++;
+                if (secretClicks >= 4) { secretClicks = 0; openDemonManagerModal(); }
+            };
+            document.addEventListener('keydown', e => {
+                if (e.ctrlKey && e.altKey && (e.key === 'd' || e.key === 'D')) { e.preventDefault(); openDemonManagerModal(); }
+            });
+
+            window.openDemonManagerModal = function () {
+                renderDemonManagerList();
+                document.getElementById('demon-manager-modal').classList.add('open');
+            };
+            window.closeDemonManagerModal = function () {
+                document.getElementById('demon-manager-modal').classList.remove('open');
+                renderDemonSidebar();
+                populateAllStudentSelects();
+                saveState();
+            };
+
+            function renderDemonManagerList() {
+                document.getElementById('demonVerticalList').innerHTML = state.students.map((name, idx) => {
+                    const rec = state.demons.find(d => d.name === name);
+                    const isDem = !!rec;
+                    return `
+                        <div class="demon-vrow ${isDem ? 'is-demon' : ''}">
+                            <span>${idx + 1}. ${isDem ? '😈 ' : ''}${esc(name)}${isDem ? ` (${rec.score} Xu)` : ''}</span>
+                            <button type="button" onclick="toggleDemonMember('${jsq(name)}')" style="padding:6px 11px;border-radius:8px;font-weight:800;background:${isDem ? '#ef4444' : '#9333ea'};color:#fff;">
+                                ${isDem ? '✕ Xóa khỏi Quỷ' : '+ Thêm vào Quỷ'}
+                            </button>
+                        </div>`;
+                }).join('');
+            }
+
+            window.toggleDemonMember = function (name) {
+                const idx = state.demons.findIndex(d => d.name === name);
+                if (idx >= 0) {
+                    state.demons.splice(idx, 1);
+                    if (isDemonTurn() && state.demons.filter(d => d.status !== 'slime').length === 0) state.activeTeamIdx = 0;
+                } else {
+                    state.demons.push({ name, score: 1000, violations: 0, status: 'active' });
+                }
+                renderDemonManagerList();
+                renderDemonSidebar();
+                saveState();
+            };
+
+            function renderDemonSidebar() {
+                const box = document.getElementById('demonSidebarBox');
+                const pill = document.getElementById('demonTurnPill');
+                const listEl = document.getElementById('demonRosterList');
+                box.classList.toggle('active-turn', isDemonTurn());
+                pill.style.display = isDemonTurn() ? 'inline-block' : 'none';
+                if (!state.demons.length) {
+                    listEl.innerHTML = '<div style="font-size:0.82rem;color:#cbd5e1;font-style:italic;">Chưa có học sinh trong Phe Quỷ.</div>';
+                    return;
+                }
+                listEl.innerHTML = state.demons.map(d => {
+                    const isSlime = d.status === 'slime';
+                    const safe = jsq(d.name);
+                    return `
+                        <div class="demon-row-item ${isSlime ? 'slime' : ''}">
+                            <div style="display:flex;justify-content:space-between;font-weight:800;">
+                                <span>${isSlime ? '🟢' : '😈'} ${esc(d.name)} ${isSlime ? '🔇' : ''}</span>
+                                <span style="color:#facc15;">${d.score} Xu</span>
+                            </div>
+                            <div class="demon-row-actions">
+                                ${!isSlime ? `<button type="button" class="btn-demon-action punish" onclick="openDemonPunishModal('${safe}')">⚡ Phạt</button>` : ''}
+                                ${!isSlime ? `<button type="button" class="btn-demon-action explode" onclick="explodeDemonStudent('${safe}')">💥 Nổ</button>` : '<span style="font-size:0.78rem;color:#86efac;">Slime Câm Lặng (Mức C)</span>'}
+                                <button type="button" class="btn-demon-action remove" onclick="toggleDemonMember('${safe}')">🕊️ Trả về</button>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            window.openDemonPunishModal = function (name) {
+                punishTargetDemonName = name;
+                const d = state.demons.find(x => x.name === name);
+                if (!d) return;
+                document.getElementById('demonPunishTargetTitle').textContent = `⚡ Phạt nhanh: ${d.name} (${d.score} Xu · Lỗi ${d.violations}/3)`;
+                document.getElementById('demon-punish-modal').classList.add('open');
+            };
+            window.closeDemonPunishModal = function () { document.getElementById('demon-punish-modal').classList.remove('open'); };
+
+            window.executeDemonPunish = function (amount, reason) {
+                const d = state.demons.find(x => x.name === punishTargetDemonName);
+                closeDemonPunishModal();
+                if (!d || d.status === 'slime') return;
+                d.violations += 1;
+                d.score = Math.max(0, d.score - amount);
+                const shared = distributePenaltyToHumans(amount);
+                logEvent('Phạt Phe Quỷ', '😈 Phe Quỷ', d.name, reason, `Trừ ${amount} Xu (+${shared} Xu/tổ)`, -amount, 'H');
+                if (d.violations >= 3 || d.score < 800) { explodeDemonStudent(d.name); return; }
+                if (window.SFX) window.SFX.penalty();
+                if (typeof window.announcePointDeduction === 'function') window.announcePointDeduction(d.name, amount, 'xu', { skipSound: true });
+                window.showToast(`⚡ ${d.name} bị phạt -${amount} Xu (${reason}). Mỗi tổ Loài Người +${shared} Xu!`, 'warn');
+                renderTeamsSidebar();
+                renderDemonSidebar();
+                saveState();
+            };
+
+            window.explodeDemonStudent = function (name) {
+                const d = state.demons.find(x => x.name === name);
+                if (!d || d.status === 'slime') return;
+                const burst = d.score;
+                d.score = 0;
+                d.status = 'slime';
+                const shared = distributePenaltyToHumans(burst);
+                logEvent('NỔ TUNG PHE QUỶ', '😈 Phe Quỷ', d.name, 'Hóa Slime Câm Lặng', `Nổ ${burst} Xu (+${shared} Xu/tổ)`, -burst, 'C');
+                if (window.SFX) window.SFX.penalty();
+                if (burst > 0 && typeof window.announcePointDeduction === 'function') window.announcePointDeduction(d.name, burst, 'xu', { skipSound: true });
+                window.showToast(`💥 ${d.name} ĐÃ BỊ NỔ TUNG (-${burst} XU)! Chia đều +${shared} Xu/tổ Loài Người! Hóa Slime Câm Lặng 🔇!`, 'bad', 4200);
+                if (isDemonTurn() && state.demons.filter(x => x.status !== 'slime').length === 0) state.activeTeamIdx = 0;
+                renderTeamsSidebar();
+                renderDemonSidebar();
+                populateAllStudentSelects();
+                saveState();
+            };
+
+            /* ================= HỌC SINH & GACHA ================= */
+            const STUDENT_SELECT_IDS = ['sel-warmup', 'sel-quiz', 'sel-practice', 'sel-summary'];
+
+            function populateAllStudentSelects() {
+                const doneSet = new Set(state.doneStudents);
+                const slimeSet = new Set(state.demons.filter(d => d.status === 'slime').map(d => d.name));
+                STUDENT_SELECT_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    const prev = el.value;
+                    const opts = state.students.filter(n => !slimeSet.has(n)).map(n => `<option value="${esc(n)}">${esc(n)}${doneSet.has(n) ? ' ✅' : ''}</option>`).join('');
+                    el.innerHTML = `<option value="">-- Chọn hoặc bấm 🎲 --</option>${opts}`;
+                    if (prev && !slimeSet.has(prev)) el.value = prev;
+                });
+            }
+
+            function markStudentDone(name) {
+                if (name && !state.doneStudents.includes(name)) {
+                    state.doneStudents.push(name);
+                    populateAllStudentSelects();
+                }
+            }
+
+            window.openGachaModal = function (selectId, isTeamTurn) {
+                gachaTargetSelectId = selectId;
+                gachaIsTeamTurn = !!isTeamTurn;
+                document.getElementById('gachaModal').classList.add('open');
+                spinGachaAgain();
+            };
+
+            window.spinGachaAgain = function () {
+                if (gachaTimer) clearInterval(gachaTimer);
+                const doneSet = new Set(state.doneStudents);
+                const slimeSet = new Set(state.demons.filter(d => d.status === 'slime').map(d => d.name));
+                const demonSet = new Set(state.demons.map(d => d.name));
+                let pool;
+                if (gachaIsTeamTurn && isDemonTurn()) {
+                    const activeDemons = state.demons.filter(d => d.status !== 'slime').map(d => d.name);
+                    if (!activeDemons.length) { closeGachaModal(); openDemonManagerModal(); return; }
+                    const uncalled = activeDemons.filter(n => !doneSet.has(n));
+                    pool = uncalled.length > 0 ? uncalled : activeDemons;
+                    document.getElementById('gachaModalTitle').textContent = '🎲 GACHA PHE QUỶ (BẤT CÔNG CÔNG KHAI)';
+                    document.getElementById('gachaHintText').textContent = 'Đang quay trong danh sách học sinh Phe Quỷ chưa hóa Slime!';
+                } else {
+                    const eligible = state.students.filter(s => !slimeSet.has(s) && !demonSet.has(s));
+                    const uncalled = eligible.filter(s => !doneSet.has(s));
+                    pool = uncalled.length > 0 ? uncalled : (eligible.length > 0 ? eligible : state.students);
+                    document.getElementById('gachaModalTitle').textContent = '🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH';
+                    document.getElementById('gachaHintText').textContent = gachaIsTeamTurn
+                        ? `Đang tìm đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nhé!`
+                        : 'Nếu bạn này vắng hoặc chưa sẵn sàng, bấm 🎲 quay tiếp (không mất lượt)!';
+                }
+                const box = document.getElementById('gachaDisplayName');
+                if (window.SFX) window.SFX.gacha();
+                let ticks = 0;
+                gachaTimer = setInterval(() => {
+                    box.textContent = pool[Math.floor(Math.random() * pool.length)];
+                    ticks++;
+                    if (ticks >= 12) {
+                        clearInterval(gachaTimer);
+                        gachaTimer = null;
+                        gachaPickedName = pool[Math.floor(Math.random() * pool.length)];
+                        box.textContent = gachaPickedName;
+                    }
+                }, 65);
+            };
+
+            window.confirmGachaStudent = function () {
+                if (gachaTimer) {
+                    clearInterval(gachaTimer);
+                    gachaTimer = null;
+                    gachaPickedName = document.getElementById('gachaDisplayName').textContent;
+                }
+                const sel = document.getElementById(gachaTargetSelectId);
+                if (sel && gachaPickedName) sel.value = gachaPickedName;
+                closeGachaModal();
+                window.showToast(`🎤 Mời bạn ${gachaPickedName}!`, 'ok');
+            };
+            window.closeGachaModal = function () { if (gachaTimer) { clearInterval(gachaTimer); gachaTimer = null; } document.getElementById('gachaModal').classList.remove('open'); };
+
+            function logEvent(stage, teamName, studentName, content, result, deltaScore, tt27 = '') {
+                state.logs.push({ time: new Date().toLocaleTimeString('vi-VN'), stage, teamName, studentName, content, result, deltaScore, tt27 });
+            }
+
+            window.recordFreeTalk = function (selectId, topic, level) {
+                if (!window.requireStudent(selectId, 'ghi nhận phát biểu')) return;
+                const sel = document.getElementById(selectId);
+                const studentName = sel.value;
+                const isGood = level === 'T';
+                logEvent('Phát biểu tự do', 'Cá nhân (Không tính điểm tổ)', studentName, topic, isGood ? 'Đúng' : 'Cần gợi ý', 0, level);
+                markStudentDone(studentName);
+                sel.value = '';
+                if (window.SFX) isGood ? window.SFX.correct() : window.SFX.click();
+                window.showToast(`📝 Đã ghi nhận ${studentName} (Mức ${level})`, isGood ? 'ok' : 'info');
+                saveState();
+            };
+
+            /* ================= SLIDE 1: KHỞI ĐỘNG ================= */
+            function renderWarmup() {
+                const wu = QDATA.warmup || {};
+                const q = wu.sgkQuestion || { options: [], correctIdx: 0 };
+                document.getElementById('warmupStoryText').textContent = wu.storyPrompt || '';
+                document.getElementById('warmupQuestionText').textContent = q.question || '';
+                const ans = state.warmupAnswered;
+                document.getElementById('warmupOptionsBox').innerHTML = (q.options || []).map((opt, idx) => {
+                    let cls = 'opt-btn';
+                    if (ans) {
+                        if (idx === q.correctIdx) cls += ' correct';
+                        else if (idx === ans.selectedIdx) cls += ' wrong';
+                    }
+                    return `<button type="button" class="${cls}" ${ans ? 'disabled' : ''} onclick="answerWarmupSgk(${idx})">${esc(opt)}</button>`;
+                }).join('');
+                document.getElementById('warmupExplainBox').innerHTML = ans
+                    ? `<div class="explain-box">💡 ${esc(q.explain)} <i>(${esc(ans.studentName)})</i></div>`
+                    : '';
+            }
+
+            window.answerWarmupSgk = function (idx) {
+                if (state.warmupAnswered) return;
+                if (!window.requireStudent('sel-warmup', 'mở đáp án Hình 41')) return;
+                const sel = document.getElementById('sel-warmup');
+                const studentName = sel.value;
+                const q = QDATA.warmup.sgkQuestion;
+                const isCorrect = idx === q.correctIdx;
+                state.warmupAnswered = { selectedIdx: idx, correct: isCorrect, studentName };
+                logEvent('Khởi động (Hình 41)', 'Cá nhân (Không tính điểm tổ)', studentName, q.question, isCorrect ? 'Đúng' : 'Chưa đúng', 0, isCorrect ? 'T' : 'H');
+                markStudentDone(studentName);
+                sel.value = '';
+                if (window.SFX) isCorrect ? window.SFX.correct() : window.SFX.wrong();
+                window.showToast(isCorrect ? `🎉 ${studentName} trả lời chính xác (Mức T)!` : `📝 Đáp án đúng là A — ghi nhận ${studentName} (Mức H).`, isCorrect ? 'ok' : 'info');
+                renderWarmup();
+                saveState();
+            };
+
+            /* ================= SLIDE 3: KHÁM PHÁ PAINT & ĐẤU NHANH ================= */
+            window.selectPaintZone = function (zoneId) {
+                state.activePaintZone = zoneId;
+                if (window.SFX) window.SFX.click();
+                renderDiscoverSlide();
+                saveState();
+            };
+
+            window.revealPaintTool = function (toolId) {
+                if (state.toolsRevealed[toolId]) return;
+                if (!window.requireStudent('sel-quiz', 'mở thẻ công cụ Paint')) return;
+                const sel = document.getElementById('sel-quiz');
+                const studentName = sel.value;
+                const tool = (QDATA.paintTools || []).find(t => t.id === toolId);
+                state.toolsRevealed[toolId] = true;
+                logEvent('Khám phá công cụ Paint', 'Cá nhân (Không tính điểm tổ)', studentName, tool ? tool.title : toolId, 'Phát biểu đúng', 0, 'T');
+                markStudentDone(studentName);
+                sel.value = '';
+                if (window.SFX) window.SFX.correct();
+                renderDiscoverSlide();
+                saveState();
+            };
+
+            window.toggleQuizDemo = function () {
+                state.quizDemo = !state.quizDemo;
+                quizDemoPreview = null;
+                renderDiscoverSlide();
+                updateTurnBadges();
+                saveState();
+            };
+
+            window.selectQuickQuiz = function (idx) {
+                state.activeQuizIdx = idx;
+                quizDemoPreview = null;
+                renderDiscoverSlide();
+                saveState();
+            };
+
+            window.answerQuickQuiz = function (qid, optIdx) {
+                const q = (QDATA.quickQuizzes || []).find(x => x.id === qid);
+                if (!q || state.quizResults[qid]) return;
+                const sel = document.getElementById('sel-quiz');
+                const studentName = sel ? sel.value : '';
+                const isCorrect = optIdx === q.correctIdx;
+
+                if (!studentName && state.quizDemo) {
+                    quizDemoPreview = { qid, selectedIdx: optIdx, demo: true };
+                    if (window.SFX) isCorrect ? window.SFX.correct() : window.SFX.wrong();
+                    window.showToast('🎬 Làm mẫu: không cộng điểm, câu hỏi vẫn mở cho các tổ.', 'info');
+                    renderDiscoverSlide();
+                    return;
+                }
+                if (!window.requireStudent('sel-quiz', 'chốt đáp án câu hỏi')) return;
+
+                const team = getActiveTeam();
+                state.quizResults[qid] = { selectedIdx: optIdx, correct: isCorrect, studentName, teamName: team.name };
+                quizDemoPreview = null;
+                markStudentDone(studentName);
+                sel.value = '';
+                applyArenaOutcome(studentName, `Câu ${q.no}: ${q.question}`, isCorrect, q.points || PTS.quickQuiz || 50, 'Đấu nhanh Paint');
+                if (isCorrect && !isDemonTurn()) {
+                    window.showToast(`🎉 ${team.name} (${studentName}) trả lời đúng (+${q.points || 50} Xu)!`, 'ok');
+                }
+                renderDiscoverSlide();
+                saveState();
+            };
+
+            function renderDiscoverSlide() {
+                // 3 vùng giao diện Paint
+                (QDATA.paintZones || []).forEach(z => {
+                    const el = document.getElementById(`zoneBtn-${z.id}`);
+                    if (el) el.classList.toggle('active', state.activePaintZone === z.id);
+                });
+                const activeZone = (QDATA.paintZones || []).find(z => z.id === state.activePaintZone) || (QDATA.paintZones || [])[0];
+                if (activeZone) {
+                    document.getElementById('paintZoneExplain').innerHTML = `${activeZone.icon} <b>${esc(activeZone.name)}:</b> ${esc(activeZone.desc)}`;
+                }
+
+                // 4 thẻ công cụ
+                document.getElementById('toolRevealGrid').innerHTML = (QDATA.paintTools || []).map(t => `
+                    <div class="tool-reveal-card ${state.toolsRevealed[t.id] ? '' : 'locked'}" style="border-top-color:${t.color};" onclick="revealPaintTool('${t.id}')">
+                        <div class="tr-head" style="color:${t.color};">${t.icon} ${esc(t.title)}</div>
+                        <div class="tr-desc">${esc(t.desc)}</div>
+                    </div>`).join('');
+
+                // Nút làm mẫu quiz
+                const demoBtn = document.getElementById('quizDemoToggle');
+                if (demoBtn) {
+                    demoBtn.textContent = state.quizDemo ? '🎬 Làm mẫu: BẬT' : '🎬 Làm mẫu: TẮT';
+                    demoBtn.style.background = state.quizDemo ? '#fef3c7' : '#e0f2fe';
+                    demoBtn.style.borderColor = state.quizDemo ? '#f59e0b' : '#38bdf8';
+                }
+
+                // 6 câu hỏi đấu nhanh
+                const quizzes = QDATA.quickQuizzes || [];
+                if (state.activeQuizIdx >= quizzes.length) state.activeQuizIdx = 0;
+                document.getElementById('quickQuizTabs').innerHTML = quizzes.map((q, idx) => {
+                    const r = state.quizResults[q.id];
+                    let cls = 'q-tab-btn';
+                    if (idx === state.activeQuizIdx) cls += ' active';
+                    else if (r) cls += r.correct ? ' done-ok' : ' done-fail';
+                    return `<button type="button" class="${cls}" onclick="selectQuickQuiz(${idx})">${r ? (r.correct ? '✅' : '❌') : q.icon} Câu ${q.no}</button>`;
+                }).join('');
+
+                const cur = quizzes[state.activeQuizIdx];
+                if (!cur) return;
+                const res = state.quizResults[cur.id] || (quizDemoPreview && quizDemoPreview.qid === cur.id ? quizDemoPreview : null);
+                const team = getActiveTeam();
+                document.getElementById('quickQuizStage').innerHTML = `
+                    <div class="q-stage-box">
+                        <div style="font-size:0.9rem;font-weight:900;color:#4f46e5;margin-bottom:4px;">${esc(cur.sgkTag)} · Lượt: ${esc(res && res.teamName ? res.teamName : team.name)}</div>
+                        <div class="q-stage-question">${esc(cur.question)}</div>
+                        <div class="quiz-grid-2">
+                            ${cur.options.map((opt, idx) => {
+                                let cls = 'opt-btn';
+                                if (res) {
+                                    if (idx === cur.correctIdx) cls += ' correct';
+                                    else if (idx === res.selectedIdx) cls += ' wrong';
+                                }
+                                return `<button type="button" class="${cls}" ${res ? 'disabled' : ''} onclick="answerQuickQuiz('${cur.id}', ${idx})">${esc(opt)}</button>`;
+                            }).join('')}
+                        </div>
+                        ${res ? `<div class="explain-box">💡 ${esc(cur.explain)}${res.demo ? ' <i>(Làm mẫu – chưa khóa câu hỏi)</i>' : ''}</div>` : ''}
+                    </div>`;
+            }
+
+            /* ================= SLIDE 4: XƯỞNG VẼ NHÁP PAINT ================= */
+            function renderPracticeSlide() {
+                const labMode = isLabTeacher();
+                document.getElementById('labPanel').style.display = labMode ? 'block' : 'none';
+                document.getElementById('tvPanel').style.display = labMode ? 'none' : 'block';
+                document.getElementById('tvPracticeDemoBtn').style.display = labMode ? 'none' : 'inline-flex';
+                updateTurnBadges();
+
+                if (labMode) {
+                    document.getElementById('labIdeasGrid').innerHTML = (QDATA.themeIdeas || []).map(t => `
+                        <div class="idea-tv-card">
+                            <h4>${t.icon} ${esc(t.title)}</h4>
+                            <p>${esc(t.hint)}</p>
+                        </div>`).join('');
+                    renderLabArtGrid();
+                } else {
+                    renderTvPracticePanel();
+                }
+            }
+
+            window.downloadTeacherBlankSample = function () {
+                if (downloadLock) return;
+                downloadLock = true;
+                window.ArtGallery.downloadBlankCanvasPng({ fileName: 'KhungTranh_Mau_Lop5.png' }).then(() => {
+                    window.showToast('📥 Đã tải KhungTranh_Mau_Lop5.png vào Downloads! Mở Paint → Ctrl + O để vẽ thử.', 'ok', 3800);
+                });
+                setTimeout(() => { downloadLock = false; }, 3500);
+            };
+
+            window.openLiveBoard = function () {
+                if (window.TeamHub && typeof window.TeamHub.openLiveModal === 'function') window.TeamHub.openLiveModal();
+                else window.showToast('⚠️ Bảng Đua Live chỉ có ở chế độ Dạy trên Phòng máy.', 'warn');
+            };
+
+            window.refreshLabGallery = async function (showFeedback) {
+                if (!window.ArtGallery) return;
+                try {
+                    const res = await window.ArtGallery.listArtworks({
+                        projectKey: PROJECT_KEY,
+                        classId: state.classId,
+                        view: 'teacher',
+                        includePreview: true
+                    });
+                    if (res && res.status === 'success') {
+                        labArtItems = Array.isArray(res.items) ? res.items : [];
+                        document.getElementById('labLastSyncTxt').textContent = `Cập nhật lúc ${new Date().toLocaleTimeString('vi-VN')}`;
+                        renderLabArtGrid();
+                        if (showFeedback) window.showToast(`🖼️ Đã tải ${labArtItems.length} bản nháp tranh của ${formatClassDisplay(state.classId)}!`, 'ok');
+                    }
+                } catch (err) {
+                    if (showFeedback) window.showToast(`⚠️ Chưa tải được tường tranh: ${err.message || err}`, 'warn');
+                }
+            };
+
+            function renderLabArtGrid() {
+                const grid = document.getElementById('labArtGrid');
+                const visibleCount = labArtItems.filter(a => !a.hidden).length;
+                const suspectCount = labArtItems.filter(a => a.suspectPhoto && !a.hidden).length;
+                document.getElementById('labDraftCount').textContent = `${visibleCount} nhóm hợp lệ` + (suspectCount ? ` (⚠️ ${suspectCount} cần xem)` : '');
+
+                if (!labArtItems.length) {
+                    grid.innerHTML = '<div class="art-empty-box">☁️ Chưa có nhóm nào nộp bản nháp. Khi học sinh nộp từ máy, tranh sẽ tự động xuất hiện ở đây!</div>';
+                    return;
+                }
+
+                grid.innerHTML = labArtItems.map(it => {
+                    const safeId = jsq(it.clientId);
+                    const isEditing = editingArtClientId === it.clientId;
+                    const titleMarkup = isEditing
+                        ? `<input id="art-title-in-${esc(it.clientId)}" class="art-title-inline" type="text" maxlength="80" value="${esc(it.rawTitle || it.title)}" onkeydown="handleArtTitleKey(event, '${safeId}')" onblur="commitArtTitleEdit('${safeId}', this.value)">`
+                        : `<div class="art-title-line" onclick="startArtTitleEdit('${safeId}')" title="Nhấp để sửa nhanh tên tranh">${esc(it.title)}</div>`;
+                    return `
+                        <div class="art-card-tv ${it.hidden ? 'hidden-art' : ''} ${it.suspectPhoto && !it.hidden ? 'suspect-art' : ''}">
+                            <div class="art-thumb-wrap" onclick="zoomLabArtwork('${safeId}')">
+                                <img src="${it.previewDataUrl}" alt="${esc(it.title)}">
+                                <span class="art-badge-code">${esc(it.displayCode)} · ${esc(it.teamName || 'Nhóm')}</span>
+                                ${it.suspectPhoto ? '<span class="art-badge-suspect">⚠️ Cần GV xem</span>' : ''}
+                            </div>
+                            <div class="art-card-body">
+                                ${titleMarkup}
+                                <div class="art-meta-line">
+                                    <span>👥 ${esc(it.stationName)}</span>
+                                    <span>🕒 ${esc(it.displayTime || it.displayDate)}</span>
+                                </div>
+                                <div class="art-actions-row">
+                                    <button type="button" class="art-mini-btn" onclick="startArtTitleEdit('${safeId}')">Sửa tên</button>
+                                    <button type="button" class="art-mini-btn ${it.hidden ? 'hide-on' : ''}" onclick="toggleHideLabArt('${safeId}', ${!it.hidden})">${it.hidden ? '👁️ Hiện lại' : '🙈 Ẩn'}</button>
+                                </div>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            window.zoomLabArtwork = function (clientId) {
+                const it = labArtItems.find(x => x.clientId === clientId);
+                if (!it) return;
+                window.ArtGallery.openLightbox(
+                    it.previewDataUrl,
+                    `${it.displayCode}: ${it.title}`,
+                    `${it.teamName} · ${it.members.join(', ')}${it.suspectPhoto ? ' · ⚠️ Hệ thống gắn cờ nghi ảnh mạng — Thầy/Cô kiểm tra trực tiếp!' : ''}`
+                );
+            };
+
+            window.startArtTitleEdit = function (clientId) {
+                editingArtClientId = clientId;
+                renderLabArtGrid();
+                const input = document.getElementById(`art-title-in-${clientId}`);
+                if (input) { input.focus(); input.select(); }
+            };
+
+            window.handleArtTitleKey = function (e, clientId) {
+                if (e.key === 'Enter') { e.preventDefault(); commitArtTitleEdit(clientId, e.target.value); }
+                else if (e.key === 'Escape') { editingArtClientId = null; renderLabArtGrid(); }
+            };
+
+            window.commitArtTitleEdit = async function (clientId, rawVal) {
+                editingArtClientId = null;
+                const clean = String(rawVal || '').trim().slice(0, 80);
+                const it = labArtItems.find(x => x.clientId === clientId);
+                if (it) {
+                    it.rawTitle = clean;
+                    it.title = clean || `Tác phẩm ${it.displayCode}`;
+                }
+                renderLabArtGrid();
+                try {
+                    await window.ArtGallery.moderateArtwork({ projectKey: PROJECT_KEY, classId: state.classId, targetClientId: clientId, title: clean });
+                    window.showToast('✅ Đã cập nhật tên tranh!', 'ok');
+                } catch (err) {
+                    window.showToast(`⚠️ Lỗi đổi tên tranh: ${err.message || err}`, 'warn');
+                }
+            };
+
+            window.toggleHideLabArt = async function (clientId, nextHidden) {
+                const it = labArtItems.find(x => x.clientId === clientId);
+                if (it) it.hidden = !!nextHidden;
+                renderLabArtGrid();
+                try {
+                    await window.ArtGallery.moderateArtwork({ projectKey: PROJECT_KEY, classId: state.classId, targetClientId: clientId, hidden: !!nextHidden });
+                    window.showToast(nextHidden ? '🙈 Đã ẩn bức tranh này!' : '👁️ Đã hiện lại bức tranh!', 'info');
+                } catch (err) {
+                    window.showToast(`⚠️ Không cập nhật được trạng thái ẩn: ${err.message || err}`, 'warn');
+                }
+            };
+
+            window.syncDraftScoresToTeams = async function () {
+                await refreshLabGallery(false);
+                const validDrafts = labArtItems.filter(a => !a.hidden);
+                if (!validDrafts.length) {
+                    window.showToast('⚠️ Chưa có bản nháp hợp lệ nào để chốt điểm!', 'warn');
+                    return;
+                }
+                // Chuyển danh sách bản nháp hợp lệ sang đúng định dạng items của TeamHub.applyLiveSubmissions
+                const syntheticItems = validDrafts.map(a => ({
+                    clientId: a.clientId,
+                    stationName: a.stationName,
+                    stationType: 'group',
+                    teamName: a.teamName,
+                    members: a.members,
+                    score: PTS.draftLab || 100,
+                    passedCount: 1,
+                    totalCount: 1,
+                    pass: true,
+                    details: [{
+                        id: 'paint_draft_t15',
+                        label: `Bản nháp Paint: ${a.title}`,
+                        shortLabel: 'Bản nháp Paint',
+                        performer: (a.meta && a.meta.performer) || a.members[0] || a.stationName,
+                        teamName: a.teamName,
+                        done: true,
+                        pass: true,
+                        score: PTS.draftLab || 100
+                    }]
+                }));
+                applyLiveSubmissionsToLesson(syntheticItems, { silent: false });
+            };
+
+            // TV Mode (1 Laptop + 1 TV fallback)
+            window.toggleTvPracticeDemo = function () {
+                state.tvPracticeDemo = !state.tvPracticeDemo;
+                renderTvPracticePanel();
+                updateTurnBadges();
+                saveState();
+            };
+
+            window.selectTvMission = function (mid) {
+                state.activeTvMissionId = mid;
+                tvLastPreview = null;
+                renderTvPracticePanel();
+                saveState();
+            };
+
+            function renderTvPracticePanel() {
+                const btn = document.getElementById('tvPracticeDemoBtn');
+                if (btn) {
+                    btn.textContent = state.tvPracticeDemo ? '🎬 GV làm mẫu: BẬT' : '🎬 GV làm mẫu: TẮT';
+                    btn.style.background = state.tvPracticeDemo ? '#fef3c7' : '#e0f2fe';
+                    btn.style.borderColor = state.tvPracticeDemo ? '#f59e0b' : '#38bdf8';
+                }
+                document.getElementById('tvPracticeDemoBanner').style.display = state.tvPracticeDemo ? 'block' : 'none';
+                document.getElementById('tvPracticeStudentBar').style.opacity = state.tvPracticeDemo ? '0.65' : '1';
+
+                document.getElementById('tvMissionGrid').innerHTML = (QDATA.tvMissions || []).map(m => {
+                    const r = state.tvMissionResults[m.id];
+                    const cls = ['tv-mission-btn', state.activeTvMissionId === m.id ? 'active' : '', r && r.pass ? 'done' : ''].filter(Boolean).join(' ');
+                    return `
+                        <button type="button" class="${cls}" onclick="selectTvMission('${m.id}')">
+                            <div style="font-size:1.05rem;font-weight:900;color:#0f172a;">${r && r.pass ? '✅' : m.icon} ${esc(m.title)}</div>
+                            <div style="font-size:0.9rem;font-weight:700;color:#475569;margin-top:4px;line-height:1.4;">${esc(m.desc)}</div>
+                        </button>`;
+                }).join('');
+
+                const resBox = document.getElementById('tvArtResultBox');
+                if (tvLastPreview) {
+                    resBox.style.display = 'block';
+                    resBox.innerHTML = `
+                        <div style="background:#f0fdf4;border:2.5px solid #22c55e;border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+                            <img src="${tvLastPreview.previewDataUrl}" style="width:220px;border-radius:10px;border:2px solid #cbd5e1;cursor:zoom-in;background:#fff;" onclick="window.ArtGallery.openLightbox('${tvLastPreview.previewDataUrl}', '${jsq(tvLastPreview.caption)}')" alt="Tranh vừa vẽ">
+                            <div style="flex:1;min-width:220px;">
+                                <div style="font-size:1.12rem;font-weight:900;color:#14532d;">${esc(tvLastPreview.caption)}</div>
+                                <div style="font-size:0.95rem;font-weight:700;color:#334155;margin-top:4px;">Mật độ nét vẽ: ${tvLastPreview.coverage}% · Bấm vào ảnh để phóng to cho cả lớp thưởng thức!</div>
+                            </div>
+                        </div>`;
+                } else {
+                    resBox.style.display = 'none';
+                }
+            }
+
+            function bindTvDropzone() {
+                const dz = document.getElementById('tvArtDropzone');
+                if (!dz || !window.ArtGallery) return;
+                window.ArtGallery.setupImageDropzone(dz, {
+                    onError: (msg) => window.showToast(msg, 'warn'),
+                    onProcessed: (processed) => {
+                        if (processed.isBlank) {
+                            window.showToast('📄 Tệp tranh còn trắng trơn — nhớ bấm Ctrl + S trong Paint sau khi vẽ nhé!', 'warn');
+                            return;
+                        }
+                        const m = (QDATA.tvMissions || []).find(x => x.id === state.activeTvMissionId) || (QDATA.tvMissions || [])[0];
+                        if (state.tvPracticeDemo) {
+                            tvLastPreview = { previewDataUrl: processed.previewDataUrl, coverage: processed.coverage, caption: `🎬 [Làm mẫu] ${m ? m.title : 'Bản nháp Paint'}` };
+                            if (window.SFX) window.SFX.correct();
+                            window.showToast('🎬 [Làm mẫu] Tranh hợp lệ (không cộng điểm)!', 'info');
+                            renderTvPracticePanel();
+                            return;
+                        }
+                        if (!window.requireStudent('sel-practice', 'chấm bản nháp Paint')) return;
+                        const sel = document.getElementById('sel-practice');
+                        const studentName = sel.value;
+                        const team = getActiveTeam();
+                        state.tvMissionResults[m.id] = { pass: true, studentName, teamName: team.name };
+                        tvLastPreview = { previewDataUrl: processed.previewDataUrl, coverage: processed.coverage, caption: `✅ ${team.name} (${studentName}) hoàn thành ${m.title} (+${PTS.tvPractice} Xu)!` };
+                        markStudentDone(studentName);
+                        sel.value = '';
+                        applyArenaOutcome(studentName, m.title, true, PTS.tvPractice || 100, 'Thực hành Paint trên TV');
+                        renderTvPracticePanel();
+                        saveState();
+                    }
+                });
+            }
+
+            /* ================= SLIDE 5: GHI NHỚ ================= */
+            function renderSummaryScreen() {
+                document.getElementById('summaryCardsBox').innerHTML = (QDATA.summaryCards || []).map((c, idx) => `
+                    <div class="summary-card ${state.summaryRevealed[idx] ? '' : 'locked-recall'}" style="border-top-color:${c.color};" onclick="revealSummaryCard(${idx})">
+                        <span class="sc-badge" style="background:${c.bg};color:${c.color};">${c.badge}</span>
+                        <div class="sc-title" style="color:${c.color};">${c.title}</div>
+                        <div class="sc-desc">${c.desc}</div>
+                    </div>`).join('');
+            }
+
+            window.revealSummaryCard = function (idx) {
+                if (state.summaryRevealed[idx]) return;
+                if (!window.requireStudent('sel-summary', 'mở thẻ ghi nhớ')) return;
+                state.summaryRevealed[idx] = true;
+                if (window.SFX) window.SFX.click();
+                renderSummaryScreen();
+                saveState();
+            };
+
+            /* ================= SLIDE 6–7: BẢNG VÀNG, TT27 & XUẤT CSV ================= */
+            const reviewCtrl = window.ReviewExport.createController({
+                grade: GRADE,
+                lessonNo: LESSON_NO,
+                getState: () => state,
+                saveState: saveState,
+                renderTeamsSidebar: renderTeamsSidebar,
+                onNotify: (msg, type) => window.showToast(msg, type),
+                isTeamStationMode: isTeamStationMode,
+                getDefaultSmasForTt27: (tt27) => {
+                    if (tt27 === 'T') return 'Nhận biết tốt công cụ phần mềm đồ họa Paint, mở tệp đúng cách và hoàn thành lưu bản nháp tranh lên hệ thống.';
+                    if (tt27 === 'H') return 'Bước đầu làm quen giao diện và công cụ Paint, cần rèn thêm thao tác lưu tệp Ctrl + S và hoàn thiện bản vẽ.';
+                    if (tt27 === 'C') return 'Cần rèn thêm kỹ năng nhận biết công cụ cơ bản và thực hành vẽ trên Microsoft Paint.';
+                    return 'Tham gia học tập và làm quen phần mềm đồ họa Paint.';
+                },
+                csvSections: {
+                    rankTitle: 'BẢNG XẾP HẠNG CÁC TỔ LOÀI NGƯỜI',
+                    logTitle: 'NHẬT KÝ TIẾT HỌC: BÀI 8A (TIẾT 1) – LÀM QUEN PHẦN MỀM ĐỒ HỌA PAINT',
+                    studentTitle: 'ĐÁNH GIÁ HỌC SINH THEO THÔNG TƯ 27 & SMAS'
+                },
+                demonConfig: {
+                    excludeDemons: true,
+                    sectionTitle: 'THEO DÕI HÀNH VI & KỶ LUẬT (PHE QUỶ)'
+                }
+            });
+            function renderLeaderboard() { reviewCtrl.renderLeaderboard(); }
+            function renderReviewSlide() { reviewCtrl.renderReviewSlide(); }
+            window.renderReviewSlide = renderReviewSlide;
+            if (typeof window.exportLessonCsv !== 'function' && typeof reviewCtrl.exportLessonCsv === 'function') {
+                window.exportLessonCsv = () => reviewCtrl.exportLessonCsv();
+            }
+
+            window.openAddStudentModal = function () { document.getElementById('addStudentModal').classList.add('open'); document.getElementById('addStudentInput').focus(); };
+            window.closeAddStudentModal = function () { document.getElementById('addStudentModal').classList.remove('open'); };
+            window.saveNewStudents = function () {
+                const raw = document.getElementById('addStudentInput').value || '';
+                const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                if (!lines.length) { closeAddStudentModal(); return; }
+                lines.forEach(name => state.students.push(window.formatUniqueStudentName ? window.formatUniqueStudentName(name, state.students) : name));
+                document.getElementById('addStudentInput').value = '';
+                populateAllStudentSelects();
+                saveState();
+                closeAddStudentModal();
+                window.showToast(`✅ Đã thêm ${lines.length} học sinh vào danh sách!`, 'ok');
+            };
+            window.resetLessonSession = function () { if (sessionManager) sessionManager.clear('Bắt đầu tiết dạy mới cho lớp tiếp theo?'); };
+
+            function renderAll() {
+                applySidebarState();
+                renderTeamsSidebar();
+                renderDemonSidebar();
+                populateAllStudentSelects();
+                renderWarmup();
+                renderDiscoverSlide();
+                renderPracticeSlide();
+                renderSummaryScreen();
+                updateTurnBadges();
+            }
+
+            document.addEventListener('DOMContentLoaded', initSetupClassPicker);
+        })();
+    </script>
+</body>
+
+</html>
