@@ -466,21 +466,19 @@
 
         /* Slide 3: Xưởng Biên Tập */
         .pkg-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
-        .pkg-card { background: #f8fafc; border: 2.5px solid #cbd5e1; border-radius: 14px; padding: 9px 8px; text-align: center; font-weight: 900; color: #334155; font-size: 0.9rem; line-height: 1.3; }
-        .pkg-card .pk-ic { font-size: 1.5rem; display: block; }
+        .pkg-card { background: #f8fafc; border: 2.5px solid #cbd5e1; border-radius: 14px; padding: 9px 8px; text-align: center; font-weight: 900; color: #334155; font-size: 0.92rem; line-height: 1.3; }
+        .pkg-card .pk-ic { font-size: 1.45rem; display: block; margin-bottom: 2px; }
+        .pkg-card .pk-sub { display: block; font-size: 0.78rem; font-weight: 800; opacity: 0.92; margin-top: 2px; }
         .pkg-card.active { background: #0f172a; border-color: #0f172a; color: #5eead4; box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.35); }
         .pkg-card.done { background: #dcfce7; border-color: #22c55e; color: #14532d; }
         .pkg-card.done.active { background: #16a34a; color: #fff; }
         .pkg-card.sealed { background: linear-gradient(135deg, #fef3c7, #fde68a); border-color: #d97706; color: #78350f; box-shadow: 0 4px 0 #b45309; }
         .pkg-card.sealed:hover { transform: translateY(-2px); filter: brightness(1.03); }
-        .pkg-card.vip { background: linear-gradient(135deg, #fef9c3, #fde047); border-color: #ca8a04; color: #713f12; }
-        .pkg-card.vip.active { background: linear-gradient(135deg, #a16207, #854d0e); border-color: #facc15; color: #fef08a; }
-        .vip-banner { background: linear-gradient(135deg, #ca8a04, #eab308); color: #ffffff; border: 2.5px solid #fef08a; border-radius: 14px; padding: 9px 14px; margin-bottom: 10px; font-weight: 900; font-size: 1rem; text-align: center; }
-        .sealed-prompt { background: #fffbeb; border: 3px dashed #f59e0b; border-radius: 20px; padding: 30px 20px; text-align: center; font-weight: 900; color: #92400e; font-size: 1.24rem; line-height: 1.5; }
+        .sealed-prompt { background: #fffbeb; border: 3px dashed #f59e0b; border-radius: 20px; padding: 24px 20px; text-align: center; font-weight: 900; color: #92400e; font-size: 1.22rem; line-height: 1.5; }
         @keyframes bountyGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); } 50% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.25); } }
         .pkg-card.bounty { background: linear-gradient(135deg, #fff7ed, #fee2e2); border-color: #ef4444; color: #991b1b; animation: bountyGlow 1.5s ease-in-out infinite; }
         .pkg-card.bounty.active { background: linear-gradient(135deg, #ea580c, #dc2626); border-color: #991b1b; color: #fef08a; }
-        .bounty-banner { background: linear-gradient(135deg, #dc2626, #ea580c); color: #ffffff; border: 2.5px solid #fef08a; border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; font-weight: 900; font-size: 1.02rem; text-align: center; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28); }
+        .bounty-banner { background: linear-gradient(135deg, #dc2626, #ea580c); color: #ffffff; border: 2.5px solid #fef08a; border-radius: 14px; padding: 9px 14px; margin-bottom: 10px; font-weight: 900; font-size: 1rem; text-align: center; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28); }
         .dropzone-card.bounty { background: #fff7ed; border-color: #ea580c; }
         @keyframes bombPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
         .bomb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, #1e1b4b, #312e81); color: #ffffff; border: 3px solid #f59e0b; border-radius: 18px; padding: 12px 18px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(30, 27, 75, 0.2); }
@@ -488,22 +486,42 @@
         .bomb-bar.exploded { background: linear-gradient(135deg, #7f1d1d, #dc2626); border-color: #fef08a; animation: rowShake 0.4s ease 2; }
         .bomb-bar.safe-win { background: linear-gradient(135deg, #14532d, #16a34a); border-color: #bbf7d0; }
         .bomb-pill { background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.3); color: #fef08a; padding: 5px 12px; border-radius: 999px; font-weight: 900; font-size: 0.94rem; }
-        .workshop-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; align-items: start; }
-        .task-panel { background: #fffbeb; border: 2.5px solid #fcd34d; border-radius: 18px; padding: 15px; }
-        .task-panel h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 900; color: #92400e; }
-        .task-line { background: #fff; border: 1.5px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: 11px; padding: 9px 12px; margin-bottom: 8px; font-weight: 800; font-size: 1.02rem; color: #334155; }
-        .guide-strip { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px; padding: 9px 12px; margin: 10px 0; font-size: 0.92rem; font-weight: 800; color: #1e3a8a; line-height: 1.45; }
+        .workshop-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(310px, 31%, 375px); gap: 16px; align-items: start; }
+        .tv-right-col { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+        .task-panel { background: #fffbeb; border: 2.5px solid #fcd34d; border-radius: 18px; padding: 16px 18px; min-width: 0; }
+        .task-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .task-panel h3 { margin: 0; font-size: 1.36rem; font-weight: 900; color: #92400e; line-height: 1.3; }
+        .task-reward-pill { background: #dcfce7; color: #166534; border: 2px solid #86efac; border-radius: 999px; padding: 4px 13px; font-weight: 900; font-size: 0.95rem; white-space: nowrap; }
+        .task-reward-pill.bounty { background: #fee2e2; color: #b91c1c; border-color: #f87171; }
+        .tv-step-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+        .tv-step-item { display: flex; align-items: flex-start; gap: 12px; background: #ffffff; border: 2px solid #fde68a; border-left: 6px solid #f59e0b; border-radius: 14px; padding: 12px 14px; }
+        .tv-step-num { width: 32px; height: 32px; border-radius: 999px; background: #f59e0b; color: #ffffff; font-weight: 900; font-size: 1.05rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+        .tv-step-body { flex: 1; min-width: 0; }
+        .tv-step-title { font-size: 1.12rem; font-weight: 800; color: #0f172a; line-height: 1.45; }
+        .tv-step-detail { margin-top: 5px; font-size: 1.02rem; font-weight: 700; color: #334155; line-height: 1.55; }
+        .tv-kbd { display: inline-block; padding: 1px 8px; border-radius: 7px; background: #0f172a; color: #ffffff; font-weight: 900; font-size: 0.92em; white-space: nowrap; }
+        .tv-quote { display: inline-block; padding: 1px 8px; border-radius: 7px; background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e3a8a; font-weight: 900; }
+        .tv-chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-weight: 900; font-size: 0.92em; white-space: nowrap; }
+        .tv-chip.green { background: #dcfce7; color: #15803d; border: 1.5px solid #22c55e; }
+        .tv-chip.orange { background: #ffedd5; color: #c2410c; border: 1.5px solid #fb923c; }
+        .tv-chip.red { background: #fee2e2; color: #b91c1c; border: 1.5px solid #ef4444; }
+        .guide-strip { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 12px; padding: 8px 12px; margin: 10px 0 0; font-size: 0.92rem; font-weight: 800; color: #1e3a8a; line-height: 1.45; }
         .btn-dl { padding: 11px 16px; border-radius: 12px; font-weight: 900; font-size: 1rem; color: #fff; background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 3px 0 #1e3a8a; }
         .btn-dl.img { background: linear-gradient(135deg, #0d9488, #0f766e); box-shadow: 0 3px 0 #115e59; }
         .btn-dl.done { background: #16a34a; box-shadow: 0 3px 0 #15803d; }
-        .vote-panel { background: #f8fafc; border: 2.5px solid #cbd5e1; border-radius: 18px; padding: 12px 14px; margin-bottom: 12px; }
-        .vote-panel h4 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 900; color: #0f172a; }
-        .vote-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 12px; border: 2px solid transparent; margin-bottom: 5px; background: #fff; }
-        .vote-row .vr-name { font-weight: 900; font-size: 1.05rem; }
-        .vote-btn { min-width: 74px; padding: 7px 12px; border-radius: 10px; font-weight: 900; font-size: 1.05rem; background: #e2e8f0; color: #334155; border: 2px solid #cbd5e1; }
+        .vote-panel { background: #f8fafc; border: 2.5px solid #cbd5e1; border-radius: 16px; padding: 11px 12px; }
+        .vote-panel h4 { margin: 0 0 3px; font-size: 1rem; font-weight: 900; color: #0f172a; }
+        .vote-panel-sub { font-size: 0.84rem; font-weight: 800; color: #475569; margin-bottom: 8px; }
+        .vote-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border-radius: 11px; border: 2px solid #e2e8f0; margin-bottom: 6px; background: #fff; }
+        .vote-row:last-child { margin-bottom: 0; }
+        .vote-row .vr-name { font-weight: 900; font-size: 0.98rem; white-space: nowrap; }
+        .vote-btn { min-width: 68px; padding: 6px 10px; border-radius: 9px; font-weight: 900; font-size: 0.92rem; background: #e2e8f0; color: #334155; border: 2px solid #cbd5e1; }
         .vote-btn.pass.on { background: #16a34a; color: #fff; border-color: #15803d; }
         .vote-btn.bug.on { background: #dc2626; color: #fff; border-color: #991b1b; }
         .vote-row.peer-check-error, .vote-row.bet-row-unvoted-error { border-color: #ef4444; background: #fef2f2; animation: rowShake 0.4s ease 2; }
+        .tv-dropzone { padding: 18px 14px; }
+        .tv-dropzone-guide { font-size: 0.86rem; font-weight: 800; color: #1e3a8a; margin-top: 6px; line-height: 1.4; }
+        .pkg-last-result { background: #f0fdf4; border: 2.5px solid #22c55e; border-radius: 18px; padding: 14px 18px; margin-bottom: 12px; }
         @keyframes rowShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
         .ms-lights { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
         .ms-light { border-radius: 14px; padding: 10px 6px; text-align: center; font-weight: 900; font-size: 0.92rem; background: #f1f5f9; border: 2.5px solid #cbd5e1; color: #64748b; }
@@ -545,7 +563,7 @@
         .summary-card.locked-recall::after { content: '👆 Bấm mở sau khi học sinh tự nhắc lại'; display: inline-block; margin-top: 8px; font-size: 0.96rem; font-weight: 800; color: var(--k5-mint-dark); background: #ecfdf5; padding: 6px 12px; border-radius: 999px; }
 
         @media (max-width: 1100px) {
-            .proof-grid, .workshop-grid, .summary-card-grid { grid-template-columns: 1fr; }
+            .proof-grid, .summary-card-grid { grid-template-columns: 1fr; }
             .pkg-grid, .rc-grid { grid-template-columns: repeat(3, 1fr); }
             .quiz-grid-2 { grid-template-columns: 1fr; }
         }
@@ -690,10 +708,11 @@
                     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
                         <div>
                             <div class="sgk-badge" style="margin-bottom:4px;">📖 Luyện tập SGK Trang 36 • ~22 phút</div>
-                            <h2 class="slide-title" style="margin:0;">🏭 Xưởng Biên Tập: 4 Công Đoạn</h2>
+                            <h2 class="slide-title" id="slide3Heading" style="margin:0;">🏭 Xưởng Biên Tập Báo Tường</h2>
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                            <button type="button" class="badge tv-demo-pill" id="tvDemoToggle" onclick="toggleTvDemo()" title="Bật/tắt lượt Thầy/Cô làm mẫu (không cộng điểm)" style="display:none;background:#e0f2fe;border:2px solid #38bdf8;color:#075985;font-size:1rem;padding:8px 14px;border-radius:999px;font-weight:900;">🎬 GV làm mẫu: TẮT</button>
+                            <button type="button" class="badge tv-demo-pill" onclick="openHinh40Modal()" title="Xem nhanh bản mẫu Hình 40 (SGK trang 36)" style="background:#fef3c7;border:2px solid #f59e0b;color:#92400e;font-size:0.96rem;padding:8px 14px;border-radius:999px;font-weight:900;">🖼️ Mẫu Hình 40</button>
+                            <button type="button" class="badge tv-demo-pill" id="tvDemoToggle" onclick="toggleTvDemo()" title="Bật/tắt lượt Thầy/Cô làm mẫu (không cộng điểm)" style="display:none;background:#e0f2fe;border:2px solid #38bdf8;color:#075985;font-size:0.96rem;padding:8px 14px;border-radius:999px;font-weight:900;">🎬 GV làm mẫu: TẮT</button>
                             <div class="badge" id="arenaTurnBadge" style="background:#ecfdf5;border:2px solid #16b89a;color:#0f8a73;font-size:1.05rem;padding:8px 16px;border-radius:999px;font-weight:900;">🎯 Đang tới lượt: Tổ 1</div>
                         </div>
                     </div>
@@ -724,38 +743,44 @@
                             <button type="button" class="btn-dl" style="padding:6px 12px;font-size:0.9rem;margin-left:8px;" onclick="downloadTvDemoSample()">📥 Tải tệp mẫu làm thử</button>
                         </div>
                         <div class="pkg-grid" id="pkgGrid"></div>
+                        <div id="pkgLastResultBanner" class="pkg-last-result" style="display:none;"></div>
                         <div id="sealedPromptBox" class="sealed-prompt" style="display:none;"></div>
                         <div class="workshop-grid" id="tvWorkshopGrid">
                             <div class="task-panel">
-                                <h3 id="pkgTitle">Gói 1</h3>
+                                <div class="task-panel-head">
+                                    <h3 id="pkgTitle">Phong bì #1</h3>
+                                    <span class="task-reward-pill" id="pkgRewardPill">+300 Xu</span>
+                                </div>
                                 <div id="pkgTasks"></div>
-                                <div class="student-bar" style="margin:10px 0 0;">
-                                    <span class="student-bar-label">🧑‍💻 Lên máy:</span>
+                                <div class="student-bar" id="tvStudentBar" style="margin:12px 0 0;">
+                                    <span class="student-bar-label">🧑‍💻 Đại diện lên máy:</span>
                                     <select class="student-select" id="sel-practice"></select>
                                     <button class="btn-gacha" type="button" onclick="openGachaModal('sel-practice', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                                 </div>
-                                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                                    <button type="button" class="btn-dl" id="btnPkgDownload" onclick="downloadActivePackage()">📥 Tải gói về máy (.docx)</button>
-                                    <button type="button" class="btn-dl img" id="btnPkgImage" onclick="downloadPackageImage()" style="display:none;">🖼️ Tải ảnh đồng lúa</button>
+                                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                                    <button type="button" class="btn-dl" id="btnPkgDownload" onclick="downloadActivePackage()">📥 Tải tệp về máy (.docx)</button>
+                                    <button type="button" class="btn-dl img" id="btnPkgImage" onclick="downloadPackageImage()" style="display:none;">🖼️ Tải ảnh đồng lúa (.jpg)</button>
                                 </div>
-                                <div class="guide-strip">① Mở file góc trên Chrome → bấm nút vàng <b>[Enable Editing]</b> → ② Sửa xong bấm <b>[Ctrl + S]</b> → ③ Chọn file ở mục <b>[Downloads]</b></div>
+                                <div class="guide-strip">💡 Mở tệp vừa tải ở góc trên Chrome → bấm nút vàng <b>[Enable Editing]</b> để bắt đầu chỉnh sửa.</div>
                             </div>
-                            <div>
+                            <div class="tv-right-col">
                                 <div class="vote-panel" id="votePanel">
-                                    <h4>🕵️ Kèo Soi Lỗi Có Cược: đoán đúng <span style="color:#16a34a;">+80 Xu</span> • đoán sai <span style="color:#dc2626;">-50 Xu</span></h4>
+                                    <h4>🕵️ Kèo Soi Lỗi Có Cược</h4>
+                                    <div class="vote-panel-sub">Đoán đúng <span style="color:#16a34a;">+80 Xu</span> · Đoán sai <span style="color:#dc2626;">-50 Xu</span></div>
                                     <div id="voteRows"></div>
                                 </div>
-                                <div class="dropzone-card" id="pkgDropzone">
+                                <div class="dropzone-card tv-dropzone" id="pkgDropzone">
                                     <input type="file" accept=".docx" style="display:none;">
-                                    <div style="font-size:2.2rem;">📄</div>
-                                    <div style="font-size:1.15rem;font-weight:900;color:#1d4ed8;">Kiểm tra bài: kéo thả hoặc bấm chọn tệp .docx</div>
-                                    <div id="pkgDropzoneReward" style="font-size:0.95rem;font-weight:800;color:#475569;margin-top:4px;">Hoàn thành gói: +300 Xu cho tổ</div>
+                                    <div style="font-size:1.9rem;line-height:1.1;">📄</div>
+                                    <div style="font-size:1.06rem;font-weight:900;color:#1d4ed8;margin-top:4px;">Kiểm tra bài: kéo thả hoặc bấm chọn tệp .docx</div>
+                                    <div class="tv-dropzone-guide">Sửa xong bấm <b>[Ctrl + S]</b> → chọn tệp trong <b>[Downloads]</b></div>
+                                    <div id="pkgDropzoneReward" style="font-size:0.9rem;font-weight:800;color:#475569;margin-top:4px;">Hoàn thành: +300 Xu cho tổ</div>
                                 </div>
-                                <div id="manualVerifyRow" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
-                                    <button type="button" class="btn-eval ok" style="flex:1;padding:11px;" onclick="manualVerifyPackage(true)">✅ GV xác nhận ĐẠT</button>
-                                    <button type="button" class="btn-eval warn" style="flex:1;padding:11px;" onclick="manualVerifyPackage(false)">📝 Còn lỗi (Mức H)</button>
+                                <div id="manualVerifyRow" style="display:flex;gap:8px;flex-wrap:wrap;">
+                                    <button type="button" class="btn-eval ok" style="flex:1;padding:10px 8px;font-size:0.92rem;" onclick="manualVerifyPackage(true)">✅ GV chốt ĐẠT</button>
+                                    <button type="button" class="btn-eval warn" style="flex:1;padding:10px 8px;font-size:0.92rem;" onclick="manualVerifyPackage(false)">📝 Còn lỗi (Mức H)</button>
                                 </div>
-                                <div class="grader-report" id="pkgReport" style="display:none;"></div>
+                                <div class="grader-report" id="pkgReport" style="display:none;margin-top:0;"></div>
                             </div>
                         </div>
                     </div>
@@ -907,6 +932,17 @@
             <h3 style="margin:0;font-size:1.3rem;font-weight:900;color:#e9d5ff;">😈 Quản Lý Phe Quỷ (Khối 5)</h3>
             <div class="demon-vertical-list" id="demonVerticalList"></div>
             <button type="button" class="btn-nav-step" style="width:100%;background:#16a34a;box-shadow:none;" onclick="closeDemonManagerModal()">✅ Xong</button>
+        </div>
+    </div>
+
+    <!-- MODAL XEM NHANH HÌNH 40 MẪU -->
+    <div class="modal-backdrop" id="hinh40Modal" onclick="if(event.target===this)closeHinh40Modal()">
+        <div class="gacha-box" style="max-width:560px;max-height:90vh;overflow-y:auto;text-align:left;border-color:#16b89a;padding:22px 26px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+                <h3 style="margin:0;font-size:1.28rem;font-weight:900;color:#15803d;">🌾 Bản mẫu theo Hình 40 (SGK trang 36)</h3>
+                <button type="button" class="btn-nav-step secondary" style="padding:6px 14px;font-size:0.94rem;" onclick="closeHinh40Modal()">✖ Đóng</button>
+            </div>
+            <div class="paper target" id="hinh40ModalPaper" style="min-height:auto;padding:18px 22px;"></div>
         </div>
     </div>
 
@@ -1090,7 +1126,8 @@
                     onDemoModeChanged: () => renderPractice(),
                     getStageItems: () => QDATA.tvPackages.map(p => {
                         const r = state.pkgResults[p.id];
-                        return { id: p.id, label: `${p.code}: ${p.title}`, shortLabel: p.code, done: !!r, pass: !!(r && r.pass), score: (r && r.pass) ? PTS.tvPackage : 0, student: (r && r.studentName) || '' };
+                        const code = getPackageCodeLabel(p, false);
+                        return { id: p.id, label: `${code}: ${p.title}`, shortLabel: code, done: !!r, pass: !!(r && r.pass), score: (r && r.pass) ? PTS.tvPackage : 0, student: (r && r.studentName) || '' };
                     }),
                     getTotalScore: () => 0,
                     getSummaryMetric: () => `${Object.values(state.pkgResults).filter(r => r && r.pass).length}/${QDATA.tvPackages.length} gói ✅`,
@@ -1350,6 +1387,7 @@
             };
             document.addEventListener('keydown', e => {
                 if (e.ctrlKey && e.altKey && (e.key === 'd' || e.key === 'D')) { e.preventDefault(); openDemonManagerModal(); }
+                if (e.key === 'Escape') closeHinh40Modal();
             });
 
             window.openDemonManagerModal = function () {
@@ -1635,19 +1673,36 @@
                     hotBlock('e4', '<div class="img-slot">(chưa có ảnh · chưa có nguồn)</div>');
 
                 const S = QDATA.song;
-                const lyricHtml = S.lyrics.map(l => `<p class="pl ${l.role === 'refrain' ? 'rf' : (l.role === 'ending' ? 'ed' : '')}">${esc(l.text)}</p>`).join('');
-                document.getElementById('targetPaper').innerHTML =
-                    `<p class="pl t">${esc(S.title)}</p>` +
-                    lyricHtml +
-                    S.authors.map(a => `<p class="pl au">${esc(a)}</p>`).join('') +
-                    `<img src="${S.imagePath}" alt="Đồng lúa chín vàng">` +
-                    `<p class="pl src">${esc(S.sourceLine)}</p>`;
+                const targetHtml = buildTargetPaperHtml(S);
+                document.getElementById('targetPaper').innerHTML = targetHtml;
 
                 document.getElementById('warmupTally').innerHTML = QDATA.warmupErrors.map(e => {
                     const f = state.warmupFound[e.id];
                     return `<span class="found-chip ${f ? 'on' : ''}">${f ? '⭕' : '❔'} Lỗi ${e.no}: ${f ? esc(e.label) : '???'}</span>`;
                 }).join('');
             }
+
+            function buildTargetPaperHtml(S) {
+                const lyricHtml = S.lyrics.map(l => `<p class="pl ${l.role === 'refrain' ? 'rf' : (l.role === 'ending' ? 'ed' : '')}">${esc(l.text)}</p>`).join('');
+                return `<p class="pl t">${esc(S.title)}</p>` +
+                    lyricHtml +
+                    S.authors.map(a => `<p class="pl au">${esc(a)}</p>`).join('') +
+                    `<img src="${S.imagePath}" alt="Đồng lúa chín vàng">` +
+                    `<p class="pl src">${esc(S.sourceLine)}</p>`;
+            }
+
+            window.openHinh40Modal = function () {
+                const box = document.getElementById('hinh40ModalPaper');
+                if (box) box.innerHTML = buildTargetPaperHtml(QDATA.song);
+                const modal = document.getElementById('hinh40Modal');
+                if (modal) modal.classList.add('open');
+                if (window.SFX) window.SFX.click();
+            };
+
+            window.closeHinh40Modal = function () {
+                const modal = document.getElementById('hinh40Modal');
+                if (modal) modal.classList.remove('open');
+            };
 
             window.markWarmupError = function (errId) {
                 const err = QDATA.warmupErrors.find(e => e.id === errId);
@@ -1681,10 +1736,25 @@
                 return QDATA.tvPackages.find(p => p.id === state.activePkgId) || null;
             }
 
+            function getEnvelopeNo(pkgId) {
+                ensureEnvelopeOrder();
+                const idx = state.envelopeOrder.indexOf(pkgId);
+                return idx >= 0 ? idx + 1 : 1;
+            }
+
+            function getPackageCodeLabel(pkg, isDemoFallback) {
+                if (isDemoFallback || !pkg) return 'Đề làm mẫu';
+                return `Phong bì #${getEnvelopeNo(pkg.id)}`;
+            }
+
+            function getPackageExportFileName(pkg, isDemoFallback) {
+                if (isDemoFallback || !pkg) return 'LamMau_EmDiGiuaBienVang.docx';
+                return `PhongBi${getEnvelopeNo(pkg.id)}_${pkg.slug || pkg.id}.docx`;
+            }
+
             function getPackageBaseReward(pkg) {
                 if (!pkg) return PTS.tvPackage || 300;
-                if (typeof pkg.reward === 'number') return pkg.reward;
-                return pkg.isVip ? (PTS.tvVipPackage || 350) : (PTS.tvPackage || 300);
+                return typeof pkg.reward === 'number' ? pkg.reward : (PTS.tvPackage || 300);
             }
 
             function getVoterTeams() {
@@ -1704,6 +1774,8 @@
                 const labDemo = isLabTeacher() && isDemoActive();
                 document.getElementById('labPanel').style.display = labDemo ? 'block' : 'none';
                 document.getElementById('tvPanel').style.display = labDemo ? 'none' : 'block';
+                const heading = document.getElementById('slide3Heading');
+                if (heading) heading.textContent = labDemo ? '🏭 Xưởng Biên Tập: 4 Mốc Thực Hành' : '🏭 Xưởng Biên Tập: 6 Phong Bì Mật';
                 const tvToggle = document.getElementById('tvDemoToggle');
                 tvToggle.style.display = isLabTeacher() ? 'none' : 'inline-block';
                 tvToggle.textContent = state.tvDemo ? '🎬 GV làm mẫu: BẬT' : '🎬 GV làm mẫu: TẮT';
@@ -1734,6 +1806,15 @@
                 }).join('');
             }
 
+            function buildPkgReportHtml(r) {
+                return `
+                    <div style="font-weight:900;font-size:1.08rem;margin-bottom:8px;color:${r.pass ? '#15803d' : '#c2410c'};">
+                        ${r.demo ? '🎬 [Làm mẫu] ' : ''}${esc(r.title)} • Đạt ${r.passedCount}/${r.totalCount} tiêu chí
+                    </div>
+                    ${(r.details || []).map(d => `<div class="grader-check-row ${d.passed ? 'pass' : 'fail'}"><span>${d.passed ? '✅' : '❌'} ${esc(d.name)}</span><span style="font-size:0.86rem;">${esc(d.message)}</span></div>`).join('')}
+                    ${r.voteSummary ? `<div style="margin-top:8px;font-weight:800;color:#334155;">${r.voteSummary}</div>` : ''}`;
+            }
+
             function renderTvPanel() {
                 ensureEnvelopeOrder();
                 const demo = isDemoActive();
@@ -1751,20 +1832,29 @@
                     const envNo = slotIdx + 1;
 
                     if (!isOpened) {
-                        return `<button type="button" class="pkg-card sealed" onclick="selectPackage('${p.id}', ${envNo})"><span class="pk-ic">✉️</span>Phong bì #${envNo}<br><span style="font-size:0.78rem;font-weight:800;">Bấm để xé</span></button>`;
+                        return `<button type="button" class="pkg-card sealed" onclick="selectPackage('${p.id}', ${envNo})"><span class="pk-ic">✉️</span>Phong bì #${envNo}<span class="pk-sub">Bấm để xé</span></button>`;
                     }
-                    const cls = ['pkg-card', isActive ? 'active' : '', r && r.pass ? 'done' : '', pBounty ? 'bounty' : (p.isVip && !(r && r.pass) ? 'vip' : '')].filter(Boolean).join(' ');
+                    const cls = ['pkg-card', isActive ? 'active' : '', r && r.pass ? 'done' : '', pBounty ? 'bounty' : ''].filter(Boolean).join(' ');
                     const icon = r && r.pass ? '✅' : (pBounty ? '🔥' : p.icon);
                     const sub = r && r.pass
                         ? esc(r.teamName)
-                        : (pBounty ? `Hỏa tốc +${PTS.tvBountyPackage || 400} Xu` : (p.isVip ? `Đơn VIP +${getPackageBaseReward(p)} Xu` : esc(p.title)));
-                    return `<button type="button" class="${cls}" onclick="selectPackage('${p.id}', ${envNo})"><span class="pk-ic">${icon}</span>#${envNo} · ${esc(p.code)}<br><span style="font-size:0.78rem;font-weight:800;">${sub}</span></button>`;
+                        : (pBounty ? `Hỏa tốc +${PTS.tvBountyPackage || 400} Xu` : esc(p.shortLabel || p.title));
+                    return `<button type="button" class="${cls}" onclick="selectPackage('${p.id}', ${envNo})"><span class="pk-ic">${icon}</span>Phong bì #${envNo}<span class="pk-sub">${sub}</span></button>`;
                 }).join('');
 
                 const promptBox = document.getElementById('sealedPromptBox');
+                const lastBanner = document.getElementById('pkgLastResultBanner');
                 const wsGrid = document.getElementById('tvWorkshopGrid');
                 if (!activePkg && !demo) {
                     wsGrid.style.display = 'none';
+                    if (lastBanner) {
+                        if (lastPkgReport) {
+                            lastBanner.style.display = 'block';
+                            lastBanner.innerHTML = buildPkgReportHtml(lastPkgReport);
+                        } else {
+                            lastBanner.style.display = 'none';
+                        }
+                    }
                     promptBox.style.display = 'block';
                     const teamName = getActiveTeam().name;
                     const allDone = QDATA.tvPackages.every(p => state.pkgResults[p.id] && state.pkgResults[p.id].pass);
@@ -1778,37 +1868,64 @@
                     return;
                 }
 
+                if (lastBanner) lastBanner.style.display = 'none';
                 promptBox.style.display = 'none';
                 wsGrid.style.display = 'grid';
+                const isDemoFallback = !activePkg && demo;
                 const pkg = activePkg || QDATA.tvPackages[0];
-                const isBounty = !!(state.pkgBounties[pkg.id] && !(state.pkgResults[pkg.id] && state.pkgResults[pkg.id].pass));
+                const codeLabel = getPackageCodeLabel(pkg, isDemoFallback);
+                const exportName = getPackageExportFileName(pkg, isDemoFallback);
+                const isBounty = !isDemoFallback && !!(state.pkgBounties[pkg.id] && !(state.pkgResults[pkg.id] && state.pkgResults[pkg.id].pass));
                 const baseReward = getPackageBaseReward(pkg);
                 const rewardAmt = isBounty ? (PTS.tvBountyPackage || 400) : baseReward;
 
                 document.getElementById('pkgTitle').textContent = isBounty
-                    ? `🔥 ĐƠN HỎA TỐC • ${pkg.code}: ${pkg.title}`
-                    : (pkg.isVip ? `👑 ĐƠN VIP • ${pkg.code}: ${pkg.title}` : `${pkg.icon} ${pkg.code}: ${pkg.title}`);
+                    ? `🔥 ĐƠN HỎA TỐC • ${codeLabel}: ${pkg.title}`
+                    : `${pkg.icon} ${codeLabel}: ${pkg.title}`;
+                const rewardPill = document.getElementById('pkgRewardPill');
+                if (rewardPill) {
+                    rewardPill.textContent = demo ? '🎬 Làm mẫu (0 Xu)' : (isBounty ? `🔥 +${rewardAmt} Xu` : `🎁 +${rewardAmt} Xu`);
+                    rewardPill.classList.toggle('bounty', isBounty);
+                }
                 const topBannerHtml = isBounty
-                    ? `<div class="bounty-banner">🔥 ĐƠN HỎA TỐC (+${rewardAmt} Xu) — Sửa dứt điểm hốt trọn thưởng!</div>`
-                    : (pkg.isVip ? `<div class="vip-banner">👑 ĐƠN VIP (+${rewardAmt} Xu) — Gói nặng tay thưởng cao!</div>` : '');
-                document.getElementById('pkgTasks').innerHTML = topBannerHtml +
-                    pkg.tasks.map((t, i) => `<div class="task-line">${i + 1}. ${esc(t)}</div>`).join('') +
-                    `<div style="font-size:0.92rem;font-weight:800;color:${isBounty ? '#b91c1c' : '#92400e'};">${isBounty ? '🔥' : (pkg.isVip ? '👑' : '🎁')} Hoàn thành gói: <b>+${rewardAmt} Xu</b> · Kèo soi lỗi: <b>+${PTS.tvVoteCorrect} / -${PTS.tvVoteWrong} Xu</b></div>`;
+                    ? `<div class="bounty-banner">🔥 ĐƠN HỎA TỐC (+${rewardAmt} Xu) — Tổ sửa dứt điểm hốt trọn thưởng!</div>`
+                    : '';
+                const stepsHtml = Array.isArray(pkg.taskSteps) && pkg.taskSteps.length
+                    ? `<div class="tv-step-list">${pkg.taskSteps.map((st, i) => `
+                        <div class="tv-step-item">
+                            <span class="tv-step-num">${i + 1}</span>
+                            <div class="tv-step-body">
+                                <div class="tv-step-title">${st.title}</div>
+                                <div class="tv-step-detail">${st.detail}</div>
+                            </div>
+                        </div>`).join('')}</div>`
+                    : `<div class="tv-step-list">${(pkg.tasks || []).map((t, i) => `
+                        <div class="tv-step-item">
+                            <span class="tv-step-num">${i + 1}</span>
+                            <div class="tv-step-body"><div class="tv-step-title">${esc(t)}</div></div>
+                        </div>`).join('')}</div>`;
+                document.getElementById('pkgTasks').innerHTML = topBannerHtml + stepsHtml;
+
+                const stBar = document.getElementById('tvStudentBar');
+                if (stBar) stBar.style.display = demo ? 'none' : 'flex';
 
                 const dzEl = document.getElementById('pkgDropzone');
                 if (dzEl) dzEl.classList.toggle('bounty', isBounty);
                 const dzReward = document.getElementById('pkgDropzoneReward');
                 if (dzReward) {
-                    dzReward.innerHTML = isBounty
-                        ? `<span style="color:#dc2626;font-weight:900;">🔥 ĐƠN HỎA TỐC: +${rewardAmt} Xu cho tổ hoàn thành!</span>`
-                        : (pkg.isVip
-                            ? `<span style="color:#a16207;font-weight:900;">👑 ĐƠN VIP: +${rewardAmt} Xu cho tổ hoàn thành!</span>`
-                            : `Hoàn thành gói: +${rewardAmt} Xu cho tổ`);
+                    dzReward.innerHTML = demo
+                        ? '🎬 Chế độ làm mẫu (không tính điểm)'
+                        : (isBounty
+                            ? `<span style="color:#dc2626;font-weight:900;">🔥 ĐƠN HỎA TỐC: +${rewardAmt} Xu cho tổ hoàn thành!</span>`
+                            : `Hoàn thành ${esc(codeLabel)}: +${rewardAmt} Xu cho tổ`);
                 }
 
                 const dlBtn = document.getElementById('btnPkgDownload');
-                dlBtn.textContent = state.pkgDownloaded[pkg.id] ? `✅ Đã tải ${pkg.fileName}` : `📥 Tải ${pkg.code} về máy (.docx)`;
-                dlBtn.classList.toggle('done', !!state.pkgDownloaded[pkg.id]);
+                const dlKey = isDemoFallback ? '_demo' : pkg.id;
+                dlBtn.textContent = state.pkgDownloaded[dlKey]
+                    ? `✅ Đã tải ${exportName}`
+                    : `📥 Tải tệp ${codeLabel} (.docx)`;
+                dlBtn.classList.toggle('done', !!state.pkgDownloaded[dlKey]);
                 document.getElementById('btnPkgImage').style.display = pkg.rules.includes('m4_image') ? 'inline-block' : 'none';
 
                 // Kèo Soi Lỗi Có Cược
@@ -1820,7 +1937,7 @@
                     ? voters.map(t => `
                         <div class="vote-row" id="vote-row-${t.id}">
                             <span class="vr-name">🚩 ${esc(t.name)}</span>
-                            <span style="display:inline-flex;gap:6px;">
+                            <span style="display:inline-flex;gap:5px;flex-shrink:0;">
                                 <button type="button" class="vote-btn pass ${votes[t.id] === 'PASS' ? 'on' : ''}" onclick="castVote(${t.id}, 'PASS')">⭕ Đạt</button>
                                 <button type="button" class="vote-btn bug ${votes[t.id] === 'BUG' ? 'on' : ''}" onclick="castVote(${t.id}, 'BUG')">❌ Lỗi</button>
                             </span>
@@ -1841,19 +1958,14 @@
             function renderPkgReport() {
                 const box = document.getElementById('pkgReport');
                 if (!lastPkgReport) { box.style.display = 'none'; return; }
-                const r = lastPkgReport;
                 box.style.display = 'block';
-                box.innerHTML = `
-                    <div style="font-weight:900;font-size:1.12rem;margin-bottom:8px;color:${r.pass ? '#16a34a' : '#d97706'};">
-                        ${r.demo ? '🎬 [Làm mẫu] ' : ''}${esc(r.title)} • Đạt ${r.passedCount}/${r.totalCount} tiêu chí
-                    </div>
-                    ${(r.details || []).map(d => `<div class="grader-check-row ${d.passed ? 'pass' : 'fail'}"><span>${d.passed ? '✅' : '❌'} ${esc(d.name)}</span><span style="font-size:0.86rem;">${esc(d.message)}</span></div>`).join('')}
-                    ${r.voteSummary ? `<div style="margin-top:8px;font-weight:800;color:#334155;">${r.voteSummary}</div>` : ''}`;
+                box.innerHTML = buildPkgReportHtml(lastPkgReport);
             }
 
             window.selectPackage = function (pkgId, envNo) {
                 const p = QDATA.tvPackages.find(x => x.id === pkgId);
                 if (!p) return;
+                const actualEnvNo = envNo || getEnvelopeNo(pkgId);
                 const firstOpen = !state.openedEnvelopes[pkgId];
                 state.openedEnvelopes[pkgId] = true;
                 state.activePkgId = pkgId;
@@ -1862,10 +1974,8 @@
                     if (window.SFX) (window.SFX.gacha ? window.SFX.gacha() : window.SFX.click());
                     const reward = getPackageBaseReward(p);
                     window.showToast(
-                        p.isVip
-                            ? `👑 Đã xé Phong bì #${envNo || ''}: ĐƠN VIP ${p.title} (+${reward} Xu)!`
-                            : `✉️ Đã xé Phong bì #${envNo || ''}: ${p.title} (+${reward} Xu)!`,
-                        p.isVip ? 'ok' : 'info',
+                        `✉️ Đã xé Phong bì #${actualEnvNo}: ${p.title} (+${reward} Xu)!`,
+                        'info',
                         3200
                     );
                 } else if (window.SFX) {
@@ -1894,13 +2004,17 @@
             }
 
             window.downloadActivePackage = function () {
-                const pkg = getActivePackage() || (isDemoActive() ? QDATA.tvPackages[0] : null);
+                const activePkg = getActivePackage();
+                const isDemoFallback = !activePkg && isDemoActive();
+                const pkg = activePkg || (isDemoFallback ? QDATA.tvPackages[0] : null);
                 if (!pkg) return;
+                const exportName = getPackageExportFileName(pkg, isDemoFallback);
+                const dlKey = isDemoFallback ? '_demo' : pkg.id;
                 const btn = document.getElementById('btnPkgDownload');
                 withDownloadLock('pkg', btn, () => {
-                    GRADER.downloadPackageDocx(pkg.id);
-                    state.pkgDownloaded[pkg.id] = true;
-                    window.showToast(`📥 Đã tải ${pkg.fileName} vào Downloads!`, 'ok');
+                    GRADER.downloadPackageDocx(pkg.id, exportName);
+                    state.pkgDownloaded[dlKey] = exportName;
+                    window.showToast(`📥 Đã tải ${exportName} vào Downloads!`, 'ok');
                     saveState();
                     renderTvPanel();
                 });
@@ -1952,6 +2066,7 @@
             function settlePackage(pass, gradeRes) {
                 const pkg = getActivePackage();
                 if (!pkg) return;
+                const codeLabel = getPackageCodeLabel(pkg, false);
                 const team = getActiveTeam();
                 const sel = document.getElementById('sel-practice');
                 const studentName = sel.value;
@@ -1978,13 +2093,13 @@
                         delta = t.score - prev;
                         if (delta < 0) wrongVoters.push(t.name);
                     }
-                    logEvent('Kèo Soi Lỗi', t.name, 'Cả tổ', `Cược ${v === 'PASS' ? 'ĐẠT' : 'CÒN LỖI'} • ${pkg.code} của ${team.name}`, correct ? `Đoán đúng (+${delta} Xu)` : `Đoán sai (${delta} Xu)`, delta, '');
+                    logEvent('Kèo Soi Lỗi', t.name, 'Cả tổ', `Cược ${v === 'PASS' ? 'ĐẠT' : 'CÒN LỖI'} • ${codeLabel} của ${team.name}`, correct ? `Đoán đúng (+${delta} Xu)` : `Đoán sai (${delta} Xu)`, delta, '');
                     voteNotes.push(correct
                         ? `<span style="color:#15803d;">${esc(t.name)} ✔ +${delta}</span>`
                         : `<span style="color:#dc2626;">${esc(t.name)} ✘ ${delta}</span>`);
                 });
 
-                // 2. Ghi kết quả gói & xử lý Đơn Hỏa Tốc (Bounty +400 Xu)
+                // 2. Ghi kết quả phong bì & xử lý Đơn Hỏa Tốc (Bounty +400 Xu)
                 if (!state.pkgAttempts[pkg.id]) state.pkgAttempts[pkg.id] = [];
                 state.pkgAttempts[pkg.id].push({ teamName: team.name, studentName, pass: !!pass, wasBounty, at: Date.now() });
                 if (pass) {
@@ -1996,11 +2111,11 @@
                 delete state.pkgVotes[pkg.id];
 
                 lastPkgReport = {
-                    title: `${wasBounty ? '🔥 ĐƠN HỎA TỐC · ' : (pkg.isVip ? '👑 ĐƠN VIP · ' : '')}${pkg.code} • ${team.name} (${studentName})`,
+                    title: `${wasBounty ? '🔥 ĐƠN HỎA TỐC · ' : ''}${codeLabel}: ${pkg.title} • ${team.name} (${studentName})`,
                     pass: !!pass,
                     passedCount: gradeRes ? gradeRes.passedCount : (pass ? 1 : 0),
                     totalCount: gradeRes ? gradeRes.totalCount : 1,
-                    details: gradeRes ? gradeRes.details : [{ name: 'Giáo viên xác nhận trực tiếp', passed: !!pass, message: pass ? 'Đạt yêu cầu gói' : 'Còn lỗi cần chỉnh' }],
+                    details: gradeRes ? gradeRes.details : [{ name: 'Giáo viên xác nhận trực tiếp', passed: !!pass, message: pass ? 'Đạt yêu cầu phong bì' : 'Còn lỗi cần chỉnh' }],
                     voteSummary: voteNotes.length ? `🕵️ Kèo soi lỗi: ${voteNotes.join(' · ')}` : ''
                 };
 
@@ -2008,14 +2123,14 @@
                 sel.value = '';
 
                 // 3. Điểm tổ đang lượt (tự chuyển lượt theo vòng, hỗ trợ Phe Quỷ)
-                const stageLabel = wasBounty ? 'Đơn Hỏa Tốc Word (+400)' : (pkg.isVip ? 'Đơn VIP Word (+350)' : 'Xưởng Biên Tập Word');
-                applyArenaOutcome(studentName, `${wasBounty ? '🔥 Hỏa tốc ' : (pkg.isVip ? '👑 VIP ' : '')}${pkg.code}: ${pkg.title}`, !!pass, pkgReward, stageLabel);
+                const stageLabel = wasBounty ? 'Đơn Hỏa Tốc Word (+400)' : 'Xưởng Biên Tập Word';
+                applyArenaOutcome(studentName, `${wasBounty ? '🔥 Hỏa tốc ' : ''}${codeLabel}: ${pkg.title}`, !!pass, pkgReward, stageLabel);
 
                 if (pass && wasBounty) {
                     if (window.confetti) window.confetti({ particleCount: 85, spread: 95 });
                     window.showToast(`🔥 ${team.name} (${studentName}) chốt hạ ĐƠN HỎA TỐC! +${pkgReward} Xu!`, 'ok', 4000);
                 } else if (!pass) {
-                    window.showToast(`🔥 ${pkg.code} bốc cháy thành ĐƠN HỎA TỐC (+${PTS.tvBountyPackage || 400} Xu)! ${getActiveTeam().name} chọn cứu đơn hay xé phong bì mới!`, 'bad', 4200);
+                    window.showToast(`🔥 ${codeLabel} bốc cháy thành ĐƠN HỎA TỐC (+${PTS.tvBountyPackage || 400} Xu)! ${getActiveTeam().name} chọn cứu đơn hay xé phong bì mới!`, 'bad', 4200);
                 }
 
                 // Phát giọng đọc trừ điểm nếu có tổ cược sai (-50 Xu)
@@ -2023,7 +2138,7 @@
                     window.announcePointDeduction(wrongVoters.join(', '), voteLoss, 'xu', { skipSound: !!pass });
                 }
 
-                // 4. Gói đạt → trả về màn hình chọn phong bì mật / đơn hỏa tốc cho tổ kế tiếp
+                // 4. Đạt chuẩn → hiện bảng kết quả vừa chấm + trả về chọn phong bì cho tổ kế tiếp
                 if (pass) {
                     state.activePkgId = '';
                 }
@@ -2032,11 +2147,14 @@
             }
 
             async function handlePackageFile(file) {
-                const pkg = getActivePackage() || (isDemoActive() ? QDATA.tvPackages[0] : null);
+                const activePkg = getActivePackage();
+                const isDemoFallback = !activePkg && isDemoActive();
+                const pkg = activePkg || (isDemoFallback ? QDATA.tvPackages[0] : null);
                 if (!pkg) { window.showToast('✉️ Vui lòng xé 1 Phong bì mật trước khi kiểm tra bài!', 'warn'); return; }
+                const codeLabel = getPackageCodeLabel(pkg, isDemoFallback);
                 if (isDemoActive()) {
                     const res = await GRADER.gradeFile(file, pkg.rules);
-                    lastPkgReport = { title: `${pkg.code} • ${file.name}`, pass: res.pass, passedCount: res.passedCount, totalCount: res.totalCount, details: res.details, demo: true };
+                    lastPkgReport = { title: `${codeLabel} • ${file.name}`, pass: res.pass, passedCount: res.passedCount, totalCount: res.totalCount, details: res.details, demo: true };
                     if (window.SFX) res.pass ? window.SFX.correct() : window.SFX.wrong();
                     window.showToast(`🎬 [Làm mẫu] Đạt ${res.passedCount}/${res.totalCount} tiêu chí (không cộng điểm)`, res.pass ? 'ok' : 'warn');
                     renderPkgReport();
