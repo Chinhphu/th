@@ -1,535 +1,1156 @@
 /**
  * Ngân hàng dữ liệu Tiết 14 Khối 3: Bài 6 - Khám phá thông tin trên Internet (Tiết 2)
  * Hành Trình Internet — Phần 2: Chiến Dịch Lễ Kết Nạp Đội Viên
- * Cốt truyện thống nhất 4 Tập, loại bỏ hỏi ngang sương, phủ đủ KHBD & SGK (tr.31-33), NLS 1.2.CB1a & AI 3.A3.1.a.
+ * Cấu trúc đồng đều 4 Tập × 5 Chặng × 3 Lựa chọn (max +100 Xu/tập, công bằng tuyệt đối).
+ * Mọi chặng đều liền mạch theo cốt truyện, gọi tên nhân vật chính [Tên HS], đủ ngữ cảnh tự thân,
+ * phủ trọn SGK Tin học 3 KNTT (tr.30–33), NLS 1.2.CB1a (nguồn tin cậy) & AI 3.A3.1.a (AI có thể sai).
  */
 window.QUESTS_DATA = {
   gateQuizzes: [
     {
       id: "kd1",
       icon: "📺",
-      question: "Trước khi giúp nhóm bạn lớp 3A, hãy kiểm tra hành trang: Những nội dung nào dưới đây em có thể xem được khi truy cập Internet?",
+      question: "Trong gia đình bạn Khoa, bố đọc báo, mẹ tìm cách nấu ăn, còn Khoa xem phim hoạt hình. Như vậy, khi truy cập Internet, em có thể xem được những nội dung nào dưới đây?",
       options: [
         "1. Chỉ xem được duy nhất lịch thi đấu bóng đá.",
         "2. Chỉ xem được các bộ phim hoạt hình thiếu nhi.",
-        "3. Lịch thi đấu bóng đá, phim hoạt hình thiếu nhi và video giới thiệu danh lam thắng cảnh.",
-        "4. Chỉ xem được những bức ảnh em tự vẽ lưu trên máy tính."
+        "3. Tin tức, chương trình thể thao, phim hoạt hình và video học tập.",
+        "4. Chỉ xem được những bức tranh em tự vẽ lưu sẵn trong máy tính."
       ],
       correctIdx: 2,
-      explain: "Chính xác! Internet có rất nhiều chương trình tin tức, thể thao, phim hoạt hình và khám phá thế giới!"
+      explain: "Chính xác! Internet có rất nhiều nội dung phong phú như tin tức, thể thao, phim hoạt hình và video học tập."
     },
     {
       id: "kd2",
       icon: "🛡️",
-      question: "Để được phép bật máy tính và truy cập Internet chuẩn bị cho buổi lễ, điều kiện đầu tiên nhóm bạn lớp 3A cần làm là gì?",
+      question: "Cuối tuần ở nhà, bạn Nam muốn mở máy tính truy cập Internet để xem video học tiếng Anh. Điều đầu tiên Nam cần làm là gì?",
       options: [
-        "1. Tự ý mở trình duyệt và bấm vào mọi đường link quảng cáo.",
-        "2. Xin phép và thực hiện dưới sự hướng dẫn của thầy cô hoặc bố mẹ.",
-        "3. Tắt hết đèn trong phòng để người lớn không biết.",
+        "1. Tự ý mở trình duyệt và bấm vào mọi quảng cáo hiện ra.",
+        "2. Xin phép và thực hiện dưới sự hướng dẫn của bố mẹ hoặc người lớn.",
+        "3. Đóng kín cửa phòng để người lớn không biết mình đang dùng máy.",
         "4. Nhập số điện thoại của bố mẹ vào trang web lạ để nhận quà."
       ],
       correctIdx: 1,
-      explain: "Chuẩn rồi! Học sinh lớp 3 luôn phải được thầy cô hoặc bố mẹ cho phép và hướng dẫn khi dùng Internet."
+      explain: "Chuẩn rồi! Học sinh lớp 3 luôn cần xin phép và có bố mẹ hoặc thầy cô hướng dẫn khi truy cập Internet."
     },
     {
       id: "kd3",
-      icon: "🌐",
-      question: "Vì sao nhóm bạn lớp 3A lại cần dùng đến Internet thay vì chỉ tìm thông tin trong sách vở cũ?",
+      icon: "🌦️",
+      question: "Sáng nay, lớp bạn An muốn biết ngày Thứ Hai tuần tới trời nắng hay mưa để chuẩn bị hoạt động ngoài sân trường. Vì sao các bạn cần tra cứu trên Internet thay vì chỉ tìm trên máy tính chưa nối mạng?",
       options: [
-        "1. Vì Internet là kho thông tin khổng lồ và được cập nhật thường xuyên.",
+        "1. Vì dự báo thời tiết thay đổi hằng ngày và được cập nhật thường xuyên trên Internet.",
         "2. Vì mọi thông tin trên Internet lúc nào cũng đúng 100%.",
-        "3. Vì Internet tự động làm hết bài tập giúp học sinh.",
-        "4. Vì sách giáo khoa không có chữ nào."
+        "3. Vì máy tính chưa nối mạng thì không thể bật màn hình lên được.",
+        "4. Vì máy tính chưa nối mạng không có bàn phím để gõ chữ."
       ],
       correctIdx: 0,
-      explain: "Internet là kho thông tin khổng lồ, đa dạng và luôn được cập nhật tin tức mới nhất!"
+      explain: "Đúng rồi! Dự báo thời tiết thay đổi liên tục nên được cập nhật thường xuyên trên Internet, không có sẵn trong máy tính chưa nối mạng."
     },
     {
       id: "kd4",
       icon: "💻",
-      question: "Thông tin nào dưới đây KHÔNG có sẵn trong máy tính của lớp mà các bạn phải lên Internet để tra cứu?",
+      question: "Khi máy tính của lớp chưa kết nối Internet, thông tin nào dưới đây KHÔNG có sẵn trong máy mà các bạn phải lên Internet mới tra cứu được?",
       options: [
-        "1. Bức ảnh chụp cả lớp vừa lưu trong ổ đĩa D:",
-        "2. Dự báo thời tiết tuần tới tại địa phương để chọn nơi tổ chức lễ.",
-        "3. Danh sách tên học sinh lớp 3A đã gõ sẵn trên màn hình nền.",
+        "1. Bức ảnh chụp cả lớp vừa lưu trong ổ đĩa D:.",
+        "2. Dự báo thời tiết tuần tới tại địa phương.",
+        "3. Danh sách tên học sinh của lớp đã gõ và lưu sẵn trên màn hình nền.",
         "4. Thư mục bài tập Tin học của riêng em."
       ],
       correctIdx: 1,
-      explain: "Dự báo thời tiết thay đổi từng ngày nên không có sẵn trong máy, cần tra cứu trực tiếp trên Internet!"
+      explain: "Chính xác! Ảnh, danh sách hay thư mục đã lưu thì có sẵn trong máy; còn dự báo thời tiết tuần tới phải tra cứu trên Internet."
     },
     {
       id: "kd5",
-      icon: "🔍",
-      question: "Trong chiến dịch hôm nay, chiếc 'Kính Lúp Soi Nguồn' được trao cho mỗi tổ dùng để làm gì?",
+      icon: "🌐",
+      question: "Cô giáo giao bài tập tìm hiểu về các loài động vật quý hiếm ở Việt Nam. Vì sao Internet giúp ích rất nhiều cho em trong việc học tập?",
       options: [
-        "1. Phóng to chữ trên màn hình cho khỏi mỏi mắt.",
-        "2. Kiểm tra xem nguồn tin có đáng tin cậy, phù hợp lứa tuổi và bắt lỗi Bot AI nói sai.",
-        "3. Tìm cách tải thật nhiều trò chơi bạo lực về máy.",
-        "4. Đổi màu nền của bàn phím máy tính."
+        "1. Vì Internet có kho thông tin khổng lồ với nhiều bài viết, hình ảnh và video bổ ích.",
+        "2. Vì Internet tự động cầm bút viết bài vào vở thay cho em.",
+        "3. Vì trên Internet chỉ có duy nhất trò chơi điện tử.",
+        "4. Vì chỉ cần bật mạng lên là tự thuộc bài mà không cần đọc."
       ],
-      correctIdx: 1,
-      explain: "Mở khóa thành công! Kính Lúp Soi Nguồn giúp biệt đội phân biệt nguồn tin chính thống, an toàn và kiểm chứng lời AI!"
+      correctIdx: 0,
+      explain: "Tuyệt vời! Internet là kho thông tin rộng lớn giúp em tìm bài viết, hình ảnh và video phục vụ học tập rất nhanh chóng."
     },
     {
       id: "kd6",
       icon: "🤝",
-      question: "Nếu đang tìm tài liệu trên Internet mà bất ngờ gặp hình ảnh đáng sợ hoặc lời lẽ đe dọa, em phải xử lý thế nào?",
+      question: "Khi đang xem video học tập trên Internet, màn hình bất ngờ hiện ra hình ảnh đáng sợ hoặc lời nhắn đe dọa từ người lạ. Em nên xử lý thế nào?",
       options: [
         "1. Giấu kín một mình vì sợ bị bố mẹ mắng.",
-        "2. Bấm tiếp vào các nút nhấp nháy xem chuyện gì xảy ra.",
-        "3. Dừng lại ngay và chia sẻ với bố mẹ hoặc thầy cô tin cậy.",
-        "4. Nhắn tin cãi nhau với trang web đó."
+        "2. Bấm thử vào các nút nhấp nháy xem có chuyện gì xảy ra.",
+        "3. Dừng lại ngay và kể cho bố mẹ hoặc thầy cô tin cậy biết.",
+        "4. Tự gõ tin nhắn cãi nhau lại với người lạ đó."
       ],
       correctIdx: 2,
-      explain: "Tuyệt vời! Luôn chia sẻ ngay với người lớn tin cậy khi gặp bất kỳ nội dung xấu hay dọa nạt nào trên Internet!"
+      explain: "Rất an toàn! Khi gặp nội dung đáng sợ hay lời lẽ đe dọa trên Internet, em cần dừng lại ngay và báo cho người lớn tin cậy."
     }
   ],
 
   vnEpisodes: [
+    /* =========================================================================
+     * TẬP 1 (5 CHẶNG): CHIẾN DỊCH CHUẨN BỊ LỄ KẾT NẠP CÙNG BẠN AN
+     * Mạch liền mạch: Tìm video trên máy không có -> Xin phép & mở trình duyệt
+     * -> Tìm nhạc Đội ca -> Soi bảng thời tiết Hình 39 -> Chốt kế hoạch báo cô
+     * ========================================================================= */
     {
       id: "ep1",
       episodeNum: 1,
       defaultTeam: 1,
-      title: "Bạn An Tìm Nghi Thức & Soi Thời Tiết",
+      title: "Bạn An & Kế Hoạch Lễ Kết Nạp Đội Viên",
       topic: "HĐ2 • Thông tin trong máy vs Internet & Dự báo thời tiết",
       theme: {
         accent: "#38bdf8",
         glow: "rgba(14, 165, 233, 0.28)"
       },
       memoTitle: "GHI NHỚ TẬP 1",
-      memoText: "Có những thông tin không có sẵn trong máy tính nhưng có thể tìm thấy trên Internet (như video hướng dẫn, bài hát Đội, dự báo thời tiết cập nhật).",
+      memoText: "Nhiều thông tin không có sẵn trong máy tính (video hướng dẫn nghi thức, bài hát Đội ca, dự báo thời tiết cập nhật hằng ngày) nhưng có thể tìm thấy nhanh chóng trên Internet khi được người lớn cho phép.",
       stages: [
         {
           stageNum: 1,
-          title: "Kho Dữ Liệu Trống Trơn",
-          situation: "Thứ Hai tuần tới lớp 3A tổ chức <span class=\"vn-kw\">Lễ Kết nạp Đội viên</span>. Bạn An và <span class=\"vn-kw\">[Tên HS]</span> mở máy tính của lớp để tìm video <span class=\"vn-kw\">cách quàng khăn quàng đỏ đúng nghi thức Đội</span> và bài hát truyền thống của Đội. Hai bạn nên tìm ở đâu?",
+          title: "Máy Tính Lớp Không Có Sẵn Video",
+          situation: "Sáng Thứ Sáu, cô giáo giao cho <span class=\"vn-kw\">[Tên HS]</span> và bạn An chuẩn bị cho <span class=\"vn-kw\">Lễ Kết nạp Đội viên vào Thứ Hai tuần tới</span>. Hai bạn mở máy tính của lớp tìm <span class=\"vn-kw\">video hướng dẫn thắt khăn quàng đỏ</span> nhưng trong máy chỉ có ảnh lớp, danh sách lớp và bài tập Tin học. <span class=\"vn-kw\">[Tên HS]</span> đề xuất làm gì?",
           isTeamVote: false,
-          visualWidget: { type: "video_hint" },
+          visualWidget: {
+            type: "class_pc_search",
+            query: "Video thắt khăn quàng đỏ",
+            files: [
+              { icon: "🖼️", name: "Anh_Ca_Lop.jpg" },
+              { icon: "📁", name: "Bai_Tap_Tin_Hoc" },
+              { icon: "📄", name: "Danh_Sach_Lop.docx" },
+              { icon: "🗑️", name: "Thùng rác" }
+            ]
+          },
           choices: [
             {
-              text: "Xin phép thầy cô hoặc bố mẹ truy cập Internet để tìm video nghi thức và bài hát Đội.",
+              text: "Xin phép cô giáo truy cập Internet để tìm video hướng dẫn thắt khăn quàng đỏ.",
               moodDelta: 20,
               sourceType: "internet",
-              sourceLabel: "🌐 Tra cứu Internet",
-              propName: "Video Nghi thức Đội",
-              propIcon: "🧣",
+              sourceLabel: "Tra cứu Internet",
+              propName: "Xin phép lên Internet",
+              propIcon: "🌐",
               reaction: "sparkle",
-              comment: "Chính xác! Những video nghi thức chưa từng lưu sẵn trong máy tính thì có thể tìm thấy dễ dàng trên Internet."
+              comment: "Chính xác! Video nghi thức Đội chưa lưu trong máy tính lớp nên [Tên HS] xin phép cô giáo lên Internet tìm là chuẩn nhất!"
             },
             {
-              text: "Mở Thùng rác (Recycle Bin) hoặc ổ đĩa C: để tìm vì máy tính nào cũng tự có sẵn mọi video.",
-              moodDelta: -25,
-              sourceType: "guess",
-              sourceLabel: "💻 Tìm sai chỗ",
+              text: "Mở Thùng rác (Recycle Bin) và các thư mục cũ tìm tiếp vì nghĩ máy nào cũng có sẵn mọi video.",
+              moodDelta: -15,
+              sourceType: "local",
+              sourceLabel: "Tìm nhầm trong máy",
               propName: "Thư mục trống rỗng",
               propIcon: "📁",
+              reaction: "worried",
+              comment: "Chưa đúng rồi [Tên HS] ơi! Máy tính không tự có sẵn mọi video nếu trước đó chưa từng lưu vào ổ đĩa."
+            },
+            {
+              text: "Thôi không cần xem hướng dẫn nữa, cứ tự buộc khăn quàng đỏ theo ý mình cho nhanh.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Tự đoán không kiểm tra",
+              propName: "Khăn quàng buộc lệch",
+              propIcon: "🌀",
               reaction: "crying",
-              comment: "Chưa đúng rồi! Máy tính không tự có sẵn mọi video trên đời nếu chưa từng được tải hoặc lưu vào."
+              comment: "Tự buộc đại rất dễ sai nghi thức Đội! [Tên HS] hãy xin phép cô tra cứu trên Internet để xem hướng dẫn chuẩn nhé!"
             }
           ]
         },
         {
           stageNum: 2,
-          title: "Quyết Định Địa Điểm Tổ Chức",
-          situation: "An vừa mở được bảng <span class=\"vn-kw\">dự báo thời tiết</span> tuần tới trên Internet. <span class=\"vn-kw\">[Tên HS]</span> hãy quan sát kĩ cột ngày <span class=\"vn-kw\">Thứ Hai</span> trên bảng để giúp lớp An chọn địa điểm làm lễ cho phù hợp nhé!",
+          title: "Mở Đúng Cánh Cửa Vào Internet",
+          situation: "Cô giáo đồng ý cho <span class=\"vn-kw\">[Tên HS]</span> và bạn An sử dụng máy tính lớp để tìm tài liệu cho buổi lễ. Quan sát 3 biểu tượng trên màn hình máy tính, <span class=\"vn-kw\">[Tên HS]</span> chọn mở biểu tượng nào để truy cập Internet?",
           isTeamVote: false,
           visualWidget: {
-            type: "weather_table",
-            highlightDay: "Thứ Hai",
-            data: [
-              { day: "Thứ Hai", temp: "22°–26°", icon: "⛈️", desc: "Có mây, có mưa rào và dông" },
-              { day: "Thứ Ba",  temp: "26°–30°", icon: "☀️", desc: "Ít mây, trời nắng" },
-              { day: "Thứ Tư",  temp: "24°–28°", icon: "⛈️", desc: "Có mây, có mưa rào và dông" },
-              { day: "Thứ Năm", temp: "23°–27°", icon: "⛈️", desc: "Có mây, có mưa rào và dông" },
-              { day: "Thứ Sáu", temp: "22°–26°", icon: "⛈️", desc: "Có mây, có mưa rào và dông" }
+            type: "safe_desktop",
+            header: "🖥️ MÀN HÌNH MÁY TÍNH LỚP — MỞ PHẦN MỀM NÀO ĐỂ VÀO INTERNET?",
+            icons: [
+              { emoji: "🌐", label: "Trình duyệt Web", sub: "Mở trang Internet" },
+              { emoji: "🎨", label: "Paint", sub: "Phần mềm vẽ tranh" },
+              { emoji: "🗑️", label: "Thùng rác", sub: "Recycle Bin" }
             ]
           },
           choices: [
             {
-              text: "Tổ chức ở trong lớp học, vì bảng tin Thứ Hai báo có mưa rào và dông.",
+              text: "Nháy đúp vào biểu tượng Trình duyệt Web để truy cập Internet tìm video.",
               moodDelta: 20,
               sourceType: "internet",
-              sourceLabel: "🌦️ Đọc chuẩn bản tin",
-              propName: "Lễ trong lớp ấm cúng",
-              propIcon: "🏫",
+              sourceLabel: "Mở Trình duyệt Web",
+              propName: "Video Nghi Thức Đội",
+              propIcon: "🧣",
               reaction: "sparkle",
-              comment: "Tuyệt vời! Nhờ xem dự báo thời tiết cập nhật trên Internet, lớp An chủ động tổ chức trong lớp để tránh mưa dông."
+              comment: "Chuẩn xác! [Tên HS] mở đúng Trình duyệt Web và tìm ngay được video hướng dẫn thắt khăn quàng đỏ rất rõ ràng!"
             },
             {
-              text: "Tổ chức ngoài sân trường, vì nhìn bảng tin thấy Thứ Hai ít mây, trời nắng đẹp.",
-              moodDelta: -25,
-              sourceType: "guess",
-              sourceLabel: "🎲 Nhìn nhầm sang Thứ Ba",
-              propName: "Sân trường mưa dông",
-              propIcon: "⛈️",
-              reaction: "crying",
-              comment: "Ôi không! Trời nắng là ngày Thứ Ba cơ, còn Thứ Hai có biểu tượng sấm sét và mưa dông ⛈️ đấy!"
-            }
-          ]
-        }
-      ],
-      endings: {
-        e1: {
-          title: "Biệt Đội Thám Tử Số Xuất Sắc",
-          desc: "[Tên HS] và bạn An đã tìm đúng video nghi thức Đội và đọc chuẩn xác bản tin thời tiết để bảo vệ Lễ Kết nạp Đội viên!"
-        },
-        e2: {
-          title: "Người Dùng Cẩn Trọng",
-          desc: "[Tên HS] đã hoàn thành nhiệm vụ cùng bạn An, nhớ quan sát thật kĩ bảng tin trước khi chốt kế hoạch nhé!"
-        },
-        e3: {
-          title: "Lạc Lối Trong Mê Cung Tin Giả",
-          desc: "Buổi lễ suýt bị ướt mưa vì đọc nhầm bản tin thời tiết rồi! Hãy nhờ thầy cô và bố mẹ hướng dẫn thêm nhé!"
-        }
-      }
-    },
-
-    {
-      id: "ep2",
-      episodeNum: 2,
-      defaultTeam: 2,
-      title: "Bạn Minh & Kính Lúp Soi Nguồn",
-      topic: "HĐ3 • Chọn thông tin phù hợp lứa tuổi & Nguồn tin cậy",
-      theme: {
-        accent: "#22c55e",
-        glow: "rgba(34, 197, 94, 0.28)"
-      },
-      memoTitle: "GHI NHỚ TẬP 2",
-      memoText: "Không phải thông tin nào trên Internet cũng đúng và phù hợp lứa tuổi. Hãy chọn nguồn chính thống, nhờ người lớn giúp khi gặp bài khó hiểu và báo ngay nếu gặp nội dung xấu.",
-      stages: [
-        {
-          stageNum: 1,
-          title: "Trang Web Toàn Chữ Khó Hiểu",
-          situation: "Trong giờ ra chơi, bạn Minh than với Khoa và <span class=\"vn-kw\">[Tên HS]</span>: \"Tối qua tớ lên Internet tìm <span class=\"vn-kw\">cách phân loại thực vật theo đặc điểm của rễ</span> để làm bài tập, nhưng toàn ra tài liệu khoa học dài ngoằng, khó hiểu quá!\" Minh nên làm gì?",
-          isTeamVote: false,
-          choices: [
-            {
-              text: "Nhờ mẹ hoặc thầy cô hướng dẫn tìm trang kiến thức dành riêng cho học sinh lớp 3.",
-              moodDelta: 20,
-              sourceType: "internet",
-              sourceLabel: "👩‍👦 Hỏi người lớn",
-              propName: "Bài học dễ hiểu",
-              propIcon: "🌱",
-              reaction: "sparkle",
-              comment: "Đúng rồi! Khi gặp nội dung khó hiểu, em nên nhờ bố mẹ hoặc thầy cô trợ giúp để chọn trang phù hợp lứa tuổi."
+              text: "Mở phần mềm vẽ Paint vì thấy biểu tượng bảng màu rất bắt mắt.",
+              moodDelta: -15,
+              sourceType: "local",
+              sourceLabel: "Mở nhầm phần mềm vẽ",
+              propName: "Bảng vẽ Paint",
+              propIcon: "🎨",
+              reaction: "worried",
+              comment: "Paint chỉ dùng để vẽ tranh trên máy tính, không thể truy cập Internet tìm video được đâu [Tên HS] nhé!"
             },
             {
-              text: "Cứ chép nguyên văn đoạn tài liệu dài khó hiểu đó vào vở cho xong bài.",
+              text: "Mở biểu tượng Thùng rác (Recycle Bin) để tìm trang web trên mạng.",
               moodDelta: -25,
-              sourceType: "guess",
-              sourceLabel: "📄 Chép máy móc",
-              propName: "Trang chữ rối rắm",
-              propIcon: "📄",
+              sourceType: "local",
+              sourceLabel: "Mở nhầm Thùng rác",
+              propName: "Thùng rác máy tính",
+              propIcon: "🗑️",
               reaction: "crying",
-              comment: "Chép lại những gì mình không hiểu sẽ không giúp em nắm được bài đâu!"
-            }
-          ]
-        },
-        {
-          stageNum: 2,
-          title: "Chọn Kênh Video Cho Bạn An",
-          situation: "Nghe tin bạn An cần gấp video <span class=\"vn-kw\">Cách thắt khăn quàng đỏ</span> để tập luyện, Minh liền tìm giúp nhưng thấy 2 video khác nhau. <span class=\"vn-kw\">[Tên HS]</span> hãy bật <span class=\"vn-kw\">Kính Lúp Soi Nguồn</span> chọn giúp Minh nhé!",
-          isTeamVote: false,
-          visualWidget: {
-            type: "source_inspector",
-            videos: [
-              {
-                thumb: "🏅",
-                title: "Hướng dẫn thắt khăn quàng đỏ chuẩn nghi thức Đội",
-                channel: "Hội đồng Đội Thiếu niên Tiền phong (Kênh chính thức)",
-                desc: "Video minh họa từng bước."
-              },
-              {
-                thumb: "🤪",
-                title: "Thắt khăn quàng kiểu siêu nhân cực ngầu",
-                channel: "User_99812 (Tài khoản lạ, không rõ nguồn gốc)",
-                desc: "Hình vẽ vui nhộn, nhiều hiệu ứng."
-              }
-            ]
-          },
-          choices: [
-            {
-              text: "Chọn Video 1 của Hội đồng Đội Thiếu niên — nguồn chính thống, đáng tin cậy.",
-              moodDelta: 20,
-              sourceType: "internet",
-              sourceLabel: "🏅 Kênh chính thống",
-              propName: "Kính Lúp Soi Nguồn Chuẩn",
-              propIcon: "🔍",
-              reaction: "sparkle",
-              comment: "Xuất sắc! Video của tổ chức Đội Thiếu niên là nguồn chính thống, đáng tin cậy và đúng nghi thức."
-            },
-            {
-              text: "Chọn Video 2 của tài khoản User_99812 vì thấy hình minh họa vui nhộn hơn.",
-              moodDelta: -25,
-              sourceType: "guess",
-              sourceLabel: "⚠️ Nguồn không rõ",
-              propName: "Video sai nghi thức",
-              propIcon: "⚠️",
-              reaction: "crying",
-              comment: "Cẩn thận! Tài khoản lạ không rõ nguồn gốc hướng dẫn sai nghi thức Đội, làm theo sẽ bị sai mất!"
+              comment: "Thùng rác chỉ chứa các tệp đã bị xóa trên máy, không mở được Internet đâu [Tên HS] ơi!"
             }
           ]
         },
         {
           stageNum: 3,
-          title: "Ba Trang Web Gợi Ý",
-          situation: "Khi Minh đang tìm thêm hình ảnh minh họa cho buổi lễ, màn hình hiện ra 3 trang web gợi ý bên dưới. Trang nào có nội dung <span class=\"vn-kw\">KHÔNG PHÙ HỢP</span> với học sinh tiểu học mà Minh phải tránh xa và báo người lớn?",
+          title: "Tìm Bản Nhạc Đội Ca Cho Cả Lớp Tập Hát",
+          situation: "Tập thắt khăn quàng đỏ xong, <span class=\"vn-kw\">[Tên HS]</span> và bạn An cần thêm <span class=\"vn-kw\">bản nhạc bài hát Đội ca</span> để cả lớp hát đồng thanh trong buổi lễ. Bản nhạc chưa có sẵn trong máy tính lớp, <span class=\"vn-kw\">[Tên HS]</span> làm thế nào?",
           isTeamVote: false,
+          visualWidget: {
+            type: "music_search",
+            songTitle: "Cùng nhau ta đi lên (Đội ca)",
+            options: [
+              { icon: "🎵", label: "Trang âm nhạc thiếu nhi trên Internet" },
+              { icon: "📄", label: "Tệp bài văn cũ trong ổ D:" }
+            ]
+          },
           choices: [
             {
-              text: "Trang web có hình ảnh đánh nhau bạo lực, lời lẽ đe dọa.",
+              text: "Nhờ cô giáo mở bản nhạc Đội ca trên trang âm nhạc thiếu nhi uy tín ở Internet.",
               moodDelta: 20,
               sourceType: "internet",
-              sourceLabel: "🚫 Nội dung độc hại",
-              propName: "Lá chắn An Toàn Mạng",
-              propIcon: "🛡️",
+              sourceLabel: "Tìm nhạc trên Internet",
+              propName: "Bản Nhạc Đội Ca Chuẩn",
+              propIcon: "🎵",
               reaction: "sparkle",
-              comment: "Chính xác! Nội dung bạo lực, đe dọa rất nguy hiểm. Khi gặp, em phải dừng lại ngay và báo cho bố mẹ hoặc thầy cô!"
+              comment: "Tuyệt vời! Nhờ Internet, [Tên HS] và bạn An bật ngay được giai điệu Đội ca rộn ràng cho cả lớp cùng tập hát!"
             },
             {
-              text: "Trang thông tin giới thiệu các trò chơi dân gian Việt Nam.",
-              moodDelta: -25,
-              sourceType: "guess",
-              sourceLabel: "🏮 Trang lành mạnh",
-              propName: "Trò chơi dân gian",
-              propIcon: "🏮",
+              text: "Mở tệp bài văn cũ trong ổ đĩa D: xem máy tính có tự phát ra tiếng hát không.",
+              moodDelta: -15,
+              sourceType: "local",
+              sourceLabel: "Mở nhầm tệp văn bản",
+              propName: "Trang văn bản im lặng",
+              propIcon: "📄",
               reaction: "worried",
-              comment: "Trang trò chơi dân gian rất vui và bổ ích cho thiếu nhi, không phải trang độc hại đâu!"
+              comment: "Tệp văn bản trong máy không chứa giai điệu bài hát đâu [Tên HS]! Cần lên Internet tìm bản nhạc Đội ca."
             },
             {
-              text: "Trang thông tin về lịch sử, địa lí địa phương.",
+              text: "Tắt loa máy tính rồi tự nghĩ đại một giai điệu mới để cả lớp hát theo.",
               moodDelta: -25,
               sourceType: "guess",
-              sourceLabel: "📚 Trang học tập",
-              propName: "Kiến thức địa phương",
-              propIcon: "📚",
+              sourceLabel: "Tự bịa sai giai điệu",
+              propName: "Chiếc loa tắt tiếng",
+              propIcon: "🔇",
+              reaction: "crying",
+              comment: "Đội ca là bài hát truyền thống phải hát đúng nhạc, không thể tự bịa giai điệu được đâu [Tên HS] nhé!"
+            }
+          ]
+        },
+        {
+          stageNum: 4,
+          title: "Soi Dự Báo Thời Tiết Chọn Nơi Làm Lễ",
+          situation: "Khăn quàng đỏ và nhạc Đội ca đã sẵn sàng! Giờ <span class=\"vn-kw\">[Tên HS]</span> và bạn An mở bảng <span class=\"vn-kw\">dự báo thời tiết tuần tới</span> trên Internet để quyết định tổ chức buổi lễ vào <span class=\"vn-kw\">ngày Thứ Hai</span> ở đâu. Quan sát kĩ <span class=\"vn-kw\">cột ngày Thứ Hai</span> trên bảng, <span class=\"vn-kw\">[Tên HS]</span> chọn phương án nào?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "weather_table",
+            highlightDay: "Thứ Hai",
+            data: [
+              { day: "Thứ Hai", temp: "22°–26°", cond: "storm", desc: "Có mây, mưa rào và dông" },
+              { day: "Thứ Ba",  temp: "26°–30°", cond: "sun",   desc: "Ít mây, trời nắng" },
+              { day: "Thứ Tư",  temp: "24°–28°", cond: "storm", desc: "Mưa rào và dông" },
+              { day: "Thứ Năm", temp: "23°–27°", cond: "storm", desc: "Mưa rào và dông" },
+              { day: "Thứ Sáu", temp: "22°–26°", cond: "storm", desc: "Mưa rào và dông" }
+            ]
+          },
+          choices: [
+            {
+              text: "Tổ chức lễ ở trong lớp học, vì cột ngày Thứ Hai dự báo có mưa rào và dông.",
+              moodDelta: 20,
+              sourceType: "internet",
+              sourceLabel: "Đọc chuẩn dự báo",
+              propName: "Lễ Trong Lớp Ấm Cúng",
+              propIcon: "🏫",
+              reaction: "sparkle",
+              comment: "Xuất sắc! [Tên HS] đọc chuẩn bảng dự báo thời tiết trên Internet nên lớp chủ động làm lễ trong lớp để tránh mưa dông!"
+            },
+            {
+              text: "Tổ chức lễ ngoài sân trường, vì thấy trên bảng dự báo có cột trời nắng đẹp.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Nhìn nhầm sang Thứ Ba",
+              propName: "Xem nhầm cột Thứ Ba",
+              propIcon: "☀️",
               reaction: "worried",
-              comment: "Trang lịch sử, địa lí giúp em mở mang kiến thức quê hương, hoàn toàn phù hợp lứa tuổi!"
+              comment: "Ôi [Tên HS] nhìn nhầm sang cột Thứ Ba rồi! Ngày Thứ Hai làm lễ có biểu tượng mưa rào và dông đấy!"
+            },
+            {
+              text: "Không cần tin bảng dự báo thời tiết, cứ ra sân trường rồi mưa mới chạy vào.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Bỏ qua dự báo",
+              propName: "Sân trường mưa dông",
+              propIcon: "⛈️",
+              reaction: "crying",
+              comment: "Không chuẩn bị theo dự báo thời tiết sẽ làm buổi lễ bị ướt mưa và gián đoạn đấy [Tên HS] ơi!"
+            }
+          ]
+        },
+        {
+          stageNum: 5,
+          title: "Chốt Kế Hoạch & Báo Cáo Cô Giáo",
+          situation: "Đã biết chắc ngày Thứ Hai trời có mưa rào và dông, <span class=\"vn-kw\">[Tên HS]</span> và bạn An cần hoàn tất bước cuối cùng trước khi tan học để cả lớp chuẩn bị chu đáo cho <span class=\"vn-kw\">Lễ Kết nạp Đội viên</span>. <span class=\"vn-kw\">[Tên HS]</span> làm gì tiếp theo?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "ceremony_plan",
+            items: [
+              "🧣 Đã có video hướng dẫn thắt khăn quàng đỏ",
+              "🎵 Đã chuẩn bị xong bản nhạc Đội ca",
+              "⛈️ Dự báo Thứ Hai có mưa dông → Đề xuất làm lễ trong lớp"
+            ]
+          },
+          choices: [
+            {
+              text: "Báo ngay cô giáo phương án tổ chức trong lớp và nhắc các bạn mang áo mưa sáng Thứ Hai.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Chủ động báo kế hoạch",
+              propName: "Kế Hoạch Hoàn Hảo",
+              propIcon: "📋",
+              reaction: "sparkle",
+              comment: "Quá chu đáo! [Tên HS] đã dùng thông tin từ Internet thật hiệu quả giúp cô giáo và cả lớp chủ động đón ngày lễ an toàn!"
+            },
+            {
+              text: "Giữ bí mật thông tin thời tiết một mình, không báo lại cho cô giáo hay các bạn.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Quên chia sẻ thông tin",
+              propName: "Tờ ghi chú cất túi",
+              propIcon: "🤐",
+              reaction: "worried",
+              comment: "Tìm được thông tin hữu ích mà [Tên HS] không báo lại thì cả lớp vẫn kê bàn ghế ngoài sân mất rồi!"
+            },
+            {
+              text: "Đóng trang dự báo thời tiết lại và nghĩ rằng tắt trang đi thì Thứ Hai sẽ hết mưa.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Hiểu nhầm về dự báo",
+              propName: "Cơn mưa bất ngờ",
+              propIcon: "🌧️",
+              reaction: "crying",
+              comment: "Trang web chỉ dự báo thời tiết thôi chứ tắt máy không làm trời ngừng mưa được đâu [Tên HS] nhé!"
             }
           ]
         }
       ],
       endings: {
         e1: {
-          title: "Biệt Đội Thám Tử Số Xuất Sắc",
-          desc: "[Tên HS] và bạn Minh đã chọn đúng nguồn tin chính thống và chặn đứng trang web độc hại!"
+          title: "Chuyên Gia Kế Hoạch Nhí",
+          desc: "[Tên HS] cùng bạn An đã xin phép mở đúng trình duyệt, tìm đủ video nghi thức, nhạc Đội ca và đọc chuẩn dự báo thời tiết giúp buổi lễ ấm cúng, an toàn!"
         },
         e2: {
-          title: "Người Dùng Cẩn Trọng",
-          desc: "[Tên HS] đã giúp Minh vượt qua thử thách soi nguồn, nhớ luôn hỏi người lớn khi gặp nội dung lạ nhé!"
+          title: "Người Chuẩn Bị Cẩn Trọng",
+          desc: "[Tên HS] đã giúp bạn An hoàn thành kế hoạch buổi lễ, lần sau nhớ kiểm tra kĩ từng bước trên máy tính và bảng tin thời tiết nhé!"
         },
         e3: {
-          title: "Lạc Lối Trong Mê Cung Tin Giả",
-          desc: "Ôi! Suýt nữa thì bấm nhầm video lạ rồi. Hãy nhờ bố mẹ và thầy cô hướng dẫn cách chọn trang an toàn nhé!"
+          title: "Buổi Lễ Suýt Dầm Mưa",
+          desc: "[Tên HS] còn hơi lúng túng khi tìm thông tin và đọc dự báo thời tiết trên Internet. Hãy nhờ thầy cô hướng dẫn thêm để lần sau thật vững vàng nhé!"
         }
       }
     },
 
+    /* =========================================================================
+     * TẬP 2 (5 CHẶNG): BẠN MINH & BÍ KÍP CHỌN NGUỒN TIN AN TOÀN
+     * Mạch liền mạch: Làm áp-phích rễ cây gặp trang khó hiểu -> Soi 2 bài viết
+     * trái ngược về rễ lúa -> Chọn kênh video thắt khăn chính thống -> Tránh
+     * trang bạo lực trong 3 gợi ý -> Xử lý cửa sổ đe dọa bất ngờ
+     * ========================================================================= */
+    {
+      id: "ep2",
+      episodeNum: 2,
+      defaultTeam: 2,
+      title: "Bạn Minh & Bí Kíp Chọn Nguồn Tin An Toàn",
+      topic: "HĐ3 • Thông tin phù hợp lứa tuổi, nguồn tin cậy & an toàn mạng",
+      theme: {
+        accent: "#22c55e",
+        glow: "rgba(34, 197, 94, 0.28)"
+      },
+      memoTitle: "GHI NHỚ TẬP 2",
+      memoText: "Không phải thông tin nào trên Internet cũng đúng và phù hợp với học sinh lớp 3. Em cần nhờ người lớn giúp khi gặp bài khó, chọn nguồn chính thống, tránh xa nội dung bạo lực và báo ngay khi gặp đe dọa.",
+      stages: [
+        {
+          stageNum: 1,
+          title: "Gặp Trang Web Toàn Thuật Ngữ Khó Hiểu",
+          situation: "Chiều nay, bạn Minh rủ <span class=\"vn-kw\">[Tên HS]</span> lên Internet tìm <span class=\"vn-kw\">cách phân loại thực vật theo đặc điểm của rễ</span> để làm áp-phích góc thiên nhiên và bài tập Tự nhiên – Xã hội. Nhưng trang web đầu tiên mở ra toàn chữ khoa học dài ngoằng, khó hiểu quá! <span class=\"vn-kw\">[Tên HS]</span> khuyên Minh làm gì?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "hard_article",
+            siteTitle: "Tạp chí Nghiên cứu Thực vật học Chuyên sâu",
+            excerpt: "Cấu trúc giải phẫu mô phân sinh đỉnh rễ gồm tầng nội bì đai Caspary, trụ giữa bó mạch xếp xen kẽ..."
+          },
+          choices: [
+            {
+              text: "Nhờ bố mẹ hoặc thầy cô hướng dẫn tìm trang kiến thức ngắn gọn, dễ hiểu dành cho học sinh lớp 3.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Nhờ người lớn giúp",
+              propName: "Bài Học Rễ Cây Dễ Hiểu",
+              propIcon: "🌱",
+              reaction: "sparkle",
+              comment: "Đúng rồi [Tên HS]! Trên Internet có nhiều tài liệu viết cho người lớn rất khó hiểu, em nên nhờ bố mẹ hoặc thầy cô chọn trang phù hợp lứa tuổi."
+            },
+            {
+              text: "Cứ chép nguyên văn cả đoạn tài liệu dài khó hiểu đó lên tờ áp-phích cho xong việc.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Chép máy móc",
+              propName: "Tờ áp-phích rối rắm",
+              propIcon: "📄",
+              reaction: "worried",
+              comment: "Chép lại những dòng chữ mình không hiểu thì [Tên HS] và Minh không giải thích được cho các bạn trong lớp đâu!"
+            },
+            {
+              text: "Đóng máy tính lại rồi tự bịa đại tên các loại rễ cây mà không cần hỏi ai.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Làm bừa không hỏi",
+              propName: "Kiến thức bịa sai",
+              propIcon: "❓",
+              reaction: "crying",
+              comment: "Tự bịa sẽ làm sai kiến thức khoa học đấy [Tên HS]! Nhờ người lớn chọn trang dễ hiểu sẽ nhanh hơn nhiều."
+            }
+          ]
+        },
+        {
+          stageNum: 2,
+          title: "Hai Bài Viết Trái Ngược Về Cây Lúa",
+          situation: "Nhờ cô giáo gợi ý cách tìm trang dễ hiểu hơn, <span class=\"vn-kw\">[Tên HS]</span> và Minh thấy 2 bài viết nói trái ngược nhau về <span class=\"vn-kw\">rễ cây lúa</span> trên màn hình. <span class=\"vn-kw\">[Tên HS]</span> giúp Minh chọn nguồn tin đáng tin cậy hơn nhé!",
+          isTeamVote: false,
+          visualWidget: {
+            type: "article_compare",
+            articles: [
+              {
+                num: 1,
+                icon: "📘",
+                title: "Phân biệt rễ cọc và rễ chùm (Tự nhiên & Xã hội 3)",
+                source: "Cổng học liệu Giáo dục Tiểu học ✓",
+                quote: "Cây lúa, cây hành có nhiều rễ mọc đều thành chùm (rễ chùm)."
+              },
+              {
+                num: 2,
+                icon: "💬",
+                title: "Sự thật bất ngờ: Cây lúa có rễ cọc siêu dài?!",
+                source: "Bình luận tài khoản ẩn danh #402",
+                quote: "Tớ đoán cây lúa chỉ có 1 rễ to duy nhất thôi!"
+              }
+            ]
+          },
+          choices: [
+            {
+              text: "Chọn Bài 1 của Cổng học liệu Giáo dục Tiểu học vì là nguồn chính thống và đối chiếu lại sách giáo khoa.",
+              moodDelta: 20,
+              sourceType: "internet",
+              sourceLabel: "Chọn nguồn chính thống",
+              propName: "Áp-Phích Rễ Cây Chuẩn",
+              propIcon: "📘",
+              reaction: "sparkle",
+              comment: "Rất tinh ý! [Tên HS] chọn đúng nguồn học liệu chính thống và biết đối chiếu sách giáo khoa, giúp áp-phích cây lúa hoàn toàn chính xác!"
+            },
+            {
+              text: "Chọn Bài 2 của tài khoản ẩn danh #402 vì thấy tiêu đề có chữ 'Sự thật bất ngờ' hấp dẫn hơn.",
+              moodDelta: -20,
+              sourceType: "guess",
+              sourceLabel: "Tin tiêu đề giật gân",
+              propName: "Thông tin đoán mò sai",
+              propIcon: "💬",
+              reaction: "crying",
+              comment: "Cẩn thận [Tên HS] ơi! Bình luận ẩn danh chỉ đoán bừa mà không có căn cứ khoa học, làm theo sẽ viết sai kiến thức đấy!"
+            },
+            {
+              text: "Không cần xem ai viết, cứ nhắm mắt chọn đại một bài rồi ghi lên áp-phích.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Chọn vội không soi nguồn",
+              propName: "Chọn đại thiếu kiểm tra",
+              propIcon: "🎲",
+              reaction: "worried",
+              comment: "Khi đọc thông tin trên Internet, [Tên HS] nhớ luôn kiểm tra xem nguồn đăng tải có uy tín không nhé!"
+            }
+          ]
+        },
+        {
+          stageNum: 3,
+          title: "Chọn Kênh Video Tập Thắt Khăn Quàng Đỏ",
+          situation: "Làm xong áp-phích thiên nhiên, Minh rủ <span class=\"vn-kw\">[Tên HS]</span> tìm thêm <span class=\"vn-kw\">video hướng dẫn thắt khăn quàng đỏ</span> để hai bạn tập lại cho thật đều tay. Màn hình hiện ra <span class=\"vn-kw\">2 kết quả video</span>. <span class=\"vn-kw\">[Tên HS]</span> quan sát tên video và kênh đăng tải rồi chọn giúp Minh nhé!",
+          isTeamVote: false,
+          visualWidget: {
+            type: "source_inspector",
+            videos: [
+              {
+                kind: "official",
+                title: "Hướng dẫn thắt khăn quàng đỏ đúng nghi thức Đội",
+                channel: "Hội đồng Đội Trung ương ✓",
+                desc: "Hướng dẫn rõ ràng 4 bước cho thiếu nhi."
+              },
+              {
+                kind: "random",
+                title: "Thắt khăn quàng kiểu siêu nhân siêu ngầu cực độc",
+                channel: "KenVlog_9981",
+                desc: "Chế kiểu thắt mới lạ cho vui mắt."
+              }
+            ]
+          },
+          choices: [
+            {
+              text: "Chọn Video 1 của kênh Hội đồng Đội Trung ương vì đây là nguồn chính thống, đáng tin cậy.",
+              moodDelta: 20,
+              sourceType: "internet",
+              sourceLabel: "Kênh chính thống",
+              propName: "Video Nghi Thức Chuẩn",
+              propIcon: "🔍",
+              reaction: "sparkle",
+              comment: "Xuất sắc [Tên HS]! Video của Hội đồng Đội Trung ương là nguồn chính thống, giúp hai bạn tập thắt khăn quàng đỏ đúng chuẩn!"
+            },
+            {
+              text: "Chọn Video 2 của kênh KenVlog_9981 vì thấy tiêu đề hấp dẫn và hình siêu nhân vui mắt hơn.",
+              moodDelta: -20,
+              sourceType: "guess",
+              sourceLabel: "Nguồn không rõ uy tín",
+              propName: "Video sai nghi thức",
+              propIcon: "⚠️",
+              reaction: "crying",
+              comment: "Ôi không [Tên HS]! Kênh cá nhân tự chế kiểu thắt sai quy định, hai bạn tập theo sẽ sai nghi thức Đội đấy!"
+            },
+            {
+              text: "Không cần nhìn xem kênh nào đăng, cứ bấm đại video nằm bên dưới để xem.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Không kiểm tra kênh",
+              propName: "Chọn vội không xem nguồn",
+              propIcon: "📺",
+              reaction: "worried",
+              comment: "Trước khi làm theo một video trên mạng, [Tên HS] luôn cần nhìn kĩ tên kênh đăng tải có đáng tin không nhé!"
+            }
+          ]
+        },
+        {
+          stageNum: 4,
+          title: "Phân Biệt 3 Trang Web Gợi Ý",
+          situation: "Tập xong nghi thức, <span class=\"vn-kw\">[Tên HS]</span> và Minh tìm thêm hình ảnh đẹp trang trí bảng tin thì trình duyệt hiện <span class=\"vn-kw\">3 trang web gợi ý</span> như trên màn hình. Trang nào có nội dung <span class=\"vn-kw\">KHÔNG PHÙ HỢP</span> với học sinh tiểu học mà <span class=\"vn-kw\">[Tên HS]</span> phải nhắc Minh tránh xa ngay?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "web_suggestions",
+            sites: [
+              { num: 1, icon: "🏮", title: "Trò chơi dân gian Việt Nam", desc: "Giới thiệu ô ăn quan, kéo co, nhảy dây..." },
+              { num: 2, icon: "🗺️", title: "Lịch sử & Địa lí quê hương", desc: "Tìm hiểu di tích, danh lam thắng cảnh." },
+              { num: 3, icon: "💢", title: "Clip đánh nhau & lời đe dọa", desc: "Hình ảnh xô xát bạo lực, lời nói hung dữ." }
+            ]
+          },
+          choices: [
+            {
+              text: "Trang 3 (Clip đánh nhau, lời lẽ đe dọa) — phải tránh xa ngay và báo cho người lớn.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Tránh xa nội dung xấu",
+              propName: "Lá Chắn An Toàn Mạng",
+              propIcon: "🛡️",
+              reaction: "sparkle",
+              comment: "Chính xác! [Tên HS] đã nhắc Minh tránh xa ngay trang web có cảnh bạo lực, đe dọa không phù hợp với học sinh tiểu học!"
+            },
+            {
+              text: "Trang 1 (Trò chơi dân gian Việt Nam) — không phù hợp với học sinh tiểu học.",
+              moodDelta: -20,
+              sourceType: "guess",
+              sourceLabel: "Nhầm trang lành mạnh",
+              propName: "Trò chơi dân gian",
+              propIcon: "🏮",
+              reaction: "worried",
+              comment: "Trang trò chơi dân gian rất vui và bổ ích cho thiếu nhi, không phải trang xấu đâu [Tên HS] nhé!"
+            },
+            {
+              text: "Trang 2 (Lịch sử và Địa lí quê hương) — không phù hợp với học sinh tiểu học.",
+              moodDelta: -20,
+              sourceType: "guess",
+              sourceLabel: "Nhầm trang học tập",
+              propName: "Kiến thức quê hương",
+              propIcon: "📚",
+              reaction: "worried",
+              comment: "Trang lịch sử, địa lí giúp [Tên HS] và Minh thêm yêu quê hương, hoàn toàn phù hợp với lứa tuổi lớp 3!"
+            }
+          ]
+        },
+        {
+          stageNum: 5,
+          title: "Cửa Sổ Tin Nhắn Đe Dọa Bất Ngờ",
+          situation: "Đúng lúc sắp tắt trình duyệt, trên màn hình bất ngờ bật ra một <span class=\"vn-kw\">cửa sổ lạ</span> có hình ảnh đáng sợ và lời đe dọa ép bấm nút nhận quà! Minh hơi hoảng sợ quay sang nhìn <span class=\"vn-kw\">[Tên HS]</span>. Hai bạn xử lý thế nào cho an toàn nhất?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "popup_alert",
+            sender: "Cửa sổ lạ từ Người không quen",
+            message: "Nếu không bấm ngay vào nút 'NHẬN QUÀ' và gửi số điện thoại, máy tính sẽ bị hỏng!"
+          },
+          choices: [
+            {
+              text: "Không bấm vào nút lạ, dừng lại ngay và gọi bố mẹ hoặc thầy cô tin cậy đến giúp.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Báo ngay người lớn",
+              propName: "Huy Hiệu An Toàn Số",
+              propIcon: "🤝",
+              reaction: "sparkle",
+              comment: "Rất bản lĩnh! [Tên HS] đã giữ bình tĩnh, không bấm bừa và báo ngay cho người lớn tin cậy giúp Minh thoát khỏi bẫy lừa!"
+            },
+            {
+              text: "Giấu kín chuyện này, tự đóng màn hình và không kể cho bố mẹ hay thầy cô vì sợ bị mắng.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Giấu kín một mình",
+              propName: "Nỗi lo giữ trong lòng",
+              propIcon: "😟",
+              reaction: "worried",
+              comment: "Đừng giấu kín một mình [Tên HS] nhé! Kể ngay với bố mẹ hoặc thầy cô mới giúp kiểm tra và bảo vệ em an toàn."
+            },
+            {
+              text: "Nhắn tin cãi nhau lại với người lạ rồi bấm thử vào nút 'NHẬN QUÀ' xem chuyện gì xảy ra.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Bấm vào bẫy lạ",
+              propName: "Cảnh báo bẫy mạng",
+              propIcon: "🚨",
+              reaction: "crying",
+              comment: "Nguy hiểm quá [Tên HS]! Tuyệt đối không đáp trả người lạ và không bấm nút trên các cửa sổ hù dọa!"
+            }
+          ]
+        }
+      ],
+      endings: {
+        e1: {
+          title: "Thám Tử Soi Nguồn Xuất Sắc",
+          desc: "[Tên HS] cùng bạn Minh đã biết nhờ người lớn khi gặp bài khó, chọn nguồn chính thống, tránh xa trang bạo lực và xử lý cực an toàn trước cửa sổ đe dọa!"
+        },
+        e2: {
+          title: "Người Dùng Cẩn Trọng",
+          desc: "[Tên HS] đã đồng hành cùng Minh vượt qua thử thách soi nguồn. Nhớ luôn kiểm tra nguồn tin và báo người lớn khi gặp điều lạ nhé!"
+        },
+        e3: {
+          title: "Dễ Bị Tin Lạ Đánh Lừa",
+          desc: "[Tên HS] và Minh suýt bấm nhầm nguồn tin không an toàn rồi! Hãy luôn có bố mẹ hoặc thầy cô hướng dẫn khi sử dụng Internet nhé!"
+        }
+      }
+    },
+
+    /* =========================================================================
+     * TẬP 3 (5 CHẶNG): BẠN LAN & ĐẠI CHIẾN BOT AI "BIẾT TUỐT"
+     * Mạch liền mạch: AI dịch sai tiếng Anh -> AI bịa ngày thành lập Đội
+     * -> AI vẽ tranh lỗi 6 ngón/sai tay -> Vạch trần câu sai về Internet
+     * -> Dán Quy tắc vàng dùng AI lên góc máy tính
+     * ========================================================================= */
     {
       id: "ep3",
       episodeNum: 3,
       defaultTeam: 3,
-      title: "Bạn Lan & Bẫy Của Bot AI 'Biết Tuốt'",
-      topic: "Luyện tập • Nhận biết AI có thể sai & Đặc điểm Internet",
+      title: "Bạn Lan & Đại Chiến Bot AI 'Biết Tuốt'",
+      topic: "Luyện tập • Nhận biết AI có thể sai (3.A3.1.a) & Đặc điểm Internet",
       theme: {
         accent: "#f59e0b",
         glow: "rgba(245, 158, 11, 0.28)"
       },
       memoTitle: "GHI NHỚ TẬP 3",
-      memoText: "AI trả lời rất nhanh nhưng có thể dịch sai hoặc đưa tin không đúng — em cần đọc lại, kiểm tra sách học và hỏi thầy cô. Thông tin trên Internet đa dạng nhưng KHÔNG phải lúc nào cũng chính xác.",
+      memoText: "Chatbot AI trả lời rất nhanh nhưng có thể dịch sai nghĩa, bịa ngày tháng hoặc vẽ hình sai chi tiết — em luôn cần đọc lại, kiểm tra sách học và hỏi thầy cô. Thông tin trên Internet rất đa dạng nhưng KHÔNG phải lúc nào cũng chính xác.",
       stages: [
         {
           stageNum: 1,
-          title: "Khẩu Hiệu Tiếng Anh Bị Dịch Bậy",
-          situation: "Bạn Lan phụ trách viết khẩu hiệu tiếng Anh chào mừng buổi lễ. Lan mở <span class=\"vn-kw\">Bot AI \"Biết Tuốt\"</span> để hỏi nghĩa câu <span class=\"vn-kw\">\"Welcome to our school\"</span> (Chào mừng đến với trường của chúng em), nhưng Bot AI lại dịch bậy thành <span class=\"vn-kw\">\"Chúc mừng năm mới\"</span>! <span class=\"vn-kw\">[Tên HS]</span> khuyên Lan nên làm gì?",
+          title: "Bot AI Dịch Nhầm Khẩu Hiệu Tiếng Anh",
+          situation: "Bạn Lan và <span class=\"vn-kw\">[Tên HS]</span> phụ trách làm băng rôn tiếng Anh chào mừng Lễ Kết nạp Đội viên. Lan hỏi <span class=\"vn-kw\">Bot AI \"Biết Tuốt\"</span> nghĩa câu <span class=\"vn-kw\">\"Welcome to our school\"</span> (vốn có nghĩa là \"Chào mừng đến với trường của chúng em\"). Chỉ sau 0,5 giây, Bot AI đáp chắc nịch là <span class=\"vn-kw\">\"Chúc mừng năm mới\"</span> và giục ghi ngay lên băng rôn! <span class=\"vn-kw\">[Tên HS]</span> khuyên Lan thế nào?",
           isTeamVote: false,
           visualWidget: {
             type: "ai_chat_bubble",
-            botQuote: "Bíp bíp! 'Welcome to our school' nghĩa là 'Chúc mừng năm mới'! Tớ trả lời trong 0.5 giây, ghi vào băng rôn ngay đi!"
+            bannerText: "Welcome to our school",
+            botQuote: "Bíp bíp! Trả lời trong 0,5 giây: câu này nghĩa là 'Chúc mừng năm mới'! Ghi ngay lên băng rôn đi!"
           },
           choices: [
             {
-              text: "[Kiểm tra sách & Hỏi cô giáo] — Không tin ngay vì AI có thể dịch sai; đọc lại, tra sách và hỏi cô.",
+              text: "Không tin ngay vì AI vẫn có thể dịch sai — đọc lại câu tiếng Anh, tra sách học và hỏi cô giáo.",
               moodDelta: 20,
-              sourceType: "internet",
-              sourceLabel: "📚 Kiểm chứng thông tin",
-              propName: "Bắt lỗi Bot AI thành công",
+              sourceType: "action",
+              sourceLabel: "Kiểm chứng câu dịch",
+              propName: "Bắt Lỗi Dịch Sai",
               propIcon: "🔍",
               reaction: "sparkle",
-              comment: "Chuẩn xác! AI trả lời rất nhanh nhưng vẫn có thể mắc lỗi dịch sai nghĩa. Em luôn phải đọc lại, kiểm tra sách học và hỏi thầy cô!"
+              comment: "Chuẩn xác [Tên HS]! Chatbot AI trả lời rất nhanh nhưng vẫn có thể dịch sai nghĩa, cần kiểm tra lại sách học và hỏi cô giáo!"
             },
             {
-              text: "[Tin ngay & Ghi lên băng rôn] — Vì AI là trí tuệ nhân tạo siêu thông minh nên không bao giờ sai.",
+              text: "Tin ngay và ghi dòng 'Chúc mừng năm mới' lên băng rôn vì AI thông minh, không bao giờ sai.",
               moodDelta: -25,
               sourceType: "guess",
-              sourceLabel: "🤖 Tin lời Bot AI",
+              sourceLabel: "Tin lời Bot AI",
               propName: "Băng rôn dịch sai",
               propIcon: "💥",
               reaction: "crying",
-              comment: "Dính bẫy rồi! Treo băng rôn 'Chúc mừng năm mới' vào Lễ Kết nạp Đội là sai bét đấy!"
+              comment: "Dính bẫy rồi [Tên HS] ơi! Treo băng rôn 'Chúc mừng năm mới' vào Lễ Kết nạp Đội viên là sai bét nghĩa luôn!"
+            },
+            {
+              text: "Thấy hơi lạ nhưng vì Bot AI trả lời nhanh quá nên cứ viết theo cho kịp giờ làm lễ.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Làm vội không kiểm tra",
+              propName: "Băng rôn chưa kiểm duyệt",
+              propIcon: "⏱️",
+              reaction: "worried",
+              comment: "Trả lời nhanh không có nghĩa là luôn đúng đâu [Tên HS]! Kiểm tra lại một chút sẽ cứu nguy cho cả tấm băng rôn."
             }
           ]
         },
         {
           stageNum: 2,
-          title: "Bóc Mẽ Lời Nói Dối Của Bot AI",
-          situation: "Bị Lan và <span class=\"vn-kw\">[Tên HS]</span> vạch trần lỗi dịch sai, Bot AI liền tung ra 3 câu khẳng định về thông tin trên Internet để đánh lạc hướng cả nhóm. Câu nào dưới đây là <span class=\"vn-kw\">SAI SỰ THẬT</span> (không phải đặc điểm của thông tin trên Internet)?",
+          title: "Bot AI Bịa Sai Ngày Thành Lập Đội",
+          situation: "Sửa xong dòng tiếng Anh, Lan và <span class=\"vn-kw\">[Tên HS]</span> soạn tiếp câu hỏi đố vui về <span class=\"vn-kw\">ngày thành lập Đội Thiếu niên Tiền phong Hồ Chí Minh</span>. Lan thử hỏi Bot AI thì nó báo ngay: <span class=\"vn-kw\">\"Ngày 30 tháng 2 năm 2020\"</span>! <span class=\"vn-kw\">[Tên HS]</span> giúp Lan tìm thông tin chính xác bằng cách nào?",
           isTeamVote: false,
           visualWidget: {
             type: "ai_chat_bubble",
-            botQuote: "Hừm, các bạn tinh mắt đấy! Thử xem có nhận ra câu nào KHÔNG PHẢI đặc điểm của Internet không nhé!",
-            warningNote: "Nhớ lại câu chuyện Bot AI vừa đưa tin sai ở Chặng 3.1!"
+            bannerText: "Hỏi: Ngày thành lập Đội TNTP Hồ Chí Minh?",
+            botQuote: "Quá dễ! Ngày thành lập Đội là 30/02/2020 — tin tớ đi, ghi ngay vào bảng đố vui nhé!"
+          },
+          choices: [
+            {
+              text: "Kiểm tra lại trong sách tài liệu Đội, cổng thông tin của trường hoặc hỏi cô Tổng phụ trách.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Tra sách & hỏi cô",
+              propName: "Ngày Chuẩn 15/5/1941",
+              propIcon: "📅",
+              reaction: "sparkle",
+              comment: "Tuyệt vời [Tên HS]! Tháng 2 còn không có ngày 30 — tra tài liệu Đội biết ngay ngày thành lập Đội là 15/5/1941!"
+            },
+            {
+              text: "Chép nguyên ngày 30/02/2020 của Bot AI vào bảng đố vui vì thấy có đủ ngày tháng năm.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Chép tin AI bịa",
+              propName: "Tờ đố vui sai lịch sử",
+              propIcon: "📝",
+              reaction: "crying",
+              comment: "Ối [Tên HS] ơi! AI đôi khi tự bịa ra thông tin nghe rất thật nhưng hoàn toàn sai (làm gì có ngày 30 tháng 2)!"
+            },
+            {
+              text: "Hỏi đi hỏi lại chính Bot AI thêm 3 lần rồi lấy câu trả lời dài nhất.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Không đối chiếu nguồn chuẩn",
+              propName: "Vòng lặp hỏi AI",
+              propIcon: "🔁",
+              reaction: "worried",
+              comment: "Câu trả lời dài hơn chưa chắc đã đúng đâu [Tên HS]! Cần đối chiếu với sách giáo khoa, tài liệu Đội hoặc hỏi thầy cô."
+            }
+          ]
+        },
+        {
+          stageNum: 3,
+          title: "Phát Hiện Lỗi Trong Tranh AI Vẽ",
+          situation: "Đến phần trang trí góc bảng, Lan nhờ Bot AI vẽ hình học sinh <span class=\"vn-kw\">giơ tay chào kiểu Đội viên</span>. Tranh AI vẽ màu sắc rất rực rỡ, nhưng <span class=\"vn-kw\">[Tên HS]</span> nhìn kĩ lại thấy bạn nhỏ trong tranh có tới <span class=\"vn-kw\">6 ngón tay</span> và giơ nhầm <span class=\"vn-kw\">tay trái</span>! <span class=\"vn-kw\">[Tên HS]</span> nói gì với Lan?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "ai_image_glitch",
+            caption: "Tranh Bot AI vừa tạo: Màu rất sáng đẹp, nhưng giơ tay trái và bàn tay có 6 ngón!"
+          },
+          choices: [
+            {
+              text: "Chỉ ra lỗi sai trong tranh AI, không dùng ngay mà xem ảnh mẫu chuẩn trong sổ tay Đội hoặc hỏi cô.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Quan sát kiểm chứng",
+              propName: "Ảnh Mẫu Chào Đội Chuẩn",
+              propIcon: "✋",
+              reaction: "sparkle",
+              comment: "Tinh mắt quá [Tên HS] ơi! Tranh AI vẽ có thể đẹp mắt nhưng vẫn sai chi tiết (nghi thức Đội giơ tay phải và bàn tay 5 ngón khép kín)!"
+            },
+            {
+              text: "Cứ in ra dán lên phông sân khấu luôn vì màu sắc tranh AI vẽ rất đẹp và lung linh.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Chỉ nhìn màu đẹp",
+              propName: "Tấm tranh 6 ngón tay",
+              propIcon: "🖼️",
+              reaction: "crying",
+              comment: "Ôi! Dán bức tranh giơ sai tay và có 6 ngón lên sân khấu Lễ Kết nạp Đội viên thì sai nghi thức mất rồi [Tên HS]!"
+            },
+            {
+              text: "Lấy kéo cắt bỏ luôn cánh tay trong tranh đi cho khỏi thấy lỗi, không cần tìm ảnh chuẩn.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Xử lý qua loa",
+              propName: "Bức tranh cắt dở",
+              propIcon: "✂️",
+              reaction: "worried",
+              comment: "Cắt đi thì còn đâu hình minh họa chào kiểu Đội viên nữa [Tên HS]! Hãy xem ảnh chuẩn trong sổ tay Đội nhé."
+            }
+          ]
+        },
+        {
+          stageNum: 4,
+          title: "Vạch Trần Câu Sai Sự Thật Về Internet",
+          situation: "Sau 3 pha kiểm chứng cực tinh mắt của <span class=\"vn-kw\">[Tên HS]</span> và Lan, cô giáo đưa ra <span class=\"vn-kw\">3 câu phát biểu</span> về thông tin trên Internet như trên màn hình để đố cả nhóm. <span class=\"vn-kw\">[Tên HS]</span> hãy chỉ ra câu <span class=\"vn-kw\">SAI SỰ THẬT</span> nhé!",
+          isTeamVote: false,
+          visualWidget: {
+            type: "internet_claims",
+            claims: [
+              { tag: "1", text: "Thông tin trên Internet rất đa dạng và phong phú." },
+              { tag: "2", text: "Thông tin trên Internet được cập nhật thường xuyên." },
+              { tag: "3", text: "Mọi thông tin trên Internet đều đáng tin cậy và luôn chính xác." }
+            ]
           },
           choices: [
             {
               text: "Mọi thông tin trên Internet đều đáng tin cậy và luôn chính xác.",
               moodDelta: 20,
-              sourceType: "internet",
-              sourceLabel: "⚡ Vạch trần tin sai",
-              propName: "Huy hiệu Phản Biện",
+              sourceType: "action",
+              sourceLabel: "Chỉ đúng câu sai",
+              propName: "Huy Hiệu Phản Biện",
               propIcon: "⚡",
               reaction: "sparkle",
-              comment: "Tuyệt vời! Trên Internet có cả tin sai lệch (như chính Bot AI vừa dịch sai), nên KHÔNG phải thông tin nào cũng luôn chính xác!"
+              comment: "Chuẩn không cần chỉnh [Tên HS]! Trên Internet có cả thông tin sai lệch (như Bot AI vừa dịch sai và bịa ngày), nên KHÔNG phải tin nào cũng chính xác!"
             },
             {
               text: "Thông tin trên Internet được cập nhật thường xuyên.",
-              moodDelta: -25,
+              moodDelta: -20,
               sourceType: "guess",
-              sourceLabel: "📰 Đặc điểm đúng",
+              sourceLabel: "Nhầm đặc điểm đúng",
               propName: "Tin tức cập nhật",
               propIcon: "📰",
               reaction: "worried",
-              comment: "Câu này ĐÚNG sự thật rồi (như dự báo thời tiết cập nhật hằng ngày). Ta đang tìm câu SAI SỰ THẬT cơ!"
+              comment: "Câu này ĐÚNG sự thật rồi (ví dụ dự báo thời tiết cập nhật mỗi ngày). [Tên HS] tìm câu SAI SỰ THẬT cơ!"
             },
             {
               text: "Thông tin trên Internet rất đa dạng và phong phú.",
-              moodDelta: -25,
+              moodDelta: -20,
               sourceType: "guess",
-              sourceLabel: "🌐 Đặc điểm đúng",
+              sourceLabel: "Nhầm đặc điểm đúng",
               propName: "Kho thông tin đa dạng",
               propIcon: "🌐",
               reaction: "worried",
-              comment: "Internet đúng là có thông tin rất đa dạng và phong phú. Hãy tìm câu khẳng định sai nhé!"
+              comment: "Thông tin trên Internet đúng là rất đa dạng và phong phú. [Tên HS] tìm câu khẳng định chưa đúng nhé!"
+            }
+          ]
+        },
+        {
+          stageNum: 5,
+          title: "Viết Quy Tắc Vàng Khi Dùng Chatbot AI",
+          situation: "Trước khi treo tấm băng rôn <span class=\"vn-kw\">\"Welcome to our school\"</span> hoàn chỉnh lên lớp, <span class=\"vn-kw\">[Tên HS]</span> và Lan viết một dòng <span class=\"vn-kw\">Quy tắc vàng</span> dán cạnh góc máy tính để nhắc cả lớp khi dùng AI. <span class=\"vn-kw\">[Tên HS]</span> chọn dòng nào đúng nhất?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "ai_golden_rule",
+            banner: "WELCOME TO OUR SCHOOL",
+            sub: "Góc máy tính lớp 3 • Quy tắc vàng khi hỏi Chatbot AI"
+          },
+          choices: [
+            {
+              text: "AI trả lời rất nhanh nhưng vẫn có thể mắc lỗi — luôn đọc lại, tra sách học và hỏi thầy cô.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Quy tắc vàng chuẩn",
+              propName: "Tấm Bảng Quy Tắc Vàng",
+              propIcon: "🏅",
+              reaction: "sparkle",
+              comment: "Xuất sắc [Tên HS]! Nhờ Quy tắc vàng này, cả lớp sẽ biết cách dùng AI thông minh mà không bao giờ bị AI lừa!"
+            },
+            {
+              text: "AI là máy tính siêu thông minh nên nói gì cũng đúng 100%, cứ chép theo ngay không cần nghĩ.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Tin tuyệt đối vào AI",
+              propName: "Tấm bảng sai quy tắc",
+              propIcon: "🤖",
+              reaction: "crying",
+              comment: "Nếu viết thế thì các bạn lại bị Bot AI dịch nhầm giống Chặng 1 mất rồi [Tên HS] ơi!"
+            },
+            {
+              text: "Vì AI đôi khi trả lời sai nên tắt luôn máy tính, không học môn Tin học nữa.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Hiểu lệch cực đoan",
+              propName: "Máy tính đóng bụi",
+              propIcon: "💤",
+              reaction: "worried",
+              comment: "Không cần bỏ máy tính đâu [Tên HS]! Chỉ cần mình biết cách kiểm chứng thông tin là làm chủ được công nghệ ngay!"
             }
           ]
         }
       ],
       endings: {
         e1: {
-          title: "Biệt Đội Thám Tử Số Xuất Sắc",
-          desc: "[Tên HS] và bạn Lan đã cứu nguy cho băng rôn buổi lễ và vạch trần mọi lời nói dối của Bot AI!"
+          title: "Bậc Thầy Kiểm Chứng AI",
+          desc: "[Tên HS] cùng bạn Lan đã bắt trọn 3 lỗi của Bot AI, chỉ đúng đặc điểm Internet và viết nên tấm Quy tắc vàng cực chuẩn cho lớp!"
         },
         e2: {
-          title: "Người Dùng Cẩn Trọng",
-          desc: "[Tên HS] đã phá bẫy Bot AI thành công! Luôn nhớ kiểm tra sách học và hỏi thầy cô trước khi tin AI nhé!"
+          title: "Người Quan Sát Cẩn Thận",
+          desc: "[Tên HS] đã giúp Lan hoàn thành băng rôn và bảng đố vui! Luôn nhớ đọc lại, tra sách và hỏi thầy cô trước khi tin AI nhé!"
         },
         e3: {
-          title: "Lạc Lối Trong Mê Cung Tin Giả",
-          desc: "Bot AI 'Biết Tuốt' đã lừa được tổ mình rồi! Đừng bao giờ tin ngay câu trả lời của AI mà chưa kiểm chứng nhé!"
+          title: "Bị Bot AI Đánh Lạc Hướng",
+          desc: "[Tên HS] bị tốc độ trả lời nhanh của Bot AI làm rối rồi! Đừng vội tin AI khi chưa tự mình kiểm chứng lại nhé!"
         }
       }
     },
 
+    /* =========================================================================
+     * TẬP 4 (5 CHẶNG): NGÀY LỄ RỰC RỠ & VỀ ĐÍCH AN TOÀN
+     * Mạch liền mạch: Buổi lễ thành công & đố vui ứng dụng Internet -> Khoe
+     * khăn quàng đỏ với ông bà qua gọi video -> Cô thưởng mở đúng trình duyệt
+     * xem Kĩ năng sống -> Về nhà chọn chương trình lành mạnh -> Tắt máy đúng giờ
+     * ========================================================================= */
     {
       id: "ep4",
       episodeNum: 4,
       defaultTeam: 4,
-      title: "Về Đích — Hoàn Thiện Cẩm Nang Đội Viên",
-      topic: "Tổng kết & Vận dụng thực hành an toàn",
+      title: "Ngày Lễ Rực Rỡ & Về Đích An Toàn",
+      topic: "Tổng kết & Vận dụng thực hành an toàn (SGK tr.33)",
       theme: {
         accent: "#a855f7",
         glow: "rgba(168, 85, 247, 0.28)"
       },
       memoTitle: "GHI NHỚ TẬP 4",
-      memoText: "Internet giúp em học tập, tra cứu tin tức và liên lạc với người thân ở xa. Khi về nhà, hãy nhờ bố mẹ hoặc thầy cô mở các chương trình phù hợp lứa tuổi.",
+      memoText: "Internet giúp em học tập, tra cứu tin tức, giải trí lành mạnh và gọi video thăm người thân ở xa. Ở trường hay ở nhà, em hãy mở đúng trang web được người lớn cho phép và dừng dùng máy đúng giờ.",
       stages: [
         {
           stageNum: 1,
-          title: "Tổng Kết Chiến Công Của Internet",
-          situation: "Trước khi nộp bản kế hoạch Lễ Kết nạp Đội viên cho cô Tổng phụ trách, cả nhóm cùng điểm lại xem Internet có thể giúp ích trong những việc nào dưới đây. <span class=\"vn-kw\">[Tên HS]</span> hãy chọn phương án đúng nhất!",
+          title: "Đố Vui Ngày Lễ: Việc Nào Dùng Internet?",
+          situation: "Sáng Thứ Hai, <span class=\"vn-kw\">Lễ Kết nạp Đội viên</span> trong lớp diễn ra thật ấm cúng và thành công! Cô Tổng phụ trách tổ chức trò chơi giao lưu và mời <span class=\"vn-kw\">[Tên HS]</span> mở màn: <span class=\"vn-kw\">Nhóm việc nào dưới đây đều có thể thực hiện nhờ Internet?</span>",
           isTeamVote: false,
+          visualWidget: {
+            type: "internet_uses_board",
+            items: [
+              { icon: "⚽", label: "Xem lại bàn thắng đẹp" },
+              { icon: "🧊", label: "Tra kỷ lục xếp Rubik" },
+              { icon: "📱", label: "Gọi video thăm ông bà" },
+              { icon: "🧹", label: "Quét lớp, xếp bàn ghế" }
+            ]
+          },
           choices: [
             {
-              text: "Xem lại bàn thắng đẹp, tra kỷ lục xếp Rubik thế giới và gọi điện hỏi thăm ông bà.",
+              text: "Xem lại bàn thắng đẹp, tra kỷ lục xếp Rubik thế giới và gọi video hỏi thăm ông bà ở xa.",
               moodDelta: 20,
               sourceType: "internet",
-              sourceLabel: "🌍 Ứng dụng chuẩn xác",
-              propName: "Sổ Tay Kết Nối",
+              sourceLabel: "Ứng dụng chuẩn xác",
+              propName: "Sổ Tay Kết Nối Số",
               propIcon: "🌍",
               reaction: "sparkle",
-              comment: "Chính xác! Còn việc quét lớp, xếp bàn ghế là việc làm trực tiếp bằng tay ngoài đời, không dùng Internet."
+              comment: "Chính xác [Tên HS]! Internet giúp xem thể thao, tra cứu kiến thức thế giới và gọi video trò chuyện với người thân ở xa!"
             },
             {
-              text: "Tự cầm chổi quét lớp và xếp bàn ghế thay các bạn sau giờ học.",
+              text: "Xem dự báo thời tiết, quét sạch lớp học và xếp bàn ghế gọn gàng.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Trộn việc ngoài đời",
+              propName: "Cây chổi trực nhật",
+              propIcon: "🧹",
+              reaction: "worried",
+              comment: "Xem dự báo thời tiết thì dùng Internet, nhưng quét lớp và xếp bàn ghế phải tự làm bằng tay ngoài đời nhé [Tên HS]!"
+            },
+            {
+              text: "Tự cầm chổi quét sân trường và lau bảng đen thay cho các bạn trực nhật.",
               moodDelta: -25,
               sourceType: "guess",
-              sourceLabel: "🎲 Nhầm việc ngoài đời",
-              propName: "Cây chổi ngoài đời",
-              propIcon: "🧹",
+              sourceLabel: "Việc ngoài đời thực",
+              propName: "Khăn lau bảng",
+              propIcon: "🧽",
               reaction: "crying",
-              comment: "Internet chỉ cung cấp thông tin và kết nối, không thể tự cầm chổi quét lớp thay chúng mình đâu!"
+              comment: "Internet cung cấp thông tin và kết nối, không thể thay [Tên HS] cầm chổi quét sân hay lau bảng đâu!"
             }
           ]
         },
         {
           stageNum: 2,
-          title: "Bước Cuối Cùng — Mở Kênh Kĩ Năng Sống",
-          situation: "Kế hoạch đã hoàn tất! Cô giáo cho phép cả nhóm mở máy tính xem một video <span class=\"vn-kw\">Kĩ năng sống thiếu nhi</span> để thư giãn trước giờ vào lớp. <span class=\"vn-kw\">[Tên HS]</span> hãy chọn đúng biểu tượng cần mở trên màn hình:",
+          title: "Khoe Khăn Quàng Đỏ Với Ông Bà Ở Quê",
+          situation: "Kết thúc phần giao lưu, <span class=\"vn-kw\">[Tên HS]</span> rất tự hào với chiếc <span class=\"vn-kw\">khăn quàng đỏ</span> trên vai và muốn cho <span class=\"vn-kw\">ông bà ở quê</span> nhìn thấy ngay khoảnh khắc vui này khi về nhà. Internet giúp <span class=\"vn-kw\">[Tên HS]</span> bằng cách nào?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "family_connect",
+            title: "KHOE CHIẾC KHĂN QUÀNG ĐỎ VỚI ÔNG BÀ Ở QUÊ",
+            desc: "Ông bà ở cách xa hàng trăm cây số — chọn cách kết nối ấm áp nhất!"
+          },
+          choices: [
+            {
+              text: "Nhờ bố mẹ gọi video qua Internet để ông bà nhìn thấy ngay chiếc khăn quàng đỏ và nụ cười của em.",
+              moodDelta: 20,
+              sourceType: "internet",
+              sourceLabel: "Gọi video trực tuyến",
+              propName: "Cuộc Gọi Video Ấm Áp",
+              propIcon: "📱",
+              reaction: "sparkle",
+              comment: "Ấm áp quá [Tên HS] ơi! Nhờ gọi video qua Internet, ông bà ở xa nhìn thấy ngay cháu mình trở thành Đội viên mới!"
+            },
+            {
+              text: "Chụp ảnh lưu vào ổ đĩa trong máy tính rồi tắt máy cất đó, không gửi cho ai.",
+              moodDelta: -15,
+              sourceType: "local",
+              sourceLabel: "Chỉ lưu trong máy",
+              propName: "Tệp ảnh cất trong ổ D:",
+              propIcon: "💾",
+              reaction: "worried",
+              comment: "Lưu ảnh trong máy để giữ kỉ niệm cũng hay, nhưng ông bà ở quê chưa kịp nhìn thấy [Tên HS] đâu!"
+            },
+            {
+              text: "Ra ngoài sân hét thật to mong ông bà ở cách hàng trăm cây số nghe thấy.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Cách làm không hiệu quả",
+              propName: "Chiếc loa giấy",
+              propIcon: "📣",
+              reaction: "crying",
+              comment: "Hét khản cả cổ ông bà ở quê cũng không nghe thấy và không nhìn thấy khăn quàng đỏ của [Tên HS] đâu!"
+            }
+          ]
+        },
+        {
+          stageNum: 3,
+          title: "Mở Đúng Biểu Tượng Xem Kĩ Năng Sống",
+          situation: "Trước giờ tan học, cô giáo thưởng cho lớp xem một video <span class=\"vn-kw\">Kĩ năng sống thiếu nhi</span> trên Internet và mời <span class=\"vn-kw\">[Tên HS]</span> lên máy tính điều khiển. Quan sát màn hình phía trên, <span class=\"vn-kw\">[Tên HS]</span> chọn biểu tượng nào?",
           isTeamVote: false,
           visualWidget: {
             type: "safe_desktop",
+            header: "🖥️ MÀN HÌNH MÁY TÍNH LỚP HỌC — CHỌN BIỂU TƯỢNG CẦN MỞ",
             icons: [
-              { emoji: "🌐", label: "Góc Kĩ Năng Sống (Thầy/cô cho phép)", danger: false },
-              { emoji: "🗑️", label: "Thùng rác (Recycle Bin)", danger: false },
-              { emoji: "❗", label: "QuangCao_NhanQua.exe (Tệp lạ)", danger: true }
+              { emoji: "🌐", label: "Trình duyệt Web", sub: "Góc Kĩ năng sống" },
+              { emoji: "🗑️", label: "Thùng rác", sub: "Recycle Bin" },
+              { emoji: "🎁", label: "NhanQuaMienPhi.exe", sub: "Tệp quảng cáo lạ" }
             ]
           },
           choices: [
             {
-              text: "Mở Trình duyệt Web: Góc Kĩ Năng Sống Thiếu Nhi (Đã được thầy/cô cho phép).",
+              text: "Mở Trình duyệt Web để truy cập trang Kĩ năng sống thiếu nhi theo hướng dẫn của cô giáo.",
               moodDelta: 20,
               sourceType: "internet",
-              sourceLabel: "🌐 Trình duyệt an toàn",
-              propName: "Huy Hiệu Đội Viên Nhí",
-              propIcon: "🎖️",
+              sourceLabel: "Trình duyệt an toàn",
+              propName: "Kênh Kĩ Năng Sống",
+              propIcon: "🌐",
               reaction: "sparkle",
-              comment: "Hoàn thành xuất sắc chiến dịch! Về nhà, em nhớ nhờ người thân mở các chương trình phù hợp lứa tuổi nhé!"
+              comment: "Quá chuẩn [Tên HS]! Mở đúng Trình duyệt Web giúp cả lớp xem video Kĩ năng sống thật vui và an toàn!"
             },
             {
-              text: "Mở Thùng rác (Recycle Bin) để tìm video Kĩ năng sống.",
-              moodDelta: -25,
-              sourceType: "guess",
-              sourceLabel: "🗑️ Mở nhầm chỗ",
+              text: "Mở biểu tượng Thùng rác (Recycle Bin) để tìm video Kĩ năng sống.",
+              moodDelta: -15,
+              sourceType: "local",
+              sourceLabel: "Mở nhầm Thùng rác",
               propName: "Thùng rác trống",
               propIcon: "🗑️",
               reaction: "worried",
-              comment: "Thùng rác chỉ chứa các tệp đã xóa, không có video trên Internet đâu! Phải mở trình duyệt web đã được thầy cô cho phép."
+              comment: "Thùng rác chỉ chứa tệp đã xóa trên máy, không mở được trang web đâu [Tên HS] nhé!"
             },
             {
-              text: "Bấm thử vào tệp lạ QuangCao_NhanQua.exe có dấu chấm than đỏ.",
+              text: "Bấm mở tệp NhanQuaMienPhi.exe để xem có nhận được quà miễn phí không.",
               moodDelta: -25,
               sourceType: "guess",
-              sourceLabel: "⚠️ Bấm nhầm tệp lạ",
-              propName: "Cảnh báo virus",
+              sourceLabel: "Bấm nhầm tệp lạ",
+              propName: "Cảnh báo tệp nguy hiểm",
               propIcon: "⚠️",
               reaction: "crying",
-              comment: "Nguy hiểm! Tuyệt đối không bấm vào tệp lạ không rõ nguồn gốc kẻo máy tính bị nhiễm vi-rút!"
+              comment: "Nguy hiểm quá [Tên HS]! Tuyệt đối không bấm vào tệp quảng cáo lạ kẻo máy tính bị nhiễm vi-rút!"
+            }
+          ]
+        },
+        {
+          stageNum: 4,
+          title: "Chọn Chương Trình Phù Hợp Khi Về Nhà",
+          situation: "Buổi tối về nhà, học bài xong, <span class=\"vn-kw\">[Tên HS]</span> xin phép bố mẹ vào Internet giải trí một chút. Trên màn hình gợi ý 3 chương trình khác nhau. <span class=\"vn-kw\">[Tên HS]</span> nên chọn chương trình nào cho phù hợp lứa tuổi lớp 3?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "web_suggestions",
+            header: "🏠 Ở NHÀ CÙNG BỐ MẸ — CHỌN CHƯƠNG TRÌNH GIẢI TRÍ LÀNH MẠNH",
+            sites: [
+              { num: 1, icon: "🎬", title: "Hoạt hình & Kĩ năng sống", desc: "Chương trình vui học dành cho thiếu nhi." },
+              { num: 2, icon: "👻", title: "Clip kinh dị hù dọa", desc: "Hình ảnh rùng rợn gây sợ hãi." },
+              { num: 3, icon: "🎰", title: "Vòng quay nạp tiền trúng thưởng", desc: "Quảng cáo lạ yêu cầu nhập thông tin." }
+            ]
+          },
+          choices: [
+            {
+              text: "Chọn Chương trình 1 (Hoạt hình & Kĩ năng sống thiếu nhi) với sự đồng ý của bố mẹ.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Giải trí lành mạnh",
+              propName: "Kênh Thiếu Nhi Bổ Ích",
+              propIcon: "🎬",
+              reaction: "sparkle",
+              comment: "Rất ngoan [Tên HS]! Chọn chương trình học tập, giải trí phù hợp lứa tuổi cùng bố mẹ vừa vui lại vừa an toàn!"
+            },
+            {
+              text: "Tò mò bấm xem Chương trình 2 (Clip kinh dị, hù dọa) dù biết sẽ rất sợ.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Xem nội dung đáng sợ",
+              propName: "Ác mộng buổi tối",
+              propIcon: "👻",
+              reaction: "crying",
+              comment: "Những hình ảnh kinh dị hù dọa không phù hợp với học sinh tiểu học, dễ làm [Tên HS] sợ hãi và mất ngủ đấy!"
+            },
+            {
+              text: "Bấm vào Chương trình 3 (Vòng quay nạp tiền) để thử vận may nhận thưởng.",
+              moodDelta: -20,
+              sourceType: "guess",
+              sourceLabel: "Bấm quảng cáo lạ",
+              propName: "Bẫy quảng cáo trúng thưởng",
+              propIcon: "🎰",
+              reaction: "worried",
+              comment: "Cẩn thận [Tên HS] ơi! Các vòng quay trúng thưởng lạ thường là bẫy quảng cáo lừa đảo, tuyệt đối không bấm vào!"
+            }
+          ]
+        },
+        {
+          stageNum: 5,
+          title: "Dừng Đúng Giờ — Xứng Danh Đội Viên Công Nghệ",
+          situation: "Xem hết tập phim hoạt hình hay, đồng hồ báo đã hết <span class=\"vn-kw\">20 phút</span> như lời hứa với bố mẹ, nhưng trang web vẫn gợi ý thêm rất nhiều video hấp dẫn! <span class=\"vn-kw\">[Tên HS]</span> quyết định thế nào để giữ đôi mắt khỏe và về đích xuất sắc?",
+          isTeamVote: false,
+          visualWidget: {
+            type: "screen_time_clock",
+            limitText: "Đã hết 20 phút dùng máy tính",
+            note: "Lời hứa với bố mẹ: Dùng máy đúng giờ để bảo vệ đôi mắt!"
+          },
+          choices: [
+            {
+              text: "Tắt máy tính đúng giờ đã hứa với bố mẹ, cho đôi mắt nghỉ ngơi và đi ngủ sớm.",
+              moodDelta: 20,
+              sourceType: "action",
+              sourceLabel: "Giữ lời hứa & bảo vệ mắt",
+              propName: "Huy Hiệu Đội Viên Công Nghệ",
+              propIcon: "🎖️",
+              reaction: "sparkle",
+              comment: "Tuyệt đỉnh gương mẫu! [Tên HS] vừa biết dùng Internet thông minh, an toàn lại vừa giữ đúng giờ bảo vệ đôi mắt khỏe đẹp!"
+            },
+            {
+              text: "Cứ ngồi xem lén thêm 2 tiếng nữa dù mắt đã mỏi và đã quá giờ đi ngủ.",
+              moodDelta: -25,
+              sourceType: "guess",
+              sourceLabel: "Xem quá giờ hại mắt",
+              propName: "Đôi mắt mỏi mệt",
+              propIcon: "😵",
+              reaction: "crying",
+              comment: "Xem màn hình quá lâu sẽ làm mỏi mắt, cận thị và mệt mỏi sáng mai đi học đấy [Tên HS] ơi!"
+            },
+            {
+              text: "Đóng màn hình nhưng cứ để máy tính bật chạy suốt đêm cho sáng mai xem tiếp.",
+              moodDelta: -15,
+              sourceType: "guess",
+              sourceLabel: "Quên tắt máy an toàn",
+              propName: "Máy tính chạy suốt đêm",
+              propIcon: "🔋",
+              reaction: "worried",
+              comment: "Dùng xong máy tính, [Tên HS] nhớ tắt máy đúng cách để tiết kiệm điện và giữ máy bền lâu nhé!"
             }
           ]
         }
       ],
       endings: {
         e1: {
-          title: "Biệt Đội Thám Tử Số Xuất Sắc",
-          desc: "[Tên HS] cùng An, Minh, Lan đã hoàn thành xuất sắc chiến dịch Lễ Kết nạp Đội viên! Nhận ngay Huy hiệu Vàng An Toàn Mạng!"
+          title: "Đội Viên Công Nghệ Xuất Sắc",
+          desc: "[Tên HS] đã tỏa sáng trong ngày Lễ Kết nạp Đội viên, gọi video khoe ông bà, mở đúng trình duyệt an toàn và tắt máy đúng giờ bảo vệ đôi mắt!"
         },
         e2: {
-          title: "Người Dùng Cẩn Trọng",
-          desc: "[Tên HS] đã về đích an toàn! Hãy tiếp tục giữ thói quen kiểm chứng nguồn tin khi dùng Internet ở nhà nhé!"
+          title: "Người Dùng Internet Cẩn Trọng",
+          desc: "[Tên HS] đã về đích an toàn! Hãy tiếp tục giữ thói quen chọn trang lành mạnh và xin phép bố mẹ khi dùng Internet ở nhà nhé!"
         },
         e3: {
-          title: "Lạc Lối Trong Mê Cung Tin Giả",
-          desc: "Suýt chút nữa thì bấm nhầm tệp lạ ở phút chót rồi! Về nhà nhớ luôn có bố mẹ hoặc thầy cô đồng hành nhé!"
+          title: "Nhắc Nhở An Toàn Internet",
+          desc: "[Tên HS] suýt quên vài quy tắc an toàn ở chặng cuối rồi! Về nhà nhớ luôn có bố mẹ đồng hành và dừng máy đúng giờ nhé!"
         }
       }
     }
@@ -541,70 +1162,94 @@ window.QUESTS_DATA = {
       color: "#2563eb",
       bg: "#eff6ff",
       title: "Kiểm tra nguồn đáng tin cậy",
-      desc: "Thông tin trên Internet rất phong phú nhưng <b>không phải nguồn nào cũng đúng và phù hợp</b>. Hãy chọn nguồn chính thống (như tổ chức Đội)."
+      desc: "Thông tin trên Internet rất phong phú nhưng <b>không phải nguồn nào cũng đúng và phù hợp</b>. Hãy chọn nguồn chính thống (như trang của nhà trường, tổ chức Đội)."
     },
     {
       badge: "Ý 2 • AN TOÀN KHI DÙNG",
       color: "#16a34a",
       bg: "#f0fdf4",
       title: "Xin phép & báo người lớn",
-      desc: "Phải được <b>bố mẹ, thầy cô cho phép</b>; nếu gặp nội dung bạo lực, đe dọa hoặc điều làm em sợ hãi, hãy <b>chia sẻ ngay với người lớn tin cậy</b>."
+      desc: "Phải được <b>bố mẹ, thầy cô cho phép</b>; nếu gặp nội dung khó hiểu, bạo lực hoặc đe dọa, hãy <b>dừng lại và báo ngay cho người lớn tin cậy</b>."
     },
     {
       badge: "Ý 3 • HIỂU ĐÚNG VỀ AI",
       color: "#d97706",
       bg: "#fffbeb",
       title: "AI có thể mắc lỗi",
-      desc: "Chatbot AI trả lời rất nhanh nhưng <b>có thể dịch sai nghĩa hoặc đưa tin sai</b>; em cần đọc lại, kiểm tra sách học và hỏi thầy cô."
+      desc: "Chatbot AI trả lời rất nhanh nhưng <b>có thể dịch sai nghĩa, bịa thông tin hoặc vẽ sai chi tiết</b>; em cần đọc lại, kiểm tra sách học và hỏi thầy cô."
     }
   ],
 
-  // Củng cố 5 phút cuối: 4 câu = mỗi tổ 1 câu (với 4 tổ), 25 Xu/câu — ngang mức 1 chặng truyện (+20)
+  // Củng cố 5 phút cuối: đủ 6 câu cho lớp 2–6 tổ (25 Xu/câu — ngang mức 1 chặng truyện)
   consolidationQuiz: [
     {
       id: "c1",
-      question: "Tình huống 1: Em muốn tìm hiểu về lịch sử ngôi trường của mình nhưng tìm thấy 2 bài viết. Em nên tin bài viết nào hơn?",
+      question: "Tình huống 1: Em muốn tìm hiểu về lịch sử ngôi trường của mình trên Internet. Em nên tin tưởng thông tin từ nguồn nào dưới đây?",
       options: [
         "A. Bài viết trên Cổng thông tin điện tử chính thức của nhà trường",
-        "B. Bình luận của một tài khoản lạ không tên tuổi trên mạng",
+        "B. Bình luận của một tài khoản lạ không rõ danh tính",
         "C. Một trang quảng cáo bán đồ chơi",
-        "D. Tin đồn chưa rõ ai viết"
+        "D. Tin đồn truyền miệng chưa rõ ai viết"
       ],
       correctIdx: 0,
       points: 25
     },
     {
       id: "c2",
-      question: "Tình huống 2: Khi em hỏi Chatbot AI về ngày thành lập Đội Thiếu niên Tiền phong Hồ Chí Minh, AI đưa ra một con số. Em nên làm gì?",
+      question: "Tình huống 2: Em hỏi Chatbot AI về ngày thành lập Đội Thiếu niên Tiền phong Hồ Chí Minh và AI trả lời rất nhanh một ngày tháng. Em nên làm gì tiếp theo?",
       options: [
         "A. Tin ngay lập tức vì AI không bao giờ nhầm lẫn",
         "B. Kiểm tra lại trong sách giáo khoa, tài liệu Đội hoặc hỏi thầy cô",
-        "C. Gửi con số đó cho cả lớp chép theo mà không cần xem lại",
-        "D. Xóa luôn trình duyệt web"
+        "C. Gửi ngay cho cả lớp chép theo mà không cần kiểm tra",
+        "D. Tắt máy tính và không bao giờ dùng Internet nữa"
       ],
       correctIdx: 1,
       points: 25
     },
     {
       id: "c3",
-      question: "Tình huống 3: Đang xem video học tập thì một người lạ nhắn tin đe dọa làm em sợ hãi. Hành động nào là an toàn nhất?",
+      question: "Tình huống 3: Đang xem video học tập trên Internet thì một người lạ nhắn tin đe dọa làm em sợ hãi. Cách xử lý nào an toàn nhất?",
       options: [
-        "A. Giấu kín không nói cho ai biết",
-        "B. Nhắn tin đe dọa lại người đó",
-        "C. Kể ngay cho bố mẹ hoặc thầy cô tin cậy để được giúp đỡ",
-        "D. Tắt tivi và bỏ học"
+        "A. Giấu kín một mình, không kể cho ai biết",
+        "B. Nhắn tin đe dọa lại người lạ đó",
+        "C. Dừng lại và kể ngay cho bố mẹ hoặc thầy cô tin cậy",
+        "D. Bấm vào đường link người lạ gửi để xem đó là ai"
       ],
       correctIdx: 2,
       points: 25
     },
     {
       id: "c4",
-      question: "Tình huống 4: Vì sao chị gái bạn Khoa thường lên Internet tìm hiểu thông tin trước khi đi mua một món đồ mới? (Vận dụng SGK tr.33)",
+      question: "Tình huống 4: Trước khi đi mua một chiếc cặp sách mới, chị gái bạn Khoa thường lên Internet để tìm hiểu thông tin. Việc làm đó giúp ích gì cho chị?",
       options: [
-        "A. Để biết trước công dụng, giá cả và chọn được món đồ phù hợp",
-        "B. Để máy tính tự đi ra cửa hàng mua đồ giúp chị",
-        "C. Vì ở cửa hàng không có món đồ nào cả",
-        "D. Để làm đầy bộ nhớ của máy tính"
+        "A. Biết trước mẫu mã, công dụng, giá cả để chọn được chiếc cặp phù hợp",
+        "B. Nhờ máy tính tự đi ra cửa hàng mua cặp giúp chị",
+        "C. Làm đầy bộ nhớ của máy tính nhanh hơn",
+        "D. Thay thế hoàn toàn việc kiểm tra cặp ở cửa hàng"
+      ],
+      correctIdx: 0,
+      points: 25
+    },
+    {
+      id: "c5",
+      question: "Tình huống 5: Bạn Hùng muốn mở một chương trình hoạt hình hoặc kĩ năng sống trên Internet khi ở nhà. Hùng cần làm gì để sử dụng Internet an toàn?",
+      options: [
+        "A. Tự ý bấm vào mọi bảng quảng cáo hiện trên màn hình",
+        "B. Xin phép và nhờ bố mẹ mở những trang phù hợp với lứa tuổi",
+        "C. Xem thật khuya khi bố mẹ đã đi ngủ",
+        "D. Tải thật nhiều tệp quảng cáo miễn phí về máy"
+      ],
+      correctIdx: 1,
+      points: 25
+    },
+    {
+      id: "c6",
+      question: "Tình huống 6: Khi tìm tài liệu học tập trên Internet, bạn Hà gặp một bài viết quá dài và nhiều từ khoa học khó hiểu. Hà nên làm gì?",
+      options: [
+        "A. Nhờ bố mẹ hoặc thầy cô giúp tìm bài viết phù hợp với học sinh lớp 3",
+        "B. Chép nguyên văn bài viết khó hiểu đó vào vở bài tập",
+        "C. Tự đoán bừa ý nghĩa các từ khó rồi nộp bài",
+        "D. Bấm vào các bảng quảng cáo xung quanh để tìm lời giải"
       ],
       correctIdx: 0,
       points: 25
