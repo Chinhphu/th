@@ -199,6 +199,11 @@
             border: 2.5px solid #ef4444;
             color: #991b1b;
         }
+        .k4-verdict.warn-unedited {
+            background: #fffbeb;
+            border: 3px solid #f59e0b;
+            color: #92400e;
+        }
         .k4-next-btn {
             margin-top: 12px;
             width: 100%;
@@ -266,6 +271,11 @@
             function buildStageItemsForHub() {
                 const prof = window.StudentShell.getProfile();
                 const holder = prof.activeStudent || prof.primaryStudent;
+                const resolvePerformer = (r) => {
+                    const p = r && r.performer;
+                    if (p && (!Array.isArray(prof.members) || prof.members.length === 0 || prof.members.includes(p))) return p;
+                    return holder;
+                };
                 // 1 bước chính duy nhất -> xuất chi tiết từng ý chấm để HS làm dở vẫn được tính điểm (Mức H) & GV soi rõ trên Bảng Live
                 if (STEPS.length === 1) {
                     const m = STEPS[0];
@@ -280,7 +290,7 @@
                             id: rule.id,
                             label: `${rule.shortLabel || ('Ý ' + (idx + 1))}: ${rule.name}`,
                             shortLabel: rule.shortLabel || `Ý ${idx + 1}`,
-                            performer: (r && r.performer) || holder,
+                            performer: resolvePerformer(r),
                             done: !!r,
                             pass,
                             passed: pass,
@@ -298,7 +308,7 @@
                         id: m.id,
                         label: `${m.shortTab}: ${m.title}`,
                         shortLabel: m.shortTab,
-                        performer: (r && r.performer) || holder,
+                        performer: resolvePerformer(r),
                         done: !!r,
                         pass,
                         passed: pass,
@@ -408,6 +418,13 @@
                                 ? `<button type="button" class="k4-next-btn" id="btnNextStep" data-next="${nextIdx}">Sang ${STEPS[nextIdx].shortTab} ▶</button>`
                                 : (passedAll ? `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;">${finishTitle}</div>` : '')}
                         </div>`;
+                } else if (res && res.looksUneditedStarter) {
+                    verdictHtml = `
+                        <div class="k4-verdict warn-unedited" id="k4VerdictBox">
+                            <div style="font-size:1.06rem;margin-bottom:6px;">⚠️ <b>Tệp con vừa chọn CHƯA CÓ THAY ĐỔI NÀO!</b></div>
+                            <div>Có thể con <b>quên bấm Lưu 💾 (File → Save)</b> trong PowerPoint, hoặc vừa <b>chọn nhầm tệp gốc chưa sửa</b> trong mục Downloads (nếu lỡ tải 2 tệp).</div>
+                            <div style="margin-top:6px;">👉 Quay lại PowerPoint bấm <b>💾 (File → Save)</b> → rồi chọn lại tệp mới lưu ở <b>dòng trên cùng của Downloads</b> nhé!</div>
+                        </div>`;
                 } else if (res) {
                     const fallbackErrHtml = (!hasStepFailVisible && Array.isArray(res.messages) && res.messages.length)
                         ? `<div style="margin-bottom:6px;font-size:0.94rem;">${res.messages.map(m => `<div>${m}</div>`).join('')}</div>`
@@ -419,14 +436,11 @@
                         <div class="k4-verdict fail" id="k4VerdictBox">
                             ${partialNote}
                             ${fallbackErrHtml}
-                            🔧 ${hasStepFailVisible ? 'Xem mục <b>❌</b> ở trên → sửa trong PowerPoint' : 'Sửa lại trong PowerPoint'} → bấm <span class="ss-kbd">Ctrl + S</span> → thả lại tệp nhé!
+                            🔧 ${hasStepFailVisible ? 'Xem mục <b>❌</b> ở trên → sửa trong PowerPoint' : 'Sửa lại trong PowerPoint'} → bấm <b>💾 (File → Save)</b> → chọn lại tệp nhé!
                         </div>`;
                 }
 
                 root.innerHTML = `
-                    <div class="ss-split-tip">
-                        <span>💡 Mẹo: Bấm <span class="ss-kbd">Win + ⬅️</span> để chia đôi màn hình làm cùng PowerPoint!</span>
-                    </div>
                     ${stepperHtml}
                     <div class="ss-card">
                         <div class="k4-head-row">
@@ -529,6 +543,7 @@
                     }
                     progress.results[m.id] = {
                         pass: !!r.pass,
+                        looksUneditedStarter: Boolean(!r.pass && out.looksUneditedStarter),
                         messages,
                         ruleMap,
                         performer: holder,
@@ -550,6 +565,8 @@
 
                 if (newlyPassed.length && typeof window.showToast === 'function') {
                     window.showToast(`🎉 Đạt chuẩn: ${newlyPassed.join(', ')}!`, 'ok');
+                } else if (out.looksUneditedStarter && !isPassed(cur.id) && typeof window.showToast === 'function') {
+                    window.showToast('⚠️ Tệp chưa có thay đổi! Hãy bấm Lưu 💾 (File → Save) trong PowerPoint rồi nộp lại nhé!', 'warn');
                 }
 
                 // Tự động đồng bộ cả Đạt lẫn Chưa đạt về Bảng Đua Live của Thầy/Cô

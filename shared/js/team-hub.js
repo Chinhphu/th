@@ -1837,8 +1837,11 @@
 
         hubState.attempts += 1;
         const effectiveTeamName = hubState.teamName || 'Tổ 1';
-        const effectiveStationName = buildGroupStationName(effectiveTeamName, hubState.members);
-        const submissionClientId = buildDeterministicGroupId(effectiveTeamName, hubState.members, hubState.clientId);
+        const effectiveStationName = (Array.isArray(hubState.members) && hubState.members.length > 0)
+            ? buildGroupStationName(effectiveTeamName, hubState.members)
+            : 'Nhóm chưa ghi tên';
+        const submissionClientId = hubState.fixedClientId
+            || buildDeterministicGroupId(effectiveTeamName, hubState.members, hubState.clientId);
         hubState.stationName = effectiveStationName;
         hubState.clientId = submissionClientId;
         const salt = (window.TEAM_HUB_CONFIG && window.TEAM_HUB_CONFIG.SECRET_SALT) || DEFAULT_CONFIG.SECRET_SALT;
@@ -2841,9 +2844,13 @@
         hubState.teamName = cfg.teamName || 'Tổ 1';
         hubState.members = Array.isArray(cfg.members) ? cfg.members.slice() : [];
         hubState.pcNumber = '';
-        hubState.stationName = buildGroupStationName(hubState.teamName, hubState.members);
+        hubState.fixedClientId = String(cfg.fixedClientId || '').trim();
+        hubState.stationName = hubState.members.length > 0
+            ? buildGroupStationName(hubState.teamName, hubState.members)
+            : 'Nhóm chưa ghi tên';
         hubState.stationType = 'group';
-        hubState.clientId = buildDeterministicGroupId(hubState.teamName, hubState.members, hubState.clientId);
+        hubState.clientId = hubState.fixedClientId
+            || buildDeterministicGroupId(hubState.teamName, hubState.members, hubState.clientId);
         if (cfg.storagePrefix) {
             hubState.storagePrefix = cfg.storagePrefix;
             purgeStaleLessonStorage(cfg.storagePrefix);

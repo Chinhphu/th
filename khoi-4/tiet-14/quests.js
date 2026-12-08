@@ -72,19 +72,19 @@ window.QUESTS_DATA = {
         bodyCss: "font-size:1rem;font-weight:500;color:#2563eb;"
       },
       checklist: [
-        "Bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), đổi màu Đỏ hoặc Cam.",
-        "Bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: đổi sang màu Xanh dương."
+        "Nháy vào viền khung chữ (✥) hoặc bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), bấm mũi tên nhỏ (▾) cạnh chữ A chọn màu Đỏ hoặc Cam.",
+        "Nháy vào viền khung chữ (✥) hoặc bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: bấm mũi tên nhỏ (▾) cạnh chữ A chọn màu Xanh dương."
       ],
       stepGuides: [
         {
           ruleIds: ["m1_title"],
-          html: '<div class="k4-step-line"><b>Bôi đen tiêu đề</b> <span class="ss-quote">Cảnh đẹp quê hương</span>:</div>' +
-                '<div class="k4-step-sub">Chỉnh cỡ chữ <span class="ss-quote">36 trở lên</span> · bấm <span class="ss-kbd">B</span> (Đậm) và <span class="ss-kbd">I</span> (Nghiêng) · đổi màu <span class="k4-color-chip red">Đỏ</span> hoặc <span class="k4-color-chip orange">Cam</span>.</div>'
+          html: '<div class="k4-step-line"><b>Nháy viền khung (✥)</b> hoặc bôi đen tiêu đề <span class="ss-quote">Cảnh đẹp quê hương</span>:</div>' +
+                '<div class="k4-step-sub">Chỉnh cỡ chữ <span class="ss-quote">36 trở lên</span> · bấm <span class="ss-kbd">B</span> (Đậm) và <span class="ss-kbd">I</span> (Nghiêng) · bấm mũi tên <span class="ss-kbd">▾</span> cạnh chữ <span class="ss-kbd">A</span> chọn màu <span class="k4-color-chip red">Đỏ</span> hoặc <span class="k4-color-chip orange">Cam</span>.</div>'
         },
         {
           ruleIds: ["m1_author"],
-          html: '<div class="k4-step-line"><b>Bôi đen dòng</b> <span class="ss-quote">Nguyễn Thu An - Lớp 4A2</span> bên dưới:</div>' +
-                '<div class="k4-step-sub">Bấm nút màu chữ <span class="ss-kbd">A</span> → chọn màu <span class="k4-color-chip blue">Xanh dương</span>.</div>'
+          html: '<div class="k4-step-line"><b>Nháy viền khung (✥)</b> hoặc bôi đen dòng <span class="ss-quote">Nguyễn Thu An - Lớp 4A2</span> bên dưới:</div>' +
+                '<div class="k4-step-sub">Bấm mũi tên nhỏ <span class="ss-kbd">▾</span> cạnh chữ <span class="ss-kbd">A</span> → chọn màu <span class="k4-color-chip blue">Xanh dương</span>.</div>'
         }
       ],
       rules: [
@@ -146,8 +146,8 @@ window.QUESTS_DATA = {
         bodyCss: "font-size:1rem;font-weight:500;color:#2563eb;"
       },
       tasks: [
-        "Bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), đổi màu Đỏ hoặc Cam.",
-        "Bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: đổi sang màu Xanh dương."
+        "Nháy viền khung (✥) hoặc bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), bấm mũi tên (▾) cạnh chữ A chọn màu Đỏ hoặc Cam.",
+        "Nháy viền khung (✥) hoặc bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: bấm mũi tên (▾) cạnh chữ A chọn màu Xanh dương."
       ],
       starterSlides: [
         {
@@ -409,6 +409,23 @@ window.Bai8T1Grader = (function () {
     return await window.PptxGrader.downloadPptx(order.fileName || "DonThietKe.pptx", order.starterSlides || []);
   }
 
+  function detectUneditedSlide(doc) {
+    const sl0 = (doc && doc.slides && doc.slides[0]) || null;
+    if (!sl0 || !Array.isArray(sl0.paragraphs) || !sl0.paragraphs.length) return false;
+    const titleP = sl0.paragraphs.find(p => p.isTitlePlaceholder) || sl0.paragraphs[0];
+    const bodyParas = sl0.paragraphs.filter(p => p !== titleP);
+    const titleSame = Boolean(
+      titleP &&
+      Number(titleP.maxFontSizePt || titleP.fontSizePt || 0) <= 24 &&
+      !titleP.anyBold &&
+      !titleP.anyItalic &&
+      !titleP.anyUnderline &&
+      !titleP.hasNonBlackColor
+    );
+    const bodySame = bodyParas.every(p => !p.anyBold && !p.anyItalic && !p.anyUnderline && !p.hasNonBlackColor && !p.hasBullet);
+    return titleSame && bodySame;
+  }
+
   async function gradeAllMilestones(file) {
     const data = getData();
     const milestones = data.pptxMilestones || [];
@@ -418,6 +435,7 @@ window.Bai8T1Grader = (function () {
     try {
       const doc = await window.PptxGrader.PptxGraderEngine.loadDocument(file);
       const fileName = (file && file.name) ? file.name : "";
+      const looksUneditedStarter = detectUneditedSlide(doc);
       const slidesPreview = (doc.slides || []).map((sl, idx) => ({
         page: idx + 1,
         text: String(sl.allText || "").replace(/\s+/g, " ").trim().slice(0, 180),
@@ -438,7 +456,7 @@ window.Bai8T1Grader = (function () {
           slidesPreview
         };
       });
-      return { ok: true, fileName, slideCount: doc.slideCount, slidesPreview, results };
+      return { ok: true, fileName, slideCount: doc.slideCount, slidesPreview, looksUneditedStarter, results };
     } catch (err) {
       return { ok: false, error: `⚠️ Không đọc được tệp .pptx: ${err.message || "Tệp không hợp lệ"}` };
     }
@@ -451,6 +469,7 @@ window.Bai8T1Grader = (function () {
     try {
       const doc = await window.PptxGrader.PptxGraderEngine.loadDocument(file);
       const fileName = (file && file.name) ? file.name : "";
+      const looksUneditedStarter = detectUneditedSlide(doc);
       const details = (order.rules || []).map(r => window.PptxGrader.PptxGraderEngine.evaluateRule(doc, r, fileName));
       const passedCount = details.filter(d => d.passed).length;
       const totalCount = details.length;
@@ -458,6 +477,7 @@ window.Bai8T1Grader = (function () {
         ok: true,
         fileName,
         slideCount: doc.slideCount,
+        looksUneditedStarter,
         pass: totalCount > 0 ? passedCount === totalCount : true,
         passedCount,
         totalCount,

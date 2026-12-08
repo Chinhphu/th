@@ -268,12 +268,134 @@
                 display: grid;
                 grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
                 gap: 10px;
-                max-height: 260px;
+                max-height: 310px;
                 overflow-y: auto;
                 padding: 10px;
                 background: #f8fafc;
                 border: 2px solid #cbd5e1;
                 border-radius: 15px;
+            }
+            .ss-quick-box {
+                margin: 12px 0 4px;
+                padding: 10px 12px;
+                border-radius: 16px;
+                background: #eff6ff;
+                border: 2px dashed #60a5fa;
+                text-align: center;
+            }
+            .ss-btn-quick {
+                width: 100%;
+                min-height: 54px;
+                padding: 12px 18px;
+                border-radius: 14px;
+                border: 2.5px solid #1e40af;
+                background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+                color: #ffffff;
+                font-size: 1.08rem;
+                font-weight: 900;
+                box-shadow: 0 4px 0 #1e40af;
+                transition: transform 0.1s ease, box-shadow 0.1s ease;
+            }
+            .ss-btn-quick:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e40af; }
+            .ss-quick-hint {
+                margin-top: 6px;
+                font-size: 0.82rem;
+                font-weight: 800;
+                color: #1e3a8a;
+            }
+            .ss-alpha-bar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+            .ss-alpha-btn {
+                padding: 6px 11px;
+                min-height: 34px;
+                border-radius: 999px;
+                border: 2px solid #cbd5e1;
+                background: #ffffff;
+                color: #334155;
+                font-size: 0.84rem;
+                font-weight: 900;
+            }
+            .ss-alpha-btn.active {
+                background: #14213d;
+                border-color: #14213d;
+                color: #ffd84d;
+            }
+            .ss-picked-strip {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+            .ss-picked-chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 4px 10px;
+                border-radius: 999px;
+                background: #dcfce7;
+                border: 1.5px solid #16a34a;
+                color: #14532d;
+                font-size: 0.84rem;
+                font-weight: 900;
+            }
+            .ss-btn-anon-warn {
+                background: linear-gradient(135deg, #facc15, #f59e0b);
+                color: #1e1b4b;
+                border: 2px solid #fef08a;
+                border-radius: 999px;
+                padding: 4px 12px;
+                font-size: 0.82rem;
+                font-weight: 900;
+                white-space: nowrap;
+            }
+            #ss-quick-roster-bar {
+                width: 94%;
+                max-width: 960px;
+                margin: 10px auto 0;
+            }
+            .ss-roster-nudge {
+                background: #fffbeb;
+                border: 2.5px solid #f59e0b;
+                border-radius: 16px;
+                padding: 10px 14px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                flex-wrap: wrap;
+                font-size: 0.96rem;
+                font-weight: 800;
+                color: #92400e;
+            }
+            .ss-roster-nudge.urgent {
+                background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+                border-width: 3px;
+                padding: 14px 16px;
+                box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+            }
+            .ss-roster-nudge-btn {
+                min-height: 44px;
+                padding: 8px 16px;
+                border-radius: 12px;
+                border: 2px solid #92400e;
+                background: #f59e0b;
+                color: #ffffff;
+                font-size: 0.96rem;
+                font-weight: 900;
+                box-shadow: 0 3px 0 #92400e;
+                white-space: nowrap;
+            }
+            .ss-roster-nudge.urgent .ss-roster-nudge-btn {
+                width: 100%;
+                min-height: 52px;
+                font-size: 1.06rem;
+                background: linear-gradient(180deg, #ea580c 0%, #c2410c 100%);
+                border-color: #7c2d12;
+                box-shadow: 0 4px 0 #7c2d12;
             }
             .ss-name-btn {
                 display: flex;
@@ -565,21 +687,62 @@
         members: [],
         activeHolder: '',
         groupId: '',
+        lockedAnonClientId: '',
+        quickEntry: false,
         stationName: '',
         allClassStudents: [],
         started: false,
         cloudCheckedGroupIds: new Set()
     };
 
+    const ALPHA_BUCKETS = [
+        { id: 'ALL', label: 'Tất cả', test: () => true },
+        { id: 'AC', label: 'A–C', test: ch => ch >= 'A' && ch <= 'C' },
+        { id: 'DD', label: 'D–Đ', test: ch => ch === 'D' || ch === 'Đ' },
+        { id: 'EK', label: 'E–K', test: ch => ch >= 'E' && ch <= 'K' },
+        { id: 'LN', label: 'L–N', test: ch => ch >= 'L' && ch <= 'N' },
+        { id: 'OQ', label: 'O–Q', test: ch => ch >= 'O' && ch <= 'Q' },
+        { id: 'SY', label: 'S–Y', test: ch => ch >= 'R' && ch <= 'Z' }
+    ];
+
+    function getFirstNameInitial(fullName) {
+        const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
+        const last = parts.length ? parts[parts.length - 1] : '';
+        if (!last) return '';
+        const firstChar = last.charAt(0).toUpperCase();
+        if (firstChar === 'Đ') return 'Đ';
+        return firstChar.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+    }
+
+    function generateQuickClientId(teamName) {
+        const tm = String(teamName || '').match(/\d+/);
+        const tc = tm ? `T${tm[0]}` : 'T0';
+        const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+        const t = Date.now().toString(36).slice(-2).toUpperCase();
+        return `GRP-${tc}-Q${rand}${t}`;
+    }
+
     function computeGroupIdentity() {
+        const hasMembers = Array.isArray(shellState.members) && shellState.members.length > 0;
+        if (shellState.lockedAnonClientId) {
+            shellState.groupId = shellState.lockedAnonClientId;
+            shellState.stationName = hasMembers
+                ? (window.TeamHub && typeof window.TeamHub.buildGroupStationName === 'function'
+                    ? window.TeamHub.buildGroupStationName(shellState.teamName, shellState.members)
+                    : shellState.members.join(', '))
+                : 'Nhóm chưa ghi tên';
+            return;
+        }
         if (window.TeamHub && typeof window.TeamHub.buildDeterministicGroupId === 'function') {
             shellState.groupId = window.TeamHub.buildDeterministicGroupId(shellState.teamName, shellState.members);
-            shellState.stationName = window.TeamHub.buildGroupStationName(shellState.teamName, shellState.members);
+            shellState.stationName = hasMembers
+                ? window.TeamHub.buildGroupStationName(shellState.teamName, shellState.members)
+                : 'Nhóm chưa ghi tên';
             return;
         }
         const safe = (shellState.members || []).join('_').replace(/\s+/g, '');
         shellState.groupId = `GRP_${safe || 'HS'}`;
-        shellState.stationName = (shellState.members || []).join(', ') || shellState.teamName;
+        shellState.stationName = hasMembers ? shellState.members.join(', ') : 'Nhóm chưa ghi tên';
     }
 
     function readSavedTeamMeta() {
@@ -595,8 +758,10 @@
     function loadSavedSessionProfile(lessonKey, classId) {
         try {
             const raw = JSON.parse(localStorage.getItem('bgtieu_hoc_teamhub_profile_' + lessonKey) || 'null');
-            if (raw && raw.date === getTodayIso() && raw.classId === classId && Array.isArray(raw.members) && raw.members.length > 0) {
-                return raw;
+            if (raw && raw.date === getTodayIso() && raw.classId === classId) {
+                if ((Array.isArray(raw.members) && raw.members.length > 0) || (raw.quickEntry && raw.groupId)) {
+                    return raw;
+                }
             }
         } catch (_) {}
         return null;
@@ -615,6 +780,8 @@
                 date: getTodayIso(),
                 classId: shellState.classId,
                 groupId: shellState.groupId,
+                lockedAnonClientId: shellState.lockedAnonClientId || '',
+                quickEntry: !!shellState.quickEntry,
                 stationName: shellState.stationName,
                 teamName: shellState.teamName,
                 members: shellState.members,
@@ -641,6 +808,8 @@
 
         const teams = Array.from({ length: 6 }, (_, i) => `Tổ ${i + 1}`);
         shellState.allClassStudents = loadStudentsForClass(shellState.classId);
+        let activeAlpha = 'ALL';
+        const showQuickOption = !(forceOpen && shellState.started);
 
         gate.innerHTML = `
             <div class="ss-gate-card">
@@ -651,9 +820,9 @@
                             ${typeof window.renderAllClassOptions === 'function' ? window.renderAllClassOptions(shellState.classId) : `<option value="${esc(shellState.classId)}">${esc(shellState.classId.replace('_', '/'))}</option>`}
                         </select>
                     </div>
-                    <span style="font-size:0.82rem;font-weight:800;color:#475569;background:#f8fafc;border:1.5px solid #cbd5e1;padding:5px 10px;border-radius:999px;">
-                        ✨ Chọn đúng Tổ & Tên (đổi máy vẫn giữ điểm!)
-                    </span>
+                    ${forceOpen && shellState.started
+                        ? `<button type="button" id="ssBtnCloseGate" style="padding:6px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-size:0.84rem;font-weight:900;">✖ Đóng</button>`
+                        : `<span style="font-size:0.82rem;font-weight:800;color:#475569;background:#f8fafc;border:1.5px solid #cbd5e1;padding:5px 10px;border-radius:999px;">✨ Chọn đúng Tổ (có thể chọn tên sau!)</span>`}
                 </div>
 
                 <h1 style="margin:0 0 4px;font-size:1.35rem;font-weight:900;color:#14213d;">${esc(shellState.lessonTitle)}</h1>
@@ -665,9 +834,22 @@
                     ${teams.map(t => `<button type="button" class="ss-team-pill ${shellState.teamName === t ? 'active' : ''}" data-team="${t}">🚩 ${t}</button>`).join('')}
                 </div>
 
+                ${showQuickOption ? `
+                    <div class="ss-quick-box">
+                        <button type="button" class="ss-btn-quick" id="ssBtnQuickStart">
+                            ⚡ VÀO LÀM BÀI NGAY (Chọn tên sau)
+                        </button>
+                        <div class="ss-quick-hint">💡 Chọn xong Tổ ở trên là vào tải bài liền — làm xong mới tick tên nhóm để tiết kiệm giờ!</div>
+                    </div>
+                ` : ''}
+
                 <div class="ss-step-label" style="margin-top:14px;">
-                    <span>2️⃣ Chạm chọn tên các bạn ngồi chung máy này (<span id="ssPickedCount">${shellState.members.length}</span> bạn):</span>
+                    <span>2️⃣ Chạm chọn tên các bạn ngồi chung máy (<span id="ssPickedCount">${shellState.members.length}</span> bạn):</span>
                     <input id="ssGateNameSearch" type="text" placeholder="🔍 Gõ tên tìm nhanh..." style="padding:6px 10px;border-radius:10px;border:2px solid #cbd5e1;font-size:0.86rem;font-weight:700;width:190px;">
+                </div>
+                <div class="ss-picked-strip" id="ssPickedStrip"></div>
+                <div class="ss-alpha-bar" id="ssAlphaBar">
+                    ${ALPHA_BUCKETS.map(b => `<button type="button" class="ss-alpha-btn ${b.id === activeAlpha ? 'active' : ''}" data-alpha="${b.id}">${b.label}</button>`).join('')}
                 </div>
                 <div class="ss-names-grid" id="ssGateNamesGrid"></div>
 
@@ -677,24 +859,50 @@
                 </div>
 
                 <button type="button" class="ss-btn-start" id="ssBtnStartNow">
-                    🚀 ${forceOpen && shellState.started ? 'CẬP NHẬT & QUAY LẠI BÀI' : 'VÀO LÀM BÀI NGAY'}
+                    ${forceOpen && shellState.started ? '✅ LƯU TÊN NHÓM & GỬI THẦY' : '🚀 VÀO LÀM BÀI NGAY'}
                 </button>
             </div>
         `;
+
+        const renderPickedStrip = () => {
+            const strip = document.getElementById('ssPickedStrip');
+            if (!strip) return;
+            if (!shellState.members.length) {
+                strip.innerHTML = '';
+                return;
+            }
+            strip.innerHTML = shellState.members.map(name => `
+                <button type="button" class="ss-picked-chip" data-remove="${esc(name)}" title="Bấm để bỏ chọn">
+                    <span>✅ ${esc(name)}</span><span style="opacity:0.75;">✕</span>
+                </button>
+            `).join('');
+            strip.querySelectorAll('.ss-picked-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = shellState.members.indexOf(btn.dataset.remove);
+                    if (idx >= 0) shellState.members.splice(idx, 1);
+                    renderNames();
+                });
+            });
+        };
 
         const renderNames = () => {
             const q = String(document.getElementById('ssGateNameSearch')?.value || '').trim().toLowerCase();
             const pickedSet = new Set(shellState.members);
             const countEl = document.getElementById('ssPickedCount');
             if (countEl) countEl.textContent = String(shellState.members.length);
+            renderPickedStrip();
 
+            const bucket = ALPHA_BUCKETS.find(b => b.id === activeAlpha) || ALPHA_BUCKETS[0];
             const mergedNames = Array.from(new Set([...shellState.allClassStudents, ...shellState.members]));
-            const filtered = q ? mergedNames.filter(n => n.toLowerCase().includes(q)) : mergedNames;
+            const filtered = mergedNames.filter(n => {
+                if (q) return n.toLowerCase().includes(q);
+                return bucket.test(getFirstNameInitial(n));
+            });
             const grid = document.getElementById('ssGateNamesGrid');
             if (!grid) return;
 
             if (!filtered.length) {
-                grid.innerHTML = `<div style="grid-column:1/-1;padding:18px;text-align:center;color:#64748b;font-weight:800;">Không tìm thấy tên. Con có thể gõ vào ô bên dưới rồi bấm + Thêm tên nhé!</div>`;
+                grid.innerHTML = `<div style="grid-column:1/-1;padding:18px;text-align:center;color:#64748b;font-weight:800;">Không có tên nào ở mục này. Con bấm "Tất cả" hoặc gõ tên vào ô bên dưới nhé!</div>`;
                 return;
             }
             grid.innerHTML = filtered.map(name => {
@@ -718,10 +926,22 @@
             });
         };
 
+        document.querySelectorAll('#ssAlphaBar .ss-alpha-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeAlpha = btn.dataset.alpha || 'ALL';
+                const searchEl = document.getElementById('ssGateNameSearch');
+                if (searchEl) searchEl.value = '';
+                document.querySelectorAll('#ssAlphaBar .ss-alpha-btn').forEach(b => {
+                    b.classList.toggle('active', b.dataset.alpha === activeAlpha);
+                });
+                renderNames();
+            });
+        });
+
         document.getElementById('ssGateClassSel').addEventListener('change', e => {
             shellState.classId = e.target.value;
             const saved = loadSavedSessionProfile(shellState.lessonKey, shellState.classId);
-            shellState.members = saved ? saved.members.slice() : [];
+            shellState.members = saved && Array.isArray(saved.members) ? saved.members.slice() : [];
             shellState.allClassStudents = loadStudentsForClass(shellState.classId);
             renderNames();
         });
@@ -745,16 +965,35 @@
             renderNames();
         });
 
+        document.getElementById('ssBtnCloseGate')?.addEventListener('click', () => {
+            gate.style.display = 'none';
+        });
+
+        const quickBtn = document.getElementById('ssBtnQuickStart');
+        if (quickBtn) {
+            quickBtn.addEventListener('click', () => {
+                shellState.members = [];
+                shellState.quickEntry = true;
+                if (!shellState.lockedAnonClientId) {
+                    shellState.lockedAnonClientId = generateQuickClientId(shellState.teamName);
+                }
+                saveSessionProfile();
+                gate.style.display = 'none';
+                launchStudentWorkspace();
+            });
+        }
+
         document.getElementById('ssBtnStartNow').addEventListener('click', () => {
             if (shellState.members.length === 0) {
                 if (typeof window.showToast === 'function') {
-                    window.showToast('⚠️ Con chạm chọn tên của mình trước khi vào làm bài nhé!', 'warn');
+                    window.showToast('⚠️ Con chạm chọn tên của mình (hoặc bấm nút xanh "Vào làm bài ngay – Chọn tên sau") nhé!', 'warn');
                 }
                 return;
             }
+            const shouldPushSync = shellState.started;
             saveSessionProfile();
             gate.style.display = 'none';
-            launchStudentWorkspace();
+            launchStudentWorkspace({ forceSyncAfterProfile: shouldPushSync });
         });
 
         renderNames();
@@ -810,7 +1049,39 @@
         }
         const isSplit = shellState.cfg && shellState.cfg.layout === 'split-screen';
         stage.className = isSplit ? 'layout-split' : 'layout-full';
+        renderQuickRosterNudge();
         return stage;
+    }
+
+    function renderQuickRosterNudge() {
+        const stage = document.getElementById('ss-stage-wrap');
+        let bar = document.getElementById('ss-quick-roster-bar');
+        const needRoster = shellState.started && (!Array.isArray(shellState.members) || shellState.members.length === 0);
+        if (!needRoster) {
+            if (bar) bar.remove();
+            return;
+        }
+        if (!stage) return;
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.id = 'ss-quick-roster-bar';
+            stage.parentNode.insertBefore(bar, stage);
+        }
+        const cfg = shellState.cfg || {};
+        const items = typeof cfg.getStageItems === 'function' ? (cfg.getStageItems() || []) : [];
+        const hasDone = items.some(x => x && x.done);
+        const totalScore = typeof cfg.getTotalScore === 'function' ? (Number(cfg.getTotalScore()) || 0) : 0;
+        const urgent = hasDone || totalScore > 0;
+        bar.innerHTML = urgent
+            ? `<div class="ss-roster-nudge urgent">
+                <div>🎉 Đã chấm bài xong (${totalScore} Xu)! Con bấm nút dưới để <b>chọn tên các bạn trong nhóm</b> cho thầy ghi điểm TT27 nhé:</div>
+                <button type="button" class="ss-roster-nudge-btn" id="ssBtnOpenRosterNudge">👥 Chọn tên nhóm ngay</button>
+               </div>`
+            : `<div class="ss-roster-nudge">
+                <span>👥 Đang vào nhanh (${esc(shellState.teamName)}) — làm xong bài rồi điểm danh tên nhóm sau cũng được nhé!</span>
+                <button type="button" class="ss-roster-nudge-btn" id="ssBtnOpenRosterNudge">Chọn tên</button>
+               </div>`;
+        document.getElementById('ssBtnOpenRosterNudge')?.addEventListener('click', () => renderEntryGate(true));
     }
 
     function updateTopbarStatus(syncState, syncText) {
@@ -827,6 +1098,7 @@
                 txt.textContent = syncText || (syncState === 'ok' ? '☁️ Đã gửi thầy' : '🟠 Đã lưu máy');
             }
         }
+        renderQuickRosterNudge();
     }
 
     async function tryCloudResumeIfFresh() {
@@ -862,7 +1134,7 @@
         } catch (_) {}
     }
 
-    function launchStudentWorkspace() {
+    function launchStudentWorkspace(opts = {}) {
         computeGroupIdentity();
         const stage = ensureTopbarAndStage();
         const cfg = shellState.cfg || {};
@@ -876,6 +1148,7 @@
                 classId: shellState.classId,
                 teamName: shellState.teamName,
                 members: shellState.members,
+                fixedClientId: shellState.lockedAnonClientId || '',
                 activityType: cfg.activityType || 'quiz',
                 getStageItems: cfg.getStageItems,
                 getTotalScore: cfg.getTotalScore,
@@ -904,7 +1177,19 @@
         }
 
         updateTopbarStatus();
-        tryCloudResumeIfFresh();
+        if (opts && opts.forceSyncAfterProfile && shellState.members.length > 0) {
+            const items = typeof cfg.getStageItems === 'function' ? (cfg.getStageItems() || []) : [];
+            const hasActivity = items.some(x => x && x.done) || (typeof cfg.getTotalScore === 'function' && Number(cfg.getTotalScore()) > 0);
+            if (hasActivity) {
+                notifySync(180);
+                if (typeof window.showToast === 'function') {
+                    window.showToast(`✅ Đã lưu tên ${shellState.members.length} bạn (${shellState.teamName}) và gửi cập nhật về máy thầy!`, 'ok');
+                }
+            }
+        }
+        if (shellState.members.length > 0 && !shellState.lockedAnonClientId) {
+            tryCloudResumeIfFresh();
+        }
     }
 
     function buildProgressStorageKey() {
@@ -980,13 +1265,13 @@
     function renderDownloadGuideHtml() {
         return `
             <div class="ss-dl-guide">
-                💡 Tải xong: bấm mũi tên <b>⬇️ góc trên phải Chrome</b> để mở tệp → bấm nút vàng <b>[Enable Editing]</b> (nếu có).
+                💡 Tải xong: bấm <b>[Save]</b> (nếu máy hỏi) → mở mục <b>Tải xuống (⬇️ hoặc dấu ⋮)</b> để mở tệp → bấm thanh vàng <b>[Enable Editing]</b> (nếu có).
             </div>
         `;
     }
 
     function renderSubmitGuideHtml(appName = 'Word') {
-        return `Bấm <span class="ss-kbd">Ctrl + S</span> trong ${esc(appName)} → Chọn hoặc kéo tệp ở mục <b>[Downloads]</b> vào đây.`;
+        return `Bấm biểu tượng lưu <b>💾</b> góc trên trái (hoặc <b>File → Save</b> / <span class="ss-kbd">Ctrl + S</span>) trong ${esc(appName)} → Chọn tệp ở mục <b>[Downloads]</b>.`;
     }
 
     function ensureValidActiveHolder() {
@@ -1022,10 +1307,15 @@
                     saveSessionProfile();
                 });
             }
-        } else {
+        } else if (members.length === 1) {
             el.className = 'ss-badge-members';
-            el.textContent = holder ? `👤 ${holder}` : '';
-            el.title = holder || '';
+            el.textContent = `👤 ${holder}`;
+            el.title = holder;
+        } else {
+            el.className = '';
+            el.innerHTML = `<button type="button" class="ss-btn-anon-warn" id="ssTbPickNamesNow">⚠️ Chưa chọn tên · Bấm điểm danh</button>`;
+            el.title = 'Bấm để chọn tên các bạn ngồi chung máy';
+            document.getElementById('ssTbPickNamesNow')?.addEventListener('click', () => renderEntryGate(true));
         }
     }
 
@@ -1073,10 +1363,12 @@
 
         // Tự động phục hồi phiên đang làm dở trong cùng ca học hôm nay (Silent Crash Recovery)
         const savedProf = loadSavedSessionProfile(shellState.lessonKey, shellState.classId);
-        if (savedProf && Array.isArray(savedProf.members) && savedProf.members.length > 0) {
+        if (savedProf && ((Array.isArray(savedProf.members) && savedProf.members.length > 0) || (savedProf.quickEntry && savedProf.groupId))) {
             shellState.teamName = savedProf.teamName || shellState.teamName;
-            shellState.members = savedProf.members.slice();
+            shellState.members = Array.isArray(savedProf.members) ? savedProf.members.slice() : [];
             shellState.activeHolder = savedProf.activeHolder || '';
+            shellState.lockedAnonClientId = savedProf.lockedAnonClientId || (savedProf.quickEntry ? savedProf.groupId : '');
+            shellState.quickEntry = !!savedProf.quickEntry;
             computeGroupIdentity();
             launchStudentWorkspace();
             if (typeof window.showToast === 'function') {
