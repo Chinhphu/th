@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tin học 5 – Bài 7: Thực hành soạn thảo văn bản (Tiết 2)</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%F0%9F%93%B0%3C/text%3E%3C/svg%3E">
 
     <link rel="stylesheet" href="../shared/style.css">
     <script src="../../shared/js/prevent-reload.js"></script>
@@ -523,7 +524,7 @@
         .tv-dropzone-guide { font-size: 0.86rem; font-weight: 800; color: #1e3a8a; margin-top: 6px; line-height: 1.4; }
         .pkg-last-result { background: #f0fdf4; border: 2.5px solid #22c55e; border-radius: 18px; padding: 14px 18px; margin-bottom: 12px; }
         @keyframes rowShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-        .ms-lights { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+        .ms-lights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
         .ms-light { border-radius: 14px; padding: 10px 6px; text-align: center; font-weight: 900; font-size: 0.92rem; background: #f1f5f9; border: 2.5px solid #cbd5e1; color: #64748b; }
         .ms-light .ml-ic { font-size: 1.5rem; display: block; }
         .ms-light.pass { background: #dcfce7; border-color: #22c55e; color: #14532d; }
@@ -532,6 +533,17 @@
         .ms-card { background: #ffffff; border: 2.5px solid #cbd5e1; border-top: 6px solid var(--k5-mint); border-radius: 16px; padding: 12px 14px; }
         .ms-card h4 { margin: 0 0 6px; font-size: 1.08rem; font-weight: 900; color: #0f172a; }
         .ms-card ul { margin: 0; padding-left: 18px; font-size: 0.92rem; font-weight: 700; color: #475569; line-height: 1.5; }
+        /* Phòng máy: 1 bài duy nhất — Mẫu Hình 40 thu gọn (trái) + 3 ý chữ to đọc từ cuối lớp (phải) */
+        .lab-hero { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 4px; }
+        .lab-col-label { font-size: 0.98rem; font-weight: 900; color: #0f766e; margin-bottom: 6px; }
+        .lab-page { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 8px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); padding: 14px 18px; font-family: Tahoma, 'Be Vietnam Pro', sans-serif; font-size: 1.02rem; line-height: 1.55; color: #111827; }
+        .lab-page .pg-title { font-size: 1.3rem; font-weight: 900; margin-bottom: 4px; }
+        .lab-page .pg-dots { color: #94a3b8; font-style: italic; font-size: 0.9rem; }
+        .lab-page .pg-red { color: #dc2626; font-weight: 700; }
+        .lab-mark { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 6px; border-radius: 50%; background: #ea580c; color: #ffffff; font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 900; vertical-align: middle; }
+        .lab-req { display: flex; gap: 10px; align-items: flex-start; background: #fffbeb; border: 2.5px solid #f59e0b; border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; font-size: 1.12rem; font-weight: 800; color: #1e293b; line-height: 1.5; }
+        .lab-req-num { width: 34px; height: 34px; border-radius: 50%; background: #ea580c; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
+        @media (max-width: 900px) { .lab-hero { grid-template-columns: 1fr; } }
         .tv-demo-pill { cursor: pointer; }
         .dropzone-card.dragover { background: #dbeafe; border-color: #1d4ed8; }
         .demo-banner { background: #e0f2fe; border: 2px dashed #38bdf8; color: #075985; border-radius: 14px; padding: 9px 14px; font-weight: 900; margin-bottom: 12px; }
@@ -719,18 +731,17 @@
 
                     <!-- PANEL PHÒNG MÁY: LÀM MẪU + BẢNG ĐUA LIVE -->
                     <div id="labPanel" style="display:none;">
-                        <div class="demo-banner">👁️ Làm mẫu đang BẬT: Thầy/Cô thao tác thử không cộng điểm. Học sinh làm trên máy 1 tệp duy nhất — mỗi mốc +100 Xu, ⭐ Thử thách Vàng +100 Xu.</div>
+                        <div class="demo-banner">👁️ Làm mẫu đang BẬT: Thầy/Cô thao tác thử không cộng điểm. Học sinh làm trên máy <b>1 bài duy nhất</b> trên tệp có sẵn chữ (không gõ thêm) — 3 ý, mỗi ý +100 Xu (đủ 3 ý = 300 Xu, Mức T).</div>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                             <button type="button" class="btn-nav-step" style="background:#7c3aed;box-shadow:0 4px 0 #5b21b6;" onclick="openLiveBoard()">📡 Bảng Đua Tòa Soạn Live</button>
-                            <button type="button" class="btn-dl" id="btnLabDlStarter" onclick="labDownload('starter')">📄 Tải tệp gốc làm mẫu</button>
-                            <button type="button" class="btn-dl img" id="btnLabDlImg" onclick="labDownload('image')">🖼️ Tải ảnh đồng lúa</button>
+                            <button type="button" class="btn-dl" id="btnLabDlStarter" onclick="labDownload('starter')">📄 Tải tệp gốc làm mẫu (.docx)</button>
                         </div>
-                        <div class="ms-card-grid" id="labMilestoneCards"></div>
-                        <div class="guide-strip">① Mở file góc trên Chrome → bấm nút vàng <b>[Enable Editing]</b> → ② Sửa xong bấm <b>[Ctrl + S]</b> → ③ Chọn file ở mục <b>[Downloads]</b></div>
+                        <div id="labMilestoneCards"></div>
+                        <div class="guide-strip">① Tải xong: bấm <b>[Save]</b> (nếu máy hỏi) → mở tệp ở <b>[Downloads] (Tải xuống)</b> → bấm thanh vàng <b>[Enable Editing]</b> → ② Sửa xong bấm <b>💾 / Ctrl + S</b> → ③ Chọn tệp ở <b>[Downloads]</b></div>
                         <div class="dropzone-card" id="labDemoDropzone">
                             <input type="file" accept=".docx" style="display:none;">
                             <div style="font-size:2.2rem;">📄</div>
-                            <div style="font-size:1.15rem;font-weight:900;color:#1d4ed8;">Thả tệp .docx làm mẫu vào đây để xem đèn 4 mốc (không tính điểm)</div>
+                            <div style="font-size:1.15rem;font-weight:900;color:#1d4ed8;">Thả tệp .docx làm mẫu vào đây để xem đèn 3 ý (không tính điểm)</div>
                         </div>
                         <div class="ms-lights" id="labDemoLights"></div>
                         <div class="grader-report" id="labDemoReport" style="display:none;"></div>
@@ -1101,7 +1112,7 @@
             function applyLiveSubmissionsToLesson(items, opts = {}) {
                 if (!window.TeamHub || typeof window.TeamHub.applyLiveSubmissions !== 'function') return;
                 window.TeamHub.applyLiveSubmissions(state, items, {
-                    stageLabel: 'Tòa soạn Live (.docx 4 mốc)',
+                    stageLabel: 'Tòa soạn Live (.docx 1 bài · 3 ý)',
                     defaultItemLabel: 'Báo tường Word',
                     silent: !!opts.silent,
                     onNotify: (msg, type) => window.showToast(msg, type),
@@ -1775,34 +1786,51 @@
                 document.getElementById('labPanel').style.display = labDemo ? 'block' : 'none';
                 document.getElementById('tvPanel').style.display = labDemo ? 'none' : 'block';
                 const heading = document.getElementById('slide3Heading');
-                if (heading) heading.textContent = labDemo ? '🏭 Xưởng Biên Tập: 4 Mốc Thực Hành' : '🏭 Xưởng Biên Tập: 6 Phong Bì Mật';
+                if (heading) heading.textContent = labDemo ? '🏭 Xưởng Biên Tập: 1 Bài Thực Hành (3 ý)' : '🏭 Xưởng Biên Tập: 6 Phong Bì Mật';
                 const tvToggle = document.getElementById('tvDemoToggle');
                 tvToggle.style.display = isLabTeacher() ? 'none' : 'inline-block';
                 tvToggle.textContent = state.tvDemo ? '🎬 GV làm mẫu: BẬT' : '🎬 GV làm mẫu: TẮT';
                 tvToggle.style.background = state.tvDemo ? '#0284c7' : '#e0f2fe';
                 tvToggle.style.color = state.tvDemo ? '#ffffff' : '#075985';
                 const badge = document.getElementById('arenaTurnBadge');
-                if (badge) badge.textContent = (state.tvDemo && !isLabTeacher()) ? '🎬 Lượt: Thầy/Cô làm mẫu' : `🎯 Đang tới lượt: ${getActiveTeam().name}`;
+                if (badge) badge.textContent = ((state.tvDemo && !isLabTeacher()) || labDemo) ? '🎬 Lượt: Thầy/Cô làm mẫu' : `🎯 Đang tới lượt: ${getActiveTeam().name}`;
                 if (labDemo) renderLabPanel();
                 else renderTvPanel();
             }
 
             function renderLabPanel() {
-                const all = QDATA.milestones.concat([QDATA.bonus]);
-                document.getElementById('labMilestoneCards').innerHTML = all.map(m => `
-                    <div class="ms-card" style="${m.id === 'bonus' ? 'border-top-color:#f59e0b;' : ''}">
-                        <h4>${m.icon} ${m.id === 'bonus' ? '' : 'Mốc ' + m.no + ': '}${esc(m.title)} <span style="color:#16a34a;">+${m.reward} Xu</span></h4>
-                        <ul>${m.checklist.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-                    </div>`).join('');
+                const task = QDATA.labTask;
+                const song = QDATA.song || {};
+                const lyrics = Array.isArray(song.lyrics) ? song.lyrics : [];
+                const endings = lyrics.filter(l => l.role === 'ending');
+                const authors = Array.isArray(song.authors) ? song.authors : [];
+                document.getElementById('labMilestoneCards').innerHTML = `
+                    <div class="lab-hero">
+                        <div>
+                            <div class="lab-col-label">📌 MẪU CẦN ĐẠT (Hình 40) • <span style="color:#b45309;">+${task.reward} Xu</span></div>
+                            <div class="lab-page">
+                                <div class="pg-title">${esc(song.title || '')} <span class="lab-mark">2</span></div>
+                                ${lyrics.slice(0, 2).map(l => `<div>${esc(l.text)}</div>`).join('')}
+                                <div class="pg-dots">⋮ (các dòng lời bài hát giữ nguyên)</div>
+                                ${endings.map((l, i) => `<div class="pg-red">${esc(l.text)}${i === 0 ? ' <span class="lab-mark">3</span>' : ''}</div>`).join('')}
+                                ${authors.map((a, i) => `<div>${esc(a)}${i === 0 ? ' <span class="lab-mark">1</span>' : ''}</div>`).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <div class="lab-col-label">${task.icon} 1 bài duy nhất • 3 ý</div>
+                            ${(task.checklist || []).map((c, i) => `<div class="lab-req"><span class="lab-req-num">${i + 1}</span><span>${esc(c)}</span></div>`).join('')}
+                        </div>
+                    </div>`;
                 const lights = document.getElementById('labDemoLights');
                 if (!lights.innerHTML) lights.innerHTML = renderLights(null);
             }
 
-            function renderLights(results) {
-                return QDATA.milestones.concat([QDATA.bonus]).map(m => {
-                    const r = results ? results[m.id] : null;
-                    const cls = r ? (r.pass ? 'pass' : 'fail') : '';
-                    return `<div class="ms-light ${cls}"><span class="ml-ic">${r ? (r.pass ? '✅' : '🔧') : m.icon}</span>${esc(m.shortTab)}</div>`;
+            function renderLights(result) {
+                const icons = ['✂️', '🅱️', '🔴'];
+                return (QDATA.labTask.rules || []).map((rule, idx) => {
+                    const d = result ? (result.details || []).find(x => x.id === rule.id) : null;
+                    const cls = d ? (d.passed ? 'pass' : 'fail') : '';
+                    return `<div class="ms-light ${cls}"><span class="ml-ic">${d ? (d.passed ? '✅' : '🔧') : icons[idx] || '•'}</span>${esc(rule.shortLabel)}</div>`;
                 }).join('');
             }
 
@@ -2027,18 +2055,11 @@
                 });
             };
 
-            window.labDownload = function (kind) {
-                if (kind === 'starter') {
-                    withDownloadLock('labStarter', document.getElementById('btnLabDlStarter'), () => {
-                        GRADER.downloadStarterDocx();
-                        window.showToast('📄 Đã tải tệp gốc BaoTuong_EmDiGiuaBienVang.docx!', 'ok');
-                    });
-                } else {
-                    withDownloadLock('labImg', document.getElementById('btnLabDlImg'), () => {
-                        GRADER.downloadIllustration();
-                        window.showToast(`🖼️ Đã tải ${QDATA.song.imageFile}!`, 'ok');
-                    });
-                }
+            window.labDownload = function () {
+                withDownloadLock('labStarter', document.getElementById('btnLabDlStarter'), () => {
+                    GRADER.downloadLabStarterDocx();
+                    window.showToast(`📄 Đã tải tệp gốc ${QDATA.labTask.starterFileName} vào Downloads!`, 'ok');
+                });
             };
 
             window.openLiveBoard = function () {
@@ -2176,19 +2197,19 @@
             };
 
             async function handleLabDemoFile(file) {
-                const out = await GRADER.gradeAllMilestones(file);
+                const out = await GRADER.gradeLabTask(file);
                 const report = document.getElementById('labDemoReport');
                 if (!out.ok) {
                     window.showToast(out.error, 'warn');
                     return;
                 }
-                document.getElementById('labDemoLights').innerHTML = renderLights(out.results);
-                const all = QDATA.milestones.concat([QDATA.bonus]);
-                const passCount = QDATA.milestones.filter(m => out.results[m.id].pass).length;
+                const res = out.result;
+                document.getElementById('labDemoLights').innerHTML = renderLights(res);
                 report.style.display = 'block';
-                report.innerHTML = `<div style="font-weight:900;font-size:1.1rem;margin-bottom:8px;color:#0369a1;">🎬 [Làm mẫu] ${esc(out.fileName)} • ${passCount}/4 mốc</div>` +
-                    all.map(m => out.results[m.id].details.map(d => `<div class="grader-check-row ${d.passed ? 'pass' : 'fail'}"><span>${d.passed ? '✅' : '❌'} ${esc(m.shortTab)} · ${esc(d.name)}</span><span style="font-size:0.86rem;">${esc(d.message)}</span></div>`).join('')).join('');
-                if (window.SFX) passCount === 4 ? window.SFX.correct() : window.SFX.click();
+                report.innerHTML = `<div style="font-weight:900;font-size:1.1rem;margin-bottom:8px;color:#0369a1;">🎬 [Làm mẫu] ${esc(out.fileName)} • Đạt ${res.passedCount}/${res.totalCount} ý${out.looksUneditedStarter ? ' • ⚠️ Tệp chưa có thay đổi (quên Ctrl + S?)' : ''}</div>` +
+                    res.details.map(d => `<div class="grader-check-row ${d.passed ? 'pass' : 'fail'}"><span>${d.passed ? '✅' : '❌'} ${esc(d.shortLabel || d.name)}</span><span style="font-size:0.86rem;">${esc(d.message)}</span></div>`).join('');
+                if (window.SFX) res.pass ? window.SFX.correct() : window.SFX.click();
+                window.showToast(`🎬 [Làm mẫu] Đạt ${res.passedCount}/${res.totalCount} ý (Không cộng điểm tổ)!`, 'info');
             }
 
             function bindDropzones() {

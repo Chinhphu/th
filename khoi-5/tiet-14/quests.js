@@ -4,7 +4,7 @@
  *
  * Nguồn dữ liệu duy nhất (Single Source of Truth) cho cả:
  *   - index.html   (Giáo viên: Mode 1 Laptop + 1 TV & Mode Phòng máy Hybrid)
- *   - hoc-sinh.html (Máy trạm học sinh: chấm lũy tiến 4 mốc trên 1 tệp duy nhất)
+ *   - hoc-sinh.html (Máy trạm học sinh: 1 bài duy nhất = 100%, chấm 3 ý độc lập trên 1 tệp có sẵn chữ)
  *
  * Bộ chấm chuyên biệt window.Bai7T2Grader kế thừa window.DocxGrader.loadDocument (shared/js/docx-grader.js)
  * và window.OoxmlCore.SimpleZipBuilder (shared/js/ooxml-core.js) — KHÔNG sửa logic bộ chấm dùng chung.
@@ -42,77 +42,46 @@
   const COLORS = { green: '00B050', orange: 'ED7D31', red: 'FF0000', black: '000000' };
 
   // =========================================================================
-  // 2. 4 MỐC KỸ NĂNG + THỬ THÁCH VÀNG (DÙNG CHUNG 2 MODE)
+  // 2. PHÒNG MÁY: 1 BÀI DUY NHẤT = 100% (3 Ý CHẤM ĐỘC LẬP, KHÔNG GÕ CHỮ)
+  //    Thực tế 35 phút phòng máy (lớp 4/6, 08/12/2026): HS chỉ kịp 1 bước chính.
+  //    Tệp có sẵn đủ 12 dòng lời (Tahoma 13, chữ đen), Nhạc / Lời đang nằm SAI chỗ (dưới tên bài).
+  //    Làm được 1–2 ý vẫn có điểm (Mức H), đủ 3 ý = 300 Xu (Mức T).
   // =========================================================================
-  const MILESTONES = [
-    {
-      id: 'm1',
-      no: 1,
-      icon: '✂️',
-      shortTab: 'Mốc 1',
-      title: 'Bố cục & Sao chép',
-      reward: 100,
-      rules: ['m1_authors', 'm1_copied'],
-      checklist: [
-        '✂️ Bôi đen 2 dòng “Nhạc / Lời” đang nằm dưới tên bài → Ctrl + X → xuống cuối bài → Ctrl + V (giống Hình 40)',
-        '📋 Bôi đen dòng “Của bao người nuôi lúa lớn, lúa ơi,” → Ctrl + C → xuống dòng cuối → Ctrl + V (đổi dấu phẩy cuối thành dấu chấm)'
-      ]
-    },
-    {
-      id: 'm2',
-      no: 2,
-      icon: '🔤',
-      shortTab: 'Mốc 2',
-      title: 'Phông & Kiểu chữ',
-      reward: 100,
-      rules: ['m2_font', 'm2_title', 'm2_size13', 'm2_italic'],
-      checklist: [
-        '🔤 Ctrl + A chọn cả bài → chọn phông Tahoma, cỡ chữ 13',
-        '🅱️ Bôi đen tên bài hát → cỡ chữ 16 + bấm B (in đậm)',
-        '𝐼 Bôi đen 2 dòng “Nhạc / Lời” → bấm I (in nghiêng)'
-      ]
-    },
-    {
-      id: 'm3',
-      no: 3,
-      icon: '🎨',
-      shortTab: 'Mốc 3',
-      title: 'Phối màu như Hình 40',
-      reward: 100,
-      rules: ['m3_title_green', 'm3_refrain_orange', 'm3_body_green', 'm3_ending_red'],
-      checklist: [
-        '🟢 Ctrl + A → nút màu chữ A → chọn Xanh lá (tên bài, lời bài hát, Nhạc / Lời)',
-        '🟠 Bôi đen 2 dòng “Em đi giữa biển vàng,” → tô màu Cam',
-        '🔴 Bôi đen 2 dòng cuối “Của bao người nuôi lúa lớn, lúa ơi” → tô màu Đỏ'
-      ]
-    },
-    {
-      id: 'm4',
-      no: 4,
-      icon: '🖼️',
-      shortTab: 'Mốc 4',
-      title: 'Minh họa & Nguồn ảnh',
-      reward: 100,
-      rules: ['m4_image', 'm4_source'],
-      checklist: [
-        '🖼️ Tải ảnh dong-lua-bien-vang.jpg ở nút bên dưới → Insert → Pictures (→ This Device) → chọn ảnh trong Downloads',
-        '✍️ Sau dòng “Lời: …” gõ thêm dòng cuối cùng: Nguồn ảnh: Kho ảnh minh họa lớp Tin học',
-        '💾 Nhấn Ctrl + S lưu bài'
-      ]
-    }
-  ];
-
-  const BONUS = {
-    id: 'bonus',
-    no: 5,
-    icon: '⭐',
-    shortTab: '⭐ Vàng',
-    title: 'Thử thách Vàng',
-    reward: 100,
-    rules: ['bonus_square'],
+  const LAB_TASK = {
+    id: 'lab',
+    icon: '📰',
+    shortTab: 'Biên tập Hình 40',
+    title: 'Biên tập bài hát giống Hình 40',
+    reward: 300,
+    starterFileName: 'BaoTuong_EmDiGiuaBienVang.docx',
+    rules: [
+      { id: 'm1_authors', shortLabel: 'Ý 1: Dời Nhạc / Lời', reward: 100 },
+      { id: 'm2_title', shortLabel: 'Ý 2: Tên bài 16 + B', reward: 100 },
+      { id: 'm3_ending_red', shortLabel: 'Ý 3: Câu kết màu Đỏ', reward: 100 }
+    ],
+    // Bản chữ thường cho màn TV của Giáo viên (Slide 3 – Phòng máy)
     checklist: [
-      '🔲 Bấm vào ảnh → nút Layout Options → chọn Square',
-      '↔️ Kéo ảnh sang bên phải, cạnh lời bài hát cho gọn trang'
+      'Bôi đen 2 dòng “Nhạc / Lời” (ngay dưới tên bài) → Ctrl + X → bấm vào cuối dòng cuối cùng → Enter → Ctrl + V.',
+      'Bôi đen tên bài “Em đi giữa biển vàng” ở dòng đầu → chọn cỡ chữ 16 → bấm nút B (in đậm).',
+      'Bôi đen 2 dòng “Của bao người nuôi lúa lớn, lúa ơi” → bấm mũi tên nhỏ (▾) cạnh chữ A có gạch đỏ → chọn màu Đỏ.'
+    ],
+    // Bản HTML cho máy học sinh (máy chấm tự bật ✅ / ❌ lên từng ý)
+    stepGuides: [
+      {
+        ruleIds: ['m1_authors'],
+        html: '<div class="k5-step-line"><b>Dời</b> 2 dòng <span class="ss-quote">Nhạc / Lời</span> (ngay dưới tên bài) xuống <b>cuối bài</b>:</div>' +
+              '<div class="k5-step-sub">Bôi đen 2 dòng đó → <span class="ss-kbd">Ctrl + X</span> → bấm vào cuối dòng cuối cùng → <span class="ss-kbd">Enter</span> → <span class="ss-kbd">Ctrl + V</span>.</div>'
+      },
+      {
+        ruleIds: ['m2_title'],
+        html: '<div class="k5-step-line"><b>Bôi đen</b> tên bài <span class="ss-quote">Em đi giữa biển vàng</span> ở dòng đầu:</div>' +
+              '<div class="k5-step-sub">Chọn cỡ chữ <span class="ss-quote">16</span> → bấm <span class="ss-kbd">B</span> (in đậm).</div>'
+      },
+      {
+        ruleIds: ['m3_ending_red'],
+        html: '<div class="k5-step-line"><b>Bôi đen</b> 2 dòng <span class="ss-quote">Của bao người nuôi lúa lớn, lúa ơi</span>:</div>' +
+              '<div class="k5-step-sub">Bấm mũi tên nhỏ <span class="ss-kbd">▾</span> cạnh chữ <span class="ss-kbd ss-kbd-fontcolor">A</span> → chọn màu <span class="k5-color-chip red">Đỏ</span>.</div>'
+      }
     ]
   };
 
@@ -690,14 +659,40 @@
     }
   }
 
-  /** Chấm lũy tiến: 1 lần thả tệp → kết quả cả 4 mốc + Thử thách Vàng. */
-  async function gradeAllMilestones(file) {
-    const all = MILESTONES.concat([BONUS]);
+  /**
+   * Nhận biết tệp nộp vẫn y nguyên tệp gốc phòng máy (HS quên Ctrl + S hoặc chọn nhầm tệp chưa sửa trong Downloads):
+   * Nhạc / Lời vẫn nằm ngay dưới tên bài + MỌI chữ vẫn y như tệp gốc (Tahoma 13, không đậm/nghiêng, chữ đen).
+   * Chỉ cần HS đổi bất kỳ định dạng nào (kể cả làm sai chỗ) là KHÔNG báo "chưa thay đổi" để tránh nhắc nhầm.
+   */
+  function detectUneditedLabStarter(a) {
+    if (!a || !a.title || !a.nhac.length || !a.loi.length || !a.lyrics.length) return false;
+    const firstLyricIdx = a.lyrics[0].i;
+    const authorsStillTop = a.nhac[0].i < firstLyricIdx && a.loi[0].i < firstLyricIdx;
+    const allRunsLikeStarter = a.paras.every(x => textRunsOf(x.p).every(r => {
+      const c = parseHex(r.colorHex || (x.p && x.p.colorHex));
+      const size = runSize(r, x.p);
+      const font = runFont(r, x.p);
+      return !r.bold && !r.italic &&
+        (!c || (c.r + c.g + c.b) <= 60) &&
+        (size === null || Math.abs(size - 13) <= 0.5) &&
+        (!font || font.includes('tahoma'));
+    }));
+    return authorsStillTop && allRunsLikeStarter;
+  }
+
+  /** Phòng máy: 1 lần thả tệp → chấm 3 ý độc lập của 1 bài duy nhất (+ cảnh báo tệp chưa sửa). */
+  async function gradeLabTask(file) {
     try {
       const doc = await loadDoc(file);
-      const out = {};
-      all.forEach(m => { out[m.id] = gradeLoaded(doc, m.rules); });
-      return { ok: true, fileName: file.name || '', results: out };
+      const a = analyzeDoc(doc);
+      const details = LAB_TASK.rules.map(rule => Object.assign(evaluateRule(doc, a, rule.id), { shortLabel: rule.shortLabel }));
+      const passedCount = details.filter(d => d.passed).length;
+      return {
+        ok: true,
+        fileName: file.name || '',
+        result: { pass: passedCount === details.length, passedCount, totalCount: details.length, details },
+        looksUneditedStarter: passedCount === 0 && detectUneditedLabStarter(a)
+      };
     } catch (err) {
       return { ok: false, fileName: file ? file.name : '', error: 'Không đọc được tệp .docx — mở Word nhấn Ctrl + S rồi chọn lại tệp.' };
     }
@@ -718,7 +713,10 @@
     const lyricLine = (item) => ({ text: item.text, kind: 'lyric', role: item.role });
 
     let order;
-    if (variant === 'raw') {
+    if (variant === 'lab') {
+      // Tệp phòng máy: đủ 12 dòng lời (đã có sẵn 2 dòng kết), Tahoma 13 chữ đen; Nhạc / Lời nằm SAI chỗ (dưới tên bài)
+      order = [title].concat(authors, L.map(lyricLine));
+    } else if (variant === 'raw') {
       // Tệp gốc: đủ lời bài hát, chỉ thiếu dòng kết nhân đôi; tác giả nằm SAI chỗ (dưới tên bài)
       const partial = L.filter(x => !x.copied).map(lyricLine);
       order = [title].concat(authors, partial);
@@ -731,6 +729,7 @@
 
     const styled = variant === 'styled' || variant === 'colored' || variant === 'colored_authors_top';
     const tahomaPlain = variant === 'tahoma_plain';
+    const labPlain = variant === 'lab';
     const colored = variant === 'colored' || variant === 'colored_authors_top';
 
     return order.map(p => {
@@ -740,7 +739,7 @@
         out.size = p.kind === 'title' ? 16 : 13;
         out.bold = p.kind === 'title';
         out.italic = p.kind === 'author';
-      } else if (tahomaPlain) {
+      } else if (tahomaPlain || labPlain) {
         out.font = 'Tahoma';
         out.size = 13;
       }
@@ -821,6 +820,7 @@
   }
 
   function downloadStarterDocx() { downloadDocx('raw', 'BaoTuong_EmDiGiuaBienVang.docx'); }
+  function downloadLabStarterDocx() { downloadDocx('lab', LAB_TASK.starterFileName); }
 
   function downloadPackageDocx(pkgId, customFileName) {
     const pkg = TV_PACKAGES.find(p => p.id === pkgId);
@@ -835,16 +835,14 @@
   window.QUESTS_DATA = {
     song: SONG,
     colors: COLORS,
-    milestones: MILESTONES,
-    bonus: BONUS,
+    labTask: LAB_TASK,
     tvPackages: TV_PACKAGES,
     ruleLabels: RULE_LABELS,
     warmupErrors: WARMUP_ERRORS,
     reviewCards: REVIEW_CARDS,
     summaryCards: SUMMARY_CARDS,
     points: {
-      labMilestone: 100,
-      labBonus: 100,
+      labRule: 100,
       tvPackage: 300,
       tvBountyPackage: 400,
       tvVoteCorrect: 80,
@@ -861,10 +859,12 @@
     evaluateRule,
     gradeLoaded,
     gradeFile,
-    gradeAllMilestones,
+    gradeLabTask,
+    detectUneditedLabStarter,
     createDocxBlob,
     buildVariantParagraphs,
     downloadStarterDocx,
+    downloadLabStarterDocx,
     downloadPackageDocx,
     downloadIllustration,
     hasEmbeddedImage,
