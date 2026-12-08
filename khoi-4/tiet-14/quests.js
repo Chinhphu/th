@@ -72,19 +72,19 @@ window.QUESTS_DATA = {
         bodyCss: "font-size:1rem;font-weight:500;color:#2563eb;"
       },
       checklist: [
-        "Nháy vào viền khung chữ (✥) hoặc bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), bấm mũi tên nhỏ (▾) cạnh chữ A chọn màu Đỏ hoặc Cam.",
-        "Nháy vào viền khung chữ (✥) hoặc bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: bấm mũi tên nhỏ (▾) cạnh chữ A chọn màu Xanh dương."
+        "Nháy vào viền khung chữ (chuột hiện ✥) hoặc bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), bấm mũi tên nhỏ (▾) cạnh chữ A có gạch đỏ chọn màu Đỏ hoặc Cam.",
+        "Nháy vào viền khung chữ (chuột hiện ✥) hoặc bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: bấm mũi tên nhỏ (▾) cạnh chữ A có gạch đỏ chọn màu Xanh dương."
       ],
       stepGuides: [
         {
           ruleIds: ["m1_title"],
-          html: '<div class="k4-step-line"><b>Nháy viền khung (✥)</b> hoặc bôi đen tiêu đề <span class="ss-quote">Cảnh đẹp quê hương</span>:</div>' +
-                '<div class="k4-step-sub">Chỉnh cỡ chữ <span class="ss-quote">36 trở lên</span> · bấm <span class="ss-kbd">B</span> (Đậm) và <span class="ss-kbd">I</span> (Nghiêng) · bấm mũi tên <span class="ss-kbd">▾</span> cạnh chữ <span class="ss-kbd">A</span> chọn màu <span class="k4-color-chip red">Đỏ</span> hoặc <span class="k4-color-chip orange">Cam</span>.</div>'
+          html: '<div class="k4-step-line"><b>Nháy vào viền khung chữ</b> (chuột hiện <b>✥</b>) hoặc bôi đen tiêu đề <span class="ss-quote">Cảnh đẹp quê hương</span>:</div>' +
+                '<div class="k4-step-sub">Chỉnh cỡ chữ <span class="ss-quote">36 trở lên</span> · bấm <span class="ss-kbd">B</span> (Đậm) và <span class="ss-kbd">I</span> (Nghiêng) · bấm mũi tên <span class="ss-kbd">▾</span> cạnh chữ <span class="ss-kbd ss-kbd-fontcolor">A</span> chọn màu <span class="k4-color-chip red">Đỏ</span> hoặc <span class="k4-color-chip orange">Cam</span>.</div>'
         },
         {
           ruleIds: ["m1_author"],
-          html: '<div class="k4-step-line"><b>Nháy viền khung (✥)</b> hoặc bôi đen dòng <span class="ss-quote">Nguyễn Thu An - Lớp 4A2</span> bên dưới:</div>' +
-                '<div class="k4-step-sub">Bấm mũi tên nhỏ <span class="ss-kbd">▾</span> cạnh chữ <span class="ss-kbd">A</span> → chọn màu <span class="k4-color-chip blue">Xanh dương</span>.</div>'
+          html: '<div class="k4-step-line"><b>Nháy vào viền khung chữ</b> (chuột hiện <b>✥</b>) hoặc bôi đen dòng <span class="ss-quote">Nguyễn Thu An - Lớp 4A2</span> bên dưới:</div>' +
+                '<div class="k4-step-sub">Bấm mũi tên nhỏ <span class="ss-kbd">▾</span> cạnh chữ <span class="ss-kbd ss-kbd-fontcolor">A</span> → chọn màu <span class="k4-color-chip blue">Xanh dương</span>.</div>'
         }
       ],
       rules: [
@@ -146,8 +146,8 @@ window.QUESTS_DATA = {
         bodyCss: "font-size:1rem;font-weight:500;color:#2563eb;"
       },
       tasks: [
-        "Nháy viền khung (✥) hoặc bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), bấm mũi tên (▾) cạnh chữ A chọn màu Đỏ hoặc Cam.",
-        "Nháy viền khung (✥) hoặc bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: bấm mũi tên (▾) cạnh chữ A chọn màu Xanh dương."
+        "Nháy vào viền khung chữ (chuột hiện ✥) hoặc bôi đen tiêu đề “Cảnh đẹp quê hương”: chỉnh cỡ chữ 36 trở lên, bấm nút B (Đậm) và nút I (Nghiêng), bấm mũi tên (▾) cạnh chữ A có gạch đỏ chọn màu Đỏ hoặc Cam.",
+        "Nháy vào viền khung chữ (chuột hiện ✥) hoặc bôi đen dòng “Nguyễn Thu An - Lớp 4A2” bên dưới: bấm mũi tên (▾) cạnh chữ A có gạch đỏ chọn màu Xanh dương."
       ],
       starterSlides: [
         {

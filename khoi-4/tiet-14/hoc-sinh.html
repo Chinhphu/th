@@ -46,8 +46,36 @@
         }
 
         .k4-sample-wrap {
-            margin-bottom: 12px;
+            margin-bottom: 0;
         }
+        /* 2 CỘT trên máy phòng tin (1366×768): Mẫu slide bên trái + 2 việc cần làm bên phải → thấy trọn bộ không cần cuộn */
+        .k4-work-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+            gap: 14px;
+            align-items: start;
+            margin-top: 4px;
+        }
+        .k4-work-grid .ss-checklist {
+            margin: 0;
+            gap: 9px;
+        }
+        .k4-work-grid .ss-check-item {
+            padding: 10px 12px;
+            gap: 10px;
+        }
+        .k4-col-label {
+            font-size: 0.86rem;
+            font-weight: 900;
+            color: #c2410c;
+            margin-bottom: 6px;
+        }
+        @media (max-width: 860px) {
+            .k4-work-grid { grid-template-columns: 1fr; }
+        }
+        #ss-stage-wrap { padding-top: 8px !important; padding-bottom: 10px !important; }
+        #ss-stage-wrap .ss-card { padding: 14px 18px 16px; }
+        #ss-stage-wrap .ss-dl-guide { margin: 8px 0 10px; padding: 7px 12px; font-size: 0.94rem; }
         .k4-sample-label {
             font-size: 0.86rem;
             font-weight: 900;
@@ -157,11 +185,11 @@
             border: 3px dashed #2563eb;
             background: #eff6ff;
             border-radius: 18px;
-            padding: 20px 16px;
+            padding: 12px 16px;
             text-align: center;
             cursor: pointer;
             transition: background 0.14s ease, border-color 0.14s ease;
-            margin-top: 14px;
+            margin-top: 12px;
         }
         .k4-dropzone:hover, .k4-dropzone.dragover {
             background: #dbeafe;
@@ -171,14 +199,13 @@
             font-size: 1.1rem;
             font-weight: 900;
             color: #1e3a8a;
-            margin-top: 4px;
         }
         .k4-dropzone-guide {
-            font-size: 0.96rem;
+            font-size: 0.92rem;
             font-weight: 800;
             color: #334155;
-            margin-top: 8px;
-            line-height: 1.5;
+            margin-top: 4px;
+            line-height: 1.45;
         }
 
         .k4-verdict {
@@ -364,8 +391,8 @@
                 // Tách đôi hướng dẫn: dưới nút tải CHỈ 1 dòng ngắn về Enable Editing
                 // Giữ trạng thái đã tải sau khi chấm/render lại để HS không tải trùng (1).pptx
                 const starterHtml = (progress.activeIdx === 0 && !progress.downloadedStarter)
-                    ? `<div style="margin-bottom:8px;">
-                        <button type="button" class="ss-dl-btn" id="btnDlStarter">📊 1. Tải bài về máy (${STARTER_NAME})</button>
+                    ? `<div style="margin-bottom:4px;">
+                        <button type="button" class="ss-dl-btn" id="btnDlStarter">📊 Tải bài về máy (${STARTER_NAME})</button>
                         ${window.StudentShell.renderDownloadGuideHtml('PowerPoint')}
                        </div>`
                     : `<div class="k4-continue">
@@ -377,10 +404,10 @@
                 const isLeftPrev = preview && String(preview.bodyCss || '').includes('text-align:left');
                 const sampleHtml = preview
                     ? `<div class="k4-sample-wrap">
-                        <div class="k4-sample-label">📌 MẪU TRANG ${cur.pageNo} SAU KHI ĐỊNH DẠNG:</div>
+                        <div class="k4-col-label">📌 MẪU TRANG ${cur.pageNo} CẦN ĐẠT:</div>
                         <div class="k4-sample-slide ${isLeftPrev ? 'align-left' : ''}">
-                            <div style="${preview.titleCss};font-size:clamp(1.2rem,2.4vw,1.6rem);margin-bottom:10px;width:100%;">${preview.title}</div>
-                            <div style="${preview.bodyCss};font-size:clamp(0.95rem,1.6vw,1.12rem);line-height:1.55;width:100%;">${(preview.body || []).join('<br>')}</div>
+                            <div style="${preview.titleCss};font-size:clamp(1.15rem,2vw,1.5rem);margin-bottom:8px;width:100%;">${preview.title}</div>
+                            <div style="${preview.bodyCss};font-size:clamp(0.9rem,1.3vw,1.05rem);line-height:1.5;width:100%;">${(preview.body || []).join('<br>')}</div>
                             <span class="k4-sample-no">${cur.pageNo}</span>
                         </div>
                        </div>`
@@ -405,6 +432,13 @@
                 const res = progress.results[cur.id];
                 const totalMaxScore = getTotalScoreForHub();
                 const totalRulesCount = (cur.rules || []).length;
+                const needRoster = !!(window.StudentShell.needsRoster && window.StudentShell.needsRoster());
+                // Nút chọn tên nằm NGAY TRONG hộp kết quả → HS nhìn thấy ngay cạnh chữ "Hoàn thành", không phải cuộn lên đầu trang
+                const rosterCtaHtml = (needRoster && res && res.pass)
+                    ? `<button type="button" class="ss-roster-cta" id="k4BtnPickNames">👥 BƯỚC CUỐI: Chạm chọn tên các bạn trong nhóm để thầy ghi điểm!</button>`
+                    : ((needRoster && totalMaxScore > 0)
+                        ? `<button type="button" class="ss-roster-cta soft" id="k4BtnPickNames">👥 Sắp hết giờ? Chạm chọn tên nhóm trước để thầy ghi ${totalMaxScore} Xu cho cả nhóm</button>`
+                        : '');
                 let verdictHtml = '';
                 if (res && res.pass) {
                     const nextIdx = STEPS.findIndex((m, i) => i > progress.activeIdx && !isPassed(m.id));
@@ -417,6 +451,7 @@
                             ${nextIdx >= 0
                                 ? `<button type="button" class="k4-next-btn" id="btnNextStep" data-next="${nextIdx}">Sang ${STEPS[nextIdx].shortTab} ▶</button>`
                                 : (passedAll ? `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;">${finishTitle}</div>` : '')}
+                            ${rosterCtaHtml}
                         </div>`;
                 } else if (res && res.looksUneditedStarter) {
                     verdictHtml = `
@@ -437,6 +472,7 @@
                             ${partialNote}
                             ${fallbackErrHtml}
                             🔧 ${hasStepFailVisible ? 'Xem mục <b>❌</b> ở trên → sửa trong PowerPoint' : 'Sửa lại trong PowerPoint'} → bấm <b>💾 (File → Save)</b> → chọn lại tệp nhé!
+                            ${rosterCtaHtml}
                         </div>`;
                 }
 
@@ -448,11 +484,15 @@
                             <span class="k4-reward-pill">+${cur.reward} Xu</span>
                         </div>
                         ${starterHtml}
-                        ${sampleHtml}
-                        <div class="ss-checklist">${stepsHtml}</div>
+                        <div class="k4-work-grid">
+                            <div>${sampleHtml}</div>
+                            <div>
+                                <div class="k4-col-label">✏️ LÀM 2 VIỆC NÀY TRONG POWERPOINT:</div>
+                                <div class="ss-checklist">${stepsHtml}</div>
+                            </div>
+                        </div>
                         <div id="k4StudentDropzone" class="k4-dropzone">
-                            <div style="font-size:2rem;line-height:1.1;">📥</div>
-                            <div class="k4-dropzone-title">Kiểm tra bài: bấm chọn hoặc kéo thả tệp .pptx vào đây</div>
+                            <div class="k4-dropzone-title">📥 Làm xong: Lưu bài rồi bấm vào đây chọn tệp .pptx để kiểm tra</div>
                             <div class="k4-dropzone-guide">${window.StudentShell.renderSubmitGuideHtml('PowerPoint')}</div>
                         </div>
                         ${verdictHtml}
@@ -473,7 +513,7 @@
                         progress.downloadedStarter = true;
                         persist(false);
                     }, {
-                        doneLabel: `✅ Đã tải ${STARTER_NAME} vào Downloads`,
+                        doneLabel: `✅ Đã tải ${STARTER_NAME} vào [Downloads] (Tải xuống)`,
                         redownloadText: '📥 Tải lại nếu lỡ xóa'
                     });
                 }
@@ -486,6 +526,10 @@
                             if (typeof window.showToast === 'function') window.showToast(`❌ Không tải được tệp: ${err.message || err}`, 'bad');
                         }
                     }
+                });
+
+                document.getElementById('k4BtnPickNames')?.addEventListener('click', () => {
+                    if (window.StudentShell.openRosterPicker) window.StudentShell.openRosterPicker();
                 });
 
                 document.getElementById('btnNextStep')?.addEventListener('click', (e) => {
@@ -506,8 +550,9 @@
                 }
 
                 if (scrollAfterGrade) {
-                    const target = root.querySelector('.ss-check-item.fail') || document.getElementById('k4VerdictBox');
-                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    // Luôn đưa HỘP KẾT QUẢ vào tầm mắt (cả khi quên Lưu / đạt 1/2 ý) — mục ❌ ở cột phải vẫn nằm trên màn hình
+                    const target = document.getElementById('k4VerdictBox') || root.querySelector('.ss-check-item.fail');
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: target.id === 'k4VerdictBox' ? 'end' : 'nearest' });
                 }
             }
 

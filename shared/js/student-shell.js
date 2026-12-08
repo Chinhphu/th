@@ -192,28 +192,33 @@
                 display: flex;
                 align-items: flex-start;
                 justify-content: center;
-                padding: 18px 14px 40px;
+                padding: 10px 14px;
                 overflow-y: auto;
             }
+            /* Thẻ cổng vào lớp tự co vừa 1 màn hình (1366×768): chỉ ô danh sách tên co giãn, KHÔNG còn 2 thanh cuộn lồng nhau */
             .ss-gate-card {
                 width: 100%;
-                max-width: 720px;
+                max-width: 760px;
+                max-height: calc(100vh - 20px);
+                display: flex;
+                flex-direction: column;
                 background: #ffffff;
                 border: 3.5px solid #14213d;
-                border-radius: 26px;
-                padding: 22px 22px 24px;
+                border-radius: 24px;
+                padding: 16px 20px 14px;
                 box-shadow: 0 20px 50px rgba(20, 33, 61, 0.16);
                 margin: auto;
             }
+            .ss-gate-card > * { flex-shrink: 0; }
             .ss-gate-head {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
                 gap: 8px;
                 flex-wrap: wrap;
-                padding-bottom: 12px;
+                padding-bottom: 10px;
                 border-bottom: 2px dashed #cbd5e1;
-                margin-bottom: 14px;
+                margin-bottom: 8px;
             }
             .ss-pc-box {
                 display: inline-flex;
@@ -240,9 +245,22 @@
             }
             .ss-team-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
-                gap: 12px;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 10px;
+                padding: 4px;
+                border-radius: 18px;
+                border: 2.5px dashed transparent;
             }
+            .ss-team-grid.need-pick {
+                border-color: #f59e0b;
+                background: #fffbeb;
+            }
+            @keyframes ssShake {
+                0%, 100% { transform: translateX(0); }
+                20%, 60% { transform: translateX(-8px); }
+                40%, 80% { transform: translateX(8px); }
+            }
+            .ss-shake { animation: ssShake 0.42s ease; border-color: #ef4444 !important; background: #fef2f2 !important; }
             .ss-team-pill {
                 min-height: 48px;
                 padding: 11px 10px;
@@ -267,7 +285,10 @@
             .ss-names-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+                align-content: start;
                 gap: 10px;
+                flex: 1 1 auto !important;
+                min-height: 150px;
                 max-height: 310px;
                 overflow-y: auto;
                 padding: 10px;
@@ -330,6 +351,7 @@
                 gap: 6px;
                 margin-bottom: 8px;
             }
+            .ss-picked-strip:empty { display: none; }
             .ss-picked-chip {
                 display: inline-flex;
                 align-items: center;
@@ -438,6 +460,54 @@
             .ss-btn-start:active {
                 transform: translateY(4px);
                 box-shadow: 0 1px 0 #14532d;
+            }
+            .ss-btn-start.is-quick {
+                border-color: #1e40af;
+                background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+                box-shadow: 0 5px 0 #1e40af;
+            }
+            .ss-btn-start.is-locked {
+                border-color: #94a3b8;
+                background: #e2e8f0;
+                color: #475569;
+                box-shadow: 0 5px 0 #94a3b8;
+            }
+            .ss-gate-cta-hint {
+                margin-top: 7px;
+                text-align: center;
+                font-size: 0.86rem;
+                font-weight: 800;
+                color: #1e3a8a;
+            }
+            @media (max-width: 640px) {
+                .ss-team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            }
+            /* Nút chọn tên nhóm nằm NGAY TRONG hộp kết quả chấm (HS không phải cuộn lên đầu trang) */
+            .ss-roster-cta {
+                margin-top: 12px;
+                width: 100%;
+                min-height: 58px;
+                padding: 12px 18px;
+                border-radius: 15px;
+                border: 3px solid #7c2d12;
+                background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+                color: #ffffff;
+                font-size: 1.12rem;
+                font-weight: 900;
+                box-shadow: 0 5px 0 #7c2d12;
+                cursor: pointer;
+                animation: ssDropPulse 1.6s ease-in-out infinite;
+            }
+            .ss-roster-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #7c2d12; }
+            .ss-roster-cta.soft {
+                min-height: 46px;
+                font-size: 0.98rem;
+                border-width: 2px;
+                background: #fff7ed;
+                color: #9a3412;
+                border-color: #fb923c;
+                box-shadow: 0 3px 0 #fb923c;
+                animation: none;
             }
 
             /* Reusable Student Cards, Tactile Steps, Stepper & Download Helpers */
@@ -619,6 +689,12 @@
                 color: #0f172a;
                 white-space: nowrap;
             }
+            /* Phím chữ A có gạch đỏ bên dưới = đúng hình nút Font Color của Word/PowerPoint */
+            .ss-kbd.ss-kbd-fontcolor {
+                background: #ffffff;
+                border-bottom: 5px solid #ef4444;
+                padding-bottom: 0;
+            }
             .ss-quote {
                 display: inline-block;
                 padding: 1px 7px;
@@ -702,7 +778,7 @@
         { id: 'EK', label: 'E–K', test: ch => ch >= 'E' && ch <= 'K' },
         { id: 'LN', label: 'L–N', test: ch => ch >= 'L' && ch <= 'N' },
         { id: 'OQ', label: 'O–Q', test: ch => ch >= 'O' && ch <= 'Q' },
-        { id: 'SY', label: 'S–Y', test: ch => ch >= 'R' && ch <= 'Z' }
+        { id: 'RY', label: 'R–Y', test: ch => ch >= 'R' && ch <= 'Z' }
     ];
 
     function getFirstNameInitial(fullName) {
@@ -809,7 +885,9 @@
         const teams = Array.from({ length: 6 }, (_, i) => `Tổ ${i + 1}`);
         shellState.allClassStudents = loadStudentsForClass(shellState.classId);
         let activeAlpha = 'ALL';
-        const showQuickOption = !(forceOpen && shellState.started);
+        const isEditMode = !!(forceOpen && shellState.started);
+        // Cổng vào lớp lần đầu: KHÔNG chọn sẵn Tổ 1 (tránh HS các tổ khác bấm theo phản xạ rồi dồn hết vào Tổ 1)
+        let teamChosen = isEditMode;
 
         gate.innerHTML = `
             <div class="ss-gate-card">
@@ -820,32 +898,23 @@
                             ${typeof window.renderAllClassOptions === 'function' ? window.renderAllClassOptions(shellState.classId) : `<option value="${esc(shellState.classId)}">${esc(shellState.classId.replace('_', '/'))}</option>`}
                         </select>
                     </div>
-                    ${forceOpen && shellState.started
+                    ${isEditMode
                         ? `<button type="button" id="ssBtnCloseGate" style="padding:6px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-size:0.84rem;font-weight:900;">✖ Đóng</button>`
                         : `<span style="font-size:0.82rem;font-weight:800;color:#475569;background:#f8fafc;border:1.5px solid #cbd5e1;padding:5px 10px;border-radius:999px;">✨ Chọn đúng Tổ (có thể chọn tên sau!)</span>`}
                 </div>
 
-                <h1 style="margin:0 0 4px;font-size:1.35rem;font-weight:900;color:#14213d;">${esc(shellState.lessonTitle)}</h1>
+                <h1 style="margin:0 0 2px;font-size:1.2rem;font-weight:900;color:#14213d;">${esc(shellState.lessonTitle)}</h1>
 
-                <div class="ss-step-label">
+                <div class="ss-step-label" style="margin-top:8px;">
                     <span>1️⃣ Chạm chọn Tổ của con hôm nay:</span>
                 </div>
-                <div class="ss-team-grid" id="ssGateTeamGrid">
-                    ${teams.map(t => `<button type="button" class="ss-team-pill ${shellState.teamName === t ? 'active' : ''}" data-team="${t}">🚩 ${t}</button>`).join('')}
+                <div class="ss-team-grid ${teamChosen ? '' : 'need-pick'}" id="ssGateTeamGrid">
+                    ${teams.map(t => `<button type="button" class="ss-team-pill ${teamChosen && shellState.teamName === t ? 'active' : ''}" data-team="${t}">🚩 ${t}</button>`).join('')}
                 </div>
 
-                ${showQuickOption ? `
-                    <div class="ss-quick-box">
-                        <button type="button" class="ss-btn-quick" id="ssBtnQuickStart">
-                            ⚡ VÀO LÀM BÀI NGAY (Chọn tên sau)
-                        </button>
-                        <div class="ss-quick-hint">💡 Chọn xong Tổ ở trên là vào tải bài liền — làm xong mới tick tên nhóm để tiết kiệm giờ!</div>
-                    </div>
-                ` : ''}
-
-                <div class="ss-step-label" style="margin-top:14px;">
-                    <span>2️⃣ Chạm chọn tên các bạn ngồi chung máy (<span id="ssPickedCount">${shellState.members.length}</span> bạn):</span>
-                    <input id="ssGateNameSearch" type="text" placeholder="🔍 Gõ tên tìm nhanh..." style="padding:6px 10px;border-radius:10px;border:2px solid #cbd5e1;font-size:0.86rem;font-weight:700;width:190px;">
+                <div class="ss-step-label" style="margin-top:10px;">
+                    <span>2️⃣ Chạm tên các bạn ngồi chung máy (<span id="ssPickedCount">${shellState.members.length}</span> bạn)${isEditMode ? '' : ' — <span style="color:#64748b;font-weight:700;">chọn sau cũng được</span>'}:</span>
+                    <input id="ssGateNameSearch" type="text" placeholder="🔍 Gõ tên tìm nhanh..." style="padding:6px 10px;border-radius:10px;border:2px solid #cbd5e1;font-size:0.86rem;font-weight:700;width:180px;">
                 </div>
                 <div class="ss-picked-strip" id="ssPickedStrip"></div>
                 <div class="ss-alpha-bar" id="ssAlphaBar">
@@ -858,11 +927,40 @@
                     <button type="button" id="ssBtnAddGuest" style="padding:7px 12px;border-radius:10px;background:#e2e8f0;color:#0f172a;font-size:0.82rem;font-weight:900;">+ Thêm tên</button>
                 </div>
 
-                <button type="button" class="ss-btn-start" id="ssBtnStartNow">
-                    ${forceOpen && shellState.started ? '✅ LƯU TÊN NHÓM & GỬI THẦY' : '🚀 VÀO LÀM BÀI NGAY'}
-                </button>
+                <button type="button" class="ss-btn-start" id="ssBtnStartNow" style="margin-top:12px;"></button>
+                ${isEditMode ? '' : `<div class="ss-gate-cta-hint" id="ssGateCtaHint"></div>`}
             </div>
         `;
+
+        // 1 NÚT CHÍNH DUY NHẤT — tự đổi chữ theo trạng thái (không còn 2 nút "VÀO LÀM BÀI NGAY" giành nhau)
+        const refreshPrimaryCta = () => {
+            const btn = document.getElementById('ssBtnStartNow');
+            const hint = document.getElementById('ssGateCtaHint');
+            if (!btn) return;
+            const n = shellState.members.length;
+            btn.classList.remove('is-quick', 'is-locked');
+            if (isEditMode) {
+                if (n === 0) {
+                    btn.classList.add('is-locked');
+                    btn.textContent = '👆 Chạm chọn tên các bạn ở trên';
+                } else {
+                    btn.textContent = `✅ LƯU TÊN NHÓM (${n} bạn) & GỬI THẦY`;
+                }
+                return;
+            }
+            if (!teamChosen) {
+                btn.classList.add('is-locked');
+                btn.textContent = '👆 Chạm chọn Tổ của con trước nhé';
+                if (hint) hint.textContent = '💡 Chọn đúng Tổ là được vào làm bài — tên các bạn có thể chọn sau!';
+            } else if (n === 0) {
+                btn.classList.add('is-quick');
+                btn.textContent = `⚡ VÀO LÀM BÀI NGAY · ${shellState.teamName} (chọn tên sau)`;
+                if (hint) hint.textContent = '💡 Chưa kịp chọn tên? Cứ vào làm trước — làm xong chọn tên sau cũng được!';
+            } else {
+                btn.textContent = `🚀 VÀO LÀM BÀI NGAY · ${shellState.teamName} (${n} bạn)`;
+                if (hint) hint.textContent = '✅ Đã chọn tên — bấm nút xanh để vào tải bài nhé!';
+            }
+        };
 
         const renderPickedStrip = () => {
             const strip = document.getElementById('ssPickedStrip');
@@ -891,6 +989,7 @@
             const countEl = document.getElementById('ssPickedCount');
             if (countEl) countEl.textContent = String(shellState.members.length);
             renderPickedStrip();
+            refreshPrimaryCta();
 
             const bucket = ALPHA_BUCKETS.find(b => b.id === activeAlpha) || ALPHA_BUCKETS[0];
             const mergedNames = Array.from(new Set([...shellState.allClassStudents, ...shellState.members]));
@@ -949,9 +1048,12 @@
         document.querySelectorAll('#ssGateTeamGrid .ss-team-pill').forEach(btn => {
             btn.addEventListener('click', () => {
                 shellState.teamName = btn.dataset.team;
+                teamChosen = true;
+                document.getElementById('ssGateTeamGrid')?.classList.remove('need-pick', 'ss-shake');
                 document.querySelectorAll('#ssGateTeamGrid .ss-team-pill').forEach(b => {
                     b.classList.toggle('active', b.dataset.team === shellState.teamName);
                 });
+                refreshPrimaryCta();
             });
         });
 
@@ -969,10 +1071,29 @@
             gate.style.display = 'none';
         });
 
-        const quickBtn = document.getElementById('ssBtnQuickStart');
-        if (quickBtn) {
-            quickBtn.addEventListener('click', () => {
-                shellState.members = [];
+        document.getElementById('ssBtnStartNow').addEventListener('click', () => {
+            if (!isEditMode && !teamChosen) {
+                const grid = document.getElementById('ssGateTeamGrid');
+                if (grid) {
+                    grid.classList.remove('ss-shake');
+                    void grid.offsetWidth;
+                    grid.classList.add('ss-shake');
+                    grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+                if (typeof window.showToast === 'function') {
+                    window.showToast('👆 Con chạm chọn đúng Tổ của mình trước nhé!', 'warn');
+                }
+                return;
+            }
+            if (shellState.members.length === 0) {
+                if (isEditMode) {
+                    if (typeof window.showToast === 'function') {
+                        window.showToast('⚠️ Con chạm vào tên các bạn ngồi chung máy ở danh sách trên nhé!', 'warn');
+                    }
+                    return;
+                }
+                // Vào nhanh (chọn tên sau): khóa 1 mã nhóm ẩn danh để lát chọn tên vẫn ghi đè đúng dòng cũ trên Sheet
                 shellState.quickEntry = true;
                 if (!shellState.lockedAnonClientId) {
                     shellState.lockedAnonClientId = generateQuickClientId(shellState.teamName);
@@ -980,14 +1101,6 @@
                 saveSessionProfile();
                 gate.style.display = 'none';
                 launchStudentWorkspace();
-            });
-        }
-
-        document.getElementById('ssBtnStartNow').addEventListener('click', () => {
-            if (shellState.members.length === 0) {
-                if (typeof window.showToast === 'function') {
-                    window.showToast('⚠️ Con chạm chọn tên của mình (hoặc bấm nút xanh "Vào làm bài ngay – Chọn tên sau") nhé!', 'warn');
-                }
                 return;
             }
             const shouldPushSync = shellState.started;
@@ -1062,26 +1175,38 @@
             return;
         }
         if (!stage) return;
+        const cfg = shellState.cfg || {};
+        const items = typeof cfg.getStageItems === 'function' ? (cfg.getStageItems() || []) : [];
+        const allPassed = items.length > 0 && items.every(x => x && (x.pass || x.passed));
+        const totalScore = typeof cfg.getTotalScore === 'function' ? (Number(cfg.getTotalScore()) || 0) : 0;
+        // Chưa có điểm: chỉ giữ 1 nút vàng "⚠️ Chưa chọn tên" trên thanh đỉnh → không chiếm thêm chỗ đầu trang
+        if (!allPassed && totalScore <= 0) {
+            if (bar) bar.remove();
+            return;
+        }
         if (!bar) {
             bar = document.createElement('div');
             bar.id = 'ss-quick-roster-bar';
             stage.parentNode.insertBefore(bar, stage);
         }
-        const cfg = shellState.cfg || {};
-        const items = typeof cfg.getStageItems === 'function' ? (cfg.getStageItems() || []) : [];
-        const hasDone = items.some(x => x && x.done);
-        const totalScore = typeof cfg.getTotalScore === 'function' ? (Number(cfg.getTotalScore()) || 0) : 0;
-        const urgent = hasDone || totalScore > 0;
-        bar.innerHTML = urgent
+        bar.innerHTML = allPassed
             ? `<div class="ss-roster-nudge urgent">
-                <div>🎉 Đã chấm bài xong (${totalScore} Xu)! Con bấm nút dưới để <b>chọn tên các bạn trong nhóm</b> cho thầy ghi điểm TT27 nhé:</div>
+                <div>🎉 <b>Xuất sắc (${totalScore} Xu)!</b> Bước cuối: con bấm nút dưới để <b>chọn tên các bạn trong nhóm</b> cho thầy ghi điểm cả nhóm nhé:</div>
                 <button type="button" class="ss-roster-nudge-btn" id="ssBtnOpenRosterNudge">👥 Chọn tên nhóm ngay</button>
                </div>`
             : `<div class="ss-roster-nudge">
-                <span>👥 Đang vào nhanh (${esc(shellState.teamName)}) — làm xong bài rồi điểm danh tên nhóm sau cũng được nhé!</span>
-                <button type="button" class="ss-roster-nudge-btn" id="ssBtnOpenRosterNudge">Chọn tên</button>
+                <span>✨ Nhóm đang có <b>${totalScore} Xu</b> — sửa tiếp cho đủ điểm hoặc bấm chọn tên nhóm nhé!</span>
+                <button type="button" class="ss-roster-nudge-btn" id="ssBtnOpenRosterNudge">👥 Chọn tên nhóm</button>
                </div>`;
         document.getElementById('ssBtnOpenRosterNudge')?.addEventListener('click', () => renderEntryGate(true));
+    }
+
+    function needsRoster() {
+        return !!shellState.started && (!Array.isArray(shellState.members) || shellState.members.length === 0);
+    }
+
+    function openRosterPicker() {
+        renderEntryGate(true);
     }
 
     function updateTopbarStatus(syncState, syncText) {
@@ -1265,13 +1390,13 @@
     function renderDownloadGuideHtml() {
         return `
             <div class="ss-dl-guide">
-                💡 Tải xong: bấm <b>[Save]</b> (nếu máy hỏi) → mở mục <b>Tải xuống (⬇️ hoặc dấu ⋮)</b> để mở tệp → bấm thanh vàng <b>[Enable Editing]</b> (nếu có).
+                💡 Tải xong: bấm <b>[Save]</b> (nếu máy hỏi) → mở mục <b>[Downloads] (Tải xuống)</b> — nút <b>⬇️</b> hoặc dấu <b>⋮</b> góc phải Chrome → bấm thanh vàng <b>[Enable Editing]</b> (nếu có).
             </div>
         `;
     }
 
     function renderSubmitGuideHtml(appName = 'Word') {
-        return `Bấm biểu tượng lưu <b>💾</b> góc trên trái (hoặc <b>File → Save</b> / <span class="ss-kbd">Ctrl + S</span>) trong ${esc(appName)} → Chọn tệp ở mục <b>[Downloads]</b>.`;
+        return `Bấm biểu tượng lưu <b>💾</b> góc trên trái (hoặc <b>File → Save</b> / <span class="ss-kbd">Ctrl + S</span>) trong ${esc(appName)} → Chọn tệp ở mục <b>[Downloads] (Tải xuống)</b>.`;
     }
 
     function ensureValidActiveHolder() {
@@ -1291,6 +1416,9 @@
         if (!el) return;
         const members = Array.isArray(shellState.members) ? shellState.members : [];
         const holder = ensureValidActiveHolder();
+        // Chưa có tên: ẩn nút "Sửa nhóm" → chỉ còn DUY NHẤT 1 nút vàng mở bảng chọn tên (bớt rối mắt)
+        const editBtn = document.getElementById('ssBtnEditWho');
+        if (editBtn) editBtn.style.display = members.length ? '' : 'none';
         if (members.length >= 2) {
             el.className = 'ss-turn-picker';
             el.title = `Nhóm: ${members.join(', ')}`;
@@ -1388,6 +1516,8 @@
         loadProgress: loadProgressData,
         notifySync,
         updateStatus: updateTopbarStatus,
+        needsRoster,
+        openRosterPicker,
         bindSafeDownloadButton,
         renderDownloadGuideHtml,
         renderSubmitGuideHtml,
