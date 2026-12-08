@@ -441,7 +441,7 @@
             transition: background 0.14s ease, border-color 0.14s ease;
         }
         .dropzone-card:hover, .dropzone-card.dragover { background: #dbeafe; border-color: #1d4ed8; }
-        .ms-lights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+        .ms-lights { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
         .ms-light {
             background: #f1f5f9;
             border: 2px solid #cbd5e1;
@@ -1008,21 +1008,21 @@
                         </div>
                     </div>
 
-                    <!-- PANEL PHÒNG MÁY: LÀM MẪU 4 MỐC + BẢNG ĐUA LIVE -->
+                    <!-- PANEL PHÒNG MÁY: LÀM MẪU 1 BÀI DUY NHẤT (HÌNH 28B) + BẢNG ĐUA LIVE -->
                     <div id="labPanel" style="display:none;">
-                        <div class="demo-banner">👁️ Làm mẫu đang BẬT: Thầy/Cô thao tác thử không cộng điểm. Học sinh vào cổng <b>/vao/</b> làm 4 mốc công bằng trên cùng 1 tệp <b>CanhDepQueHuong_Bai8.pptx</b> (+100 Xu/mốc, tối đa 400 Xu).</div>
+                        <div class="demo-banner">👁️ Làm mẫu đang BẬT: Thầy/Cô thao tác thử không cộng điểm. Học sinh vào cổng <b>/vao/</b> làm <b>1 bài duy nhất</b> trên tệp <b>CanhDepQueHuong_Bai8.pptx</b> (Trang bìa Hình 28b • 2 ý = 200 Xu).</div>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
                             <button type="button" class="btn-nav-step" style="background:#7c3aed;box-shadow:0 4px 0 #5b21b6;" onclick="openLiveBoard()">📡 Bảng Đua Live</button>
                             <button type="button" class="btn-dl" id="btnLabDlStarter" onclick="downloadLabStarter()">📊 Tải tệp gốc làm mẫu (.pptx)</button>
                         </div>
                         <div class="guide-note">Mở tệp vừa tải → bấm nút vàng <b>[Enable Editing]</b> (nếu có).</div>
 
-                        <div class="ms-card-grid" id="labMilestoneCards"></div>
+                        <div id="labMilestoneCards" style="margin-bottom:12px;"></div>
 
                         <div class="dropzone-card" id="labDemoDropzone">
                             <input type="file" accept=".pptx" style="display:none;">
                             <div style="font-size:2.1rem;">📊</div>
-                            <div style="font-size:1.12rem;font-weight:900;color:#1d4ed8;">Thả tệp .pptx làm mẫu vào đây để xem đèn 4 mốc (không cộng điểm)</div>
+                            <div style="font-size:1.12rem;font-weight:900;color:#1d4ed8;">Thả tệp .pptx làm mẫu vào đây để kiểm tra thử (không cộng điểm)</div>
                             <div style="font-size:0.94rem;font-weight:800;color:#475569;margin-top:6px;">Bấm <b>[Ctrl + S]</b> trong PowerPoint → Chọn hoặc kéo tệp ở mục <b>[Downloads]</b> vào đây.</div>
                         </div>
                         <div class="ms-lights" id="labDemoLights"></div>
@@ -1115,7 +1115,7 @@
                     <h2 class="slide-title">💡 Chốt Kiến Thức &amp; Thử Thách Củng Cố</h2>
 
                     <div class="practice-self-box">
-                        <div style="font-weight:900;font-size:1.14rem;color:#9a3412;margin-bottom:4px;">🏫 Vận dụng sáng tạo (Đơn #6 / Mốc 4):</div>
+                        <div style="font-weight:900;font-size:1.14rem;color:#9a3412;margin-bottom:4px;">🏫 Vận dụng sáng tạo (Đơn #6):</div>
                         <div style="font-weight:700;font-size:1.04rem;color:#451a03;">Thực hành định dạng trang <strong>Giới thiệu bản thân</strong> (Họ tên &amp; Tên trường có sẵn trong tệp) với cỡ chữ lớn, kiểu chữ <strong>B / I</strong> và màu sắc hài hòa, nổi bật trên nền trang chiếu nhé!</div>
                     </div>
 
@@ -2066,6 +2066,17 @@
             }
 
             function renderLabDemoLights(resultsMap) {
+                if (MILESTONES.length === 1) {
+                    const m = MILESTONES[0];
+                    const r = resultsMap ? resultsMap[m.id] : null;
+                    const details = (r && r.details) || [];
+                    return (m.rules || []).map((rule, idx) => {
+                        const d = details.find(x => x.id === rule.id);
+                        const cls = d ? (d.passed ? 'pass' : 'fail') : '';
+                        const icon = d ? (d.passed ? '✅' : '🔧') : (idx === 0 ? '🎨' : '💙');
+                        return `<div class="ms-light ${cls}">${icon} ${esc(rule.shortLabel || rule.name)}</div>`;
+                    }).join('');
+                }
                 return MILESTONES.map(m => {
                     const r = resultsMap ? resultsMap[m.id] : null;
                     const cls = r ? (r.pass ? 'pass' : 'fail') : '';
@@ -2089,26 +2100,34 @@
                 const lights = document.getElementById('labDemoLights');
                 if (lights) lights.innerHTML = renderLabDemoLights(out.results);
 
-                const passedCount = MILESTONES.filter(m => out.results[m.id] && out.results[m.id].pass).length;
+                const isSingle = MILESTONES.length === 1;
+                const singleRes = isSingle ? out.results[MILESTONES[0].id] : null;
+                const passedCount = isSingle
+                    ? (singleRes ? singleRes.passedCount : 0)
+                    : MILESTONES.filter(m => out.results[m.id] && out.results[m.id].pass).length;
+                const totalCount = isSingle
+                    ? (singleRes ? singleRes.totalCount : 0)
+                    : MILESTONES.length;
+                const unitLabel = isSingle ? 'ý' : 'mốc';
                 const reportEl = document.getElementById('labDemoReport');
                 if (reportEl) {
                     reportEl.style.display = 'block';
                     reportEl.innerHTML = `
-                        <div style="font-weight:900;font-size:1.08rem;margin-bottom:8px;color:${passedCount === MILESTONES.length ? '#16a34a' : '#d97706'};">
-                            🎬 [Làm mẫu] ${esc(out.fileName)} • Đạt ${passedCount}/${MILESTONES.length} mốc
+                        <div style="font-weight:900;font-size:1.08rem;margin-bottom:8px;color:${passedCount === totalCount && totalCount > 0 ? '#16a34a' : '#d97706'};">
+                            🎬 [Làm mẫu] ${esc(out.fileName)} • Đạt ${passedCount}/${totalCount} ${unitLabel}
                         </div>
                         ${MILESTONES.map(m => {
                             const r = out.results[m.id];
                             return (r.details || []).map(d => `
                                 <div class="grader-check-row ${d.passed ? 'pass' : 'fail'}">
-                                    <span>${d.passed ? '✅' : '❌'} [${esc(m.shortTab)}] ${esc(d.name)}</span>
+                                    <span>${d.passed ? '✅' : '❌'} ${isSingle ? '' : `[${esc(m.shortTab)}] `}${esc(d.name)}</span>
                                     <span style="font-size:0.88rem;">${esc(stripRuleNamePrefix(d))}</span>
                                 </div>`).join('');
                         }).join('')}
                     `;
                 }
                 if (window.SFX) passedCount > 0 ? window.SFX.correct() : window.SFX.wrong();
-                window.showToast(`🎬 [Làm mẫu] Đạt ${passedCount}/${MILESTONES.length} mốc (Không cộng điểm tổ)!`, 'info');
+                window.showToast(`🎬 [Làm mẫu] Đạt ${passedCount}/${totalCount} ${unitLabel} (Không cộng điểm tổ)!`, 'info');
             }
 
             function getOrderReward(ord) {
@@ -2214,8 +2233,8 @@
                 const badgeEl = document.getElementById('slide4ModeBadge');
                 const headEl = document.getElementById('slide4Heading');
                 if (labDemo) {
-                    if (badgeEl) badgeEl.textContent = '💻 CHẾ ĐỘ PHÒNG MÁY • 4 MỐC CÔNG BẰNG (+100 XU / MỐC)';
-                    if (headEl) headEl.textContent = '📊 Xưởng Nhà Thiết Kế PowerPoint (Phòng Máy)';
+                    if (badgeEl) badgeEl.textContent = '💻 CHẾ ĐỘ PHÒNG MÁY • 1 BÀI DUY NHẤT (+200 XU)';
+                    if (headEl) headEl.textContent = '📊 Thực Hành PowerPoint Phòng Máy (Hình 28b)';
                 } else {
                     if (badgeEl) badgeEl.textContent = '🎡 GAME SHOW POWERPOINT (.PPTX) • 6 ĐƠN CHO 2–6 TỔ';
                     if (headEl) headEl.textContent = '🎡 Vòng Quay Nhà Thiết Kế';
@@ -2232,11 +2251,41 @@
                 updateArenaTurnBadge();
 
                 if (labDemo) {
-                    document.getElementById('labMilestoneCards').innerHTML = MILESTONES.map(m => `
-                        <div class="ms-card">
-                            <h4>${m.icon} ${esc(m.shortTab)}: ${esc(m.title)} <span style="color:#16a34a;">+${m.reward} Xu</span></h4>
-                            <ul>${(m.checklist || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-                        </div>`).join('');
+                    const box = document.getElementById('labMilestoneCards');
+                    if (MILESTONES.length === 1) {
+                        const m = MILESTONES[0];
+                        const prev = m.samplePreview || {};
+                        box.innerHTML = `
+                            <div class="hero-design-grid" style="margin-bottom:0;">
+                                <div class="hero-slide-panel">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                                        <span style="font-weight:900;font-size:1.1rem;color:#14213d;">📌 MẪU TRANG 1 CẦN ĐẠT</span>
+                                        <span style="background:#fef3c7;color:#92400e;border:2px solid #f59e0b;padding:3px 12px;border-radius:999px;font-weight:900;font-size:0.92rem;">🎁 +${m.reward} Xu</span>
+                                    </div>
+                                    <div class="pure-slide-16x9 styled-sheet">
+                                        <div style="${prev.titleCss || ''};font-size:clamp(1.45rem,2.3vw,2rem);margin-bottom:12px;width:100%;">${esc(prev.title || '')}</div>
+                                        <div style="${prev.bodyCss || ''};font-size:clamp(1.02rem,1.45vw,1.25rem);line-height:1.55;width:100%;">${(prev.body || []).map(esc).join('<br>')}</div>
+                                        <span class="pure-slide-no">1</span>
+                                    </div>
+                                </div>
+                                <div class="hero-req-panel">
+                                    <h3 class="hero-req-title">${m.icon} ${esc(m.title)} (1 bước duy nhất)</h3>
+                                    <div class="req-list">
+                                        ${(m.checklist || []).map((c, i) => `
+                                            <div class="req-item">
+                                                <span class="req-num">${i + 1}</span>
+                                                <span>${esc(c)}</span>
+                                            </div>`).join('')}
+                                    </div>
+                                </div>
+                            </div>`;
+                    } else {
+                        box.innerHTML = `<div class="ms-card-grid">${MILESTONES.map(m => `
+                            <div class="ms-card">
+                                <h4>${m.icon} ${esc(m.shortTab)}: ${esc(m.title)} <span style="color:#16a34a;">+${m.reward} Xu</span></h4>
+                                <ul>${(m.checklist || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+                            </div>`).join('')}</div>`;
+                    }
                     document.getElementById('labDemoLights').innerHTML = renderLabDemoLights(lastLabDemoResults ? lastLabDemoResults.results : null);
                     return;
                 }

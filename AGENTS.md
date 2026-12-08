@@ -507,7 +507,13 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
   * Mọi thao tác phạt ồn (`-10%`) hoặc chỉnh điểm tay (Sidebar / Slide 7) phải gọi `TeamHub.recordManualOffset(state, teamName, delta)` để công thức `startingScore + liveScore + manualOffset` không làm mất điểm phạt/thưởng khi GV nạp Live lại.
 * **4. Slide 6–7 Rà Soát TT27/SMAS & Xuất CSV (`shared/js/review-export.js`):**
   * Chỉ máy Giáo viên thực hiện khâu tổng kết: nhúng `../../shared/js/review-export.js` và dùng `ReviewExport.createController(...)` cho **Slide 6 (Bảng vàng đồng hạng)**, **Slide 7 (Chỉnh điểm Tổ/Máy, lọc/tìm HS, pills `T / H / C / Chưa`, sửa tay nhận xét `SMAS`, tính lại theo Nhật ký)** và **Xuất CSV Multi-Section** qua `window.uploadCsvToDrive` + `LessonExport.buildFileName` (hỗ trợ `demonConfig` cho Khối 5).
-* **5. Dropzone, Khóa Chống Spam Tải Tệp & Hướng Dẫn Tệp Office Tách Đôi Đúng Thời Điểm (Riêng Bài Thực Hành Office):**
+* **5. Quy Chuẩn Bài Thực Hành Office Phòng Máy (Tối Đa 1 Bước Chính = Hoàn Thành 100%), Dropzone, Khóa Tải Tệp & Hướng Dẫn Tách Đôi:**
+  * **Giới hạn khối lượng thực hành phòng máy (`Tối đa 1 Bước Chính = 100%`):**
+    * **Thực tế 35 phút phòng máy tiểu học:** Sau Khởi động, Ghi bài, Khám phá, bật máy vào `/vao/` và thời gian GV xử lý sự cố từng máy (máy đơ, Office/Enable Editing, chuột, mở/nộp nhầm tệp), HS chỉ kịp làm trọn vẹn **1 bước thực hành chính duy nhất**. Chia 3–4 mốc trên nhiều trang khiến đa số HS dừng lở dở ở 1/4 mốc và quá tải nộp lặp lại.
+    * **Quy tắc bắt buộc cho các tiết Office (`.docx`/`.pptx`) trên `hoc-sinh.html` về sau:**
+      * Thiết kế **tối đa 1 nhiệm vụ chính duy nhất = hoàn thành 100% (Mức T)** trên **1 tệp 1 trang có sẵn đầy đủ nội dung văn bản** (các tiết dạy định dạng/bố trí **KHÔNG bắt HS gõ lại văn bản** để tránh kẹt Unikey/tốc độ gõ).
+      * **Bỏ thanh Stepper nhiều mốc** khi chỉ có 1 nhiệm vụ; chấm chi tiết **2–3 ý độc lập ngay trong 1 lần nộp** (VD: 100 Xu/ý) để HS làm được một phần vẫn có điểm công bằng (Mức H) và GV nhìn rõ trên `📡 Bảng Đua Live` máy nào vướng ý nào.
+      * Chế độ TV (`1 Laptop + 1 TV`) vẫn giữ đầy đủ ngân hàng nhiều Đơn / Phong bì cho 2–6 tổ thi đấu trên lớp.
   * Thống nhất dùng `window.OoxmlCore.setupOfficeDropzone(...)` cho mọi vùng kéo thả `.docx`/`.pptx`.
   * Mọi nút tải tệp thực hành / ảnh mẫu cho HS BẮT BUỘC có **khóa chống bấm liên tiếp** (disable ngắn ~3–5 giây chống tải trùng `(1), (2)...`), sau đó đổi sang trạng thái `"✅ Đã tải vào Downloads"` kèm link phụ nhỏ `"Tải lại nếu lỡ xóa"`. Với bài sửa nối tiếp trên cùng 1 tệp Word/PPT, từ Bước 2 trở đi ẩn/thu gọn nút tải file gốc để HS không tải đè mất bài.
   * **Tách đôi hướng dẫn tệp Office theo đúng trình tự thao tác (CẤM gộp cả 3 bước thành khối dài ngay dưới nút tải):**
@@ -560,8 +566,8 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
 * **5. Quy hoạch riêng theo từng Khối khi ở chế độ PC tự làm:**
   * **Khối 1 & 2:** Full-screen sân chơi trực quan (1 bài tập chuột/phím ở giữa + thanh tiến độ `3/10` ở trên); cỡ chữ `>= 18px`, nút Tactile lớn; bỏ Tổ, Gacha, đồng hồ đếm giây, modal chuyển lượt; phải tự hiểu bằng hình/icon + 2–5 chữ (không phụ thuộc `speechSynthesis` vì phòng máy hay tắt loa).
   * **Khối 3:** Chế độ đọc truyện/tình huống độc lập Full-focus (khung minh họa + thoại ngắn `>= 16px` + 3 nút chọn lớn chuẩn Tactile); bỏ bảng Tâm trạng 4 tổ, bỏ chọn HS từng lượt, bỏ thanh giải cứu & xếp hạng ở sidebar.
-  * **Khối 4:** Bố cục linh hoạt `92–95%` chiều rộng chia đôi tốt với PowerPoint (ảnh mẫu Slide thu gọn + 2–3 bước đánh số tròn tĩnh `1, 2, 3` cỡ `16–17px` tự bật ✅/❌ khi chấm + hướng dẫn tách đôi nút tải / khung thả `.pptx` chấm cục bộ & Auto-Sync). Mục AI bắt lỗi: bỏ `<textarea readonly>`, bấm chọn thẻ lệnh là AI chạy và hiện luôn 4 slide để bấm tìm lỗi.
-  * **Khối 5:** Bố cục linh hoạt `92–95%` chiều rộng chia đôi tốt với Word: thanh mốc dạng viên thuốc mảnh + các bước đánh số tròn tĩnh `1, 2, 3` cỡ `16–17px` (tách dòng ngắn, làm nổi bật phím tắt; máy chấm tự bật ✅/❌ trực tiếp lên từng bước) + hướng dẫn tách đôi (1 dòng `Enable Editing` dưới nút tải; `Ctrl + S → Downloads` ngay trong khung thả `.docx`) + khóa nút tải + tự chấm cục bộ & Auto-Sync ngay.
+  * **Khối 4:** Bố cục linh hoạt `92–95%` chiều rộng chia đôi tốt với PowerPoint: **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp 1 trang có sẵn chữ (không bắt gõ khi dạy định dạng), ảnh mẫu Slide thu gọn + 2–3 ý đánh số tròn tĩnh `1, 2, 3` cỡ `16–17px` tự bật ✅/❌ khi chấm + hướng dẫn tách đôi nút tải / khung thả `.pptx` chấm cục bộ & Auto-Sync. Mục AI bắt lỗi: bỏ `<textarea readonly>`, bấm chọn thẻ lệnh là AI chạy và hiện luôn 4 slide để bấm tìm lỗi.
+  * **Khối 5:** Bố cục linh hoạt `92–95%` chiều rộng chia đôi tốt với Word: ưu tiên **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp có sẵn nội dung (chỉ dùng Stepper mảnh khi tiết học thật sự bắt buộc tách chặng), các ý đánh số tròn tĩnh `1, 2, 3` cỡ `16–17px` (tách dòng ngắn, làm nổi bật phím tắt; máy chấm tự bật ✅/❌ trực tiếp lên từng ý) + hướng dẫn tách đôi (1 dòng `Enable Editing` dưới nút tải; `Ctrl + S → Downloads` ngay trong khung thả `.docx`) + khóa nút tải + tự chấm cục bộ & Auto-Sync ngay.
 
 ---
 
@@ -638,7 +644,7 @@ Trước khi gửi phản hồi hoàn thành cho Giáo viên, AI phải tự rà
   * Khung chính mở rộng linh hoạt (`92–95%` chiều rộng, không khóa cứng `100vh`); không xếp chồng nhiều banner trên đầu trang (đưa `<select>` chọn `🖱️ Cầm chuột: [Tên bạn ▾]` lên thẳng thanh đỉnh ~48px để HS tự chọn không ép cứng, thanh chọn mốc dạng viên thuốc mảnh).
   * Các bước đề bài đánh số tròn (`1, 2, 3`) ở trạng thái tĩnh (bỏ hẳn bấm tick thủ công), máy chấm tự bật ✅/❌ trực tiếp lên từng bước sau khi kiểm tra tệp; ẩn nút nộp thủ công & **không lộ nút/link tải CSV dự phòng trước mặt HS**; luồng `Local Grade → Auto-Sync` (`pendingResubmit` + debounce + retry).
   * Cổng vào `vao/index.html`: Tên bài + thẻ Lớp to rõ (`24–28px`), bỏ tiêu đề phụ/đồng hồ giây/nhãn phủ định (*"Không cần số máy"*), ẩn nút `Kiểm tra lại` khi đã thấy lớp, đưa `Nhập mã tiết thủ công` xuống chân trang dạng link nhỏ mờ, nút chính Tactile `>= 60px` (`BẮT ĐẦU HỌC ➔`).
-- [ ] **Dropzone & Tải tệp thực hành Office:** Đã thống nhất dùng `OoxmlCore.setupOfficeDropzone(...)`, gắn khóa chống bấm liên tiếp cho mọi nút tải tệp/ảnh mẫu kèm link phụ tải lại, và **tách đôi hướng dẫn đúng thời điểm** (1 dòng `Enable Editing` dưới nút tải; `Ctrl + S → Downloads` ngay trong khung kiểm tra dưới cùng) chưa?
+- [ ] **Thực hành Office Phòng máy (`.docx`/`.pptx`):** Đã giữ gọn **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp có sẵn văn bản (không bắt gõ ở tiết định dạng), chấm chi tiết từng ý trong 1 lần nộp, thống nhất dùng `OoxmlCore.setupOfficeDropzone(...)`, gắn khóa chống bấm liên tiếp (và không reset nút tải sau khi chấm lại), và **tách đôi hướng dẫn đúng thời điểm** (1 dòng `Enable Editing` dưới nút tải; `Ctrl + S → Downloads` ngay trong khung kiểm tra dưới cùng) chưa?
 
 ---
 

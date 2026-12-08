@@ -265,6 +265,32 @@
 
             function buildStageItemsForHub() {
                 const prof = window.StudentShell.getProfile();
+                const holder = prof.activeStudent || prof.primaryStudent;
+                // 1 bước chính duy nhất -> xuất chi tiết từng ý chấm để HS làm dở vẫn được tính điểm (Mức H) & GV soi rõ trên Bảng Live
+                if (STEPS.length === 1) {
+                    const m = STEPS[0];
+                    const r = progress.results[m.id];
+                    const rmap = (r && r.ruleMap) || {};
+                    const rules = Array.isArray(m.rules) ? m.rules : [];
+                    return rules.map((rule, idx) => {
+                        const st = rmap[rule.id];
+                        const pass = Boolean(r && (r.pass || (st && st.passed)));
+                        const msg = st && st.message ? `${pass ? '✅' : '❌'} ${st.message}` : (pass ? `✅ ${rule.name}` : `❌ ${rule.name}`);
+                        return {
+                            id: rule.id,
+                            label: `${rule.shortLabel || ('Ý ' + (idx + 1))}: ${rule.name}`,
+                            shortLabel: rule.shortLabel || `Ý ${idx + 1}`,
+                            performer: (r && r.performer) || holder,
+                            done: !!r,
+                            pass,
+                            passed: pass,
+                            score: pass ? (Number(rule.reward) || 100) : 0,
+                            fileName: (r && r.fileName) || '',
+                            details: r ? [msg] : [],
+                            slidesPreview: (r && r.slidesPreview) || []
+                        };
+                    });
+                }
                 return STEPS.map(m => {
                     const r = progress.results[m.id];
                     const pass = !!(r && r.pass);
@@ -272,7 +298,7 @@
                         id: m.id,
                         label: `${m.shortTab}: ${m.title}`,
                         shortLabel: m.shortTab,
-                        performer: (r && r.performer) || prof.activeStudent || prof.primaryStudent,
+                        performer: (r && r.performer) || holder,
                         done: !!r,
                         pass,
                         passed: pass,
@@ -289,8 +315,10 @@
             }
 
             function getSummaryMetricForHub() {
-                const passedCount = STEPS.filter(m => isPassed(m.id)).length;
-                return `${passedCount}/${STEPS.length} mốc PPT ✅ (${getTotalScoreForHub()} Xu)`;
+                const items = buildStageItemsForHub();
+                const passedCount = items.filter(x => x.pass).length;
+                const unit = STEPS.length === 1 ? 'ý PPT' : 'mốc PPT';
+                return `${passedCount}/${items.length} ${unit} ✅ (${getTotalScoreForHub()} Xu)`;
             }
 
             function getStepGradeState(milestoneId, ruleIds) {
@@ -313,14 +341,15 @@
                 const cur = STEPS[progress.activeIdx];
                 const passedAll = STEPS.every(m => isPassed(m.id));
 
-                const stepperHtml = STEPS.map((m, idx) => {
+                const isSingleTask = STEPS.length <= 1;
+                const stepperHtml = isSingleTask ? '' : `<nav class="ss-stepper" aria-label="Tiến độ thực hành">${STEPS.map((m, idx) => {
                     const cls = [
                         'ss-step-pill',
                         idx === progress.activeIdx ? 'active' : '',
                         isPassed(m.id) ? 'pass' : ''
                     ].filter(Boolean).join(' ');
                     return `<button type="button" class="${cls}" data-idx="${idx}">${isPassed(m.id) ? '✅' : m.icon} ${m.shortTab}</button>`;
-                }).join('');
+                }).join('')}</nav>`;
 
                 // Tách đôi hướng dẫn: dưới nút tải CHỈ 1 dòng ngắn về Enable Editing
                 // Giữ trạng thái đã tải sau khi chấm/render lại để HS không tải trùng (1).pptx
@@ -364,22 +393,31 @@
                 }).join('');
 
                 const res = progress.results[cur.id];
+                const totalMaxScore = getTotalScoreForHub();
+                const totalRulesCount = (cur.rules || []).length;
                 let verdictHtml = '';
                 if (res && res.pass) {
                     const nextIdx = STEPS.findIndex((m, i) => i > progress.activeIdx && !isPassed(m.id));
+                    const finishTitle = isSingleTask
+                        ? `🏆 HOÀN THÀNH XUẤT SẮC (${totalRulesCount}/${totalRulesCount} ý • ${cur.reward} Xu)!`
+                        : `🏆 CHỨNG NHẬN NHÀ THIẾT KẾ XUẤT SẮC (${STEPS.length}/${STEPS.length} Mốc • ${totalMaxScore} Xu)!`;
                     verdictHtml = `
                         <div class="k4-verdict pass" id="k4VerdictBox">
-                            <div style="font-size:1.1rem;">🎉 Đạt chuẩn ${cur.shortTab}: ${cur.title} (+${cur.reward} Xu)!</div>
+                            <div style="font-size:1.1rem;">🎉 Đạt chuẩn ${cur.title} (+${cur.reward} Xu)!</div>
                             ${nextIdx >= 0
                                 ? `<button type="button" class="k4-next-btn" id="btnNextStep" data-next="${nextIdx}">Sang ${STEPS[nextIdx].shortTab} ▶</button>`
-                                : (passedAll ? '<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;">🏆 CHỨNG NHẬN NHÀ THIẾT KẾ XUẤT SẮC (4/4 Mốc • 400 Xu)!</div>' : '')}
+                                : (passedAll ? `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;">${finishTitle}</div>` : '')}
                         </div>`;
                 } else if (res) {
                     const fallbackErrHtml = (!hasStepFailVisible && Array.isArray(res.messages) && res.messages.length)
                         ? `<div style="margin-bottom:6px;font-size:0.94rem;">${res.messages.map(m => `<div>${m}</div>`).join('')}</div>`
                         : '';
+                    const partialNote = (isSingleTask && totalMaxScore > 0)
+                        ? `<div style="margin-bottom:6px;color:#166534;">✨ Con đã đạt <b>${totalMaxScore}/${cur.reward} Xu</b>! Cố thêm 1 chút cho đủ hết nhé:</div>`
+                        : '';
                     verdictHtml = `
                         <div class="k4-verdict fail" id="k4VerdictBox">
+                            ${partialNote}
                             ${fallbackErrHtml}
                             🔧 ${hasStepFailVisible ? 'Xem mục <b>❌</b> ở trên → sửa trong PowerPoint' : 'Sửa lại trong PowerPoint'} → bấm <span class="ss-kbd">Ctrl + S</span> → thả lại tệp nhé!
                         </div>`;
@@ -389,10 +427,10 @@
                     <div class="ss-split-tip">
                         <span>💡 Mẹo: Bấm <span class="ss-kbd">Win + ⬅️</span> để chia đôi màn hình làm cùng PowerPoint!</span>
                     </div>
-                    <nav class="ss-stepper" aria-label="Tiến độ 4 mốc">${stepperHtml}</nav>
+                    ${stepperHtml}
                     <div class="ss-card">
                         <div class="k4-head-row">
-                            <h2 class="k4-head-title">${cur.icon} ${cur.shortTab}: ${cur.title}</h2>
+                            <h2 class="k4-head-title">${cur.icon} ${isSingleTask ? cur.title : `${cur.shortTab}: ${cur.title}`}</h2>
                             <span class="k4-reward-pill">+${cur.reward} Xu</span>
                         </div>
                         ${starterHtml}
@@ -544,33 +582,63 @@
                 onCloudResume: (cloud) => {
                     const details = Array.isArray(cloud && cloud.details) ? cloud.details : [];
                     let restoredAny = false;
-                    details.forEach(d => {
-                        if (!d || !d.done) return;
-                        const m = STEPS.find(x => x.id === d.id);
-                        if (!m) return;
-                        if (!progress.results[m.id] || (d.pass && !progress.results[m.id].pass)) {
-                            const cloudRules = Array.isArray(d.rules) && d.rules.length
-                                ? d.rules
-                                : [d.pass ? '✅ Đã đạt từ máy trước' : '❌ Đang làm dở từ máy trước'];
+                    if (STEPS.length === 1) {
+                        const m = STEPS[0];
+                        const rules = m.rules || [];
+                        const ruleIds = new Set(rules.map(r => r.id));
+                        const ruleDetails = details.filter(d => d && d.done && ruleIds.has(d.id));
+                        if (ruleDetails.length > 0) {
                             const ruleMap = {};
-                            (m.rules || []).forEach((mr, idx) => {
-                                const line = cloudRules[idx] || cloudRules.find(txt => mr.name && String(txt).includes(mr.name));
-                                if (line) {
-                                    const passed = d.pass || String(line).trim().startsWith('✅');
-                                    const cleanMsg = String(line).replace(/^[✅❌]\s*/, '').replace(mr.name + ':', '').trim();
-                                    ruleMap[mr.id] = { passed, message: cleanMsg || String(line) };
-                                }
+                            const messages = [];
+                            rules.forEach(mr => {
+                                const rd = ruleDetails.find(x => x.id === mr.id);
+                                const passed = !!(rd && rd.pass);
+                                const rawLine = (rd && Array.isArray(rd.rules) && rd.rules[0]) || (passed ? `✅ ${mr.name}` : `❌ ${mr.name}`);
+                                ruleMap[mr.id] = { passed, message: String(rawLine).replace(/^[✅❌]\s*/, '').trim() };
+                                messages.push(rawLine);
                             });
-                            progress.results[m.id] = {
-                                pass: !!d.pass,
-                                fileName: d.fileName || STARTER_NAME,
-                                messages: cloudRules,
-                                ruleMap,
-                                slidesPreview: []
-                            };
-                            restoredAny = true;
+                            const allPassed = rules.length > 0 && rules.every(mr => ruleMap[mr.id] && ruleMap[mr.id].passed);
+                            if (!progress.results[m.id] || (allPassed && !progress.results[m.id].pass)) {
+                                progress.results[m.id] = {
+                                    pass: allPassed,
+                                    fileName: (ruleDetails[0] && ruleDetails[0].fileName) || STARTER_NAME,
+                                    messages,
+                                    ruleMap,
+                                    slidesPreview: []
+                                };
+                                restoredAny = true;
+                            }
                         }
-                    });
+                    }
+                    if (!restoredAny) {
+                        details.forEach(d => {
+                            if (!d || !d.done) return;
+                            const m = STEPS.find(x => x.id === d.id);
+                            if (!m) return;
+                            if (!progress.results[m.id] || (d.pass && !progress.results[m.id].pass)) {
+                                const cloudRules = Array.isArray(d.rules) && d.rules.length
+                                    ? d.rules
+                                    : [d.pass ? '✅ Đã đạt từ máy trước' : '❌ Đang làm dở từ máy trước'];
+                                const ruleMap = {};
+                                (m.rules || []).forEach((mr, idx) => {
+                                    const line = cloudRules[idx] || cloudRules.find(txt => mr.name && String(txt).includes(mr.name));
+                                    if (line) {
+                                        const passed = d.pass || String(line).trim().startsWith('✅');
+                                        const cleanMsg = String(line).replace(/^[✅❌]\s*/, '').replace(mr.name + ':', '').trim();
+                                        ruleMap[mr.id] = { passed, message: cleanMsg || String(line) };
+                                    }
+                                });
+                                progress.results[m.id] = {
+                                    pass: !!d.pass,
+                                    fileName: d.fileName || STARTER_NAME,
+                                    messages: cloudRules,
+                                    ruleMap,
+                                    slidesPreview: []
+                                };
+                                restoredAny = true;
+                            }
+                        });
+                    }
                     if (!restoredAny) return false;
                     progress.downloadedStarter = true;
                     const firstTodo = STEPS.findIndex(x => !isPassed(x.id));
