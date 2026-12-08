@@ -1927,7 +1927,7 @@
                             <div class="vd-icon" id="iconThisPC" style="top:15px; left:25px; ${isRightClickTask ? 'border:2px dashed #38bdf8; background:rgba(56,189,248,0.2); animation:pulseGlow 1.5s infinite;' : ''}"
                                 oncontextmenu="handleDesktopRightClick(event); return false;"
                                 onmousedown="if(event.button===2) handleDesktopRightClick(event)"
-                                onclick="handleDesktopWrongClick('Nháy nút chuột trái rồi! Phải dùng ngón giữa bấm NÚT PHẢI nhé!')">
+                                onclick="handleDesktopWrongClick('Nháy nút chuột trái rồi! Phải dùng ngón giữa bấm NÚT PHẢI nha!')">
                                 <div style="font-size:2.2rem;">💻</div>
                                 <div>This PC</div>
                                 ${isRightClickTask ? '<div style="font-size:0.65rem; color:#fde047; font-weight:900;">[Nháy PHẢI]</div>' : ''}
@@ -2192,7 +2192,7 @@
         function ensureStudentSelected() {
             if (!currentStudent) {
                 soundDuckHorn();
-                toast('⚠️ Thầy/Cô vui lòng chọn 1 học sinh ở ô Chọn học sinh trước khi trả lời!', 'bad');
+                toast('⚠️ Thầy vui lòng chọn 1 học sinh ở ô Chọn học sinh trước khi trả lời!', 'bad');
                 const sel = document.getElementById('questionStudentSelect');
                 const wrap = document.getElementById('studentSelectWrapper') || sel;
                 if (wrap) {
@@ -2217,7 +2217,7 @@
 
         function handleVisualSpotWrong() {
             if (!ensureStudentSelected()) return;
-            onAnswerWrong('⚠️ Cứ để yên cho bạn làm là gây hại cho máy tính! Em hãy bấm can thiệp ngay nhé!');
+            onAnswerWrong('⚠️ Cứ để yên cho bạn làm là gây hại cho máy tính! Em hãy bấm can thiệp ngay nha!');
         }
 
         /* Xử lý tương tác Trắc nghiệm ABC (Trick Quiz) */
@@ -2230,7 +2230,7 @@
                 btn.style.borderColor = '#ef4444';
                 btn.style.opacity = '0.5';
                 btn.disabled = true;
-                onAnswerWrong('Chưa đúng phương án này! Em hãy suy nghĩ và chọn phương án khác nhé! 💪');
+                onAnswerWrong('Chưa đúng phương án này! Em hãy suy nghĩ và chọn phương án khác nha! 💪');
             }
         }
 
@@ -2254,7 +2254,7 @@
             } else {
                 btn.style.borderColor = '#ef4444';
                 setTimeout(() => { btn.style.borderColor = ''; }, 600);
-                onAnswerWrong(`⚠️ Chưa đúng thứ tự! Em hãy tìm Bước ${currentOrderStepIndex} trước nhé! Hãy chọn lại!`);
+                onAnswerWrong(`⚠️ Chưa đúng thứ tự! Em hãy tìm Bước ${currentOrderStepIndex} trước nha! Hãy chọn lại!`);
             }
         }
 
@@ -2269,7 +2269,7 @@
                 toast('💡 Đây là biểu tượng This PC, không phải mục tiêu của câu hỏi này!', 'bad');
                 return;
             }
-            onAnswerWrong('Nháy nút chuột trái rồi! Em hãy dùng ngón giữa bấm NÚT PHẢI CHUỘT vào This PC nhé!');
+            onAnswerWrong('Nháy nút chuột trái rồi! Em hãy dùng ngón giữa bấm NÚT PHẢI CHUỘT vào This PC nha!');
         }
 
         function handleDesktopRightClick(ev) {
@@ -2291,12 +2291,12 @@
             if (!ensureStudentSelected()) return;
             const currentQ = (window.QUESTION_BANK || [])[curQIdx % ((window.QUESTION_BANK && window.QUESTION_BANK.length) || 1)];
             if (!currentQ || currentQ.desktopTask !== 'double_click_word') {
-                toast('💡 Hãy tập trung vào nhiệm vụ của câu hỏi nhé!', 'bad');
+                toast('💡 Hãy tập trung vào nhiệm vụ của câu hỏi nha!', 'bad');
                 return;
             }
             if (wordClickTimer) clearTimeout(wordClickTimer);
             wordClickTimer = setTimeout(() => {
-                onAnswerWrong('💡 Em chỉ mới nháy 1 lần! Nháy đúp chuột là nhấn nút trái chuột NHANH 2 LẦN LIÊN TIẾP nhé!');
+                onAnswerWrong('💡 Em chỉ mới nháy 1 lần! Nháy đúp chuột là nhấn nút trái chuột NHANH 2 LẦN LIÊN TIẾP nha!');
                 wordClickTimer = null;
             }, 350);
         }
@@ -2386,7 +2386,7 @@
                 } else {
                     trash.style.left = '250px';
                     trash.style.top = '15px';
-                    onAnswerWrong('Kéo thả chưa trúng ô vàng rồi, icon đã quay về chỗ cũ để em kéo lại nhé! 💪');
+                    onAnswerWrong('Kéo thả chưa trúng ô vàng rồi, icon đã quay về chỗ cũ để em kéo lại nha! 💪');
                 }
             }
 
@@ -2437,7 +2437,7 @@
                     card.style.borderColor = '';
                 }, 500);
                 matchingSelectedLeft = null;
-                onAnswerWrong('Chưa đúng cặp rồi! Em hãy thử chọn lại nhé! 💪');
+                onAnswerWrong('Chưa đúng cặp rồi! Em hãy thử chọn lại nha! 💪');
             }
         }
 
@@ -2448,7 +2448,7 @@
             if (userChoice === q.isCorrect) {
                 onAnswerCorrect();
             } else {
-                onAnswerWrong(`Chưa chính xác rồi! ${q.explain || ''} Em hãy suy nghĩ và chọn lại nhé! 💪`);
+                onAnswerWrong(`Chưa chính xác rồi! ${q.explain || ''} Em hãy suy nghĩ và chọn lại nha! 💪`);
             }
         }
 
@@ -2478,7 +2478,7 @@
             }
             renderStudentRoster();
             soundDuckHorn();
-            toast(customMsg || 'Chưa chính xác rồi! Em hãy suy nghĩ và thử lại nhé! 💪', 'bad');
+            toast(customMsg || 'Chưa chính xác rồi! Em hãy suy nghĩ và thử lại nha! 💪', 'bad');
         }
 
         /* ================= PHA CHIẾN THUẬT: TẤN CÔNG HOẶC HỒI PHỤC/BẬT KHIÊN ================= */
@@ -2728,7 +2728,7 @@
             showSlide(2);
             toast(
                 aliveTeams.length === 1
-                    ? `🏆 ${aliveTeams[0].name} là tổ cuối cùng còn cáp! Cả lớp cùng đọc to Ghi nhớ trước khi nhận cúp nhé!`
+                    ? `🏆 ${aliveTeams[0].name} là tổ cuối cùng còn cáp! Cả lớp cùng đọc to Ghi nhớ trước khi nhận cúp nha!`
                     : '🤝 Tất cả các tổ đã sập nguồn! Cả lớp cùng ôn lại kiến thức trước khi xem Bảng Vàng!',
                 aliveTeams.length === 1 ? 'ok' : 'bad'
             );

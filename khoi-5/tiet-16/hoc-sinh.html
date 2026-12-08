@@ -582,7 +582,7 @@
                 progress.downloadedPrev = true;
                 persist(false);
                 if (typeof window.showToast === 'function') {
-                    window.showToast(`📥 Đã tải ${dlName} vào Downloads! Mở Paint → Ctrl + O để vẽ tiếp nhé!`, 'ok', 4200);
+                    window.showToast(`📥 Đã tải ${dlName} vào Downloads! Mở Paint → Ctrl + O để vẽ tiếp nha!`, 'ok', 4200);
                 }
             }
 
@@ -614,7 +614,7 @@
 
                     if (res && res.status === 'locked') {
                         serverPhase = res.phase || 'locked';
-                        transientError = `🔒 ${res.message || 'Thầy/Cô đã khóa cổng nộp tranh!'}`;
+                        transientError = `🔒 ${res.message || 'Thầy đã khóa cổng nộp tranh!'}`;
                         if (window.SFX && window.SFX.wrong) window.SFX.wrong();
                     } else if (!res || res.status !== 'success') {
                         throw new Error((res && res.message) || 'Máy chủ chưa nhận được tranh.');
@@ -630,12 +630,12 @@
                         if (window.SFX && window.SFX.win) window.SFX.win();
                         if (window.confetti) window.confetti({ particleCount: 60, spread: 75 });
                         if (typeof window.showToast === 'function') {
-                            window.showToast(`🎉 Đã nộp tranh chính thức (+${PTS.submitFinal} Xu)! Chờ Thầy/Cô mở Triển lãm bình chọn nhé!`, 'ok', 4200);
+                            window.showToast(`🎉 Đã nộp tranh chính thức (+${PTS.submitFinal} Xu)! Chờ Thầy mở Triển lãm bình chọn nha!`, 'ok', 4200);
                         }
                         persist(true);
                     }
                 } catch (err) {
-                    transientError = `❌ Chưa gửi được tranh: ${err.message || err}. Em bấm chọn lại tệp nhé!`;
+                    transientError = `❌ Chưa gửi được tranh: ${err.message || err}. Em bấm chọn lại tệp nha!`;
                     if (window.SFX && window.SFX.wrong) window.SFX.wrong();
                 } finally {
                     isUploading = false;
@@ -648,7 +648,7 @@
                 pendingSuspect = null;
 
                 if (processed.isBlank) {
-                    transientError = '📄 Bức tranh còn gần như trắng trơn! Em vẽ thêm màu trong Paint, bấm [Ctrl + S] rồi nộp lại nhé!';
+                    transientError = '📄 Bức tranh còn gần như trắng trơn! Em vẽ thêm màu trong Paint, bấm [Ctrl + S] rồi nộp lại nha!';
                     if (window.SFX && window.SFX.wrong) window.SFX.wrong();
                     renderAll();
                     return;
@@ -735,7 +735,7 @@
                             lastScrolledToVoting = true;
                             if (window.SFX && window.SFX.win) window.SFX.win();
                             if (typeof window.showToast === 'function') {
-                                window.showToast(`🗳️ Thầy/Cô đã mở Triển lãm! Hãy ngắm tranh và thả tim ❤️ bình chọn nhé!`, 'ok', 4500);
+                                window.showToast(`🗳️ Thầy đã mở Triển lãm! Hãy ngắm tranh và thả tim ❤️ bình chọn nha!`, 'ok', 4500);
                             }
                             setTimeout(() => {
                                 const sec = document.getElementById('p16Step4Voting');
@@ -773,7 +773,7 @@
                 } else {
                     if (selectedVoteIds.length >= maxV) {
                         if (typeof window.showToast === 'function') {
-                            window.showToast(`💡 Nhóm em đã chọn đủ ${maxV} tim rồi! Bấm bỏ chọn 1 bức nếu muốn đổi nhé.`, 'warn', 3200);
+                            window.showToast(`💡 Nhóm em đã chọn đủ ${maxV} tim rồi! Bấm bỏ chọn 1 bức nếu muốn đổi nha.`, 'warn', 3200);
                         }
                         return;
                     }
@@ -786,7 +786,7 @@
             async function submitMyVotes() {
                 const maxV = getEffectiveMaxVotes();
                 if (!selectedVoteIds.length) {
-                    if (typeof window.showToast === 'function') window.showToast('⚠️ Em hãy chọn ít nhất 1 bức tranh yêu thích nhé!', 'warn');
+                    if (typeof window.showToast === 'function') window.showToast('⚠️ Em hãy chọn ít nhất 1 bức tranh yêu thích nha!', 'warn');
                     return;
                 }
                 if (selectedVoteIds.length < maxV) {
@@ -815,7 +815,7 @@
                     if (window.SFX && window.SFX.win) window.SFX.win();
                     if (window.confetti) window.confetti({ particleCount: 65, spread: 80 });
                     if (typeof window.showToast === 'function') {
-                        window.showToast(`🗳️ Đã gửi phiếu bình chọn thành công (+${PTS.castVote} Xu)! Chờ Thầy/Cô công bố kết quả trên TV nhé!`, 'ok', 4200);
+                        window.showToast(`🗳️ Đã gửi phiếu bình chọn thành công (+${PTS.castVote} Xu)! Chờ Thầy công bố kết quả trên TV nha!`, 'ok', 4200);
                     }
                     persist(true);
                 } catch (err) {
@@ -911,7 +911,7 @@
                         </div>
                         <div class="p16-tips-list">${tipsHtml}</div>
                         <div style="font-size:0.9rem;font-weight:800;color:#115e59;background:#f0fdfa;padding:8px 11px;border-radius:10px;border:1.5px solid #99f6e4;">
-                            🖱️ Tuần này nhớ <b>đổi bạn khác cầm chuột</b> (chọn tên ở thanh vàng trên cùng) để ai cũng được thực hành nhé!
+                            🖱️ Tuần này nhớ <b>đổi bạn khác cầm chuột</b> (chọn tên ở thanh vàng trên cùng) để ai cũng được thực hành nha!
                         </div>
                     </section>`;
             }
@@ -922,29 +922,29 @@
                 if (locked) {
                     body = `
                         <div class="p16-feedback info" style="margin-top:0;">
-                            🔒 <b>Thầy/Cô đã khóa cổng nộp tranh</b> để chuyển sang Triển lãm bình chọn!
+                            🔒 <b>Thầy đã khóa cổng nộp tranh</b> để chuyển sang Triển lãm bình chọn!
                             ${progress.submittedFinal ? ' (Tranh của nhóm em đã được nộp thành công ✅)' : ''}
                         </div>`;
                 } else {
                     let feedbackHtml = '';
                     if (isUploading) {
-                        feedbackHtml = `<div class="p16-feedback ok">☁️ Đang gửi tranh chính thức lên Triển lãm của lớp... Chờ 2 giây nhé!</div>`;
+                        feedbackHtml = `<div class="p16-feedback ok">☁️ Đang gửi tranh chính thức lên Triển lãm của lớp... Chờ 2 giây nha!</div>`;
                     } else if (transientError) {
                         feedbackHtml = `<div class="p16-feedback err">${transientError}</div>`;
                     } else if (pendingSuspect) {
                         feedbackHtml = `
                             <div class="p16-feedback warn" id="p16SuspectBox">
                                 <div>⚠️ <b>Khoan đã!</b> Hệ thống thấy ảnh này giống <b>ảnh tải trên mạng</b> (rất nhiều sắc màu ảnh chụp).</div>
-                                <div style="margin-top:4px;font-weight:700;">Nếu đúng là tranh nhóm em <b>TỰ VẼ 100% trên Paint</b>, hãy nhờ Thầy/Cô xem qua rồi bấm xác nhận bên dưới:</div>
+                                <div style="margin-top:4px;font-weight:700;">Nếu đúng là tranh nhóm em <b>TỰ VẼ 100% trên Paint</b>, hãy nhờ Thầy xem qua rồi bấm xác nhận bên dưới:</div>
                                 <img src="${pendingSuspect.previewDataUrl}" class="p16-preview-img" id="p16SuspectImg" alt="Ảnh kiểm tra">
-                                <button type="button" class="p16-bypass-btn" id="btnConfirmBypass16">✅ Nhóm em tự vẽ 100% trên Paint — Vẫn nộp để Thầy/Cô duyệt</button>
+                                <button type="button" class="p16-bypass-btn" id="btnConfirmBypass16">✅ Nhóm em tự vẽ 100% trên Paint — Vẫn nộp để Thầy duyệt</button>
                                 <button type="button" class="p16-cancel-btn" id="btnCancelBypass16">↩ Chọn tệp tranh Paint khác</button>
                             </div>`;
                     } else if (progress.submittedFinal) {
                         feedbackHtml = `
                             <div class="p16-feedback ok">
                                 <div>🎉 <b>Đã nộp tranh chính thức thành công (+${PTS.submitFinal} Xu)!</b>${progress.displayTime ? ` (${esc(progress.displayTime)})` : ''}</div>
-                                <div style="font-size:0.88rem;font-weight:700;margin-top:3px;">Em vẫn có thể vẽ thêm → <b>Ctrl + S</b> → nộp đè bản đẹp hơn trước khi Thầy/Cô khóa cổng!</div>
+                                <div style="font-size:0.88rem;font-weight:700;margin-top:3px;">Em vẫn có thể vẽ thêm → <b>Ctrl + S</b> → nộp đè bản đẹp hơn trước khi Thầy khóa cổng!</div>
                             </div>
                             ${progress.previewDataUrl ? `<img src="${progress.previewDataUrl}" class="p16-preview-img" id="p16FinalImg" alt="Tranh đã nộp">` : ''}`;
                     }
@@ -984,7 +984,7 @@
                                 <span class="p16-pill pink">+${PTS.castVote} Xu</span>
                             </div>
                             <div class="p16-wait-strip">
-                                <span>🔒 ${serverPhase === 'locked' ? 'Thầy/Cô đang duyệt tranh — Sắp mở Triển lãm bình chọn rồi!' : 'Chờ cả lớp nộp tranh xong, Thầy/Cô sẽ mở Triển lãm bình chọn tại đây!'}</span>
+                                <span>🔒 ${serverPhase === 'locked' ? 'Thầy đang duyệt tranh — Sắp mở Triển lãm bình chọn rồi!' : 'Chờ cả lớp nộp tranh xong, Thầy sẽ mở Triển lãm bình chọn tại đây!'}</span>
                                 <button type="button" class="p16-refresh-btn" id="btnCheckPhaseNow">🔄 Kiểm tra ngay</button>
                             </div>
                         </section>`;
@@ -1047,7 +1047,7 @@
                             <div class="p16-art-author">👥 ${esc(it.stationName)}</div>
                             <div class="p16-award-chips">
                                 <span class="p16-award-chip fan">❤️ ${it.voteCount || 0} tim</span>
-                                ${it.teacherPick ? '<span class="p16-award-chip gv">🏅 Thầy/Cô bình chọn</span>' : ''}
+                                ${it.teacherPick ? '<span class="p16-award-chip gv">🏅 Thầy bình chọn</span>' : ''}
                             </div>
                         </div>
                     </div>`).join('');
@@ -1174,7 +1174,7 @@
                         const it = galleryItems.find(x => x.clientId === el.dataset.zoomId);
                         if (!it) return;
                         const sub = serverPhase === 'revealed'
-                            ? `${it.teamName} · ${it.stationName} · ❤️ ${it.voteCount || 0} tim${it.teacherPick ? ' · 🏅 Thầy/Cô bình chọn' : ''}`
+                            ? `${it.teamName} · ${it.stationName} · ❤️ ${it.voteCount || 0} tim${it.teacherPick ? ' · 🏅 Thầy bình chọn' : ''}`
                             : 'Triển lãm Ẩn danh Lớp 5 — Bấm Esc hoặc ✖ để quay lại thả tim';
                         window.ArtGallery.openLightbox(it.previewDataUrl, `${it.displayCode}: ${it.title}`, sub);
                     });

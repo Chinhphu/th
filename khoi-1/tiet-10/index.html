@@ -1339,7 +1339,7 @@
       <!-- Tiêu đề nhiệm vụ to, đơn giản cho Lớp 1 -->
       <div class="quest-banner">
         <h2 id="questTitle">Bấm toa từ BÉ đến LỚN</h2>
-        <div class="sub" id="questSub">Bé hãy nhấp chuột vào từng số theo thứ tự nhé!</div>
+        <div class="sub" id="questSub">Em hãy nhấp chuột vào từng số theo thứ tự nha!</div>
       </div>
 
       <!-- Khu vực Đường ray & Đoàn tàu xe lửa -->
@@ -1667,7 +1667,7 @@
         classId: '1_6',
         students: [],
         currentIndex: 0,
-        doneStudents: [], // danh sách index các bé đã hoàn thành
+        doneStudents: [], // danh sách index các em đã hoàn thành
         completedCars: 0,
         targetCars: 35,
         hearts: 5,
@@ -1923,7 +1923,7 @@
         if (quest.type === 'sort') {
           // ==================== DẠNG 1: SẮP XẾP BÉ ĐẾN LỚN ====================
           titleEl.textContent = 'Bấm toa từ BÉ đến LỚN 👶 ➡️ 🧑';
-          subEl.textContent = 'Bé hãy nhấp chuột vào các số từ nhỏ nhất đến lớn nhất!';
+          subEl.textContent = 'Em hãy nhấp chuột vào các số từ nhỏ nhất đến lớn nhất!';
           missingOptionsSection.style.display = 'none';
 
           state.sortProgress = [];
@@ -2061,7 +2061,7 @@
         }
       }
 
-      // Xử lý khi bé bấm sai (xịt khói, rung lắc, trừ 1 ít máu/nhắc nhở nhưng cho bấm lại)
+      // Xử lý khi em bấm sai (xịt khói, rung lắc, trừ 1 ít máu/nhắc nhở nhưng cho bấm lại)
       function triggerWrongClick(element) {
         misclickCount++;
         AudioEngine.wrongOops();
@@ -2082,7 +2082,7 @@
 
         // Trừ 1 tim nếu bấm sai nhiều hoặc trừ nửa tim
         if (misclickCount % 2 === 0) {
-          deductHeart('Bé bấm nhầm một chút, cùng cố lên nào!');
+          deductHeart('Em bấm nhầm rồi, thử lại nha!');
         }
       }
 
@@ -2483,7 +2483,7 @@
           deductHeart('Lớp ồn ào! Trừ 1 Trái Tim! 🤫');
         } else if (key === '+' || key === '=') {
           // Cộng tim
-          rewardHeart('Cả lớp rất ngoan, thưởng 1 Trái Tim! ✨');
+          rewardHeart('Cả lớp giữ trật tự tốt, thưởng 1 Trái Tim! ✨');
         } else if (key === ' ' || key === 'n') {
           // Bỏ qua / chuyển bạn kế tiếp
           e.preventDefault();

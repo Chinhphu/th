@@ -232,7 +232,7 @@ window.QUESTS_DATA = {
       "a": [
         "Hỏi người lớn trước khi bật máy",
         "Tự tìm dây điện rồi cắm",
-        "Nhờ bạn nhỏ khác tự cắm giúp",
+        "Nhờ bạn khác tự cắm giúp",
         "Dùng vật nhọn kiểm tra máy"
       ]
     },
@@ -253,7 +253,7 @@ window.QUESTS_DATA = {
       "q": "Em thấy một bạn vừa ăn uống vừa sử dụng máy tính. Em nên khuyên bạn điều gì?",
       "a": [
         "Không ăn uống quanh khu vực để máy tính",
-        "Đặt cốc nước sát bàn phím cho tiện",
+        "Đặt ly nước sát bàn phím cho tiện",
         "Chỉ cần cẩn thận là có thể ăn cạnh máy",
         "Đổ nước ra khăn rồi lau máy ngay"
       ]
@@ -526,7 +526,7 @@ window.QUESTS_DATA = {
     {
       "lv": 3,
       "type": "tf",
-      "q": "Bạn Linh đặt cốc nước cạnh bàn phím nhưng nói rằng chỉ uống khi máy đang tắt nên không sao. Cách làm này có phù hợp không? Vì sao?",
+      "q": "Bạn Linh đặt ly nước cạnh bàn phím nhưng nói rằng chỉ uống khi máy đang tắt nên không sao. Cách làm này có phù hợp không? Vì sao?",
       "scene": "🥤 ⌨️ ⚠️",
       "ans": false,
       "why": "SAI. Không nên ăn uống quanh khu vực đặt máy tính; nước có thể đổ vào thiết bị."
@@ -542,7 +542,7 @@ window.QUESTS_DATA = {
     {
       "lv": 3,
       "type": "tf",
-      "q": "Bạn nhỏ ngửi thấy mùi khét từ dây điện máy tính và chạy đi báo người lớn, không chạm vào dây. Bạn xử lí đúng hay sai? Vì sao?",
+      "q": "Một bạn ngửi thấy mùi khét từ dây điện máy tính và chạy đi báo người lớn, không chạm vào dây. Bạn xử lí đúng hay sai? Vì sao?",
       "scene": "🔥 🔌 🏃",
       "ans": true,
       "why": "ĐÚNG. Khi có dấu hiệu bất thường như mùi khét, cần tránh chạm vào thiết bị và báo người lớn."

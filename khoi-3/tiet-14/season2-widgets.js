@@ -5,7 +5,7 @@
  * =========================================================================
  * Thiết kế riêng cho Bài 6 (Tiết 2): Chiến Dịch Lễ Kết Nạp Đội Viên (4 Tập × 5 Chặng)
  * - getStageBgSvg(epId, phase, stageNum, endingKey): Nền sân khấu 16:9 đúng từng tập/chặng (20 cảnh)
- * - getHeroSvg(expr, accentColor, gender, variant): Nhân vật đồng phục học sinh (không mũ/phụ kiện Tiết 13)
+ * - getHeroSvg(expr, accentColor, gender, variant): Nhân vật đồng phục học sinh (không nón/phụ kiện Tiết 13)
  * - getPropBadgeSvg(ch): Thẻ vật phẩm Art Deco đồng bộ cho màn hình phản hồi
  * - renderWidget(widget): Đủ toàn bộ widget minh họa cho cả 20 chặng
  */
@@ -388,7 +388,7 @@
         return `
         <svg viewBox="0 0 120 110" width="96" height="88" aria-hidden="true">
             <rect width="120" height="110" rx="14" fill="#1e1b4b" stroke="#f59e0b" stroke-width="2.5"/>
-            <!-- Hình vẽ bạn nhỏ do AI tạo ra bị lỗi: giơ tay trái & bàn tay có 6 ngón -->
+            <!-- Hình vẽ học sinh do AI tạo ra bị lỗi: giơ tay trái & bàn tay có 6 ngón -->
             <circle cx="66" cy="40" r="17" fill="#fed7aa" stroke="#f59e0b" stroke-width="1.6"/>
             <path d="M49 38 C49 21 83 21 83 38 L79 31 Q66 26 53 31 Z" fill="#291d18"/>
             <circle cx="60" cy="40" r="2.2" fill="#0f172a"/><circle cx="72" cy="40" r="2.2" fill="#0f172a"/>
@@ -626,7 +626,7 @@
                     <div class="s2-article-thumb">${getAiGlitchPictureSvg()}</div>
                     <div class="s2-article-copy">
                         <div class="s2-article-text">${esc(widget.caption || '')}</div>
-                        <div class="s2-article-tag">🔎 Quan sát kĩ vòng kính lúp trên bức tranh AI nhé!</div>
+                        <div class="s2-article-tag">🔎 Quan sát kĩ vòng kính lúp trên bức tranh AI nha!</div>
                     </div>
                 </div>
             </div>`;

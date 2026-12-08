@@ -71,7 +71,7 @@ window.QUESTS_DATA = {
         {
             id: "mc_dbl_05",
             subtype: "double_click",
-            title: "Nháy đúp: Quả táo",
+            title: "Nháy đúp: Trái táo",
             instruction: "Nháy đúp chuột: 🍎 apple",
             targetId: "apple",
             items: [
@@ -286,10 +286,10 @@ window.QUESTS_DATA = {
             title: "Ghép cặp: Trái cây",
             instruction: "Kéo từ vào đúng hình",
             pairs: [
-                { id: "apple", icon: "🍎", word: "apple", vi: "Quả táo" },
-                { id: "banana", icon: "🍌", word: "banana", vi: "Quả chuối" },
-                { id: "orange", icon: "🍊", word: "orange", vi: "Quả cam" },
-                { id: "lemon", icon: "🍋", word: "lemon", vi: "Quả chanh" }
+                { id: "apple", icon: "🍎", word: "apple", vi: "Trái táo" },
+                { id: "banana", icon: "🍌", word: "banana", vi: "Trái chuối" },
+                { id: "orange", icon: "🍊", word: "orange", vi: "Trái cam" },
+                { id: "lemon", icon: "🍋", word: "lemon", vi: "Trái chanh" }
             ]
         },
         {
@@ -343,7 +343,7 @@ window.QUESTS_DATA = {
             pairs: [
                 { id: "milk", icon: "🥛", word: "milk", vi: "Ly sữa" },
                 { id: "cake", icon: "🎂", word: "cake", vi: "Bánh kem" },
-                { id: "egg", icon: "🥚", word: "egg", vi: "Quả trứng" },
+                { id: "egg", icon: "🥚", word: "egg", vi: "Trứng" },
                 { id: "bread", icon: "🍞", word: "bread", vi: "Bánh mì" }
             ]
         },
@@ -393,9 +393,9 @@ window.QUESTS_DATA = {
         { id: "kw_04", word: "red", vi: "Màu đỏ", icon: "🔴", source: "Hàng phím trên & cơ sở" },
         { id: "kw_05", word: "box", vi: "Cái hộp", icon: "📦", source: "Hàng phím dưới & trên" },
         { id: "kw_06", word: "bus", vi: "Xe buýt", icon: "🚌", source: "Hàng phím dưới & trên" },
-        { id: "kw_07", word: "hat", vi: "Cái mũ", icon: "👒", source: "Hàng phím cơ sở & trên" },
-        { id: "kw_08", word: "cup", vi: "Cái cốc", icon: "☕", source: "Hàng phím dưới & trên" },
-        { id: "kw_09", word: "dad", vi: "Bố / Ba", icon: "👨", source: "Hàng phím cơ sở" },
+        { id: "kw_07", word: "hat", vi: "Cái nón", icon: "👒", source: "Hàng phím cơ sở & trên" },
+        { id: "kw_08", word: "cup", vi: "Cái ly", icon: "☕", source: "Hàng phím dưới & trên" },
+        { id: "kw_09", word: "dad", vi: "Ba", icon: "👨", source: "Hàng phím cơ sở" },
         { id: "kw_10", word: "ask", vi: "Hỏi bài", icon: "🙋", source: "Hàng phím cơ sở" },
         { id: "kw_11", word: "book", vi: "Quyển sách", icon: "📘", source: "Bài 7: Đồ dùng học tập" },
         { id: "kw_12", word: "pen", vi: "Cây bút", icon: "🖊️", source: "Bài 7: Đồ dùng học tập" },
@@ -404,7 +404,7 @@ window.QUESTS_DATA = {
         { id: "kw_15", word: "mouse", vi: "Chuột máy tính", icon: "🖱️", source: "Bài 7: Thiết bị Tin học" },
         { id: "kw_16", word: "screen", vi: "Màn hình", icon: "🖥️", source: "Bài 7: Thiết bị Tin học" },
         { id: "kw_17", word: "laptop", vi: "Máy tính xách tay", icon: "💻", source: "Bài 7: Thiết bị Tin học" },
-        { id: "kw_18", word: "apple", vi: "Quả táo", icon: "🍎", source: "Bài 7: Trái cây" },
+        { id: "kw_18", word: "apple", vi: "Trái táo", icon: "🍎", source: "Bài 7: Trái cây" },
         { id: "kw_19", word: "tiger", vi: "Con hổ", icon: "🐯", source: "Bài 7: Động vật" },
         { id: "kw_20", word: "rabbit", vi: "Con thỏ", icon: "🐇", source: "Bài 7: Động vật" },
         { id: "kw_21", word: "monkey", vi: "Con khỉ", icon: "🐒", source: "Bài 7: Động vật" },
@@ -412,7 +412,7 @@ window.QUESTS_DATA = {
         { id: "kw_23", word: "pencil", vi: "Bút chì", icon: "✏️", source: "Bài 7: Đồ dùng học tập" },
         { id: "kw_24", word: "ruler", vi: "Thước kẻ", icon: "📏", source: "Bài 7: Đồ dùng học tập" },
         { id: "kw_25", word: "green", vi: "Màu xanh lá", icon: "🟢", source: "Bài 7: Màu sắc" },
-        { id: "kw_26", word: "lemon", vi: "Quả chanh", icon: "🍋", source: "Bài 7: Trái cây" },
+        { id: "kw_26", word: "lemon", vi: "Trái chanh", icon: "🍋", source: "Bài 7: Trái cây" },
         { id: "kw_27", word: "sad", vi: "Buồn bã", icon: "😢", source: "Hàng phím cơ sở" },
         { id: "kw_28", word: "bag", vi: "Cặp sách", icon: "🎒", source: "Hàng phím cơ sở & dưới" },
         { id: "kw_29", word: "car", vi: "Xe ô tô", icon: "🚗", source: "Từ vựng Lớp 2" },
@@ -422,7 +422,7 @@ window.QUESTS_DATA = {
         { id: "kw_33", word: "cake", vi: "Bánh kem", icon: "🎂", source: "Từ vựng Lớp 2" },
         { id: "kw_34", word: "star", vi: "Ngôi sao", icon: "⭐", source: "Từ vựng Lớp 2" },
         { id: "kw_35", word: "tree", vi: "Cây xanh", icon: "🌳", source: "Từ vựng Lớp 2" },
-        { id: "kw_36", word: "banana", vi: "Quả chuối", icon: "🍌", source: "Bài 7: Trái cây" }
+        { id: "kw_36", word: "banana", vi: "Trái chuối", icon: "🍌", source: "Bài 7: Trái cây" }
     ],
 
     // ---------------------------------------------------------------------

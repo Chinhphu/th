@@ -10,7 +10,7 @@ window.QUESTS_DATA = {
     {
       id: "kd1",
       icon: "📺",
-      question: "Trong gia đình bạn Khoa, bố đọc báo, mẹ tìm cách nấu ăn, còn Khoa xem phim hoạt hình. Như vậy, khi truy cập Internet, em có thể xem được những nội dung nào dưới đây?",
+      question: "Trong gia đình bạn Khoa, ba đọc báo, mẹ tìm cách nấu ăn, còn Khoa xem phim hoạt hình. Như vậy, khi truy cập Internet, em có thể xem được những nội dung nào dưới đây?",
       options: [
         "1. Chỉ xem được duy nhất lịch thi đấu bóng đá.",
         "2. Chỉ xem được các bộ phim hoạt hình thiếu nhi.",
@@ -26,12 +26,12 @@ window.QUESTS_DATA = {
       question: "Cuối tuần ở nhà, bạn Nam muốn mở máy tính truy cập Internet để xem video học tiếng Anh. Điều đầu tiên Nam cần làm là gì?",
       options: [
         "1. Tự ý mở trình duyệt và bấm vào mọi quảng cáo hiện ra.",
-        "2. Xin phép và thực hiện dưới sự hướng dẫn của bố mẹ hoặc người lớn.",
+        "2. Xin phép và thực hiện dưới sự hướng dẫn của ba mẹ hoặc người lớn.",
         "3. Đóng kín cửa phòng để người lớn không biết mình đang dùng máy.",
-        "4. Nhập số điện thoại của bố mẹ vào trang web lạ để nhận quà."
+        "4. Nhập số điện thoại của ba mẹ vào trang web lạ để nhận quà."
       ],
       correctIdx: 1,
-      explain: "Chuẩn rồi! Học sinh lớp 3 luôn cần xin phép và có bố mẹ hoặc thầy cô hướng dẫn khi truy cập Internet."
+      explain: "Chuẩn rồi! Học sinh lớp 3 luôn cần xin phép và có ba mẹ hoặc thầy cô hướng dẫn khi truy cập Internet."
     },
     {
       id: "kd3",
@@ -75,11 +75,11 @@ window.QUESTS_DATA = {
     {
       id: "kd6",
       icon: "🤝",
-      question: "Khi đang xem video học tập trên Internet, màn hình bất ngờ hiện ra hình ảnh đáng sợ hoặc lời nhắn đe dọa từ người lạ. Em nên xử lý thế nào?",
+      question: "Khi đang xem video học tập trên Internet, màn hình bất ngờ hiện ra hình ảnh đáng sợ hoặc lời nhắn đe dọa từ người lạ. Em nên xử lý như thế nào?",
       options: [
-        "1. Giấu kín một mình vì sợ bị bố mẹ mắng.",
+        "1. Giấu kín một mình vì sợ bị ba mẹ la.",
         "2. Bấm thử vào các nút nhấp nháy xem có chuyện gì xảy ra.",
-        "3. Dừng lại ngay và kể cho bố mẹ hoặc thầy cô tin cậy biết.",
+        "3. Dừng lại ngay và kể cho ba mẹ hoặc thầy cô tin cậy biết.",
         "4. Tự gõ tin nhắn cãi nhau lại với người lạ đó."
       ],
       correctIdx: 2,
@@ -150,7 +150,7 @@ window.QUESTS_DATA = {
               propName: "Khăn quàng buộc lệch",
               propIcon: "🌀",
               reaction: "crying",
-              comment: "Tự buộc đại rất dễ sai nghi thức Đội! [Tên HS] hãy xin phép cô tra cứu trên Internet để xem hướng dẫn chuẩn nhé!"
+              comment: "Tự buộc đại rất dễ sai nghi thức Đội! [Tên HS] hãy xin phép cô tra cứu trên Internet để xem hướng dẫn chuẩn nha!"
             }
           ]
         },
@@ -187,7 +187,7 @@ window.QUESTS_DATA = {
               propName: "Bảng vẽ Paint",
               propIcon: "🎨",
               reaction: "worried",
-              comment: "Paint chỉ dùng để vẽ tranh trên máy tính, không thể truy cập Internet tìm video được đâu [Tên HS] nhé!"
+              comment: "Paint chỉ dùng để vẽ tranh trên máy tính, không thể truy cập Internet tìm video được đâu [Tên HS] nha!"
             },
             {
               text: "Mở biểu tượng Thùng rác (Recycle Bin) để tìm trang web trên mạng.",
@@ -204,7 +204,7 @@ window.QUESTS_DATA = {
         {
           stageNum: 3,
           title: "Tìm Bản Nhạc Đội Ca Cho Cả Lớp Tập Hát",
-          situation: "Tập thắt khăn quàng đỏ xong, <span class=\"vn-kw\">[Tên HS]</span> và bạn An cần thêm <span class=\"vn-kw\">bản nhạc bài hát Đội ca</span> để cả lớp hát đồng thanh trong buổi lễ. Bản nhạc chưa có sẵn trong máy tính lớp, <span class=\"vn-kw\">[Tên HS]</span> làm thế nào?",
+          situation: "Tập thắt khăn quàng đỏ xong, <span class=\"vn-kw\">[Tên HS]</span> và bạn An cần thêm <span class=\"vn-kw\">bản nhạc bài hát Đội ca</span> để cả lớp hát đồng thanh trong buổi lễ. Bản nhạc chưa có sẵn trong máy tính lớp, <span class=\"vn-kw\">[Tên HS]</span> làm như thế nào?",
           isTeamVote: false,
           visualWidget: {
             type: "music_search",
@@ -243,7 +243,7 @@ window.QUESTS_DATA = {
               propName: "Chiếc loa tắt tiếng",
               propIcon: "🔇",
               reaction: "crying",
-              comment: "Đội ca là bài hát truyền thống phải hát đúng nhạc, không thể tự bịa giai điệu được đâu [Tên HS] nhé!"
+              comment: "Đội ca là bài hát truyền thống phải hát đúng nhạc, không thể tự bịa giai điệu được đâu [Tên HS] nha!"
             }
           ]
         },
@@ -282,7 +282,7 @@ window.QUESTS_DATA = {
               propName: "Xem nhầm cột Thứ Ba",
               propIcon: "☀️",
               reaction: "worried",
-              comment: "Ôi [Tên HS] nhìn nhầm sang cột Thứ Ba rồi! Ngày Thứ Hai làm lễ có biểu tượng mưa rào và dông đấy!"
+              comment: "Ôi [Tên HS] nhìn nhầm sang cột Thứ Ba rồi! Ngày Thứ Hai làm lễ có biểu tượng mưa rào và dông đó!"
             },
             {
               text: "Không cần tin bảng dự báo thời tiết, cứ ra sân trường rồi mưa mới chạy vào.",
@@ -292,7 +292,7 @@ window.QUESTS_DATA = {
               propName: "Sân trường mưa dông",
               propIcon: "⛈️",
               reaction: "crying",
-              comment: "Không chuẩn bị theo dự báo thời tiết sẽ làm buổi lễ bị ướt mưa và gián đoạn đấy [Tên HS] ơi!"
+              comment: "Không chuẩn bị theo dự báo thời tiết sẽ làm buổi lễ bị ướt mưa và gián đoạn đó [Tên HS] ơi!"
             }
           ]
         },
@@ -338,7 +338,7 @@ window.QUESTS_DATA = {
               propName: "Cơn mưa bất ngờ",
               propIcon: "🌧️",
               reaction: "crying",
-              comment: "Trang web chỉ dự báo thời tiết thôi chứ tắt máy không làm trời ngừng mưa được đâu [Tên HS] nhé!"
+              comment: "Trang web chỉ dự báo thời tiết thôi chứ tắt máy không làm trời ngừng mưa được đâu [Tên HS] nha!"
             }
           ]
         }
@@ -350,11 +350,11 @@ window.QUESTS_DATA = {
         },
         e2: {
           title: "Người Chuẩn Bị Cẩn Trọng",
-          desc: "[Tên HS] đã giúp bạn An hoàn thành kế hoạch buổi lễ, lần sau nhớ kiểm tra kĩ từng bước trên máy tính và bảng tin thời tiết nhé!"
+          desc: "[Tên HS] đã giúp bạn An hoàn thành kế hoạch buổi lễ, lần sau nhớ kiểm tra kĩ từng bước trên máy tính và bảng tin thời tiết nha!"
         },
         e3: {
           title: "Buổi Lễ Suýt Dầm Mưa",
-          desc: "[Tên HS] còn hơi lúng túng khi tìm thông tin và đọc dự báo thời tiết trên Internet. Hãy nhờ thầy cô hướng dẫn thêm để lần sau thật vững vàng nhé!"
+          desc: "[Tên HS] còn hơi lúng túng khi tìm thông tin và đọc dự báo thời tiết trên Internet. Hãy nhờ thầy cô hướng dẫn thêm để lần sau thật vững vàng nha!"
         }
       }
     },
@@ -390,14 +390,14 @@ window.QUESTS_DATA = {
           },
           choices: [
             {
-              text: "Nhờ bố mẹ hoặc thầy cô hướng dẫn tìm trang kiến thức ngắn gọn, dễ hiểu dành cho học sinh lớp 3.",
+              text: "Nhờ ba mẹ hoặc thầy cô hướng dẫn tìm trang kiến thức ngắn gọn, dễ hiểu dành cho học sinh lớp 3.",
               moodDelta: 20,
               sourceType: "action",
               sourceLabel: "Nhờ người lớn giúp",
               propName: "Bài Học Rễ Cây Dễ Hiểu",
               propIcon: "🌱",
               reaction: "sparkle",
-              comment: "Đúng rồi [Tên HS]! Trên Internet có nhiều tài liệu viết cho người lớn rất khó hiểu, em nên nhờ bố mẹ hoặc thầy cô chọn trang phù hợp lứa tuổi."
+              comment: "Đúng rồi [Tên HS]! Trên Internet có nhiều tài liệu viết cho người lớn rất khó hiểu, em nên nhờ ba mẹ hoặc thầy cô chọn trang phù hợp lứa tuổi."
             },
             {
               text: "Cứ chép nguyên văn cả đoạn tài liệu dài khó hiểu đó lên tờ áp-phích cho xong việc.",
@@ -417,14 +417,14 @@ window.QUESTS_DATA = {
               propName: "Kiến thức bịa sai",
               propIcon: "❓",
               reaction: "crying",
-              comment: "Tự bịa sẽ làm sai kiến thức khoa học đấy [Tên HS]! Nhờ người lớn chọn trang dễ hiểu sẽ nhanh hơn nhiều."
+              comment: "Tự bịa sẽ làm sai kiến thức khoa học đó [Tên HS]! Nhờ người lớn chọn trang dễ hiểu sẽ nhanh hơn nhiều."
             }
           ]
         },
         {
           stageNum: 2,
           title: "Hai Bài Viết Trái Ngược Về Cây Lúa",
-          situation: "Nhờ cô giáo gợi ý cách tìm trang dễ hiểu hơn, <span class=\"vn-kw\">[Tên HS]</span> và Minh thấy 2 bài viết nói trái ngược nhau về <span class=\"vn-kw\">rễ cây lúa</span> trên màn hình. <span class=\"vn-kw\">[Tên HS]</span> giúp Minh chọn nguồn tin đáng tin cậy hơn nhé!",
+          situation: "Nhờ cô giáo gợi ý cách tìm trang dễ hiểu hơn, <span class=\"vn-kw\">[Tên HS]</span> và Minh thấy 2 bài viết nói trái ngược nhau về <span class=\"vn-kw\">rễ cây lúa</span> trên màn hình. <span class=\"vn-kw\">[Tên HS]</span> giúp Minh chọn nguồn tin đáng tin cậy hơn nha!",
           isTeamVote: false,
           visualWidget: {
             type: "article_compare",
@@ -441,7 +441,7 @@ window.QUESTS_DATA = {
                 icon: "💬",
                 title: "Sự thật bất ngờ: Cây lúa có rễ cọc siêu dài?!",
                 source: "Bình luận tài khoản ẩn danh #402",
-                quote: "Tớ đoán cây lúa chỉ có 1 rễ to duy nhất thôi!"
+                quote: "Mình đoán cây lúa chỉ có 1 rễ to duy nhất thôi!"
               }
             ]
           },
@@ -464,7 +464,7 @@ window.QUESTS_DATA = {
               propName: "Thông tin đoán mò sai",
               propIcon: "💬",
               reaction: "crying",
-              comment: "Cẩn thận [Tên HS] ơi! Bình luận ẩn danh chỉ đoán bừa mà không có căn cứ khoa học, làm theo sẽ viết sai kiến thức đấy!"
+              comment: "Cẩn thận [Tên HS] ơi! Bình luận ẩn danh chỉ đoán bừa mà không có căn cứ khoa học, làm theo sẽ viết sai kiến thức đó!"
             },
             {
               text: "Không cần xem ai viết, cứ nhắm mắt chọn đại một bài rồi ghi lên áp-phích.",
@@ -474,14 +474,14 @@ window.QUESTS_DATA = {
               propName: "Chọn đại thiếu kiểm tra",
               propIcon: "🎲",
               reaction: "worried",
-              comment: "Khi đọc thông tin trên Internet, [Tên HS] nhớ luôn kiểm tra xem nguồn đăng tải có uy tín không nhé!"
+              comment: "Khi đọc thông tin trên Internet, [Tên HS] nhớ luôn kiểm tra xem nguồn đăng tải có uy tín không nha!"
             }
           ]
         },
         {
           stageNum: 3,
           title: "Chọn Kênh Video Tập Thắt Khăn Quàng Đỏ",
-          situation: "Làm xong áp-phích thiên nhiên, Minh rủ <span class=\"vn-kw\">[Tên HS]</span> tìm thêm <span class=\"vn-kw\">video hướng dẫn thắt khăn quàng đỏ</span> để hai bạn tập lại cho thật đều tay. Màn hình hiện ra <span class=\"vn-kw\">2 kết quả video</span>. <span class=\"vn-kw\">[Tên HS]</span> quan sát tên video và kênh đăng tải rồi chọn giúp Minh nhé!",
+          situation: "Làm xong áp-phích thiên nhiên, Minh rủ <span class=\"vn-kw\">[Tên HS]</span> tìm thêm <span class=\"vn-kw\">video hướng dẫn thắt khăn quàng đỏ</span> để hai bạn tập lại cho thật đều tay. Màn hình hiện ra <span class=\"vn-kw\">2 kết quả video</span>. <span class=\"vn-kw\">[Tên HS]</span> quan sát tên video và kênh đăng tải rồi chọn giúp Minh nha!",
           isTeamVote: false,
           visualWidget: {
             type: "source_inspector",
@@ -519,7 +519,7 @@ window.QUESTS_DATA = {
               propName: "Video sai nghi thức",
               propIcon: "⚠️",
               reaction: "crying",
-              comment: "Ôi không [Tên HS]! Kênh cá nhân tự chế kiểu thắt sai quy định, hai bạn tập theo sẽ sai nghi thức Đội đấy!"
+              comment: "Ôi không [Tên HS]! Kênh cá nhân tự chế kiểu thắt sai quy định, hai bạn tập theo sẽ sai nghi thức Đội đó!"
             },
             {
               text: "Không cần nhìn xem kênh nào đăng, cứ bấm đại video nằm bên dưới để xem.",
@@ -529,7 +529,7 @@ window.QUESTS_DATA = {
               propName: "Chọn vội không xem nguồn",
               propIcon: "📺",
               reaction: "worried",
-              comment: "Trước khi làm theo một video trên mạng, [Tên HS] luôn cần nhìn kĩ tên kênh đăng tải có đáng tin không nhé!"
+              comment: "Trước khi làm theo một video trên mạng, [Tên HS] luôn cần nhìn kĩ tên kênh đăng tải có đáng tin không nha!"
             }
           ]
         },
@@ -565,7 +565,7 @@ window.QUESTS_DATA = {
               propName: "Trò chơi dân gian",
               propIcon: "🏮",
               reaction: "worried",
-              comment: "Trang trò chơi dân gian rất vui và bổ ích cho thiếu nhi, không phải trang xấu đâu [Tên HS] nhé!"
+              comment: "Trang trò chơi dân gian rất vui và bổ ích cho thiếu nhi, không phải trang xấu đâu [Tên HS] nha!"
             },
             {
               text: "Trang 2 (Lịch sử và Địa lí quê hương) — không phù hợp với học sinh tiểu học.",
@@ -582,7 +582,7 @@ window.QUESTS_DATA = {
         {
           stageNum: 5,
           title: "Cửa Sổ Tin Nhắn Đe Dọa Bất Ngờ",
-          situation: "Đúng lúc sắp tắt trình duyệt, trên màn hình bất ngờ bật ra một <span class=\"vn-kw\">cửa sổ lạ</span> có hình ảnh đáng sợ và lời đe dọa ép bấm nút nhận quà! Minh hơi hoảng sợ quay sang nhìn <span class=\"vn-kw\">[Tên HS]</span>. Hai bạn xử lý thế nào cho an toàn nhất?",
+          situation: "Đúng lúc sắp tắt trình duyệt, trên màn hình bất ngờ bật ra một <span class=\"vn-kw\">cửa sổ lạ</span> có hình ảnh đáng sợ và lời đe dọa ép bấm nút nhận quà! Minh hơi hoảng sợ quay sang nhìn <span class=\"vn-kw\">[Tên HS]</span>. Hai bạn xử lý như thế nào cho an toàn nhất?",
           isTeamVote: false,
           visualWidget: {
             type: "popup_alert",
@@ -591,7 +591,7 @@ window.QUESTS_DATA = {
           },
           choices: [
             {
-              text: "Không bấm vào nút lạ, dừng lại ngay và gọi bố mẹ hoặc thầy cô tin cậy đến giúp.",
+              text: "Không bấm vào nút lạ, dừng lại ngay và gọi ba mẹ hoặc thầy cô tin cậy đến giúp.",
               moodDelta: 20,
               sourceType: "action",
               sourceLabel: "Báo ngay người lớn",
@@ -601,14 +601,14 @@ window.QUESTS_DATA = {
               comment: "Rất bản lĩnh! [Tên HS] đã giữ bình tĩnh, không bấm bừa và báo ngay cho người lớn tin cậy giúp Minh thoát khỏi bẫy lừa!"
             },
             {
-              text: "Giấu kín chuyện này, tự đóng màn hình và không kể cho bố mẹ hay thầy cô vì sợ bị mắng.",
+              text: "Giấu kín chuyện này, tự đóng màn hình và không kể cho ba mẹ hay thầy cô vì sợ bị la.",
               moodDelta: -15,
               sourceType: "guess",
               sourceLabel: "Giấu kín một mình",
               propName: "Nỗi lo giữ trong lòng",
               propIcon: "😟",
               reaction: "worried",
-              comment: "Đừng giấu kín một mình [Tên HS] nhé! Kể ngay với bố mẹ hoặc thầy cô mới giúp kiểm tra và bảo vệ em an toàn."
+              comment: "Đừng giấu kín một mình [Tên HS] nha! Kể ngay với ba mẹ hoặc thầy cô mới giúp kiểm tra và bảo vệ em an toàn."
             },
             {
               text: "Nhắn tin cãi nhau lại với người lạ rồi bấm thử vào nút 'NHẬN QUÀ' xem chuyện gì xảy ra.",
@@ -630,11 +630,11 @@ window.QUESTS_DATA = {
         },
         e2: {
           title: "Người Dùng Cẩn Trọng",
-          desc: "[Tên HS] đã đồng hành cùng Minh vượt qua thử thách soi nguồn. Nhớ luôn kiểm tra nguồn tin và báo người lớn khi gặp điều lạ nhé!"
+          desc: "[Tên HS] đã đồng hành cùng Minh vượt qua thử thách soi nguồn. Nhớ luôn kiểm tra nguồn tin và báo người lớn khi gặp điều lạ nha!"
         },
         e3: {
           title: "Dễ Bị Tin Lạ Đánh Lừa",
-          desc: "[Tên HS] và Minh suýt bấm nhầm nguồn tin không an toàn rồi! Hãy luôn có bố mẹ hoặc thầy cô hướng dẫn khi sử dụng Internet nhé!"
+          desc: "[Tên HS] và Minh suýt bấm nhầm nguồn tin không an toàn rồi! Hãy luôn có ba mẹ hoặc thầy cô hướng dẫn khi sử dụng Internet nha!"
         }
       }
     },
@@ -661,7 +661,7 @@ window.QUESTS_DATA = {
         {
           stageNum: 1,
           title: "Bot AI Dịch Nhầm Khẩu Hiệu Tiếng Anh",
-          situation: "Bạn Lan và <span class=\"vn-kw\">[Tên HS]</span> phụ trách làm băng rôn tiếng Anh chào mừng Lễ Kết nạp Đội viên. Lan hỏi <span class=\"vn-kw\">Bot AI \"Biết Tuốt\"</span> nghĩa câu <span class=\"vn-kw\">\"Welcome to our school\"</span> (vốn có nghĩa là \"Chào mừng đến với trường của chúng em\"). Chỉ sau 0,5 giây, Bot AI đáp chắc nịch là <span class=\"vn-kw\">\"Chúc mừng năm mới\"</span> và giục ghi ngay lên băng rôn! <span class=\"vn-kw\">[Tên HS]</span> khuyên Lan thế nào?",
+          situation: "Bạn Lan và <span class=\"vn-kw\">[Tên HS]</span> phụ trách làm băng rôn tiếng Anh chào mừng Lễ Kết nạp Đội viên. Lan hỏi <span class=\"vn-kw\">Bot AI \"Biết Tuốt\"</span> nghĩa câu <span class=\"vn-kw\">\"Welcome to our school\"</span> (vốn có nghĩa là \"Chào mừng đến với trường của chúng em\"). Chỉ sau 0,5 giây, Bot AI đáp chắc nịch là <span class=\"vn-kw\">\"Chúc mừng năm mới\"</span> và giục ghi ngay lên băng rôn! <span class=\"vn-kw\">[Tên HS]</span> khuyên Lan như thế nào?",
           isTeamVote: false,
           visualWidget: {
             type: "ai_chat_bubble",
@@ -709,7 +709,7 @@ window.QUESTS_DATA = {
           visualWidget: {
             type: "ai_chat_bubble",
             bannerText: "Hỏi: Ngày thành lập Đội TNTP Hồ Chí Minh?",
-            botQuote: "Quá dễ! Ngày thành lập Đội là 30/02/2020 — tin tớ đi, ghi ngay vào bảng đố vui nhé!"
+            botQuote: "Quá dễ! Ngày thành lập Đội là 30/02/2020 — tin mình đi, ghi ngay vào bảng đố vui nha!"
           },
           choices: [
             {
@@ -747,7 +747,7 @@ window.QUESTS_DATA = {
         {
           stageNum: 3,
           title: "Phát Hiện Lỗi Trong Tranh AI Vẽ",
-          situation: "Đến phần trang trí góc bảng, Lan nhờ Bot AI vẽ hình học sinh <span class=\"vn-kw\">giơ tay chào kiểu Đội viên</span>. Tranh AI vẽ màu sắc rất rực rỡ, nhưng <span class=\"vn-kw\">[Tên HS]</span> nhìn kĩ lại thấy bạn nhỏ trong tranh có tới <span class=\"vn-kw\">6 ngón tay</span> và giơ nhầm <span class=\"vn-kw\">tay trái</span>! <span class=\"vn-kw\">[Tên HS]</span> nói gì với Lan?",
+          situation: "Đến phần trang trí góc bảng, Lan nhờ Bot AI vẽ hình học sinh <span class=\"vn-kw\">giơ tay chào kiểu Đội viên</span>. Tranh AI vẽ màu sắc rất rực rỡ, nhưng <span class=\"vn-kw\">[Tên HS]</span> nhìn kĩ lại thấy bạn trong tranh có tới <span class=\"vn-kw\">6 ngón tay</span> và giơ nhầm <span class=\"vn-kw\">tay trái</span>! <span class=\"vn-kw\">[Tên HS]</span> nói gì với Lan?",
           isTeamVote: false,
           visualWidget: {
             type: "ai_image_glitch",
@@ -782,14 +782,14 @@ window.QUESTS_DATA = {
               propName: "Bức tranh cắt dở",
               propIcon: "✂️",
               reaction: "worried",
-              comment: "Cắt đi thì còn đâu hình minh họa chào kiểu Đội viên nữa [Tên HS]! Hãy xem ảnh chuẩn trong sổ tay Đội nhé."
+              comment: "Cắt đi thì còn đâu hình minh họa chào kiểu Đội viên nữa [Tên HS]! Hãy xem ảnh chuẩn trong sổ tay Đội nha."
             }
           ]
         },
         {
           stageNum: 4,
           title: "Vạch Trần Câu Sai Sự Thật Về Internet",
-          situation: "Sau 3 pha kiểm chứng cực tinh mắt của <span class=\"vn-kw\">[Tên HS]</span> và Lan, cô giáo đưa ra <span class=\"vn-kw\">3 câu phát biểu</span> về thông tin trên Internet như trên màn hình để đố cả nhóm. <span class=\"vn-kw\">[Tên HS]</span> hãy chỉ ra câu <span class=\"vn-kw\">SAI SỰ THẬT</span> nhé!",
+          situation: "Sau 3 pha kiểm chứng cực tinh mắt của <span class=\"vn-kw\">[Tên HS]</span> và Lan, cô giáo đưa ra <span class=\"vn-kw\">3 câu phát biểu</span> về thông tin trên Internet như trên màn hình để đố cả nhóm. <span class=\"vn-kw\">[Tên HS]</span> hãy chỉ ra câu <span class=\"vn-kw\">SAI SỰ THẬT</span> nha!",
           isTeamVote: false,
           visualWidget: {
             type: "internet_claims",
@@ -818,7 +818,7 @@ window.QUESTS_DATA = {
               propName: "Tin tức cập nhật",
               propIcon: "📰",
               reaction: "worried",
-              comment: "Câu này ĐÚNG sự thật rồi (ví dụ dự báo thời tiết cập nhật mỗi ngày). [Tên HS] tìm câu SAI SỰ THẬT cơ!"
+              comment: "Câu này ĐÚNG sự thật rồi (ví dụ dự báo thời tiết cập nhật mỗi ngày). [Tên HS] tìm câu SAI SỰ THẬT mà!"
             },
             {
               text: "Thông tin trên Internet rất đa dạng và phong phú.",
@@ -828,7 +828,7 @@ window.QUESTS_DATA = {
               propName: "Kho thông tin đa dạng",
               propIcon: "🌐",
               reaction: "worried",
-              comment: "Thông tin trên Internet đúng là rất đa dạng và phong phú. [Tên HS] tìm câu khẳng định chưa đúng nhé!"
+              comment: "Thông tin trên Internet đúng là rất đa dạng và phong phú. [Tên HS] tìm câu khẳng định chưa đúng nha!"
             }
           ]
         },
@@ -883,11 +883,11 @@ window.QUESTS_DATA = {
         },
         e2: {
           title: "Người Quan Sát Cẩn Thận",
-          desc: "[Tên HS] đã giúp Lan hoàn thành băng rôn và bảng đố vui! Luôn nhớ đọc lại, tra sách và hỏi thầy cô trước khi tin AI nhé!"
+          desc: "[Tên HS] đã giúp Lan hoàn thành băng rôn và bảng đố vui! Luôn nhớ đọc lại, tra sách và hỏi thầy cô trước khi tin AI nha!"
         },
         e3: {
           title: "Bị Bot AI Đánh Lạc Hướng",
-          desc: "[Tên HS] bị tốc độ trả lời nhanh của Bot AI làm rối rồi! Đừng vội tin AI khi chưa tự mình kiểm chứng lại nhé!"
+          desc: "[Tên HS] bị tốc độ trả lời nhanh của Bot AI làm rối rồi! Đừng vội tin AI khi chưa tự mình kiểm chứng lại nha!"
         }
       }
     },
@@ -895,7 +895,7 @@ window.QUESTS_DATA = {
     /* =========================================================================
      * TẬP 4 (5 CHẶNG): NGÀY LỄ RỰC RỠ & VỀ ĐÍCH AN TOÀN
      * Mạch liền mạch: Buổi lễ thành công & đố vui ứng dụng Internet -> Khoe
-     * khăn quàng đỏ với ông bà qua gọi video -> Cô thưởng mở đúng trình duyệt
+     * khăn quàng đỏ với ông bà qua gọi video -> Thầy thưởng mở đúng trình duyệt
      * xem Kĩ năng sống -> Về nhà chọn chương trình lành mạnh -> Tắt máy đúng giờ
      * ========================================================================= */
     {
@@ -944,7 +944,7 @@ window.QUESTS_DATA = {
               propName: "Cây chổi trực nhật",
               propIcon: "🧹",
               reaction: "worried",
-              comment: "Xem dự báo thời tiết thì dùng Internet, nhưng quét lớp và xếp bàn ghế phải tự làm bằng tay ngoài đời nhé [Tên HS]!"
+              comment: "Xem dự báo thời tiết thì dùng Internet, nhưng quét lớp và xếp bàn ghế phải tự làm bằng tay ngoài đời nha [Tên HS]!"
             },
             {
               text: "Tự cầm chổi quét sân trường và lau bảng đen thay cho các bạn trực nhật.",
@@ -970,7 +970,7 @@ window.QUESTS_DATA = {
           },
           choices: [
             {
-              text: "Nhờ bố mẹ gọi video qua Internet để ông bà nhìn thấy ngay chiếc khăn quàng đỏ và nụ cười của em.",
+              text: "Nhờ ba mẹ gọi video qua Internet để ông bà nhìn thấy ngay chiếc khăn quàng đỏ và nụ cười của em.",
               moodDelta: 20,
               sourceType: "internet",
               sourceLabel: "Gọi video trực tuyến",
@@ -1034,7 +1034,7 @@ window.QUESTS_DATA = {
               propName: "Thùng rác trống",
               propIcon: "🗑️",
               reaction: "worried",
-              comment: "Thùng rác chỉ chứa tệp đã xóa trên máy, không mở được trang web đâu [Tên HS] nhé!"
+              comment: "Thùng rác chỉ chứa tệp đã xóa trên máy, không mở được trang web đâu [Tên HS] nha!"
             },
             {
               text: "Bấm mở tệp NhanQuaMienPhi.exe để xem có nhận được quà miễn phí không.",
@@ -1051,7 +1051,7 @@ window.QUESTS_DATA = {
         {
           stageNum: 4,
           title: "Chọn Chương Trình Phù Hợp Khi Về Nhà",
-          situation: "Buổi tối về nhà, học bài xong, <span class=\"vn-kw\">[Tên HS]</span> xin phép bố mẹ vào Internet giải trí một chút. Trên màn hình gợi ý 3 chương trình khác nhau. <span class=\"vn-kw\">[Tên HS]</span> nên chọn chương trình nào cho phù hợp lứa tuổi lớp 3?",
+          situation: "Buổi tối về nhà, học bài xong, <span class=\"vn-kw\">[Tên HS]</span> xin phép ba mẹ vào Internet giải trí một chút. Trên màn hình gợi ý 3 chương trình khác nhau. <span class=\"vn-kw\">[Tên HS]</span> nên chọn chương trình nào cho phù hợp lứa tuổi lớp 3?",
           isTeamVote: false,
           visualWidget: {
             type: "web_suggestions",
@@ -1064,14 +1064,14 @@ window.QUESTS_DATA = {
           },
           choices: [
             {
-              text: "Chọn Chương trình 1 (Hoạt hình & Kĩ năng sống thiếu nhi) với sự đồng ý của bố mẹ.",
+              text: "Chọn Chương trình 1 (Hoạt hình & Kĩ năng sống thiếu nhi) với sự đồng ý của ba mẹ.",
               moodDelta: 20,
               sourceType: "action",
               sourceLabel: "Giải trí lành mạnh",
               propName: "Kênh Thiếu Nhi Bổ Ích",
               propIcon: "🎬",
               reaction: "sparkle",
-              comment: "Rất ngoan [Tên HS]! Chọn chương trình học tập, giải trí phù hợp lứa tuổi cùng bố mẹ vừa vui lại vừa an toàn!"
+              comment: "Chuẩn rồi [Tên HS]! Chọn chương trình học tập, giải trí phù hợp lứa tuổi cùng ba mẹ vừa vui lại vừa an toàn!"
             },
             {
               text: "Tò mò bấm xem Chương trình 2 (Clip kinh dị, hù dọa) dù biết sẽ rất sợ.",
@@ -1081,7 +1081,7 @@ window.QUESTS_DATA = {
               propName: "Ác mộng buổi tối",
               propIcon: "👻",
               reaction: "crying",
-              comment: "Những hình ảnh kinh dị hù dọa không phù hợp với học sinh tiểu học, dễ làm [Tên HS] sợ hãi và mất ngủ đấy!"
+              comment: "Những hình ảnh kinh dị hù dọa không phù hợp với học sinh tiểu học, dễ làm [Tên HS] sợ hãi và mất ngủ đó!"
             },
             {
               text: "Bấm vào Chương trình 3 (Vòng quay nạp tiền) để thử vận may nhận thưởng.",
@@ -1098,16 +1098,16 @@ window.QUESTS_DATA = {
         {
           stageNum: 5,
           title: "Dừng Đúng Giờ — Xứng Danh Đội Viên Công Nghệ",
-          situation: "Xem hết tập phim hoạt hình hay, đồng hồ báo đã hết <span class=\"vn-kw\">20 phút</span> như lời hứa với bố mẹ, nhưng trang web vẫn gợi ý thêm rất nhiều video hấp dẫn! <span class=\"vn-kw\">[Tên HS]</span> quyết định thế nào để giữ đôi mắt khỏe và về đích xuất sắc?",
+          situation: "Xem hết tập phim hoạt hình hay, đồng hồ báo đã hết <span class=\"vn-kw\">20 phút</span> như lời hứa với ba mẹ, nhưng trang web vẫn gợi ý thêm rất nhiều video hấp dẫn! <span class=\"vn-kw\">[Tên HS]</span> quyết định như thế nào để giữ đôi mắt khỏe và về đích xuất sắc?",
           isTeamVote: false,
           visualWidget: {
             type: "screen_time_clock",
             limitText: "Đã hết 20 phút dùng máy tính",
-            note: "Lời hứa với bố mẹ: Dùng máy đúng giờ để bảo vệ đôi mắt!"
+            note: "Lời hứa với ba mẹ: Dùng máy đúng giờ để bảo vệ đôi mắt!"
           },
           choices: [
             {
-              text: "Tắt máy tính đúng giờ đã hứa với bố mẹ, cho đôi mắt nghỉ ngơi và đi ngủ sớm.",
+              text: "Tắt máy tính đúng giờ đã hứa với ba mẹ, cho đôi mắt nghỉ ngơi và đi ngủ sớm.",
               moodDelta: 20,
               sourceType: "action",
               sourceLabel: "Giữ lời hứa & bảo vệ mắt",
@@ -1124,7 +1124,7 @@ window.QUESTS_DATA = {
               propName: "Đôi mắt mỏi mệt",
               propIcon: "😵",
               reaction: "crying",
-              comment: "Xem màn hình quá lâu sẽ làm mỏi mắt, cận thị và mệt mỏi sáng mai đi học đấy [Tên HS] ơi!"
+              comment: "Xem màn hình quá lâu sẽ làm mỏi mắt, cận thị và mệt mỏi sáng mai đi học đó [Tên HS] ơi!"
             },
             {
               text: "Đóng màn hình nhưng cứ để máy tính bật chạy suốt đêm cho sáng mai xem tiếp.",
@@ -1134,7 +1134,7 @@ window.QUESTS_DATA = {
               propName: "Máy tính chạy suốt đêm",
               propIcon: "🔋",
               reaction: "worried",
-              comment: "Dùng xong máy tính, [Tên HS] nhớ tắt máy đúng cách để tiết kiệm điện và giữ máy bền lâu nhé!"
+              comment: "Dùng xong máy tính, [Tên HS] nhớ tắt máy đúng cách để tiết kiệm điện và giữ máy bền lâu nha!"
             }
           ]
         }
@@ -1146,11 +1146,11 @@ window.QUESTS_DATA = {
         },
         e2: {
           title: "Người Dùng Internet Cẩn Trọng",
-          desc: "[Tên HS] đã về đích an toàn! Hãy tiếp tục giữ thói quen chọn trang lành mạnh và xin phép bố mẹ khi dùng Internet ở nhà nhé!"
+          desc: "[Tên HS] đã về đích an toàn! Hãy tiếp tục giữ thói quen chọn trang lành mạnh và xin phép ba mẹ khi dùng Internet ở nhà nha!"
         },
         e3: {
           title: "Nhắc Nhở An Toàn Internet",
-          desc: "[Tên HS] suýt quên vài quy tắc an toàn ở chặng cuối rồi! Về nhà nhớ luôn có bố mẹ đồng hành và dừng máy đúng giờ nhé!"
+          desc: "[Tên HS] suýt quên vài quy tắc an toàn ở chặng cuối rồi! Về nhà nhớ luôn có ba mẹ đồng hành và dừng máy đúng giờ nha!"
         }
       }
     }
@@ -1169,7 +1169,7 @@ window.QUESTS_DATA = {
       color: "#16a34a",
       bg: "#f0fdf4",
       title: "Xin phép & báo người lớn",
-      desc: "Phải được <b>bố mẹ, thầy cô cho phép</b>; nếu gặp nội dung khó hiểu, bạo lực hoặc đe dọa, hãy <b>dừng lại và báo ngay cho người lớn tin cậy</b>."
+      desc: "Phải được <b>ba mẹ, thầy cô cho phép</b>; nếu gặp nội dung khó hiểu, bạo lực hoặc đe dọa, hãy <b>dừng lại và báo ngay cho người lớn tin cậy</b>."
     },
     {
       badge: "Ý 3 • HIỂU ĐÚNG VỀ AI",
@@ -1212,7 +1212,7 @@ window.QUESTS_DATA = {
       options: [
         "A. Giấu kín một mình, không kể cho ai biết",
         "B. Nhắn tin đe dọa lại người lạ đó",
-        "C. Dừng lại và kể ngay cho bố mẹ hoặc thầy cô tin cậy",
+        "C. Dừng lại và kể ngay cho ba mẹ hoặc thầy cô tin cậy",
         "D. Bấm vào đường link người lạ gửi để xem đó là ai"
       ],
       correctIdx: 2,
@@ -1235,8 +1235,8 @@ window.QUESTS_DATA = {
       question: "Tình huống 5: Bạn Hùng muốn mở một chương trình hoạt hình hoặc kĩ năng sống trên Internet khi ở nhà. Hùng cần làm gì để sử dụng Internet an toàn?",
       options: [
         "A. Tự ý bấm vào mọi bảng quảng cáo hiện trên màn hình",
-        "B. Xin phép và nhờ bố mẹ mở những trang phù hợp với lứa tuổi",
-        "C. Xem thật khuya khi bố mẹ đã đi ngủ",
+        "B. Xin phép và nhờ ba mẹ mở những trang phù hợp với lứa tuổi",
+        "C. Xem thật khuya khi ba mẹ đã đi ngủ",
         "D. Tải thật nhiều tệp quảng cáo miễn phí về máy"
       ],
       correctIdx: 1,
@@ -1246,7 +1246,7 @@ window.QUESTS_DATA = {
       id: "c6",
       question: "Tình huống 6: Khi tìm tài liệu học tập trên Internet, bạn Hà gặp một bài viết quá dài và nhiều từ khoa học khó hiểu. Hà nên làm gì?",
       options: [
-        "A. Nhờ bố mẹ hoặc thầy cô giúp tìm bài viết phù hợp với học sinh lớp 3",
+        "A. Nhờ ba mẹ hoặc thầy cô giúp tìm bài viết phù hợp với học sinh lớp 3",
         "B. Chép nguyên văn bài viết khó hiểu đó vào vở bài tập",
         "C. Tự đoán bừa ý nghĩa các từ khó rồi nộp bài",
         "D. Bấm vào các bảng quảng cáo xung quanh để tìm lời giải"

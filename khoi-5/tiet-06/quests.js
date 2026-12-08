@@ -764,7 +764,7 @@ window.QUESTS_DATA = {
           [
             "👩‍🏫",
             "Cô giáo",
-            "Nhớ nộp bài nhé"
+            "Nhớ nộp bài nha"
           ],
           [
             "👥",
@@ -798,7 +798,7 @@ window.QUESTS_DATA = {
         },
         {
           "type": "banner",
-          "fake": "Mình đây! Cho mình mượn tiền gấp nhé",
+          "fake": "Mình đây! Cho mình mượn tiền gấp nha",
           "real": "Tin nhắn từ bạn cùng lớp",
           "label": "Giả danh người quen mượn tiền"
         },
@@ -816,7 +816,7 @@ window.QUESTS_DATA = {
         },
         {
           "type": "timer",
-          "fake": "Trả lời ngay, đừng nói với bố mẹ!",
+          "fake": "Trả lời ngay, đừng nói với ba mẹ!",
           "real": "Tin nhắn chưa đọc",
           "label": "Ép trả lời và giữ bí mật"
         },

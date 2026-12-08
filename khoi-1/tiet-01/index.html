@@ -74,16 +74,16 @@
               🍎 TRÒ CHƠI: THU HOẠCH TÁO NGỌT
             </div>
             <div role="status" aria-live="polite" style="font-size:18px; font-weight:900; background:var(--k1-yellow); border:2px solid var(--k1-border); padding:4px 12px; border-radius:12px;" id="apple-score">
-              ⭐ Táo thu được: 0 quả
+              ⭐ Táo thu được: 0 trái
             </div>
           </div>
 
           <p style="font-size:16px; font-weight:700; color:#64748B; margin-bottom:16px;">
-            👉 Em hãy dùng <strong>ngón trỏ nhấp nút chuột trái</strong> vào từng quả táo trên cây để hái táo vào giỏ!
+            👉 Em hãy dùng <strong>ngón trỏ nhấp nút chuột trái</strong> vào từng trái táo trên cây để hái táo vào giỏ!
           </p>
 
           <div id="apple-orchard" style="min-height:260px; background:linear-gradient(180deg, #BAE6FD 0%, #BBF7D0 80%, #86EFAC 100%); border:3px solid var(--k1-border); border-radius:16px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; padding:20px;">
-            <!-- Quả táo được sinh tự động -->
+            <!-- Trái táo được sinh tự động -->
           </div>
         </div>
       </section>
@@ -196,13 +196,13 @@
         apple.style.padding = '12px 20px';
         apple.style.animation = `k1DuckBob ${1.8 + i * 0.2}s ease-in-out infinite alternate`;
         apple.textContent = '🍎';
-        apple.setAttribute('aria-label', `Hái quả táo ${i + 1}`);
+        apple.setAttribute('aria-label', `Hái trái táo ${i + 1}`);
         apple.title = 'Nhấp chuột trái để hái táo!';
         apple.onclick = function() {
           if (this.disabled) return;
           this.disabled = true;
           harvestedApples++;
-          document.getElementById('apple-score').textContent = `⭐ Táo thu được: ${harvestedApples} quả`;
+          document.getElementById('apple-score').textContent = `⭐ Táo thu được: ${harvestedApples} trái`;
           Khoi1Audio.playVictoryFanfare();
           Khoi1Confetti.fire();
           if (isTeamStationMode() && window.TeamHub && typeof window.TeamHub.scheduleAutoSync === 'function') {
@@ -243,13 +243,13 @@
           },
           getStageItems: () => [{
             id: 'harvest_apples',
-            label: `Thu hoạch ${harvestedApples} quả táo`,
+            label: `Thu hoạch ${harvestedApples} trái táo`,
             done: harvestedApples > 0,
             pass: harvestedApples > 0,
             score: harvestedApples * 10
           }],
           getTotalScore: () => harvestedApples * 10,
-          getSummaryMetric: () => `${harvestedApples} quả táo`,
+          getSummaryMetric: () => `${harvestedApples} trái táo`,
           onApplySubmissions: (items) => syncK1T01Live(items, { silent: false }),
           onLiveUpdated: (items) => syncK1T01Live(items, { silent: true })
         });

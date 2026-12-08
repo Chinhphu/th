@@ -370,7 +370,7 @@
         <div class="pin-card">
             <div style="font-size:2.6rem;">👨‍🏫</div>
             <h1 style="margin:8px 0 6px;font-size:1.55rem;font-weight:900;color:#0f172a;">Cổng Điều Hành Giáo Viên</h1>
-            <p style="margin:0;color:#475569;font-weight:700;font-size:0.95rem;">Bấm nút bên dưới để mở bảng điều phối tiết dạy (máy cá nhân của Thầy/Cô sẽ tự ghi nhớ):</p>
+            <p style="margin:0;color:#475569;font-weight:700;font-size:0.95rem;">Bấm nút bên dưới để mở bảng điều phối tiết dạy (máy cá nhân của Thầy sẽ tự ghi nhớ):</p>
             <form onsubmit="event.preventDefault(); unlockDashboard();">
                 <label style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.86rem;font-weight:800;color:#334155;margin:14px 0 10px;cursor:pointer;">
                     <input id="rememberDeviceChk" type="checkbox" checked style="width:17px;height:17px;">
@@ -624,7 +624,7 @@
                         closeBtn.style.display = 'inline-block';
                     } else {
                         strip.className = 'room-status-strip';
-                        txt.textContent = '🕊️ Cổng /vao/ hiện đang đóng (Sẽ tự động mở ngay khi Thầy/Cô vào bài ở chế độ Dạy trên Phòng máy).';
+                        txt.textContent = '🕊️ Cổng /vao/ hiện đang đóng (Sẽ tự động mở ngay khi Thầy vào bài ở chế độ Dạy trên Phòng máy).';
                         closeBtn.style.display = 'none';
                     }
                 } catch (err) {

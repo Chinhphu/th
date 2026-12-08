@@ -9,6 +9,7 @@
 1. [Kiến trúc Tổng thể & Cấu trúc Thư mục](#1-kiến-trúc-tổng-thể--cấu-trúc-thư-mục)
 2. [Bộ Quy tắc An toàn Tiết học & Chống Reload](#2-bộ-quy-tắc-an-toàn-tiết-học--chống-reload)
 3. [Quy chuẩn Sư phạm: Flow Bài Dạy, UX Tiểu Học, Ghi Bài & Chốt Kiến Thức](#3-quy-chuẩn-sư-phạm-flow-bài-dạy-ux-tiểu-học-ghi-bài--chốt-kiến-thức)
+   - 3.9 [Quy Chuẩn Văn Phong & Ngôn Ngữ (Thầy Giáo Trẻ Miền Nam)](#39-quy-chuẩn-văn-phong--ngôn-ngữ-thầy-giáo-trẻ-miền-nam--nghiêm-túc-tôn-trọng-không-sến)
 4. [Vòng đời Gọi tên (Turn Lifecycle) & Cơ chế Gacha](#4-vòng-đời-gọi-tên-turn-lifecycle--cơ-chế-gacha)
 5. [Hệ thống Đo lường Hành vi (Telemetry) & Đánh giá TT27 / SMAS](#5-hệ-thống-đo-lường-hành-vi-telemetry--đánh-giá-tt27--smas)
 6. [Hệ thống Báo cáo CSV Chuẩn UTF-8 BOM & Đồng bộ Drive](#6-hệ-thống-báo-cáo-csv-chuẩn-utf-8-bom--đồng-bộ-drive)
@@ -16,7 +17,7 @@
    - 7.1 [Ma trận Nhận diện từng Khối](#71-ma-trận-nhận-diện-từng-khối)
    - 7.2 [Thông số Kỹ thuật Màn chiếu TV Lớp học (Tối Ưu Cho Người Ngồi Xa 8–10m)](#72-thông-số-kỹ-thuật-màn-chiếu-tv-lớp-học-tối-ưu-cho-người-ngồi-xa-810m)
    - 7.3 [Quy chuẩn Menu Điều Khiển & Thanh Công Cụ Giáo Viên: Cho Phép Ẩn/Hiện Bằng Nút Hamburger (`☰`)](#73-quy-chuẩn-menu-điều-khiển--thanh-công-cụ-giáo-viên-cho-phép-ẩnhiện-bằng-nút-hamburger-)
-   - 7.4 [Quy Chuẩn Tinh Lọc Giao Diện (Zero-Clutter UI Copy), Chống Lỗi Scrollbar Bóp Nghẹt Element & Bố Cục 2 Cột Tỉ Lệ Vàng (1/3 — 2/3)](#74-quy-chuẩn-tinh-lọc-giao-diện-zero-clutter-ui-copy-chống-lỗi-scrollbar-bóp-nghẹt-element--bố-cục-2-cột-tỉ-lệ-vàng-13--23)
+   - 7.4 [Quy Chuẩn Tinh Lọc Giao Diện (Zero-Clutter UI Copy), Chống Lỗi Scrollbar Bóp Nghẹt Element & Bố Cục 2 Cột Tỉ Lệ Vàng (1/3 — 2/3)](#74-quy-chuẩn-tinh-lọc-giao-diện-zero-clutter-ui-copy-chống-lỗi-scrollbar-bóp-nghẹt-element--ba-cục-2-cột-tỉ-lệ-vàng-13--23)
 8. [Hệ thống Âm thanh Web Audio API (Offline Synthesizer) & Giọng đọc Tên Tổ (TTS)](#8-hệ-thống-âm-thanh-web-audio-api-offline-synthesizer--giọng-đọc-tên-tổ-tts)
    - 8.1 [Quy Chuẩn Bắt Buộc Khi Bấm Trừ Điểm: Tiếng Động Cảnh Báo + Chỉ Đọc Nhanh Tên Tổ Bằng Tiếng Anh Mặc Định (Web Speech API)](#81-quy-chuẩn-bắt-buộc-khi-bấm-trừ-điểm-tiếng-động-cảnh-báo--chỉ-đọc-nhanh-tên-tổ-bằng-tiếng-anh-mặc-định-web-speech-api)
 9. [Hệ thống Lưu trữ LocalStorage Bắt Buộc & Phục Hồi Khi Cúp Điện (Crash Recovery & Auto-Save)](#9-hệ-thống-lưu-trữ-localstorage-bắt-buộc--phục-hồi-khi-cúp-điện-crash-recovery--auto-save)
@@ -134,7 +135,7 @@ location.reload();
   * Duy trì dòng chảy nhận thức xuyên suốt (Flow state), tránh để bài học bị "gãy khúc" hoặc tạo cảm giác rời rạc giữa các phần.
 * **Quy chuẩn chuyển tiếp:**
   * Giữa các chặng trong tiết học (từ Khám phá sang Luyện tập, từ Thao tác cá nhân sang Thi đua tổ đội, từ Lý thuyết sang Thực hành máy), slide và kịch bản sư phạm BẮT BUỘC có **1–2 câu dẫn mang tính nhân quả/logic phát triển kiến thức**.
-  * Câu chuyển tiếp phải trả lời được cho học sinh: *Tại sao sau khi biết kiến thức A, chúng mình lại cần khám phá tiếp kỹ năng B? Hoạt động trước đã giúp ích gì để giải quyết thử thách tiếp theo?*
+  * Câu chuyển tiếp phải trả lời được cho học sinh: *Tại sao sau khi biết kiến thức A, các em lại cần khám phá tiếp kỹ năng B? Hoạt động trước đã giúp ích gì để giải quyết thử thách tiếp theo?*
 
 ### 3.3 Trang Ghi bài vào vở — Thực Hành Tối Đa, Lý Thuyết & Chép Bài Tối Thiểu (Chép 1 Lần Duy Nhất)
 Học sinh tiểu học cần nhìn rõ từ khoảng cách xa (8–10m cuối lớp) để hạ bút chép đúng tựa bài và kiến thức vào vở:
@@ -248,7 +249,7 @@ window.updateVietnameseDate();
 * **Vị trí bắt buộc:** Liền trước slide Bảng vàng vinh danh (Slide kế cuối).
 * **Quy trình Sư phạm 5 Phút Vàng Cuối Tiết:**
   * BẮT BUỘC dành trọn vẹn 5 phút cuối giờ để củng cố kiến thức, tuyệt đối không dạy lấn giờ hoặc cắt xén phần này.
-  * **Quy tắc: Học sinh tự nhớ lại trước (Active Recall) $\rightarrow$ Giáo viên bổ sung & Chốt lại sau:** Giáo viên đặt câu hỏi mở gợi ý để học sinh tự tóm tắt lại 2–3 bài học/kỹ năng quan trọng nhất hôm nay (ví dụ: *"Hôm nay chúng mình đã khám phá được những bí kíp quan trọng nào?"*). Khi học sinh nêu đúng và đủ, cả lớp vỗ tay; nếu còn thiếu, giáo viên gợi mở cho bạn khác bổ sung rồi mới bấm hiển thị các thẻ ghi nhớ trên màn hình.
+  * **Quy tắc: Học sinh tự nhớ lại trước (Active Recall) $\rightarrow$ Giáo viên bổ sung & Chốt lại sau:** Giáo viên đặt câu hỏi mở gợi ý để học sinh tự tóm tắt lại 2–3 bài học/kỹ năng quan trọng nhất hôm nay (ví dụ: *"Hôm nay các em đã nắm được những thao tác quan trọng nào?"*). Khi học sinh nêu đúng và đủ, cả lớp vỗ tay; nếu còn thiếu, giáo viên gợi mở cho bạn khác bổ sung rồi mới bấm hiển thị các thẻ ghi nhớ trên màn hình.
   * **Đủ câu hỏi lấy điểm thi đua cho TẤT CẢ các tổ:** Nếu phần chốt bài có lồng ghép các câu hỏi củng cố / ghi nhớ lấy điểm thi đua, **BẮT BUỘC phải chuẩn bị đủ số lượng câu hỏi/lượt củng cố cho TẤT CẢ các tổ đang tham gia** (ví dụ lớp có 4 tổ thì có tối thiểu 4 câu hỏi, chia đều mỗi tổ 1 lượt). Đảm bảo mọi tổ đều có cơ hội cộng điểm công bằng trước khi tổng kết bảng vàng chung cuộc.
 * **Nguyên tắc thiết kế Slide chốt:**
   * Design tối giản, ít chữ, chữ lớn (tiêu đề `28px` – `34px`, nội dung `22px` – `26px`, in đậm).
@@ -286,6 +287,48 @@ window.updateVietnameseDate();
     </div>
 </section>
 ```
+
+### 3.9 Quy Chuẩn Văn Phong & Ngôn Ngữ (Thầy Giáo Trẻ Miền Nam — Nghiêm Túc, Tôn Trọng, Không Sến)
+* **Bối cảnh người đứng lớp:** Giáo viên là **thầy giáo nam, trẻ, mới ra trường, người miền Nam**. Thầy xem học sinh là những người học thế hệ mới, có tư duy — **không phải trẻ mẫu giáo**. Mọi câu chữ do AI sinh ra (slide chiếu TV, màn hình máy học sinh, Toast/alert/confirm cho GV, giọng đọc TTS, nhận xét SMAS, `quests.js`, README) đều phải viết bằng giọng của thầy.
+* **1. Xưng hô (BẮT BUỘC):**
+  * **Giáo viên:** Hệ thống gọi/nhắc GV và HS nhắc tới GV đều dùng **`Thầy`** (ví dụ: `Thầy có chắc muốn xóa dữ liệu lớp này?`, `Thầy đã khóa cổng nộp tranh`, `Lượt Thầy làm mẫu`). **CẤM** `Thầy/Cô`, `Cô/Thầy`, `thầy/cô` và dùng `cô` để nói về chính GV đứng lớp.
+  * **Được phép giữ:** `thầy cô` theo nghĩa chung (`báo với thầy cô`, `cảm ơn thầy cô`) và nhân vật **`cô giáo` trong tình huống/truyện** (`Cô giáo giao bài tập…`).
+  * **Gọi học sinh:** `em`, `các em`, tên riêng, hoặc `bạn` khi nói về một HS khác. **CẤM** `bé`, `các bé`, `con`, `các con`, `bạn nhỏ`, `nhóc`, hậu tố `nhí` (`chuyên gia nhí`, `cảnh sát nhí`, `trợ giảng nhí`). Tên mặc định khi chưa có tên HS: `Em` / `Học sinh`.
+  * **Nhân vật HS nói với nhau:** `mình` – `bạn` (hoặc `tui` khi thật suồng sã). **CẤM** `tớ` – `cậu`. Nói về cả lớp/nhóm: `các em`, `lớp mình`, `tổ mình`. **CẤM** `chúng mình`.
+* **2. Giọng văn: Nghiêm túc vừa phải, trẻ trung, tôn trọng — KHÔNG sến, KHÔNG cringe:**
+  * **Khen ngắn, đúng việc:** `Chính xác!`, `Đúng rồi!`, `Làm tốt lắm!`, `Hoàn thành!`, `Chuẩn luôn!`. **Báo sai trung tính, chỉ ra hướng sửa:** `Chưa đúng, xem lại bước 2 nha.`, `Em bấm nhầm rồi, thử lại nha!`.
+  * **CẤM khen/cảm thán kiểu mẫu giáo hoặc slang lố:** `Hoan hô`, `Giỏi quá đi`, `Bé ngoan`, `Rất ngoan`, `Cố lên nào!`, `… đi nào!`, `Hihi`, `Hehe`, `Úi giời`, `Quá đỉnh`, `siêu đỉnh`, `đỉnh của chóp`, `thần thánh`, `xịn xò`, chữ kéo dài (`giỏiiii`), chuỗi `!!!`.
+  * **Đơn giản ≠ trẻ con:** Khối 1–2 vẫn dùng câu ngắn, từ dễ hiểu, icon minh họa nhưng xưng `em`, không nựng nịu. Khối 3–5 hạn chế nhân hóa đồ vật kiểu `bạn Chuột`, `chú Robot`, `ông Mặt Trời` (trừ tên nhân vật có sẵn trong SGK/phần mềm như `chú mèo Scratch`).
+  * Gamification (Xu, tổ, nhiệm vụ, bom, Phe Quỷ…) giữ nguyên tinh thần thi đua, nhưng lời thoại vẫn tự nhiên như người thật nói chuyện.
+  * **Ngoại lệ được giữ nguyên:** văn bản mẫu để HS gõ/định dạng (bài thơ, `Trường em thân yêu`, lời cảm ơn thầy cô…), tiêu đề giả mạo/câu "mồi nhử" cố ý trong bài dạy nhận diện tin xấu, trích dẫn nguyên văn SGK.
+* **3. Từ ngữ miền Nam (không nặng phương ngữ miền Tây, nhưng không dùng từ người miền Nam không nói hằng ngày):**
+
+  | ❌ Tránh (miền Bắc) | ✅ Dùng (miền Nam) |
+  |---|---|
+  | `nhé`, `nhá` | **`nha`** |
+  | `nhỉ` | `ha`, `hen` |
+  | `đấy` | `đó` |
+  | `thế`, `như thế`, `gì thế`, `thế thì` | `vậy`, `như vậy`, `gì vậy`, `vậy thì` |
+  | `làm thế nào để…`, `X thế nào?` | `làm sao để…`, `X như thế nào?` / `ra sao?` |
+  | `chọn lớp đã nhé` (làm X trước) | `chọn lớp trước nha` |
+  | `vâng` | `dạ` |
+  | `bố`, `bố mẹ` | `ba`, `ba mẹ` |
+  | `anh cả`, `chị cả` | `anh hai`, `chị hai` |
+  | `quả` (trái cây, bóng, bom): `quả táo`, `quả bóng` | `trái`: `trái táo`, `trái bóng`, `trái bom` |
+  | `hoa quả` | `trái cây` |
+  | `quả dứa` / `ngô` / `vừng` / `lạc` | `trái thơm (khóm)` / `bắp` / `mè` / `đậu phộng` |
+  | `cốc` / `thìa` / `bát` | `ly` / `muỗng` / `chén` |
+  | `mũ` / `ô` (dù che) / `cái ví` | `nón` / `dù` / `cái bóp` |
+  | `cục tẩy` | `cục gôm` |
+  | `lợn` | `heo` |
+  | `ốm` (= bệnh) / `béo` / `gầy` / `bẩn` | `bệnh` / `mập` / `ốm` / `dơ` |
+  | `mắng`, `quát mắng` | `la`, `rầy`, `la rầy` |
+  | `làm hộ` | `làm giùm` |
+  | `tớ` / `cậu` | `mình` / `bạn` |
+  | `giời ơi`, `úi giời` | `trời ơi` |
+
+  * **Giữ nguyên (SGK & văn viết miền Nam vẫn dùng):** `vở`, `bút`, `nháy chuột`, `nháy đúp`, `nhầm`, `dấu mũ` (thuật ngữ gõ tiếng Việt), `quả địa cầu`, tên trình duyệt `Cốc Cốc`, tên riêng (họ `Đỗ`, `Ngô`…), mọi thuật ngữ và trích dẫn nguyên văn SGK.
+  * **Lưu ý kỹ thuật khi đổi từ:** Nếu từ nằm trong dữ liệu luyện gõ (`keys` / `steps` / `keyMap` Telex – VNI) phải dựng lại toàn bộ chuỗi phím tương ứng; nếu nội dung trùng giữa `index.html` và `quests.js` hoặc giữa trang hiển thị và tệp `.docx`/`.pptx` sinh động (`docx-grader.js`) phải sửa đồng bộ cả hai nơi.
 
 ---
 
@@ -601,7 +644,7 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
 * **Quy chuẩn bắt buộc:**
   * **100% file HTML của bài học và mini-game** BẮT BUỘC phải cài đặt cơ chế tự động lưu trữ (Auto-Save) vào `localStorage`.
   * **LƯU CHI TIẾT 100% ĐỂ ĐÁNH GIÁ TỪNG EM (Theo Thông tư 27 & SMAS):** Bắt buộc phải lưu đầy đủ chi tiết lịch sử phát biểu, câu hỏi, đúng/sai, số lần click trượt, lỗi bàn phím, xếp loại TT27 (T/H/C) và câu nhận xét SMAS của từng học sinh. Dữ liệu này chỉ nặng khoảng 15–25 KB/lớp, hoàn toàn nhẹ và đủ chỗ cho hàng trăm tiết học.
-  * **Cơ Chế Cảnh Báo Khi Bộ Nhớ Gần Đầy (Storage Quota Alert):** Mọi lệnh `localStorage.setItem` phải bọc trong `try...catch`. Nếu dung lượng bộ nhớ LocalStorage của domain đạt ngưỡng đầy (>= 4MB hoặc gặp `QuotaExceededError`), hệ thống **phát thông báo rõ ràng cho Giáo viên**: *"⚠️ Bộ nhớ tạm trên trình duyệt gần đầy! Thầy/Cô hãy kiểm tra xuất file CSV rồi bấm '🔄 Dạy Lớp Mới' ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo nhé!"*. Tuyệt đối không tự động xóa ngầm dữ liệu khi chưa có sự xác nhận của giáo viên.
+  * **Cơ Chế Cảnh Báo Khi Bộ Nhớ Gần Đầy (Storage Quota Alert):** Mọi lệnh `localStorage.setItem` phải bọc trong `try...catch`. Nếu dung lượng bộ nhớ LocalStorage của domain đạt ngưỡng đầy (>= 4MB hoặc gặp `QuotaExceededError`), hệ thống **phát thông báo rõ ràng cho Giáo viên**: *"⚠️ Bộ nhớ tạm trên trình duyệt gần đầy! Thầy hãy kiểm tra xuất file CSV rồi bấm '🔄 Dạy Lớp Mới' ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo nha!"*. Tuyệt đối không tự động xóa ngầm dữ liệu khi chưa có sự xác nhận của giáo viên.
   * Mỗi khi có bất kỳ sự thay đổi trạng thái nào (điểm số các tổ/cá nhân, chuỗi dây streak thắng, slide hiện tại, học sinh đã được gọi, câu hỏi đã hoàn thành, telemetry), hệ thống phải tự động serialize và ghi ngay vào `localStorage`.
   * Khi trang web được mở lại (sau khi có điện trở lại hoặc mở lại trình duyệt), hệ thống tự động kiểm tra `localStorage`. Nếu phát hiện phiên học đang dang dở, hệ thống **tự động phục hồi nguyên trạng thái (Restore Session)** và hiển thị Toast màu xanh ngọc:
     ```text
@@ -877,7 +920,7 @@ function resetLessonSession() {
        $$\text{Điểm trừ} = \text{round}(\text{Score} \times 0.1), \quad \text{Score mới} = \max(0, \text{Score} - \text{Điểm trừ})$$
      * **BẮT BUỘC có Toast + Âm thanh cảnh báo + Giọng đọc tên tổ Tiếng Anh mặc định (Mục 8.1):** Mọi thao tác bấm trừ điểm (bao gồm nút phạt ồn `🤫 -10%` và các nút trừ điểm trong game) bắt buộc kích hoạt âm thanh cảnh báo (`SFX.penalty()` / `playNoiseAlert()`), giọng đọc nhanh qua `window.speechSynthesis` (`en-US`, `rate = 1.25`) **chỉ đọc tên tổ quy đổi sang Tiếng Anh mặc định** (`"Team 1"`, `"Team 2"`, ... để chạy chuẩn trên mọi máy Windows/Chrome), và hiện thông báo Toast rõ ràng trên màn hình lớn:  
        *Ví dụ: `📢 [Tổ 1] Mất trật tự / Ồn ào: Đã bị trừ 10% (-100 Xu), điểm hiện tại còn: 900 Xu! 🤫`*  
-       Giúp cả lớp tự giác nhắc nhau trật tự mà giáo viên không cần phải quát mắng.
+       Giúp cả lớp tự giác nhắc nhau trật tự mà giáo viên không cần phải la rầy.
   3. **Tự động tính toán lại và đồng bộ tức thì:**
      * Ngay khi điểm hoặc chuỗi streak được chỉnh sửa / phạt:
        1. Gọi lại `window.calculateRankings(STATE.teams)` để cập nhật lại tức thì bảng xếp hạng, huy chương 🥇🥈🥉, và danh hiệu vinh danh.

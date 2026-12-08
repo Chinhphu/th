@@ -2036,7 +2036,7 @@
                 BÁO ỨNG! MÃ ĐỘC TỐNG TIỀN THỨC TỈNH!
             </h3>
             <div id="karmaModalDesc" style="font-size:1.25rem; font-weight:700; line-height:1.6; color:#334155; margin-bottom:20px">
-                Quả bom hẹn giờ giấu trong bản crack hôm trước vừa phát nổ! Toàn bộ máy chủ công ty bị mã hóa tống tiền!
+                Trái bom hẹn giờ giấu trong bản crack hôm trước vừa phát nổ! Toàn bộ máy chủ công ty bị mã hóa tống tiền!
             </div>
             <div style="background:#fee2e2; border:2px dashed #dc2626; padding:16px; border-radius:14px; margin-bottom:20px; font-size:1.25rem; font-weight:900; color:#991b1b" id="karmaPenaltyText">
                 Hình phạt: Mất 50% tài sản + Lãi suất tháng về 0%!
@@ -2267,14 +2267,14 @@
                 }
                 if (totalStorage > 4 * 1024 * 1024) {
                     if (typeof window.toast === 'function') {
-                        window.toast('⚠️ Bộ nhớ tạm trên trình duyệt gần đầy! Thầy/Cô hãy kiểm tra xuất file CSV rồi bấm "🔄 Dạy Lớp Mới" ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo nhé!', 5000, '#eab308');
+                        window.toast('⚠️ Bộ nhớ tạm trên trình duyệt gần đầy! Thầy hãy kiểm tra xuất file CSV rồi bấm "🔄 Dạy Lớp Mới" ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo nha!', 5000, '#eab308');
                     }
                 }
                 localStorage.setItem(getStorageKey(), serialized);
             } catch (error) {
                 console.error('Không thể lưu trạng thái Tiết 11 Khối 4.', error);
                 if (typeof window.toast === 'function') {
-                    window.toast('⚠️ Bộ nhớ tạm trên trình duyệt gần đầy hoặc lỗi lưu! Thầy/Cô hãy xuất file CSV rồi bấm "🔄 Dạy Lớp Mới" ở Sidebar để làm mới bộ nhớ nhé!', 4500, '#dc2626');
+                    window.toast('⚠️ Bộ nhớ tạm trên trình duyệt gần đầy hoặc lỗi lưu! Thầy hãy xuất file CSV rồi bấm "🔄 Dạy Lớp Mới" ở Sidebar để làm mới bộ nhớ nha!', 4500, '#dc2626');
                 }
             }
         }
@@ -2904,7 +2904,7 @@
                         t.hadPiracyRecord ||
                         t.hasDetonated
                     );
-                    if (hasProgress && !confirm('Giảm số tổ sẽ loại các tổ cuối khỏi bảng điểm. Thầy/Cô có muốn tiếp tục không?')) {
+                    if (hasProgress && !confirm('Giảm số tổ sẽ loại các tổ cuối khỏi bảng điểm. Thầy có muốn tiếp tục không?')) {
                         selT.value = String(teams.length);
                         return;
                     }
@@ -4700,7 +4700,7 @@
 
         // NÚT KẾT THÚC BÀI HỌC Ở POP-UP CUỐI THÁNG
         $('#btnReportEarlyFinish').onclick = () => {
-            if (curRound >= maxRounds || confirm('Thầy/Cô có muốn kết thúc thương trường ngay bây giờ để tiến vào Vòng Củng Cố & Thanh Tra Bản Quyền không?')) {
+            if (curRound >= maxRounds || confirm('Thầy có muốn kết thúc thương trường ngay bây giờ để tiến vào Vòng Củng Cố & Thanh Tra Bản Quyền không?')) {
                 $('#roundReportModal').style.display = 'none';
                 go(4); // Chuyển thẳng sang Screen 4: Tổng kết & Vòng Củng cố trắc nghiệm TT27
             }

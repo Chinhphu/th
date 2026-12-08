@@ -2055,7 +2055,7 @@
         function G2() {
             currentQData = draw('sit', SIT);
             const o = sh([[currentQData.g, true], [currentQData.b, false]]);
-            $('#mBody').innerHTML = `<div class="chat">TÌNH HUỐNG:<br>${currentQData.s}</div><p class="q">Em xử lý thế nào?</p>
+            $('#mBody').innerHTML = `<div class="chat">TÌNH HUỐNG:<br>${currentQData.s}</div><p class="q">Em xử lý như thế nào?</p>
                 <div class="ans2">${o.map((x, k) => `<button class="btn" onclick="ch2(${x[1]},${k}, this)">${'AB'[k]}.${x[0]}</button>`).join('')}</div>`;
             window.ch2 = (isOk, k, btnNode) => {
                 if (done) return;

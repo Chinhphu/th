@@ -74,7 +74,7 @@ window.QUESTS_DATA = [
         "critical": false
       },
       {
-        "text": "nhé bạn thân ơi",
+        "text": "nha bạn thân ơi",
         "type": "C",
         "explanation": "Lời nhắn nhủ cuối câu, bắt buộc cắt bỏ.",
         "critical": false
@@ -92,7 +92,7 @@ window.QUESTS_DATA = [
         "critical": false
       },
       {
-        "text": "bố mẹ có nhờ em",
+        "text": "ba mẹ có nhờ em",
         "type": "C",
         "explanation": "Hoàn cảnh gia đình, không gõ vào Google.",
         "critical": false
@@ -362,7 +362,7 @@ window.QUESTS_DATA = [
         "critical": false
       },
       {
-        "text": "và giúp bố mẹ đỡ tốn tiền",
+        "text": "và giúp ba mẹ đỡ tốn tiền",
         "type": "C",
         "explanation": "Lý do cá nhân dài dòng, cần cắt bỏ.",
         "critical": false
@@ -395,7 +395,7 @@ window.QUESTS_DATA = [
   },
   {
     "goal": "[DỰ PHÒNG 1] Tìm hiểu vai trò của không khí đối với con người",
-    "hint": "Quả bom có 2 DÂY TỪ KHOÁ CHÍNH (vai trò của không khí + đối với con người)!",
+    "hint": "Trái bom có 2 DÂY TỪ KHOÁ CHÍNH (vai trò của không khí + đối với con người)!",
     "cards": [
       {
         "text": "Nhóm em cần tìm kiếm",

@@ -309,7 +309,7 @@ window.QUESTS_DATA = [
     "isHard": true,
     "type": "choice",
     "badge": "⭐ CÂU HỎI THỬ THÁCH - KÝ HIỆU TRÊN",
-    "title": "Trên phím số 2 có ký hiệu @. Muốn gõ được ký hiệu @ vào màn hình, em làm thế nào?",
+    "title": "Trên phím số 2 có ký hiệu @. Muốn gõ được ký hiệu @ vào màn hình, em làm như thế nào?",
     "options": [
       { "id": "A", "text": "Chỉ cần bấm phím số 2", "correct": false },
       { "id": "B", "text": "Nhấn giữ phím Shift rồi bấm phím số 2", "correct": true },
@@ -699,7 +699,7 @@ window.QUESTS_DATA = [
     "isHard": true,
     "type": "choice",
     "badge": "⭐ CÂU HỎI THỬ THÁCH - GÕ DẤU CHẤM HỎI",
-    "title": "Trên bàn phím, dấu chấm hỏi (?) nằm chung phím với dấu gạch chéo (/). Để gõ dấu ?, em làm thế nào?",
+    "title": "Trên bàn phím, dấu chấm hỏi (?) nằm chung phím với dấu gạch chéo (/). Để gõ dấu ?, em làm như thế nào?",
     "options": [
       { "id": "A", "text": "Nhấn giữ phím Shift rồi bấm phím có dấu / ?", "correct": true },
       { "id": "B", "text": "Chỉ cần bấm phím / ?", "correct": false },
@@ -886,7 +886,7 @@ window.QUESTS_DATA = [
       { "id": "C", "text": "Dán chặt cả lòng bàn tay bẹp dí xuống bàn phím", "correct": false },
       { "id": "D", "text": "Chỉ chạm ngón út xuống bàn phím", "correct": false }
     ],
-    "hint": "Các ngón tay khum cong như đang ôm một quả cầu nhỏ!",
+    "hint": "Các ngón tay khum cong như đang ôm một trái banh nhỏ!",
     "explain": "Đáp án đúng là A: Ngón tay khum nhẹ, cổ tay thẳng hàng với cẳng tay giúp gõ phím linh hoạt và không mỏi."
   },
   {

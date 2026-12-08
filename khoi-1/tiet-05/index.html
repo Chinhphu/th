@@ -549,7 +549,7 @@
 
         function startGame() {
             const selectedClass = document.getElementById("class-select").value;
-            if (!selectedClass) { alert("Thầy ơi, chọn lớp đã nhé!"); return; }
+            if (!selectedClass) { alert("Thầy ơi, chọn lớp trước nha!"); return; }
             const raw = classLists[selectedClass] || (typeof window.getClassStudents === 'function' ? window.getClassStudents(selectedClass, '1_6') : []);
             if (!Array.isArray(raw) || raw.length === 0) {
                 alert("Lớp này chưa có danh sách học sinh để bắt đầu.");
@@ -642,7 +642,7 @@
         function nextTurn() {
             if (remainingStudents.length === 0) {
                 isWaitingForClick = false;
-                alert(`Hoan hô! Lớp đã hoàn thành (Trừ các bạn bị phạt). Tổng điểm Gacha: ${score}`);
+                alert(`Xong! Lớp đã hoàn thành (Trừ các bạn bị phạt). Tổng điểm Gacha: ${score}`);
                 return;
             }
             currentStudentName = remainingStudents.shift(); 

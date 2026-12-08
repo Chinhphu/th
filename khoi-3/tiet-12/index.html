@@ -1685,7 +1685,7 @@
 
             const promptEl = document.getElementById('arenaStatusPrompt');
             promptEl.className = 'status-hint racing';
-            promptEl.textContent = '🔥 Đang đua! Cố lên nào!';
+            promptEl.textContent = '🔥 Đang đua! Tăng tốc!';
 
             const quests = window.TYPING_QUESTS || [];
             const q = quests[currentQuestIndex % quests.length];
@@ -1716,7 +1716,7 @@
                 } else {
                     clearInterval(ghostIntervalId);
                     promptEl.className = 'status-hint ghost-finished';
-                    promptEl.textContent = `🏁 ${currentGhost.name} đã về đích! Em gõ nốt nhé!`;
+                    promptEl.textContent = `🏁 ${currentGhost.name} đã về đích! Em gõ nốt nha!`;
                 }
             }, msPerKey);
 

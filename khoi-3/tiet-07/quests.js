@@ -11,7 +11,7 @@ window.QUESTS_DATA = {
       "spotName": "👀 Mắt dí quá sát màn hình",
       "x": 49,
       "y": 36,
-      "q": "Dấu hiệu 1: Bạn nhỏ đang dí mắt quá sát màn hình! Theo SGK, khoảng cách chuẩn từ mắt đến màn hình là bao nhiêu?",
+      "q": "Dấu hiệu 1: Một bạn đang dí mắt quá sát màn hình! Theo SGK, khoảng cách chuẩn từ mắt đến màn hình là bao nhiêu?",
       "opts": [
         {
           "t": "A. Từ 10 cm đến 20 cm (Càng sát càng rõ)",
@@ -47,7 +47,7 @@ window.QUESTS_DATA = {
       "spotName": "🪑 Ghế thấp, tay rướn cao",
       "x": 30,
       "y": 77,
-      "q": "Dấu hiệu 3: Ghế quá thấp khiến bạn nhỏ phải rướn tay mỏi nhừ! Tư thế đặt tay đúng khi dùng máy tính là gì?",
+      "q": "Dấu hiệu 3: Ghế quá thấp khiến một bạn phải rướn tay mỏi nhừ! Tư thế đặt tay đúng khi dùng máy tính là gì?",
       "opts": [
         {
           "t": "A. Giơ hai tay cao lên khỏi đầu",
@@ -65,7 +65,7 @@ window.QUESTS_DATA = {
       "spotName": "🦶 Hai chân co lơ lửng",
       "x": 38,
       "y": 84,
-      "q": "Dấu hiệu 4: Bạn nhỏ đang co chân lơ lửng không chạm đất! Khi ngồi làm việc với máy tính, hai bàn chân cần để ở đâu?",
+      "q": "Dấu hiệu 4: Một bạn đang co chân lơ lửng không chạm đất! Khi ngồi làm việc với máy tính, hai bàn chân cần để ở đâu?",
       "opts": [
         {
           "t": "A. Hai bàn chân đặt bằng phẳng, ngay ngắn trên mặt sàn",
@@ -101,7 +101,7 @@ window.QUESTS_DATA = {
       "spotName": "⏰ Ngồi máy tính suốt 2 giờ liền",
       "x": 15,
       "y": 19,
-      "q": "Dấu hiệu 6: Bạn nhỏ ngồi dán mắt vào máy tính suốt 2 tiếng! Theo SGK, em nên dừng lại nghỉ ngơi sau bao lâu?",
+      "q": "Dấu hiệu 6: Một bạn ngồi dán mắt vào máy tính suốt 2 tiếng! Theo SGK, em nên dừng lại nghỉ ngơi sau bao lâu?",
       "opts": [
         {
           "t": "A. Dừng lại nghỉ ngơi và thư giãn sau mỗi 30 phút",
@@ -119,7 +119,7 @@ window.QUESTS_DATA = {
       "spotName": "🥤 Để ly nước sát bàn phím",
       "x": 61,
       "y": 53,
-      "q": "Dấu hiệu 7: Bạn nhỏ để ly nước ngay cạnh bàn phím! Điều gì sẽ xảy ra nếu vô tình làm đổ nước?",
+      "q": "Dấu hiệu 7: Một bạn để ly nước ngay cạnh bàn phím! Điều gì sẽ xảy ra nếu vô tình làm đổ nước?",
       "opts": [
         {
           "t": "A. Máy tính sẽ bị chập điện, hư hỏng và rất nguy hiểm",
@@ -137,7 +137,7 @@ window.QUESTS_DATA = {
       "spotName": "🔌 Dây điện vướng víu dưới chân",
       "x": 39,
       "y": 88,
-      "q": "Dấu hiệu 8: Dây điện đang nằm lộn xộn ngay dưới chân bạn nhỏ! Cần làm gì để đảm bảo an toàn?",
+      "q": "Dấu hiệu 8: Dây điện đang nằm lộn xộn ngay dưới chân một bạn! Cần làm gì để đảm bảo an toàn?",
       "opts": [
         {
           "t": "A. Cứ để vậy, thỉnh thoảng lấy chân đá qua đá lại",
@@ -155,7 +155,7 @@ window.QUESTS_DATA = {
       "spotName": "🌃 Tắt hết đèn phòng (Trời tối om)",
       "x": 45,
       "y": 17,
-      "q": "Dấu hiệu 9: Căn phòng tối om nhưng màn hình lại sáng rực! Môi trường ánh sáng thế nào là tốt cho mắt?",
+      "q": "Dấu hiệu 9: Căn phòng tối om nhưng màn hình lại sáng rực! Môi trường ánh sáng như thế nào là tốt cho mắt?",
       "opts": [
         {
           "t": "A. Phòng phải có đủ ánh sáng, không dùng máy tính trong bóng tối",
@@ -191,7 +191,7 @@ window.QUESTS_DATA = {
       "spotName": "🤕 Một tay chống cằm",
       "x": 46,
       "y": 44,
-      "q": "Dấu hiệu 11: Bạn nhỏ đang dùng một tay chống cằm khiến cổ bị vẹo sang một bên! Ngồi như vậy có sao không?",
+      "q": "Dấu hiệu 11: Một bạn đang dùng một tay chống cằm khiến cổ bị vẹo sang một bên! Ngồi như vậy có sao không?",
       "opts": [
         {
           "t": "A. Rất tốt vì đỡ mỏi cổ",
@@ -209,7 +209,7 @@ window.QUESTS_DATA = {
       "spotName": "🖐️ Bàn tay gập cong khi gõ",
       "x": 53,
       "y": 59,
-      "q": "Dấu hiệu 12: Cổ tay bạn nhỏ đang bị bẻ gập cong lên mặt bàn rất đau! Cổ tay cần đặt như thế nào?",
+      "q": "Dấu hiệu 12: Cổ tay một bạn đang bị bẻ gập cong lên mặt bàn rất đau! Cổ tay cần đặt như thế nào?",
       "opts": [
         {
           "t": "A. Giữ cổ tay thẳng tự nhiên, ngang bằng với bàn phím",

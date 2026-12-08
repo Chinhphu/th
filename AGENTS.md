@@ -93,7 +93,7 @@ $$\text{Chờ (Waiting)} \xrightarrow{\text{Bốc thăm Gacha / Chọn}} \text{L
     * Khi bấm vào, thẻ tổ lập tức nhận trạng thái active (class `.active` / `.turn`, đổi viền sáng, hiện icon 🎯 hoặc badge "👉 ĐANG TỚI LƯỢT").
     * Bật thông báo Toast nhẹ trên màn chiếu: *Ví dụ: `🎯 Đã chuyển lượt sang Tổ X!`*
     * Tự động lưu lượt mới vào `localStorage` (thông qua `sessionManager.save`).
-    * **Chuyển nhanh sang Lượt Demo (teamId: 0) và Phe Quỷ (teamId: 99):** Do Thầy/Cô Demo và Phe Quỷ không nằm trong danh sách các tổ học sinh bình thường, hệ thống **bắt buộc hỗ trợ bấm trực tiếp vào tiêu đề 😈 PHE QUỶ trên Sidebar để nhảy sang lượt Quỷ (`switchTeamTurn(99)`)** và **bấm vào badge `Đội thi: ...` trên đầu thẻ Ticket để quay nhanh về lượt Demo (`switchTeamTurn(0)`)**.
+    * **Chuyển nhanh sang Lượt Demo (teamId: 0) và Phe Quỷ (teamId: 99):** Do Thầy Demo và Phe Quỷ không nằm trong danh sách các tổ học sinh bình thường, hệ thống **bắt buộc hỗ trợ bấm trực tiếp vào tiêu đề 😈 PHE QUỶ trên Sidebar để nhảy sang lượt Quỷ (`switchTeamTurn(99)`)** và **bấm vào badge `Đội thi: ...` trên đầu thẻ Ticket để quay nhanh về lượt Demo (`switchTeamTurn(0)`)**.
     * **Chống bấm nhầm (stopPropagation):** Các nút bấm chức năng bên trong thẻ tổ (như nút Phạt ồn `🤫 -10%`, ô sửa điểm inline `<input>` / `.team-card-score`, dropdown chọn học sinh `<select>`, nút xúc xắc `🎲`) BẮT BUỘC phải có `event.stopPropagation()` để khi giáo viên bấm sửa điểm hoặc phạt không bị vô tình chuyển lượt.
 * **BẮT BUỘC Chọn Học Sinh Trước Khi: Hiện Đáp Án / Ghi Nhận Đúng Sai / Bắt Đầu Quest:**
   * **Mục đích sư phạm:** Tránh việc giáo viên hoặc học sinh vô tình bấm xem trước đáp án, ghi nhận điểm ảo khi chưa có bạn nào phát biểu, hoặc bấm đồng hồ chạy khi chưa có học sinh lên máy.
@@ -101,7 +101,7 @@ $$\text{Chờ (Waiting)} \xrightarrow{\text{Bốc thăm Gacha / Chọn}} \text{L
     * **Hiện đáp án (Reveal):** Khi nhấp vào các thẻ ẩn mở đáp án (`.rev`, summary cards có đáp án), hệ thống phải kiểm tra ô chọn học sinh của câu hỏi đó. Nếu chưa chọn học sinh: **Chặn không cho mở đáp án**, bật Toast cảnh báo `⚠️ Vui lòng chọn hoặc bấm 🎲 gọi tên học sinh trước khi mở đáp án!`, đồng thời rung nhẹ (shake animation) và viền đỏ ô chọn học sinh.
     * **Ghi nhận Đúng/Sai (Đánh giá TT27):** Bắt buộc phải có tên học sinh trong ô chọn mới cho phép bấm `Ghi nhận ĐÚNG (Mức T)` hoặc `Chưa đúng (Mức H)`. Nếu để trống: chặn lại, báo Toast và rung viền đỏ.
     * **Bắt đầu Quest / Bấm giờ làm bài:** Khi bấm nút `▶ Bắt Đầu Thực Hiện` hoặc `▶ Bắt Đầu & Tải Đề Bài`: Bắt buộc phải có học sinh đại diện của tổ lên máy (chọn tên hoặc bấm `🎲`). Nếu để trống: chặn lại, không tải đề, không chạy đồng hồ, hiện Toast `⚠️ Vui lòng chọn học sinh đại diện lên máy (hoặc bấm 🎲 Gacha) trước khi bắt đầu!`.
-    * **Ngoại lệ duy nhất:** Lượt làm mẫu (Demo) của Giáo viên (vì Thầy/Cô tự làm mẫu nên không cần chọn học sinh).
+    * **Ngoại lệ duy nhất:** Lượt làm mẫu (Demo) của Giáo viên (vì Thầy tự làm mẫu nên không cần chọn học sinh).
 * **Kiểm Tra 100% Đánh Giá Chéo Các Tổ Trước Khi Chạy Auto-Grader (Peer Assessment Pre-Check):**
   * Đối với các tiết học hoặc game có cơ chế các tổ quan sát bài làm và đánh giá chéo nhau (Đoán ĐẠT / Bắt LỖI):
   * Trước khi giáo viên bấm nút chạy Auto-Grader chấm điểm: Hệ thống **BẮT BUỘC kiểm tra 100% các tổ còn lại đã hoàn tất biểu quyết đánh giá chéo**.
@@ -181,7 +181,7 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
   * Do toàn bộ các bài giảng trên GitHub Pages cùng chia sẻ một kho LocalStorage chung (~5MB):
   * Mọi lệnh `localStorage.setItem` bắt buộc phải bọc trong khối `try...catch` để bắt lỗi `QuotaExceededError`.
   * **Nếu phát hiện bộ nhớ gần đầy (>= 4MB hoặc gặp QuotaExceededError):** Hệ thống **lập tức hiện thông báo Toast / Cảnh báo rõ ràng cho Giáo viên**:
-    *Ví dụ: `⚠️ Bộ nhớ tạm trên trình duyệt gần đầy! Thầy/Cô hãy kiểm tra xuất file CSV rồi bấm "🔄 Dạy Lớp Mới" ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo nhé!`*
+    *Ví dụ: `⚠️ Bộ nhớ tạm trên trình duyệt gần đầy! Thầy hãy kiểm tra xuất file CSV rồi bấm "🔄 Dạy Lớp Mới" ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo nha!`*
   * **TUYỆT ĐỐI CẤM tự động xóa ngầm dữ liệu của giáo viên khi chưa bấm nút xác nhận.**
 * **Cơ chế Tự Động Phục Hồi Êm Dịu (Silent Crash Recovery — Zero Friction):**
   * Khi giáo viên chọn lớp và bấm *"VÀO TIẾT HỌC 🚀"*, nếu có dữ liệu phiên dở dang, hệ thống tự động khôi phục ngay lập tức và hiện 1 Toast thông báo màu xanh ngọc: *"⚡ Đã tự động khôi phục dữ liệu phiên trước của Lớp X!"*.
@@ -260,7 +260,7 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
 * **Vị trí bắt buộc:** Cuối bất cứ tiết học nào, **ngay trước slide Bảng vàng vinh danh**, BẮT BUỘC có một màn hình để chốt lại những kiến thức trọng tâm đã học của tiết đó (kiểu "Em ghi nhớ" / "Chốt kiến thức").
 * **Quy trình Sư phạm 5 Phút Vàng Cuối Tiết (Active Recall & Consolidation Flow):**
   * **Bắt buộc dành trọn 5 phút cuối tiết** cho khâu củng cố, tuyệt đối không dạy lấn giờ hoặc cắt xén phần này.
-  * **Học sinh tự nhớ lại trước (Active Recall) $\rightarrow$ Giáo viên bổ sung & Chốt lại sau:** Giáo viên đặt câu hỏi gợi mở để học sinh tự tóm tắt lại 2–3 bài học/kỹ năng quan trọng nhất hôm nay (ví dụ: *"Hôm nay chúng mình đã khám phá được những bí kíp quan trọng nào?"*). Chỉ khi học sinh tự nói ra và các bạn cùng lớp bổ sung đầy đủ, giáo viên mới bấm mở các thẻ tóm tắt trên slide để khắc sâu kiến thức.
+  * **Học sinh tự nhớ lại trước (Active Recall) $\rightarrow$ Giáo viên bổ sung & Chốt lại sau:** Giáo viên đặt câu hỏi gợi mở để học sinh tự tóm tắt lại 2–3 bài học/kỹ năng quan trọng nhất hôm nay (ví dụ: *"Hôm nay các em đã nắm được những thao tác quan trọng nào?"*). Chỉ khi học sinh tự nói ra và các bạn cùng lớp bổ sung đầy đủ, giáo viên mới bấm mở các thẻ tóm tắt trên slide để khắc sâu kiến thức.
   * **Đủ câu hỏi lấy điểm công bằng cho TẤT CẢ các tổ:** Nếu khâu chốt kiến thức có phần câu hỏi củng cố / ghi nhớ lấy điểm thi đua, **BẮT BUỘC phải thiết kế đủ số lượng câu hỏi/lượt củng cố cho TẤT CẢ các tổ đang chơi** (ví dụ lớp có 4 tổ thì có tối thiểu 4 câu hoặc mỗi tổ 1 lượt), đảm bảo mọi tổ đều có cơ hội ghi điểm công bằng trước khi tổng kết bảng vàng vinh danh.
 * **Nguyên tắc thiết kế:**
   * Design đơn giản, nền sạch sẽ, ít chữ, chữ rất lớn (nhìn rõ từ xa 8–10m).
@@ -549,7 +549,7 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
   * **Cửa vào bài (`hoc-sinh.html` / `StudentShell` — cổng chọn Tổ & tên dùng chung):** **Tuyệt đối không hiển thị màn Setup của GV**, không hiện `Cài Link Thu Bài`, `Điểm sàn` hay `Dọn dữ liệu máy`, TUYỆT ĐỐI không hỏi `Số máy`. Màn vào cửa gồm: (1) Chạm chọn **`Tổ 1..6`**, (2) Chạm thẻ tên 1 chạm của các bạn ngồi chung máy (có bộ lọc chữ cái theo **tên gọi** `A–C, D–Đ, E–K, L–N, O–Q, R–Y` + dải chip bạn đã chọn bấm ✕ để bỏ; **được phép bỏ qua để chọn sau**). Quy tắc bắt buộc:
     * **KHÔNG chọn sẵn Tổ nào** khi mở cổng lần đầu (vùng Tổ viền cam nét đứt `need-pick`); bấm nút chính khi chưa chọn Tổ → chặn, rung đỏ vùng Tổ + Toast. (Chọn sẵn `Tổ 1` khiến HS các tổ khác bấm theo phản xạ và dồn hết vào Tổ 1.)
     * `Tổ 1–6` nằm trên **1 hàng ngang**; cả thẻ cổng tự co vừa **1 màn hình `1366×768`** (chỉ ô danh sách tên tự cuộn bên trong, cấm 2 thanh cuộn lồng nhau).
-    * **Chỉ ĐÚNG 1 nút chính**, chữ tự đổi theo trạng thái: `👆 Chạm chọn Tổ của con trước nhé` → `⚡ VÀO LÀM BÀI NGAY · Tổ 2 (chọn tên sau)` → `🚀 VÀO LÀM BÀI NGAY · Tổ 2 (4 bạn)`; khi mở lại để ghi tên: `✅ LƯU TÊN NHÓM (4 bạn) & GỬI THẦY`. CẤM đặt 2 nút "Vào làm bài" giành nhau.
+    * **Chỉ ĐÚNG 1 nút chính**, chữ tự đổi theo trạng thái: `👆 Chạm chọn Tổ của con trước nha` → `⚡ VÀO LÀM BÀI NGAY · Tổ 2 (chọn tên sau)` → `🚀 VÀO LÀM BÀI NGAY · Tổ 2 (4 bạn)`; khi mở lại để ghi tên: `✅ LƯU TÊN NHÓM (4 bạn) & GỬI THẦY`. CẤM đặt 2 nút "Vào làm bài" giành nhau.
 * **2. Chống Xếp Chồng Tầng Banner, Thanh Trạng Thái Đỉnh (~48px) & Tối Ưu Chia Đôi Màn Hình:**
   * **Xóa bỏ hoàn toàn Sidebar (`310–355px`) và thanh 5–7 tab slide** khi ở chế độ học sinh; vào thẳng khu thực hành chính.
   * **Không xếp chồng nhiều thanh thông báo/banner màu mè trên đầu bài thực hành:**
@@ -562,8 +562,8 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
     * **Bố cục thực hành phần mềm ngoài (Word/PowerPoint/Paint) — 2 cột:** Trên cùng là nút tải + 1 dòng hướng dẫn; giữa là **lưới 2 cột** (trái ~44%: mẫu cần đạt thu gọn, có số tròn ①②③ chỉ đúng chỗ cần sửa; phải ~56%: 2–3 ý đánh số tròn), dưới cùng là ô nộp gọn (`📥 Làm xong: Lưu bài rồi bấm vào đây chọn tệp để kiểm tra`); dưới `860px` tự xếp 1 cột.
     * **Sau mỗi lần chấm, tự cuộn HỘP KẾT QUẢ vào tầm mắt** (`scrollIntoView({ block: 'end' })`) cho mọi trường hợp (đạt, đạt một phần, nộp tệp chưa sửa) — HS lớp 4 không tự cuộn xuống để đọc lời nhắc.
     * **KHÔNG khóa cứng `height: 100vh; overflow: hidden`:** Giảm tối đa số lượng chữ và element để trang tự gọn không tràn; nếu màn hình nhỏ thì **cho phép cuộn bình thường (`overflow-y: auto`)**, tuyệt đối không cắt xén làm mất nút thao tác/nộp bài.
-* **3. "Trẻ con hóa" ngôn ngữ & Tối Giản Thao Tác (Bỏ Tick Thủ Công — Máy Chấm Tự Bật ✅/❌ Trực Tiếp Lên Bước):**
-  * Đổi sạch từ vựng kỹ thuật/GV sang ngôn ngữ hành động của trẻ: `Hợp đồng 1 (NV1a)` → `Ý 1`, `Chấm XML tự động` → `Kiểm tra bài`, `Tải Word thô` → `Tải bài về máy`; bỏ chữ `Prompt`, `Cổ đông`, `Đấu giá`, `TT27`, `SMAS`, `Tệp thực hành trên máy GV`.
+* **3. Đơn giản hóa thuật ngữ (không phải nói giọng trẻ con — xem §26) & Tối Giản Thao Tác (Bỏ Tick Thủ Công — Máy Chấm Tự Bật ✅/❌ Trực Tiếp Lên Bước):**
+  * Đổi sạch từ vựng kỹ thuật/GV sang ngôn ngữ hành động dễ hiểu cho HS: `Hợp đồng 1 (NV1a)` → `Ý 1`, `Chấm XML tự động` → `Kiểm tra bài`, `Tải Word thô` → `Tải bài về máy`; bỏ chữ `Prompt`, `Cổ đông`, `Đấu giá`, `TT27`, `SMAS`, `Tệp thực hành trên máy GV`.
   * Cắt bỏ hoàn toàn đoạn `lead-text` 3–4 dòng, `.econ-note`, chip mã bài và `<textarea readonly>` lặp lại đề.
   * **TUYỆT ĐỐI BỎ thao tác bấm tick thủ công trên từng bước đề bài** (tránh quá tải thao tác chuyển cửa sổ và tránh hiểu nhầm "tick xanh là đã nộp xong bài"):
     * Các thẻ bước đánh số tròn (`1`, `2`, `3`) ở trạng thái **chỉ đọc (tĩnh, không bấm được)** để HS tập trung làm thẳng trong phần mềm.
@@ -578,6 +578,48 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
   * **Khối 3:** Chế độ đọc truyện/tình huống độc lập Full-focus (khung minh họa + thoại ngắn `>= 16px` + 3 nút chọn lớn chuẩn Tactile); bỏ bảng Tâm trạng 4 tổ, bỏ chọn HS từng lượt, bỏ thanh giải cứu & xếp hạng ở sidebar.
   * **Khối 4:** Bố cục 2 cột vừa 1 màn hình `1366×768` (mẫu Slide trái + ý phải) khi làm cùng PowerPoint mở toàn màn hình: **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp 1 trang có sẵn chữ (không bắt gõ khi dạy định dạng), 2–3 ý đánh số tròn tĩnh `1, 2, 3` cỡ `16–17px` tự bật ✅/❌ khi chấm + hướng dẫn tách đôi nút tải / khung thả `.pptx` chấm cục bộ & Auto-Sync (mẫu chuẩn: `khoi-4/tiet-14`). Mục AI bắt lỗi: bỏ `<textarea readonly>`, bấm chọn thẻ lệnh là AI chạy và hiện luôn 4 slide để bấm tìm lỗi.
   * **Khối 5:** Bố cục 2 cột vừa 1 màn hình `1366×768` (mẫu trang trái + ý phải) khi làm cùng Word mở toàn màn hình: **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp có sẵn nội dung (không dùng Stepper nhiều mốc, không bắt gõ thêm chữ, không bắt tải thêm tệp ảnh thứ 2 ở phòng máy), 2–3 ý đánh số tròn tĩnh `1, 2, 3` cỡ `16–17px` (tách dòng ngắn, làm nổi bật phím tắt; máy chấm tự bật ✅/❌ trực tiếp lên từng ý) + hướng dẫn tách đôi + khóa nút tải + tự chấm cục bộ & Auto-Sync ngay (mẫu chuẩn: `khoi-5/tiet-14`).
+
+### 26. Quy Chuẩn Văn Phong & Ngôn Ngữ (Thầy Giáo Trẻ Miền Nam — Nghiêm Túc, Tôn Trọng, Không Sến)
+* **Bối cảnh người đứng lớp:** Giáo viên là **thầy giáo nam, trẻ, mới ra trường, người miền Nam**. Thầy xem học sinh là những người học thế hệ mới, có tư duy — **không phải trẻ mẫu giáo**. Mọi câu chữ do AI sinh ra (slide chiếu TV, màn hình máy học sinh, Toast/alert/confirm cho GV, giọng đọc TTS, nhận xét SMAS, `quests.js`, README) đều phải viết bằng giọng của thầy.
+* **1. Xưng hô (BẮT BUỘC):**
+  * **Giáo viên:** Hệ thống gọi/nhắc GV và HS nhắc tới GV đều dùng **`Thầy`** (ví dụ: `Thầy có chắc muốn xóa dữ liệu lớp này?`, `Thầy đã khóa cổng nộp tranh`, `Lượt Thầy làm mẫu`). **CẤM** `Thầy/Cô`, `Cô/Thầy`, `thầy/cô` và dùng `cô` để nói về chính GV đứng lớp.
+  * **Được phép giữ:** `thầy cô` theo nghĩa chung (`báo với thầy cô`, `cảm ơn thầy cô`) và nhân vật **`cô giáo` trong tình huống/truyện** (`Cô giáo giao bài tập…`).
+  * **Gọi học sinh:** `em`, `các em`, tên riêng, hoặc `bạn` khi nói về một HS khác. **CẤM** `bé`, `các bé`, `con`, `các con`, `bạn nhỏ`, `nhóc`, hậu tố `nhí` (`chuyên gia nhí`, `cảnh sát nhí`, `trợ giảng nhí`). Tên mặc định khi chưa có tên HS: `Em` / `Học sinh`.
+  * **Nhân vật HS nói với nhau:** `mình` – `bạn` (hoặc `tui` khi thật suồng sã). **CẤM** `tớ` – `cậu`. Nói về cả lớp/nhóm: `các em`, `lớp mình`, `tổ mình`. **CẤM** `chúng mình`.
+* **2. Giọng văn: Nghiêm túc vừa phải, trẻ trung, tôn trọng — KHÔNG sến, KHÔNG cringe:**
+  * **Khen ngắn, đúng việc:** `Chính xác!`, `Đúng rồi!`, `Làm tốt lắm!`, `Hoàn thành!`, `Chuẩn luôn!`. **Báo sai trung tính, chỉ ra hướng sửa:** `Chưa đúng, xem lại bước 2 nha.`, `Em bấm nhầm rồi, thử lại nha!`.
+  * **CẤM khen/cảm thán kiểu mẫu giáo hoặc slang lố:** `Hoan hô`, `Giỏi quá đi`, `Bé ngoan`, `Rất ngoan`, `Cố lên nào!`, `… đi nào!`, `Hihi`, `Hehe`, `Úi giời`, `Quá đỉnh`, `siêu đỉnh`, `đỉnh của chóp`, `thần thánh`, `xịn xò`, chữ kéo dài (`giỏiiii`), chuỗi `!!!`.
+  * **Đơn giản ≠ trẻ con:** Khối 1–2 vẫn dùng câu ngắn, từ dễ hiểu, icon minh họa nhưng xưng `em`, không nựng nịu. Khối 3–5 hạn chế nhân hóa đồ vật kiểu `bạn Chuột`, `chú Robot`, `ông Mặt Trời` (trừ tên nhân vật có sẵn trong SGK/phần mềm như `chú mèo Scratch`).
+  * Gamification (Xu, tổ, nhiệm vụ, bom, Phe Quỷ…) giữ nguyên tinh thần thi đua, nhưng lời thoại vẫn tự nhiên như người thật nói chuyện.
+  * **Ngoại lệ được giữ nguyên:** văn bản mẫu để HS gõ/định dạng (bài thơ, `Trường em thân yêu`, lời cảm ơn thầy cô…), tiêu đề giả mạo/câu "mồi nhử" cố ý trong bài dạy nhận diện tin xấu, trích dẫn nguyên văn SGK.
+* **3. Từ ngữ miền Nam (không nặng phương ngữ miền Tây, nhưng không dùng từ người miền Nam không nói hằng ngày):**
+
+  | ❌ Tránh (miền Bắc) | ✅ Dùng (miền Nam) |
+  |---|---|
+  | `nhé`, `nhá` | **`nha`** |
+  | `nhỉ` | `ha`, `hen` |
+  | `đấy` | `đó` |
+  | `thế`, `như thế`, `gì thế`, `thế thì` | `vậy`, `như vậy`, `gì vậy`, `vậy thì` |
+  | `làm thế nào để…`, `X thế nào?` | `làm sao để…`, `X như thế nào?` / `ra sao?` |
+  | `chọn lớp đã nhé` (làm X trước) | `chọn lớp trước nha` |
+  | `vâng` | `dạ` |
+  | `bố`, `bố mẹ` | `ba`, `ba mẹ` |
+  | `anh cả`, `chị cả` | `anh hai`, `chị hai` |
+  | `quả` (trái cây, bóng, bom): `quả táo`, `quả bóng` | `trái`: `trái táo`, `trái bóng`, `trái bom` |
+  | `hoa quả` | `trái cây` |
+  | `quả dứa` / `ngô` / `vừng` / `lạc` | `trái thơm (khóm)` / `bắp` / `mè` / `đậu phộng` |
+  | `cốc` / `thìa` / `bát` | `ly` / `muỗng` / `chén` |
+  | `mũ` / `ô` (dù che) / `cái ví` | `nón` / `dù` / `cái bóp` |
+  | `cục tẩy` | `cục gôm` |
+  | `lợn` | `heo` |
+  | `ốm` (= bệnh) / `béo` / `gầy` / `bẩn` | `bệnh` / `mập` / `ốm` / `dơ` |
+  | `mắng`, `quát mắng` | `la`, `rầy`, `la rầy` |
+  | `làm hộ` | `làm giùm` |
+  | `tớ` / `cậu` | `mình` / `bạn` |
+  | `giời ơi`, `úi giời` | `trời ơi` |
+
+  * **Giữ nguyên (SGK & văn viết miền Nam vẫn dùng):** `vở`, `bút`, `nháy chuột`, `nháy đúp`, `nhầm`, `dấu mũ` (thuật ngữ gõ tiếng Việt), `quả địa cầu`, tên trình duyệt `Cốc Cốc`, tên riêng (họ `Đỗ`, `Ngô`…), mọi thuật ngữ và trích dẫn nguyên văn SGK.
+  * **Lưu ý kỹ thuật khi đổi từ:** Nếu từ nằm trong dữ liệu luyện gõ (`keys` / `steps` / `keyMap` Telex – VNI) phải dựng lại toàn bộ chuỗi phím tương ứng; nếu nội dung trùng giữa `index.html` và `quests.js` hoặc giữa trang hiển thị và tệp `.docx`/`.pptx` sinh động (`docx-grader.js`) phải sửa đồng bộ cả hai nơi.
 
 ---
 
@@ -656,6 +698,7 @@ Trước khi gửi phản hồi hoàn thành cho Giáo viên, AI phải tự rà
   * Các bước đề bài đánh số tròn (`1, 2, 3`) ở trạng thái tĩnh (bỏ hẳn bấm tick thủ công), máy chấm tự bật ✅/❌ trực tiếp lên từng bước sau khi kiểm tra tệp; ẩn nút nộp thủ công & **không lộ nút/link tải CSV dự phòng trước mặt HS**; luồng `Local Grade → Auto-Sync` (`pendingResubmit` + debounce + retry).
   * Cổng vào `vao/index.html`: Tên bài + thẻ Lớp to rõ (`24–28px`), bỏ tiêu đề phụ/đồng hồ giây/nhãn phủ định (*"Không cần số máy"*), ẩn nút `Kiểm tra lại` khi đã thấy lớp, đưa `Nhập mã tiết thủ công` xuống chân trang dạng link nhỏ mờ, nút chính Tactile `>= 60px` (`BẮT ĐẦU HỌC ➔`).
 - [ ] **Thực hành Office Phòng máy (`.docx`/`.pptx`):** Đã giữ gọn **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp có sẵn văn bản (không bắt gõ, không bắt tải thêm tệp thứ 2), chấm chi tiết 2–3 ý trong 1 lần nộp, có cảnh báo `looksUneditedStarter` khi nộp tệp chưa sửa, thống nhất dùng `OoxmlCore.setupOfficeDropzone(...)`, gắn khóa chống bấm liên tiếp (và không reset nút tải sau khi chấm lại), **tách đôi hướng dẫn đúng thời điểm** (`[Save] → [Downloads] (Tải xuống) → Enable Editing` dưới nút tải; `💾 / File → Save / Ctrl + S → [Downloads] (Tải xuống)` trong khung kiểm tra) và đã **mở thử Chrome `1366×768` thấy đủ nút tải + mẫu + ý + ô nộp không cần cuộn** chưa?
+- [ ] **Văn phong & Ngôn ngữ (§26):** Xưng `Thầy` (không `Thầy/Cô`), gọi HS là `em` (không `bé`/`con`/`bạn nhỏ`/`nhí`), không khen sến/slang lố, dùng từ miền Nam (`nha`, `đó`, `ba mẹ`, `trái`, `ly`, `muỗng`…) chưa?
 
 ---
 

@@ -46,7 +46,7 @@ window.QUESTS_DATA = {
         "answers": [
           "Bàn học",
           "Quạt điện thông minh",
-          "Cốc nước",
+          "Ly nước",
           "Quyển vở"
         ],
         "correct": 1
@@ -313,7 +313,7 @@ window.QUESTS_DATA = {
           "Cái bàn",
           "Điều hoà nhiệt độ",
           "Quyển vở",
-          "Cốc nước thủy tinh"
+          "Ly nước thủy tinh"
         ],
         "correct": 1
       },

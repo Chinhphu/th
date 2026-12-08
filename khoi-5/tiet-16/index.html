@@ -766,7 +766,7 @@
                     <!-- MODE 1 LAPTOP + 1 TV: THỰC HÀNH PAINT TRÊN MÁY GV -->
                     <div id="tvPanel">
                         <div class="demo-banner" id="tvPracticeDemoBanner" style="display:none;">
-                            🎬 Lượt Thầy/Cô làm mẫu: không cần chọn học sinh, không cộng điểm Tổ.
+                            🎬 Lượt Thầy làm mẫu: không cần chọn học sinh, không cộng điểm Tổ.
                         </div>
                         <div class="tv-mission-grid" id="tvMissionGrid"></div>
                         <div class="student-bar" id="tvPracticeStudentBar">
@@ -905,7 +905,7 @@
         <div class="gacha-box">
             <div style="font-size:1.25rem;font-weight:900;color:#b45309;" id="gachaModalTitle">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
             <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
-            <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nhé (không mất lượt)!</div>
+            <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nha (không mất lượt)!</div>
             <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
                 <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                 <button class="btn-nav-step" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="confirmGachaStudent()">✅ Chốt bạn này</button>
@@ -1569,7 +1569,7 @@
                     pool = uncalled.length > 0 ? uncalled : (eligible.length > 0 ? eligible : state.students);
                     document.getElementById('gachaModalTitle').textContent = '🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH';
                     document.getElementById('gachaHintText').textContent = gachaIsTeamTurn
-                        ? `Đang tìm đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nhé!`
+                        ? `Đang tìm đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nha!`
                         : 'Nếu bạn này vắng hoặc chưa sẵn sàng, bấm 🎲 quay tiếp (không mất lượt)!';
                 }
                 const box = document.getElementById('gachaDisplayName');
@@ -1706,13 +1706,13 @@
 
                 const banner = document.getElementById('phaseHintBanner');
                 if (state.exhibitionPhase === 'drawing') {
-                    banner.innerHTML = '🎨 <b>Pha 1 (Đang vẽ &amp; Nộp):</b> Học sinh tải tranh tuần trước → vẽ hoàn thiện → nộp chính thức (+100 Xu). Bạn có thể bấm <b>⭐ Thầy/Cô chọn</b> bất cứ lúc nào!';
+                    banner.innerHTML = '🎨 <b>Pha 1 (Đang vẽ &amp; Nộp):</b> Học sinh tải tranh tuần trước → vẽ hoàn thiện → nộp chính thức (+100 Xu). Bạn có thể bấm <b>⭐ Thầy chọn</b> bất cứ lúc nào!';
                 } else if (state.exhibitionPhase === 'locked') {
                     banner.innerHTML = '🔒 <b>Pha 2 (Khóa nộp &amp; Duyệt nhanh):</b> Kiểm tra các bức tranh có cờ <b>⚠️ Cần GV xem</b>, sửa tên tranh hoặc bấm <b>🙈 Ẩn</b> tranh lỗi → chọn <b>Số tim/máy</b> → bấm <b>🗳️ 3. MỞ BÌNH CHỌN</b>!';
                 } else if (state.exhibitionPhase === 'voting') {
                     banner.innerHTML = `🗳️ <b>Pha 3 (ĐANG MỞ BÌNH CHỌN ẨN DANH — ${state.maxVotesPerMachine} tim/máy):</b> Cả lớp đang ngắm tranh ẩn danh trên máy và thả tim! Số tim từng bức được giữ bí mật cho tới khi bạn bấm <b>🏆 4. CÔNG BỐ KẾT QUẢ</b>.`;
                 } else {
-                    banner.innerHTML = '🏆 <b>Pha 4 (ĐÃ CÔNG BỐ KẾT QUẢ):</b> Lộ diện đầy đủ <b>❤️ Giải Học sinh yêu thích</b> và <b>🏅 Giải Thầy/Cô bình chọn</b> tách biệt! Bấm <b>✅ Chốt điểm Triển lãm về Tổ</b> để tổng kết vào Bảng vàng.';
+                    banner.innerHTML = '🏆 <b>Pha 4 (ĐÃ CÔNG BỐ KẾT QUẢ):</b> Lộ diện đầy đủ <b>❤️ Giải Học sinh yêu thích</b> và <b>🏅 Giải Thầy bình chọn</b> tách biệt! Bấm <b>✅ Chốt điểm Triển lãm về Tổ</b> để tổng kết vào Bảng vàng.';
                 }
 
                 // Sân khấu Vinh Danh 2 Giải Tách Biệt (chỉ hiện ở Pha 4)
@@ -1744,12 +1744,12 @@
                                 <div class="award-card gv">
                                     <img src="${it.previewDataUrl}" class="award-card-img" onclick="zoomLabArtwork('${jsq(it.clientId)}')" alt="${esc(it.title)}">
                                     <div class="award-card-info">
-                                        <span class="award-rank-pill" style="background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;">🏅 GIẢI THẦY/CÔ BÌNH CHỌN (+${PTS.teacherPick} Xu)</span>
+                                        <span class="award-rank-pill" style="background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;">🏅 GIẢI THẦY BÌNH CHỌN (+${PTS.teacherPick} Xu)</span>
                                         <div style="font-size:1.05rem;font-weight:900;color:#0f172a;">${esc(it.title)}</div>
                                         <div style="font-size:0.9rem;font-weight:800;color:#475569;margin-top:3px;">🚩 ${esc(it.teamName)} · 👥 ${esc(it.stationName)}</div>
                                     </div>
                                 </div>`).join('')}
-                        </div>` : `<div style="font-weight:800;color:#92400e;">Bạn chưa bấm <b>⭐ Thầy/Cô chọn</b> cho bức tranh nào — hãy chọn ở lưới tranh bên dưới để trao Giải Thầy/Cô nhé!</div>`;
+                        </div>` : `<div style="font-weight:800;color:#92400e;">Bạn chưa bấm <b>⭐ Thầy chọn</b> cho bức tranh nào — hãy chọn ở lưới tranh bên dưới để trao Giải Thầy nha!</div>`;
 
                     awardsBox.style.display = 'flex';
                     awardsBox.innerHTML = `
@@ -1762,7 +1762,7 @@
                         </div>
                         <div class="award-section gv-sec">
                             <h3 class="award-sec-title" style="color:#92400e;">
-                                <span>🏅 GIẢI THẦY/CÔ BÌNH CHỌN (TÁCH RIÊNG)</span>
+                                <span>🏅 GIẢI THẦY BÌNH CHỌN (TÁCH RIÊNG)</span>
                                 <span style="font-size:0.9rem;">+${PTS.teacherPick} Xu / tác phẩm được chọn</span>
                             </h3>
                             ${gvHtml}
@@ -1870,7 +1870,7 @@
                     if (!res || res.status !== 'success') throw new Error((res && res.message) || 'Lỗi chuyển pha');
 
                     if (nextPhase === 'drawing') window.showToast('🎨 Đã mở lại cổng Vẽ & Nộp tranh cho cả lớp!', 'info');
-                    else if (nextPhase === 'locked') window.showToast('🔒 Đã khóa nộp tranh! Bạn lướt duyệt 20 giây rồi bấm MỞ BÌNH CHỌN nhé.', 'warn');
+                    else if (nextPhase === 'locked') window.showToast('🔒 Đã khóa nộp tranh! Bạn lướt duyệt 20 giây rồi bấm MỞ BÌNH CHỌN nha.', 'warn');
                     else if (nextPhase === 'voting') {
                         if (window.SFX) window.SFX.correct();
                         window.showToast(`🗳️ ĐÃ MỞ TRIỂN LÃM BÌNH CHỌN (${state.maxVotesPerMachine} tim/máy)! Máy học sinh đang tự tải tranh ẩn danh!`, 'ok', 4200);
@@ -1892,9 +1892,9 @@
                 if (window.SFX) window.SFX.click();
                 try {
                     await window.ArtGallery.moderateArtwork({ projectKey: PROJECT_KEY, classId: state.classId, targetClientId: clientId, teacherPick: !!nextPick });
-                    window.showToast(nextPick ? `🏅 Đã gắn Giải Thầy/Cô bình chọn cho "${it ? it.title : ''}"!` : '↩ Đã bỏ chọn Giải Thầy/Cô.', nextPick ? 'ok' : 'info');
+                    window.showToast(nextPick ? `🏅 Đã gắn Giải Thầy bình chọn cho "${it ? it.title : ''}"!` : '↩ Đã bỏ chọn Giải Thầy.', nextPick ? 'ok' : 'info');
                 } catch (err) {
-                    window.showToast(`⚠️ Lỗi lưu bình chọn của Thầy/Cô: ${err.message || err}`, 'warn');
+                    window.showToast(`⚠️ Lỗi lưu bình chọn của Thầy: ${err.message || err}`, 'warn');
                 }
             };
 
@@ -1943,7 +1943,7 @@
                 const it = labArtItems.find(x => x.clientId === clientId);
                 if (!it) return;
                 const voteInfo = state.exhibitionPhase === 'revealed' ? ` · ❤️ ${it.voteCount || 0} tim` : '';
-                const gvInfo = it.teacherPick ? ' · 🏅 Giải Thầy/Cô bình chọn' : '';
+                const gvInfo = it.teacherPick ? ' · 🏅 Giải Thầy bình chọn' : '';
                 window.ArtGallery.openLightbox(
                     it.previewDataUrl,
                     `${it.displayCode}: ${it.title}`,
@@ -2045,10 +2045,10 @@
                     const rwd = PTS.teacherPick || 100;
                     nextBonusByTeam[key] = (nextBonusByTeam[key] || 0) + rwd;
                     awardLogs.push({
-                        stage: 'Giải Thầy/Cô Chọn',
+                        stage: 'Giải Thầy Chọn',
                         teamName: tName,
                         studentName: it.stationName,
-                        content: `🏅 Thầy/Cô bình chọn: "${it.title}"`,
+                        content: `🏅 Thầy bình chọn: "${it.title}"`,
                         result: `+${rwd} Xu`,
                         deltaScore: rwd
                     });
@@ -2078,7 +2078,7 @@
 
                 if (window.SFX) window.SFX.win();
                 if (window.confetti) window.confetti({ particleCount: 70, spread: 90 });
-                window.showToast(`✅ Đã chốt điểm Triển lãm (${visible.length} tranh, ${fanTop.length} giải Yêu thích, ${visible.filter(a => a.teacherPick).length} giải Thầy/Cô) về Bảng điểm Tổ!`, 'ok', 4500);
+                window.showToast(`✅ Đã chốt điểm Triển lãm (${visible.length} tranh, ${fanTop.length} giải Yêu thích, ${visible.filter(a => a.teacherPick).length} giải Thầy) về Bảng điểm Tổ!`, 'ok', 4500);
             };
 
             /* ================= MODE 1 LAPTOP + 1 TV FALLBACK ================= */
@@ -2148,7 +2148,7 @@
                     onError: (msg) => window.showToast(msg, 'warn'),
                     onProcessed: (processed) => {
                         if (processed.isBlank) {
-                            window.showToast('📄 Tệp tranh còn trắng trơn — nhớ bấm Ctrl + S trong Paint nhé!', 'warn');
+                            window.showToast('📄 Tệp tranh còn trắng trơn — nhớ bấm Ctrl + S trong Paint nha!', 'warn');
                             return;
                         }
                         const m = (QDATA.tvMissions || []).find(x => x.id === state.activeTvMissionId) || (QDATA.tvMissions || [])[0];

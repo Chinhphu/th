@@ -258,7 +258,7 @@
             } catch (err) {
                 console.warn('Lỗi khi lưu SessionState vào LocalStorage:', err);
                 if (err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014)) {
-                    notify('⚠️ BỘ NHỚ TRÌNH DUYỆT ĐÃ ĐẦY! Thầy/Cô vui lòng xuất file CSV rồi bấm "🔄 Dạy Lớp Mới" ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo nhé!', 'warn');
+                    notify('⚠️ BỘ NHỚ TRÌNH DUYỆT ĐÃ ĐẦY! Thầy vui lòng xuất file CSV rồi bấm "🔄 Dạy Lớp Mới" ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo nha!', 'warn');
                 }
             }
         };
@@ -275,7 +275,7 @@
                 // Hạn mức thông thường của trình duyệt là ~5MB. Nếu >= 4MB thì nhắc nhở
                 if (total >= 4 * 1024 * 1024) {
                     const mbUsed = (total / (1024 * 1024)).toFixed(1);
-                    notify(`⚠️ Bộ nhớ tạm trên trình duyệt gần đầy (${mbUsed}MB / ~5MB)! Thầy/Cô hãy xuất CSV và bấm "🔄 Dạy Lớp Mới" ở Sidebar để giải phóng nhé!`, 'warn');
+                    notify(`⚠️ Bộ nhớ tạm trên trình duyệt gần đầy (${mbUsed}MB / ~5MB)! Thầy hãy xuất CSV và bấm "🔄 Dạy Lớp Mới" ở Sidebar để giải phóng nha!`, 'warn');
                 }
             } catch (e) {}
         };

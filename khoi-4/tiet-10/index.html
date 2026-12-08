@@ -920,7 +920,7 @@
                 <div class="card">
                     <h2>🗺️ Khởi động: Mảnh Ghép Tri Thức (Nhớ Lại Tiết 1)</h2>
                     <p style="margin:0 0 14px;font-weight:700;color:#475569">
-                        Cả lớp cùng nhau vượt qua 4 câu hỏi trắc nghiệm nhanh để nhớ lại kiến thức Tiết 1 trước khi bước vào Thực hành Combo trên máy tính nhé!
+                        Cả lớp cùng nhau vượt qua 4 câu hỏi trắc nghiệm nhanh để nhớ lại kiến thức Tiết 1 trước khi bước vào Thực hành Combo trên máy tính nha!
                     </p>
 
                     <div class="relic-map">
@@ -1323,7 +1323,7 @@ pause
                 q: "Trạm 3: Để ĐỔI TÊN nhanh một tệp hoặc thư mục đang được chọn, em sử dụng phím nào trên bàn phím?",
                 opts: ["A. Phím Space (Dấu cách)", "B. Phím Esc", "C. Phím F2 (hoặc biểu tượng Rename)", "D. Phím Ctrl + Z"],
                 ans: 2,
-                exp: "Đúng rồi! Phím F2 là phím tắt thần thánh giúp em đổi tên tệp và thư mục nhanh nhất!"
+                exp: "Đúng rồi! Phím F2 là phím tắt giúp em đổi tên tệp và thư mục nhanh nhất!"
             },
             {
                 q: "Đích đến: Em có thư mục chứa ảnh tham quan của lớp, làm cách nào để gửi cho bạn mà máy em vẫn giữ được ảnh?",
@@ -1399,7 +1399,7 @@ pause
                     fireConfetti();
                     quizDone[curQuizIdx] = true;
                     $('#quizFeedback').className = 'msg ok';
-                    $('#quizFeedback').textContent = `🎉 Hoan hô ${stName}! Rất chính xác! ${item.exp}`;
+                    $('#quizFeedback').textContent = `🎉 Chính xác, ${stName}! ${item.exp}`;
                     renderRelicQuiz();
 
                     if (quizDone.every(Boolean)) {
@@ -1411,7 +1411,7 @@ pause
                     btn.classList.add('wrong');
                     beep(false);
                     $('#quizFeedback').className = 'msg bad';
-                    $('#quizFeedback').textContent = `❌ Chưa chính xác rồi! Cố lên ${stName}, cùng suy nghĩ và chọn lại nhé!`;
+                    $('#quizFeedback').textContent = `❌ Chưa chính xác rồi! Cố lên ${stName}, cùng suy nghĩ và chọn lại nha!`;
                 }
             });
         }
@@ -1667,7 +1667,7 @@ pause
             if (curSec === targetSec && lastSecBeep !== curSec) {
                 lastSecBeep = curSec;
                 playTimeUpSound();
-                gMsg(`⏰ ĐÃ ĐẠT MỐC CHUẨN ${Math.round(targetTimerMs / 60000)} PHÚT! Nhanh tay nộp bài nhé!`, 'warn');
+                gMsg(`⏰ ĐÃ ĐẠT MỐC CHUẨN ${Math.round(targetTimerMs / 60000)} PHÚT! Nhanh tay nộp bài nha!`, 'warn');
             } else if (curSec > 0 && curSec % 60 === 0 && lastSecBeep !== curSec) {
                 lastSecBeep = curSec;
                 playTickSound();
@@ -1902,7 +1902,7 @@ pause
                 try { d = await rootHandle.getDirectoryHandle('Hoc tap'); }
                 catch (e) {
                     updateConnUI('warn', rootHandle.name, 'Không tìm thấy Hoc tap');
-                    throw new Error(`Hãy chọn đúng thư mục "Hoc tap" nhé!`);
+                    throw new Error(`Hãy chọn đúng thư mục "Hoc tap" nha!`);
                 }
             }
             const out = [];

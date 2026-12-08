@@ -279,12 +279,13 @@ window.TYPING_QUESTS_TIER_1 = [
     {
         "id": "t1-11",
         "tier": 1,
-        "vietnamese": "quả táo",
+        "vietnamese": "trái táo",
         "keys": [
-            "q",
-            "u",
-            "a",
+            "t",
             "r",
+            "a",
+            "i",
+            "s",
             " ",
             "t",
             "a",
@@ -292,15 +293,16 @@ window.TYPING_QUESTS_TIER_1 = [
             "o"
         ],
         "steps": [
-            "q",
-            "qu",
-            "qua",
-            "quả",
-            "quả ",
-            "quả t",
-            "quả ta",
-            "quả tá",
-            "quả táo"
+            "t",
+            "tr",
+            "tra",
+            "trai",
+            "trái",
+            "trái ",
+            "trái t",
+            "trái ta",
+            "trái tá",
+            "trái táo"
         ]
     },
     {

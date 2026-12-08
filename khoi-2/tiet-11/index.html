@@ -2540,7 +2540,7 @@
                 }
             } else {
                 playSound('wrong');
-                showToast("❌ Chưa đúng cặp! Hãy kéo hoặc chọn lại nhé!");
+                showToast("❌ Chưa đúng cặp! Hãy kéo hoặc chọn lại nha!");
                 const pEl = document.getElementById(`mpic_${selectedPic.id}`);
                 const wEl = document.getElementById(`mword_${selectedWord.id}`);
                 if (pEl) {
@@ -2600,7 +2600,7 @@
             } else {
                 cardEl.classList.add('wrong');
                 playSound('wrong');
-                showToast("❌ Chưa đúng! Hãy bấm loa nghe lại nhé!");
+                showToast("❌ Chưa đúng! Hãy bấm loa nghe lại nha!");
                 speakEnglishWord(activeQuestion.word);
                 setTimeout(() => cardEl.classList.remove('wrong'), 500);
             }
@@ -2990,7 +2990,7 @@
         }
 
         function clearSessionHistory() {
-            if (confirm("Thầy/Cô có chắc chắn muốn xóa lịch sử điểm và đặt lại từ đầu cho lớp này?")) {
+            if (confirm("Thầy có chắc chắn muốn xóa lịch sử điểm và đặt lại từ đầu cho lớp này?")) {
                 localStorage.removeItem(STORAGE_KEY);
                 teams = JSON.parse(JSON.stringify(TEAMS_DEFAULT));
                 playedHistory = [];

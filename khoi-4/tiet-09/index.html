@@ -764,7 +764,7 @@ async function readHandle() {
       d = await rootHandle.getDirectoryHandle('Hoc tap');
     } catch (e) {
       updateConnUI('warn', rootHandle.name, 'Không tìm thấy thư mục Hoc tap bên trong');
-      throw new Error(`Bạn đang chọn thư mục "${rootHandle.name}". Vui lòng chọn đúng thư mục "Hoc tap" (hoặc thư mục chứa "Hoc tap") nhé!`);
+      throw new Error(`Bạn đang chọn thư mục "${rootHandle.name}". Vui lòng chọn đúng thư mục "Hoc tap" (hoặc thư mục chứa "Hoc tap") nha!`);
     }
   }
   const out = [];
@@ -876,7 +876,7 @@ function grade(m) {
   if (m.type === 'rename' && missing.length) {
     if (has('nhom 2/binh/gioi thieu nhom')) {
       missing = [];
-      extraHint = ' (Lưu ý: Tệp bị mất đuôi .pptx do đổi tên chưa giữ phần mở rộng, cô vẫn châm chước chấm đạt nhé!)';
+      extraHint = ' (Lưu ý: Tệp bị mất đuôi .pptx do đổi tên chưa giữ phần mở rộng, cô vẫn châm chước chấm đạt nha!)';
     }
   }
 
@@ -890,7 +890,7 @@ function grade(m) {
   } else if (m.type === 'move' && !missing.length && still.length) {
     why = 'Đây là SAO CHÉP chứ chưa phải DI CHUYỂN: ' + nm(still) + ' vẫn còn nguyên ở chỗ cũ.';
   } else {
-    why = (missing.length ? 'Chưa thấy ' + nm(missing) + '. ' : '') + (still.length ? 'Vẫn còn ' + nm(still) + ' ở chỗ cũ. ' : '') + 'Đọc kĩ yêu cầu và thử lại nhé.';
+    why = (missing.length ? 'Chưa thấy ' + nm(missing) + '. ' : '') + (still.length ? 'Vẫn còn ' + nm(still) + ' ở chỗ cũ. ' : '') + 'Đọc kĩ yêu cầu và thử lại nha.';
   }
   return { ok: false, why };
 }

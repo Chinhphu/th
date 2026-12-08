@@ -133,7 +133,7 @@
        MÀN HÌNH 1: VƯỜN TÁO LUYỆN CHUỘT (KHỞI ĐỘNG LUYỆN CHUỘT)
        - Thanh điều khiển đặt riêng phía trên, KHÔNG CHE KHUẤT CÂY TÁO
        - Chế độ 1: Nháy chuột hái táo
-       - Chế độ 2: Di chuột hứng táo rụng (Dễ - dành cho các bé chưa quen)
+       - Chế độ 2: Di chuột hứng táo rụng (Dễ - dành cho em chưa quen)
        ========================================================================== */
     .apple-control-bar {
       height: 58px;
@@ -950,7 +950,7 @@
         Nguyễn Văn A
       </div>
       <div style="font-size:36px; font-weight:900; color:#10B981;" id="summary-score-value">
-        🍎 12 Quả Táo
+        🍎 12 Trái Táo
       </div>
       <div style="font-size:15px; font-weight:800; color:#64748B;">
         Em đã điều khiển chuột rất khéo léo! Đã lưu kết quả vào danh sách lớp.
@@ -1040,7 +1040,7 @@
 
       <div style="padding:14px 22px; background:#F8FAFC; border-top:2px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
         <span style="font-size:14px; font-weight:800; color:#64748B;">
-          💡 Thầy/Cô có thể bấm vào nút tick hoặc ngôi sao để chỉnh sửa trạng thái thủ công của học sinh.
+          💡 Thầy có thể bấm vào nút tick hoặc ngôi sao để chỉnh sửa trạng thái thủ công của học sinh.
         </span>
         <div style="display:flex; gap:8px; align-items:center;">
           <button class="k1-btn k1-btn-sky k1-btn-sm" type="button" onclick="SettingsManager.close(); if(window.openReviewOverlay)window.openReviewOverlay();">
@@ -1271,7 +1271,7 @@
                 <span style="font-weight:900; color:#15803D;">${s.score > 0 ? s.score + ' điểm' : 'Đã làm'}</span>
               </div>
             `).join('')
-          : `<div style="color:#64748B; font-weight:700; padding:12px;">Chưa có bạn nào lên thực hành. Bấm Gọi Tên Học Sinh để chọn bé lên bảng nhé!</div>`;
+          : `<div style="color:#64748B; font-weight:700; padding:12px;">Chưa có bạn nào lên thực hành. Bấm Gọi Tên Học Sinh để chọn bé lên bảng nha!</div>`;
 
         const starEl = document.getElementById('podium-star-list');
         starEl.innerHTML = starList.length > 0
@@ -1285,7 +1285,7 @@
       }
 
       function showScoreSummary(scoreText, scoreVal) {
-        const stName = StudentStore.getActive() || 'Bé ngoan';
+        const stName = StudentStore.getActive() || 'Học sinh';
         document.getElementById('summary-student-name').textContent = stName;
         document.getElementById('summary-score-value').textContent = scoreText;
         document.getElementById('score-summary-modal').classList.add('active');
@@ -1301,7 +1301,7 @@
        3. MÀN HÌNH 1: VƯỜN TÁO LUYỆN CHUỘT
        - Không theo chữ cái, hái càng nhiều càng tốt để rèn luyện chuột
        - Chế độ 1: Nháy chuột hái táo
-       - Chế độ 2: Di chuột hứng táo rụng (Dễ - dành cho các bé chưa quen)
+       - Chế độ 2: Di chuột hứng táo rụng (Dễ - dành cho em chưa quen)
        - Canvas thoáng đãng 100%, không bị popup trôi nổi che khuất
        ========================================================================== */
     const AppleGame = (() => {
@@ -1475,7 +1475,7 @@
             timerId = null;
             isTiming = false;
             timerPill.style.display = 'none';
-            AppManager.showScoreSummary(`🍎 ${score} Quả Táo`, score);
+            AppManager.showScoreSummary(`🍎 ${score} Trái Táo`, score);
           }
         }, 1000);
       }
@@ -1495,7 +1495,7 @@
         ctx.save();
         ctx.translate(x, y);
 
-        // Quả táo đỏ 3D căng mọng
+        // Trái táo đỏ 3D căng mọng
         const grad = ctx.createRadialGradient(-7, -7, 3, 0, 0, 26);
         grad.addColorStop(0, '#FDA4AF');
         grad.addColorStop(0.35, '#F43F5E');
@@ -1560,7 +1560,7 @@
             ctx.fill();
           });
 
-          // Vẽ và xử lý các quả táo
+          // Vẽ và xử lý các trái táo
           apples.forEach((a, idx) => {
             if (a.state === 'falling') {
               a.y += a.vy;
@@ -1571,7 +1571,7 @@
                   score++;
                   document.getElementById('apple-score-pill').textContent = `🍎 Táo: ${score}`;
                   if (window.Khoi1Audio) Khoi1Audio.playClick();
-                  // Reset quả táo
+                  // Reset trái táo
                   a.x = a.originX;
                   a.y = a.originY;
                   a.state = 'hanging';
@@ -1850,7 +1850,7 @@
 
           trayEl.innerHTML = `
             <div style="font-size:16px; font-weight:800; color:#0369A1;">
-              💡 Em hãy nháy chuột vào 2 toa tàu để tráo đổi theo thứ tự ABC nhé!
+              💡 Em hãy nháy chuột vào 2 toa tàu để tráo đổi theo thứ tự ABC nha!
             </div>
           `;
         }
@@ -2306,7 +2306,7 @@
       }
 
       function resetRound() {
-        if (confirm('Thầy/Cô có muốn đặt lại toàn bộ danh sách lớp về trạng thái Chưa làm để bắt đầu tiết mới?')) {
+        if (confirm('Thầy có muốn đặt lại toàn bộ danh sách lớp về trạng thái Chưa làm để bắt đầu tiết mới?')) {
           StudentStore.resetRound();
         }
       }

@@ -84,7 +84,7 @@ Phòng máy tính tiểu học thường xuyên gặp sự cố cúp điện đ�
    - **Lưu chi tiết 100% để đánh giá học sinh theo TT27:** Toàn bộ điểm số từng tổ/cá nhân, chuỗi thắng (dây streak), tiến trình slide/câu hỏi, câu trả lời của từng em, lỗi thao tác (misclicks, phím sai), xếp loại T/H/C và nhận xét SMAS được lưu trữ chi tiết đầy đủ vào `localStorage`.
    - Cú pháp key độc nhất: `bgtieu_hoc_k{Khoi}_tiet_{Tiet}_{Lop}_state` (hoặc `bgtieu_hoc_game_{GameId}_state`).
 2. **Cảnh báo khi bộ nhớ gần đầy (Storage Quota Alert):**
-   - Do chạy trên cùng domain GitHub Pages (~5MB bộ nhớ), nếu bộ nhớ đạt ngưỡng đầy, hệ thống **tự động hiện thông báo Toast để nhắc nhở Giáo viên**: *"⚠️ Bộ nhớ tạm trên trình duyệt gần đầy! Thầy/Cô hãy xuất file CSV rồi bấm '🔄 Dạy Lớp Mới' ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo!"*.
+   - Do chạy trên cùng domain GitHub Pages (~5MB bộ nhớ), nếu bộ nhớ đạt ngưỡng đầy, hệ thống **tự động hiện thông báo Toast để nhắc nhở Giáo viên**: *"⚠️ Bộ nhớ tạm trên trình duyệt gần đầy! Thầy hãy xuất file CSV rồi bấm '🔄 Dạy Lớp Mới' ở Sidebar để làm mới bộ nhớ cho lớp tiếp theo!"*.
    - Hệ thống tuyệt đối không tự ý xóa ngầm dữ liệu của giáo viên.
 3. **Tự động khôi phục (Resume Session):**
    - Khi mở lại file HTML sau khi có điện lại hoặc mở lại trình duyệt, hệ thống tự động nhận diện phiên học dở dang và khôi phục toàn vẹn dữ liệu kèm Toast thông báo xanh ngọc.

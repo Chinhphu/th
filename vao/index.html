@@ -353,7 +353,7 @@
                         return;
                     }
                     if (parsed.lesson.tvOnly) {
-                        errEl.textContent = '📺 Tiết này thầy/cô dạy trên TV, con không cần vào máy nhé!';
+                        errEl.textContent = '📺 Tiết này thầy dạy trên TV, con không cần vào máy nha!';
                         return;
                     }
                     window.location.href = window.LessonCatalog.buildStudentUrl(parsed.lesson, {
@@ -417,7 +417,7 @@
                                 <span class="status-badge waiting">⏳ Đang kết nối...</span>
                             </div>
                             <div class="waiting-body">
-                                <p class="waiting-msg">⏳ Đang tìm tiết học Thầy / Cô đang mở...</p>
+                                <p class="waiting-msg">⏳ Đang tìm tiết học Thầy đang mở...</p>
                             </div>
                         `;
                     }
@@ -444,7 +444,7 @@
                         renderOpenRoom(room);
                     } else {
                         activeRoom = null;
-                        renderWaitingRoom('🕊️ Đang chờ Thầy / Cô mở lớp học...', false);
+                        renderWaitingRoom('🕊️ Đang chờ Thầy mở lớp học...', false);
                     }
                 } catch (err) {
                     const fbDetails = document.getElementById('codeFallbackDetails');

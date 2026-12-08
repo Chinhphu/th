@@ -216,7 +216,7 @@ window.QUESTS_DATA = {
         ]
       },
       {
-        "q": "Nhờ có siêu liên kết, việc xem thông tin trên web trở nên thế nào?",
+        "q": "Nhờ có siêu liên kết, việc xem thông tin trên web trở nên như thế nào?",
         "a": [
           "Nhanh chóng, dễ dàng chuyển đổi qua lại giữa các trang",
           "Khó khăn hơn",
@@ -295,7 +295,7 @@ window.QUESTS_DATA = {
           "Bỏ qua, tắt trang và báo người lớn",
           "Nhập ngay",
           "Nhập số của bạn bè",
-          "Nhắn tin mắng lại"
+          "Nhắn tin chửi lại"
         ]
       },
       {
@@ -319,7 +319,7 @@ window.QUESTS_DATA = {
       {
         "q": "Em đang làm bài tập thì thấy một web chơi game hay, em nên?",
         "a": [
-          "Làm xong bài tập rồi mới xin phép bố mẹ chơi",
+          "Làm xong bài tập rồi mới xin phép ba mẹ chơi",
           "Chơi liền 3 tiếng",
           "Bỏ bài tập",
           "Chơi lén"
@@ -328,7 +328,7 @@ window.QUESTS_DATA = {
       {
         "q": "Một người lạ trên web hỏi tên trường và địa chỉ nhà em, em nên?",
         "a": [
-          "Không trả lời và báo ngay cho bố mẹ",
+          "Không trả lời và báo ngay cho ba mẹ",
           "Trả lời thật thà",
           "Cho địa chỉ giả",
           "Hỏi lại tên họ"
@@ -409,7 +409,7 @@ window.QUESTS_DATA = {
       {
         "q": "Ai là người em nên báo cáo ngay khi gặp rắc rối trên Internet?",
         "a": [
-          "Bố mẹ hoặc thầy cô giáo",
+          "Ba mẹ hoặc thầy cô giáo",
           "Bạn bè cùng lớp",
           "Người lạ trên mạng",
           "Em nhỏ ở nhà"

@@ -448,7 +448,7 @@
                     el.title = `⏱️ Đã chơi: ${m} phút / Mục tiêu: ~30 phút (Bấm để mở khóa sớm nếu cần)`;
                 }
                 el.onclick = () => {
-                    if (confirm(`⏱️ Đã chơi ${m} phút ${s} giây.\n\nThầy/cô có muốn TUA NHANH sang giai đoạn Về đích (mở khóa linh kiện thứ 4 ngay lập tức) không?`)) {
+                    if (confirm(`⏱️ Đã chơi ${m} phút ${s} giây.\n\nThầy có muốn TUA NHANH sang giai đoạn Về đích (mở khóa linh kiện thứ 4 ngay lập tức) không?`)) {
                         G.gameStartTime = Date.now() - 30 * 60000;
                         updateTimerUI();
                     }

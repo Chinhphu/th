@@ -1007,12 +1007,13 @@ window.TYPING_QUESTS = [
     },
     {
         "id": "tx-38",
-        "vietnamese": "quả táo",
+        "vietnamese": "trái táo",
         "keys": [
-            "Q",
-            "U",
-            "A",
+            "T",
             "R",
+            "A",
+            "I",
+            "S",
             " ",
             "T",
             "A",
@@ -1023,12 +1024,13 @@ window.TYPING_QUESTS = [
             0,
             1,
             2,
-            2,
             3,
+            2,
             4,
             5,
             6,
-            5
+            7,
+            6
         ]
     },
     {
@@ -1223,12 +1225,13 @@ window.TYPING_QUESTS = [
     },
     {
         "id": "tx-46",
-        "vietnamese": "quả bóng",
+        "vietnamese": "trái bóng",
         "keys": [
-            "Q",
-            "U",
-            "A",
+            "T",
             "R",
+            "A",
+            "I",
+            "S",
             " ",
             "B",
             "O",
@@ -1240,13 +1243,14 @@ window.TYPING_QUESTS = [
             0,
             1,
             2,
-            2,
             3,
+            2,
             4,
             5,
             6,
             7,
-            5
+            8,
+            6
         ]
     },
     {

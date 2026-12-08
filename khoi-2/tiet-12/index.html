@@ -2921,7 +2921,7 @@
                     setupBox.classList.add('all-done');
                     setupBox.innerHTML = prevMeta
                         ? `<div style="font-weight:900; color:#15803d; font-size:1.08rem;">✅ Lớp ${clsLabel} (Tiết trước ${prevMeta.date}): ${prevMeta.donePrev}/${prevMeta.totalPrev} em đã lên máy — không còn em nào bị sót!</div>`
-                        : `<div style="font-weight:900; color:#475569; font-size:1.05rem;">📋 Lớp ${clsLabel}: Chưa có dữ liệu ưu tiên tiết trước. Thầy/Cô có thể bấm <b>📁 Nạp CSV Tiết Trước</b> để lọc tự động.</div>`;
+                        : `<div style="font-weight:900; color:#475569; font-size:1.05rem;">📋 Lớp ${clsLabel}: Chưa có dữ liệu ưu tiên tiết trước. Thầy có thể bấm <b>📁 Nạp CSV Tiết Trước</b> để lọc tự động.</div>`;
                 } else {
                     setupBox.classList.remove('all-done');
                     const chipsHtml = priorityList.map(name => {
@@ -3079,7 +3079,7 @@
         }
 
         function clearSessionHistory() {
-            if (confirm("Thầy/Cô có chắc chắn muốn xóa lịch sử điểm và lượt đấu của tiết này để bắt đầu lại từ đầu?")) {
+            if (confirm("Thầy có chắc chắn muốn xóa lịch sử điểm và lượt đấu của tiết này để bắt đầu lại từ đầu?")) {
                 localStorage.removeItem(getClassStorageKey(currentClass));
                 teams = JSON.parse(JSON.stringify(TEAMS_DEFAULT));
                 playedHistory = [];
@@ -3595,7 +3595,7 @@
                     const el = document.getElementById(`slot-${s.index}`);
                     if (el) el.classList.add('error-shake');
                 });
-                showToast("❌ Chưa đúng chữ cái rồi, hãy thử lại nhé!");
+                showToast("❌ Chưa đúng chữ cái rồi, hãy thử lại nha!");
                 setTimeout(() => {
                     blanks.forEach(s => returnLetterFromSlot(s.index));
                 }, 900);
@@ -3777,7 +3777,7 @@
                     const el = document.getElementById(`scramble-slot-${s.index}`);
                     if (el) el.classList.add('error-shake');
                 });
-                showToast("❌ Thứ tự các chữ cái chưa đúng, hãy thử lại nhé!");
+                showToast("❌ Thứ tự các chữ cái chưa đúng, hãy thử lại nha!");
                 setTimeout(() => {
                     currentScrambleSlots.forEach((s, idx) => returnScrambleLetter(idx));
                 }, 900);
@@ -3908,7 +3908,7 @@
             if (wordBtn.classList.contains('matched')) return;
 
             if (!matchingSelectedLeft) {
-                showToast("👉 Hãy bấm chọn một hình ảnh bên trái để ghép nối nhé!");
+                showToast("👉 Hãy bấm chọn một hình ảnh bên trái để ghép nối nha!");
                 return;
             }
 
@@ -3918,7 +3918,7 @@
                 playErrorSound();
                 wordBtn.classList.add('error-shake');
                 matchingSelectedLeft.el.classList.add('error-shake');
-                showToast("❌ Chưa đúng cặp rồi, hãy nối lại nhé!");
+                showToast("❌ Chưa đúng cặp rồi, hãy nối lại nha!");
 
                 setTimeout(() => {
                     wordBtn.classList.remove('error-shake');
@@ -4007,7 +4007,7 @@
             } else {
                 playErrorSound();
                 cardEl.classList.add('wrong', 'error-shake');
-                showToast("❌ Từ này viết chưa đúng chính tả, hãy nghe lại nhé!");
+                showToast("❌ Từ này viết chưa đúng chính tả, hãy nghe lại nha!");
                 speakEnglishWord(correctWord);
             }
         }

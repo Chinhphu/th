@@ -769,7 +769,7 @@
         let npcLabel = '';
 
         if (epId === 'ep1') {
-            npcLabel = stageNum === 5 ? 'Ông bà qua Video' : 'Bố • Cùng đi dã ngoại';
+            npcLabel = stageNum === 5 ? 'Ông bà qua Video' : 'Ba • Cùng đi dã ngoại';
             npcArt = stageNum === 5 ? `
                 <rect x="46" y="24" width="148" height="184" rx="18" fill="#0f172a" stroke="#fde047" stroke-width="3.5"/>
                 <rect x="56" y="36" width="128" height="142" rx="10" fill="#0ea5e9" opacity="0.24"/>
@@ -804,7 +804,7 @@
                 });
         } else if (epId === 'ep2') {
             if (stageNum <= 4) {
-                npcLabel = 'Bố • Cổ Vũ Trong Bếp';
+                npcLabel = 'Ba • Cổ Vũ Trong Bếp';
                 npcArt = buildNpcPortrait({
                     shirtColor: '#f59e0b',
                     irisTop: '#78350f',

@@ -182,7 +182,7 @@ window.QUESTS_DATA = [
     {
         id: "sch_03",
         word: "eraser",
-        vietnamese: "Cục tẩy",
+        vietnamese: "Cục gôm",
         icon: "🧹",
         missingPattern: ["e", "r", "", "s", "", "r"],
         missingLetters: ["a", "e"],
@@ -217,7 +217,7 @@ window.QUESTS_DATA = [
     {
         id: "fruit_01",
         word: "banana",
-        vietnamese: "Quả chuối",
+        vietnamese: "Trái chuối",
         icon: "🍌",
         missingPattern: ["b", "", "n", "", "n", "a"],
         missingLetters: ["a", "a"],
@@ -228,7 +228,7 @@ window.QUESTS_DATA = [
     {
         id: "fruit_02",
         word: "orange",
-        vietnamese: "Quả cam / Màu cam",
+        vietnamese: "Trái cam / Màu cam",
         icon: "🍊",
         missingPattern: ["o", "r", "", "n", "g", ""],
         missingLetters: ["a", "e"],
@@ -239,7 +239,7 @@ window.QUESTS_DATA = [
     {
         id: "fruit_03",
         word: "apple",
-        vietnamese: "Quả táo",
+        vietnamese: "Trái táo",
         icon: "🍎",
         missingPattern: ["a", "p", "", "l", ""],
         missingLetters: ["p", "e"],

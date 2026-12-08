@@ -1192,7 +1192,7 @@
         <div class="section-badge">Hướng dẫn trò chơi</div>
         <h1 class="slide-title">LUẬT CHƠI: ĐẠI CHIẾN QUÁI THÚ TOÁN HỌC ⚔️👾</h1>
         <div class="instruction small" style="margin-bottom: 8px;">
-            Các em hãy quan sát kỹ 6 bước dưới đây để trở thành <b>Dũng sĩ Toán học</b> tiêu diệt Quái thú nhé!
+            Các em hãy quan sát kỹ 6 bước dưới đây để trở thành <b>Dũng sĩ Toán học</b> tiêu diệt Quái thú nha!
         </div>
 
         <div class="steps-grid">
@@ -1201,7 +1201,7 @@
                 <div class="step-icon">🎲</div>
                 <div class="step-name">Vòng Quay Gọi Tên</div>
                 <div class="step-desc">
-                    Hệ thống tự động chọn ngẫu nhiên bạn <span class="step-highlight">Dũng sĩ</span> bước lên máy tính Thầy/Cô.
+                    Hệ thống tự động chọn ngẫu nhiên bạn <span class="step-highlight">Dũng sĩ</span> bước lên máy tính Thầy.
                 </div>
             </div>
 
@@ -1467,7 +1467,7 @@
 
             <!-- Hộp phản hồi trạng thái -->
             <div class="battle-feedback-alert idle" id="battleStatusAlert">
-                ⌨️ Em hãy gõ số đáp án bằng <b>Bàn phím</b> rồi dùng <b>Chuột</b> bấm nút <b>TẤN CÔNG</b> nhé!
+                ⌨️ Em hãy gõ số đáp án bằng <b>Bàn phím</b> rồi dùng <b>Chuột</b> bấm nút <b>TẤN CÔNG</b> nha!
             </div>
         </div>
     </section>
@@ -1877,7 +1877,7 @@
 
         function clearClassHistory() {
             const classTitle = currentClass.replace('_', '/');
-            if (!confirm(`Thầy/Cô có chắc chắn muốn XÓA SẠCH lịch sử lượt chơi và dữ liệu đánh giá của lớp ${classTitle} để bắt đầu lại từ đầu không?`)) {
+            if (!confirm(`Thầy có chắc chắn muốn XÓA SẠCH lịch sử lượt chơi và dữ liệu đánh giá của lớp ${classTitle} để bắt đầu lại từ đầu không?`)) {
                 return;
             }
             try {
@@ -2196,7 +2196,7 @@
             if (!userValStr) {
                 playAudioTone('wrong');
                 alertEl.className = 'battle-feedback-alert wrong';
-                alertEl.innerHTML = `⚠️ Em chưa gõ đáp án kìa! Hãy dùng <b>Bàn phím</b> gõ kết quả vào ô trước nhé!`;
+                alertEl.innerHTML = `⚠️ Em chưa gõ đáp án kìa! Hãy dùng <b>Bàn phím</b> gõ kết quả vào ô trước nha!`;
                 inputEl.focus();
                 return;
             }
@@ -2267,7 +2267,7 @@
                             gachaContainer.classList.add('active');
                         }
                         playAudioTone('giftDrop');
-                        alertEl.innerHTML = `🎁 Quái thú rớt ra một <b>Hộp Quà Bí Ẩn</b>! Em hãy cầm chuột CLICK vào Hộp Quà để mở thưởng nhé! 🖱️`;
+                        alertEl.innerHTML = `🎁 Quái thú rớt ra một <b>Hộp Quà Bí Ẩn</b>! Em hãy cầm chuột CLICK vào Hộp Quà để mở thưởng nha! 🖱️`;
                         isAttacking = false;
                     }, 400);
                 }, 400);
@@ -2306,7 +2306,7 @@
             { icon: "🛡️", title: "Thẻ Dũng Sĩ Toán Học!", desc: "Trao tặng em danh hiệu Dũng Sĩ Toán Học Nhí xuất sắc!" },
             { icon: "⭐", title: "+1 Điểm Cộng Điểm Mười!", desc: "Chúc mừng em nhận được 1 điểm cộng hoa điểm mười hôm nay!" },
             { icon: "👑", title: "Vương Miện Thông Thái!", desc: "Vinh danh em là người có đôi mắt tinh anh và thao tác máy tính khéo léo!" },
-            { icon: "🍬", title: "Một Lời Khen Tuyệt Vời!", desc: "Thầy/Cô và các bạn vô cùng tự hào về em!" }
+            { icon: "🍬", title: "Một Lời Khen Tuyệt Vời!", desc: "Thầy và các bạn vô cùng tự hào về em!" }
         ];
 
         let rewardAutoNextTimer = null;

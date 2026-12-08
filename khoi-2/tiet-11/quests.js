@@ -29,7 +29,7 @@ window.QUESTS_DATA = [
     {
         id: "k2_03",
         word: "pig",
-        vietnamese: "Con lợn (heo)",
+        vietnamese: "Con heo",
         icon: "🐷",
         missingPattern: ["p", "", "g"],
         missingLetters: ["i"],
@@ -130,7 +130,7 @@ window.QUESTS_DATA = [
     {
         id: "k2_14",
         word: "dad",
-        vietnamese: "Người bố",
+        vietnamese: "Ba",
         icon: "👨",
         missingPattern: ["d", "", "d"],
         missingLetters: ["a"],
@@ -215,7 +215,7 @@ window.QUESTS_DATA = [
     {
         id: "k2_23",
         word: "apple",
-        vietnamese: "Quả táo",
+        vietnamese: "Trái táo",
         icon: "🍎",
         missingPattern: ["a", "p", "", "l", ""],
         missingLetters: ["p", "e"],
@@ -224,7 +224,7 @@ window.QUESTS_DATA = [
     {
         id: "k2_24",
         word: "banana",
-        vietnamese: "Quả chuối",
+        vietnamese: "Trái chuối",
         icon: "🍌",
         missingPattern: ["b", "", "n", "", "n", "a"],
         missingLetters: ["a", "a"],
@@ -233,7 +233,7 @@ window.QUESTS_DATA = [
     {
         id: "k2_25",
         word: "orange",
-        vietnamese: "Quả cam",
+        vietnamese: "Trái cam",
         icon: "🍊",
         missingPattern: ["o", "r", "", "n", "g", "e"],
         missingLetters: ["a"],
@@ -242,7 +242,7 @@ window.QUESTS_DATA = [
     {
         id: "k2_26",
         word: "mango",
-        vietnamese: "Quả xoài",
+        vietnamese: "Trái xoài",
         icon: "🥭",
         missingPattern: ["m", "", "n", "g", "o"],
         missingLetters: ["a"],
@@ -251,7 +251,7 @@ window.QUESTS_DATA = [
     {
         id: "k2_27",
         word: "grape",
-        vietnamese: "Quả nho",
+        vietnamese: "Trái nho",
         icon: "🍇",
         missingPattern: ["g", "r", "", "p", "e"],
         missingLetters: ["a"],
@@ -269,7 +269,7 @@ window.QUESTS_DATA = [
     {
         id: "k2_29",
         word: "egg",
-        vietnamese: "Quả trứng",
+        vietnamese: "Trứng",
         icon: "🥚",
         missingPattern: ["", "g", "g"],
         missingLetters: ["e"],

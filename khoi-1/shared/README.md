@@ -37,7 +37,7 @@ khoi-1/shared/
 1. **🦆 Bắt Vịt 3D (Cần cẩu gắp vịt):** Hồ nước với đàn vịt đeo bảng tên học sinh đang bơi lội, cần cẩu 3D hạ xuống kẹp vịt bay lên giữa màn hình kèm tiếng vịt kêu quạc quạc và pháo hoa.
 2. **🏁 Đua Vịt Siêu Tốc:** 4-6 chú vịt mang tên học sinh chưa được gọi đua nước về đích, kèm bình luận tự động vui nhộn.
 3. **🪢 Kéo Co Đại Chiến:** Hai đội thú kéo dây thừng kịch tính, nơ đỏ giằng co qua lại rồi bứt phá hiện tên học sinh chiến thắng.
-4. **🥚 Đập Trứng Khủng Long:** 5 quả trứng sắc màu lắc lư, đập vỡ vỏ trứng bé khủng long ôm thẻ bài học sinh bước ra.
+4. **🥚 Đập Trứng Khủng Long:** 5 cái trứng sắc màu lắc lư, đập vỡ vỏ trứng khủng long con ôm thẻ bài học sinh bước ra.
 5. **🎡 Vòng Quay Cầu Vồng:** Vòng quay Canvas mượt mà kèm âm thanh "tạch tạch" khi kim chỉ lướt qua nan quạt.
 6. **🎁 Mở Rương Kho Báu:** Rương vàng rung lắc phát sáng rồi bung nắp bắn ra thẻ bài vàng óng tên học sinh.
 

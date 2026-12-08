@@ -237,7 +237,7 @@ window.QUESTS_DATA = {
     {
       "id": 16,
       "section": 1,
-      "q": "Nếu đổi tên một thư mục, các tệp bên trong thường sẽ thế nào?",
+      "q": "Nếu đổi tên một thư mục, các tệp bên trong thường sẽ như thế nào?",
       "options": [
         "Vẫn nằm trong thư mục, chỉ tên thư mục thay đổi",
         "Tự động bị xóa",

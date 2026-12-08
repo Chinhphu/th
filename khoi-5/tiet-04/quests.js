@@ -37,7 +37,7 @@ window.QUESTS_DATA = {
       "roundIndex": 1,
       "id": "grid-nhap2",
       "situation": "💡 Tình huống: Thầy yêu cầu em tìm bài thơ \"Lượm\" của Tố Hữu trên mạng và chép lại 4 câu thơ đầu vào máy tính. Cách nào là nhanh nhất?",
-      "hint": "Gợi ý: Chúng ta có thể dùng phím tắt để chép văn bản cực nhanh thay vì gõ lại từng chữ đấy!",
+      "hint": "Gợi ý: Chúng ta có thể dùng phím tắt để chép văn bản cực nhanh thay vì gõ lại từng chữ đó!",
       "multipliers": {
         "A": 0.5,
         "B": 2.0,
@@ -65,7 +65,7 @@ window.QUESTS_DATA = {
       "roundIndex": 2,
       "id": "grid-vu1",
       "situation": "💡 Tình huống: Em cần lưu tấm hình chú cún rất dễ thương trên trang web về máy. Giải pháp nào nhanh và chuẩn nhất?",
-      "hint": "Gợi ý lừa tình: Đừng nhầm lẫn giữa copy văn bản và copy file ảnh ra màn hình nền nhé!",
+      "hint": "Gợi ý lừa tình: Đừng nhầm lẫn giữa copy văn bản và copy file ảnh ra màn hình nền nha!",
       "multipliers": {
         "A": 1.0,
         "B": 2.0,
@@ -121,7 +121,7 @@ window.QUESTS_DATA = {
       "roundIndex": 4,
       "id": "grid-vu3",
       "situation": "💡 Tình huống: Đang lướt web, Nam thấy quảng cáo: \"Bấm vào nhận ngay 1000 kim cương Free Fire!\". Nam nên làm gì?",
-      "hint": "Gợi ý: Đứng trước những miếng mồi ngon miễn phí trên mạng, ta nên ứng xử thế nào để an toàn cho mình và mọi người?",
+      "hint": "Gợi ý: Đứng trước những miếng mồi ngon miễn phí trên mạng, ta nên ứng xử như thế nào để an toàn cho mình và mọi người?",
       "multipliers": {
         "A": 0.5,
         "B": 1.0,

@@ -1083,7 +1083,7 @@ ${slideRelsEntries}
                 if (Array.isArray(rule.disallowSubstrings) && rule.disallowSubstrings.length > 0) {
                     const stillHasTemplate = rule.disallowSubstrings.some(sub => normAll.includes(normalizeText(sub)));
                     if (stillHasTemplate) {
-                        errs.push(`Em hãy thay dòng chữ gợi ý mẫu bằng Họ tên và Tên trường thật của em nhé`);
+                        errs.push(`Em hãy thay dòng chữ gợi ý mẫu bằng Họ tên và Tên trường thật của em nha`);
                     }
                 }
                 if (errs.length === 0) {

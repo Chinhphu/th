@@ -47,10 +47,10 @@ window.QUESTS_DATA = {
       {
         id: "t1-demo",
         teamId: 0,
-        teamName: "Thầy/Cô Làm Mẫu (Demo)",
-        title: "TICKET DEMO: THẦY/CÔ HƯỚNG DẪN MẪU",
+        teamName: "Thầy Làm Mẫu (Demo)",
+        title: "TICKET DEMO: THẦY HƯỚNG DẪN MẪU",
         targetText: "Dòng tiêu đề: \"CÁCH LÀM KEM DƯA HẤU\"",
-        reqText: "• <b>Phông chữ:</b> Arial<br>• <b>Cỡ chữ:</b> 18<br>• <b>Kiểu chữ:</b> In đậm (nút <b>B</b>)<br>• <b>Màu chữ:</b> Đỏ (Red)<br><i>(💡 Lượt Demo: Thầy/Cô thao tác mẫu để cả lớp nắm rõ quy trình: Bấm Bắt đầu & Tải đề → Định dạng Word → Nộp bài → Auto-Grader chấm điểm)</i>",
+        reqText: "• <b>Phông chữ:</b> Arial<br>• <b>Cỡ chữ:</b> 18<br>• <b>Kiểu chữ:</b> In đậm (nút <b>B</b>)<br>• <b>Màu chữ:</b> Đỏ (Red)<br><i>(💡 Lượt Demo: Thầy thao tác mẫu để cả lớp nắm rõ quy trình: Bấm Bắt đầu & Tải đề → Định dạng Word → Nộp bài → Auto-Grader chấm điểm)</i>",
         timeLimit: 120,
         isDemo: true,
         rules: [
@@ -297,10 +297,10 @@ window.QUESTS_DATA = {
       {
         id: "t2-demo",
         teamId: 0,
-        teamName: "Thầy/Cô Làm Mẫu (Demo)",
-        title: "TICKET DEMO: THẦY/CÔ HƯỚNG DẪN BỐ TRÍ ẢNH",
-        targetText: "Hình ảnh que kem dưa hấu (Trên tệp Demo của Thầy/Cô)",
-        reqText: "• Mở tiếp tệp Word <b>BaiThucHanh_Demo_KemDuaHau.docx</b> Thầy/Cô đã làm ở Chặng 1 (đã có Tiêu đề đỏ 18pt Arial)<br>• Nháy chuột chọn <b>ảnh que kem</b> → Bấm nút <b>Layout Options</b> (góc trên bên phải ảnh) → Chọn kiểu <b>Square (Bao quanh)</b><br>• Giữ nguyên định dạng tiêu đề Chặng 1 → Bấm <b>Ctrl + S</b> lưu và nộp bài để cả lớp quan sát quy trình tiếp nối giữa 2 chặng!",
+        teamName: "Thầy Làm Mẫu (Demo)",
+        title: "TICKET DEMO: THẦY HƯỚNG DẪN BỐ TRÍ ẢNH",
+        targetText: "Hình ảnh que kem dưa hấu (Trên tệp Demo của Thầy)",
+        reqText: "• Mở tiếp tệp Word <b>BaiThucHanh_Demo_KemDuaHau.docx</b> Thầy đã làm ở Chặng 1 (đã có Tiêu đề đỏ 18pt Arial)<br>• Nháy chuột chọn <b>ảnh que kem</b> → Bấm nút <b>Layout Options</b> (góc trên bên phải ảnh) → Chọn kiểu <b>Square (Bao quanh)</b><br>• Giữ nguyên định dạng tiêu đề Chặng 1 → Bấm <b>Ctrl + S</b> lưu và nộp bài để cả lớp quan sát quy trình tiếp nối giữa 2 chặng!",
         timeLimit: 120,
         isDemo: true,
         rules: [

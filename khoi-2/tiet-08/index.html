@@ -490,7 +490,7 @@
     <!-- ========================================== -->
     <section class="slide" id="slide-2">
         <div class="section-badge">Viết bài vào vở</div>
-        <h1 class="slide-title" style="margin-bottom: 15px;">Các em lấy vở và bút ra ghi bài nhé! ✍️</h1>
+        <h1 class="slide-title" style="margin-bottom: 15px;">Các em lấy vở và bút ra ghi bài nha! ✍️</h1>
         
         <div class="notebook clean" id="notebook-slide-2">
             <button type="button" class="btn-fs-toggle" onclick="toggleNotebookFullscreen(this)" title="Chế độ toàn màn hình chép bài">⛶</button>
@@ -501,7 +501,7 @@
         </div>
 
         <div class="instruction small" style="margin-top: 20px;">
-            💡 Thầy/Cô và các em cùng kiểm tra xem mình đã ghi đúng thứ, ngày và tên bài chưa nào!
+            💡 Thầy và các em cùng kiểm tra xem mình đã ghi đúng thứ, ngày và tên bài chưa nào!
         </div>
     </section>
 
@@ -543,7 +543,7 @@
         </div>
 
         <div class="instruction" style="background: #fef3c7; border-color: #fde68a; color: #92400e; font-size: 1.7rem;">
-            👉 Hôm nay chúng ta sẽ tiếp tục khám phá một phím vô cùng đặc biệt trên <b>Bàn phím</b> nhé!
+            👉 Hôm nay chúng ta sẽ tiếp tục khám phá một phím vô cùng đặc biệt trên <b>Bàn phím</b> nha!
         </div>
     </section>
 
@@ -647,7 +647,7 @@
         </div>
 
         <div id="shift-feedback" class="instruction" style="color: #1e3a8a; border-color: #facc15; background: #fefce8; font-size: 1.85rem;">
-            👆 Các em hãy bấm chuột hoặc nhấn phím <b>Shift màu vàng</b> trên bàn phím để kiểm tra nhé!
+            👆 Các em hãy bấm chuột hoặc nhấn phím <b>Shift màu vàng</b> trên bàn phím để kiểm tra nha!
         </div>
     </section>
 
@@ -727,7 +727,7 @@
         </div>
 
         <div class="note-banner" style="margin-top: 16px;">
-            💡 <b>Bí mật của phím Shift:</b> Muốn gõ <b>chữ in hoa</b> hoặc <b>kí tự bên trên</b>, em hãy <b>nhấn giữ phím Shift</b> rồi mới gõ phím đó nhé!
+            💡 <b>Bí mật của phím Shift:</b> Muốn gõ <b>chữ in hoa</b> hoặc <b>kí tự bên trên</b>, em hãy <b>nhấn giữ phím Shift</b> rồi mới gõ phím đó nha!
         </div>
     </section>
 
@@ -738,7 +738,7 @@
         <div class="section-badge">Hoạt động luyện tập</div>
         <h1 class="slide-title">Viết kết quả nhận được khi thực hiện thao tác</h1>
         <div class="instruction small">
-            Các em hãy đoán xem khi thực hiện từng thao tác bên dưới, màn hình sẽ hiện chữ gì nhé:
+            Các em hãy đoán xem khi thực hiện từng thao tác bên dưới, màn hình sẽ hiện chữ gì nha:
         </div>
 
         <table class="practice-table">
@@ -793,7 +793,7 @@
             THỬ THÁCH GÕ NHANH CÙNG PHÍM SHIFT
         </h1>
         <div class="instruction small" style="margin-bottom: 8px;">
-            Mời các em xung phong lên máy tính của Thầy/Cô để thực hiện thao tác gõ phím ngẫu nhiên nhé!
+            Mời các em xung phong lên máy tính của Thầy để thực hiện thao tác gõ phím ngẫu nhiên nha!
         </div>
 
         <div class="game-clean-container">
@@ -831,7 +831,7 @@
 
                 <!-- Dòng phản hồi trạng thái khi học sinh gõ trên máy -->
                 <div id="gameStatusAlert" class="game-status-box idle">
-                    ⌨️ Mời em nhấn giữ phím Shift và gõ phím trên máy tính của Thầy/Cô...
+                    ⌨️ Mời em nhấn giữ phím Shift và gõ phím trên máy tính của Thầy...
                 </div>
             </div>
 
@@ -947,7 +947,7 @@
             <div class="info-card" style="justify-content: flex-start;">
                 <h3>Sau bài học này, em đã biết:</h3>
                 <p style="font-size: 1.55rem; color: var(--text-sub); margin-bottom: 16px;">
-                    Các em cùng đọc to và tích chọn những nội dung mình đã nắm vững nhé:
+                    Các em cùng đọc to và tích chọn những nội dung mình đã nắm vững nha:
                 </p>
 
                 <div class="eval-item checked" onclick="toggleEval(this)">
@@ -1352,7 +1352,7 @@
 
             const alertEl = document.getElementById('gameStatusAlert');
             alertEl.className = 'game-status-box idle';
-            alertEl.innerHTML = `⌨️ Mời em nhấn giữ phím <b>Shift</b> và gõ phím trên máy tính của Thầy/Cô...`;
+            alertEl.innerHTML = `⌨️ Mời em nhấn giữ phím <b>Shift</b> và gõ phím trên máy tính của Thầy...`;
 
             // Highlight phím mục tiêu và phím Shift trên bàn phím minh họa
             clearGameKbHighlights();
@@ -1390,7 +1390,7 @@
             // Khi học sinh đang nhấn giữ phím Shift
             if (e.key === 'Shift') {
                 alertEl.className = 'game-status-box idle';
-                alertEl.innerHTML = `👍 Rất tốt! Em đang giữ phím Shift rồi, giờ hãy gõ tiếp <b>${currentMission.keyHint}</b> nhé!`;
+                alertEl.innerHTML = `👍 Rất tốt! Em đang giữ phím Shift rồi, giờ hãy gõ tiếp <b>${currentMission.keyHint}</b> nha!`;
                 return;
             }
 
@@ -1418,9 +1418,9 @@
                 alertEl.className = 'game-status-box wrong';
 
                 if (!e.shiftKey) {
-                    alertEl.innerHTML = `⚠️ Em quên nhấn giữ <b>phím Shift</b> rồi! Hãy dùng một tay giữ chặt Shift, tay kia gõ phím nhé!`;
+                    alertEl.innerHTML = `⚠️ Em quên nhấn giữ <b>phím Shift</b> rồi! Hãy dùng một tay giữ chặt Shift, tay kia gõ phím nha!`;
                 } else {
-                    alertEl.innerHTML = `🤔 Em gõ nhầm phím "<b>${e.key}</b>" rồi! Phím cần gõ là "<b>${currentMission.char}</b>". Hãy thử lại nhé!`;
+                    alertEl.innerHTML = `🤔 Em gõ nhầm phím "<b>${e.key}</b>" rồi! Phím cần gõ là "<b>${currentMission.char}</b>". Hãy thử lại nha!`;
                 }
             }
         });

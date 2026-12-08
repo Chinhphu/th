@@ -1450,7 +1450,7 @@
 
             <!-- Hộp phản hồi trạng thái -->
             <div class="battle-feedback-alert idle" id="battleStatusAlert">
-                ⌨️ Em hãy gõ số đáp án bằng <b>Bàn phím</b> rồi dùng <b>Chuột</b> bấm nút <b>TẤN CÔNG</b> nhé!
+                ⌨️ Em hãy gõ số đáp án bằng <b>Bàn phím</b> rồi dùng <b>Chuột</b> bấm nút <b>TẤN CÔNG</b> nha!
             </div>
         </section>
 
@@ -2057,7 +2057,7 @@
 
         function clearClassHistory() {
             const classTitle = currentClass.replace('_', '/');
-            if (!confirm(`Thầy/Cô có chắc chắn muốn XÓA DỮ LIỆU phiên học của lớp ${classTitle} để bắt đầu lại không?`)) {
+            if (!confirm(`Thầy có chắc chắn muốn XÓA DỮ LIỆU phiên học của lớp ${classTitle} để bắt đầu lại không?`)) {
                 return;
             }
             try {
@@ -2447,7 +2447,7 @@
             if (!userValStr) {
                 playAudioTone('wrong');
                 alertEl.className = 'battle-feedback-alert wrong';
-                alertEl.innerHTML = `⚠️ Em chưa gõ đáp án kìa! Hãy dùng <b>Bàn phím</b> gõ kết quả vào ô trước nhé!`;
+                alertEl.innerHTML = `⚠️ Em chưa gõ đáp án kìa! Hãy dùng <b>Bàn phím</b> gõ kết quả vào ô trước nha!`;
                 inputEl.focus();
                 return;
             }
@@ -2515,7 +2515,7 @@
                             gachaContainer.classList.add('active');
                         }
                         playAudioTone('giftDrop');
-                        alertEl.innerHTML = `🎁 Hộp Quà Bí Ẩn đã xuất hiện! Em hãy cầm chuột CLICK vào Hộp Quà để mở thưởng nhé! 🖱️`;
+                        alertEl.innerHTML = `🎁 Hộp Quà Bí Ẩn đã xuất hiện! Em hãy cầm chuột CLICK vào Hộp Quà để mở thưởng nha! 🖱️`;
                         isAttacking = false;
                     }, 400);
                 }, 400);
@@ -2553,7 +2553,7 @@
             { icon: "🛡️", title: "Thẻ Dũng Sĩ Toán Học!", desc: "Trao tặng em danh hiệu Dũng Sĩ Toán Học Nhí xuất sắc!" },
             { icon: "⭐", title: "+1 Điểm Cộng Điểm Mười!", desc: "Chúc mừng em nhận được 1 điểm cộng hoa điểm mười hôm nay!" },
             { icon: "👑", title: "Vương Miện Thông Thái!", desc: "Vinh danh em là người có đôi mắt tinh anh và thao tác máy tính khéo léo!" },
-            { icon: "🍬", title: "Một Lời Khen Tuyệt Vời!", desc: "Thầy/Cô và các bạn vô cùng tự hào về em!" }
+            { icon: "🍬", title: "Một Lời Khen Tuyệt Vời!", desc: "Thầy và các bạn vô cùng tự hào về em!" }
         ];
 
         let rewardAutoNextTimer = null;
@@ -2838,12 +2838,12 @@
                     if (uploadRes && uploadRes.status === 'success') {
                         playAudioTone('fanfare');
                         showToast('✅ Đã lưu file CSV thành công vào Google Drive!', 'ok', 5000);
-                        alert(`✅ BẮN FILE LÊN GOOGLE DRIVE THÀNH CÔNG!\n\n📁 Tên file: ${fileName}\n🏫 Lớp: ${classTitle}\n👥 Sĩ số đã hoàn thành: ${trackingRecords.length} học sinh\n\nFile CSV kết quả đã được lưu an toàn vào Thư mục "Log tiết học" trên Google Drive của Thầy/Cô!`);
+                        alert(`✅ BẮN FILE LÊN GOOGLE DRIVE THÀNH CÔNG!\n\n📁 Tên file: ${fileName}\n🏫 Lớp: ${classTitle}\n👥 Sĩ số đã hoàn thành: ${trackingRecords.length} học sinh\n\nFile CSV kết quả đã được lưu an toàn vào Thư mục "Log tiết học" trên Google Drive của Thầy!`);
                     } else {
                         // Trường hợp uploadCsvToDrive trong core.js fallback tự tải về máy do mất mạng
                         playAudioTone('ding');
                         showToast(`📥 Đã tự động tải file CSV về máy: ${fileName}`, 'warn', 5000);
-                        alert(`📥 ĐÃ TẢI FILE CSV VỀ MÁY TÍNH!\n\n📁 Tên file: ${fileName}\n🏫 Lớp: ${classTitle}\n\n⚠️ Lưu ý: Kết nối Google Drive chưa phản hồi hoặc bị chặn tường lửa, hệ thống đã TỰ ĐỘNG TẢI FILE CSV VỀ THƯ MỤC DOWNLOADS của máy tính Thầy/Cô an toàn 100%!`);
+                        alert(`📥 ĐÃ TẢI FILE CSV VỀ MÁY TÍNH!\n\n📁 Tên file: ${fileName}\n🏫 Lớp: ${classTitle}\n\n⚠️ Lưu ý: Kết nối Google Drive chưa phản hồi hoặc bị chặn tường lửa, hệ thống đã TỰ ĐỘNG TẢI FILE CSV VỀ THƯ MỤC DOWNLOADS của máy tính Thầy an toàn 100%!`);
                     }
                 } catch (err) {
                     console.error('Lỗi khi bắn Drive:', err);
@@ -2882,7 +2882,7 @@
 
                 playAudioTone('ding');
                 showToast(`📥 Đã tải file CSV về máy: ${fileName}`, 'ok', 4000);
-                alert(`📥 TẢI FILE CSV VỀ MÁY THÀNH CÔNG!\n\n📁 Tên file: ${fileName}\n🏫 Lớp: ${classTitle}\n👥 Sĩ số đã lưu: ${trackingRecords.length} học sinh\n\nFile CSV đã được tải về thư mục Downloads của Thầy/Cô!`);
+                alert(`📥 TẢI FILE CSV VỀ MÁY THÀNH CÔNG!\n\n📁 Tên file: ${fileName}\n🏫 Lớp: ${classTitle}\n👥 Sĩ số đã lưu: ${trackingRecords.length} học sinh\n\nFile CSV đã được tải về thư mục Downloads của Thầy!`);
             }
         }
 

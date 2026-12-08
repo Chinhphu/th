@@ -2857,7 +2857,7 @@
                 box.className = 'setup-t13-preview empty';
                 box.innerHTML = `
                     <div>ℹ️ Chưa có dữ liệu cục bộ Tiết 13 cho <b>Lớp ${escapeHtml(clsLabel)}</b> trên máy này.</div>
-                    <div style="font-weight:700; font-size:0.88rem; margin-top:2px;">(Nếu dạy Tiết 13 ở máy khác, thầy/cô vào <b>⚙️ Thiết đặt → 📁 Nạp CSV Tiết 13</b> để cộng nối tiếp nhé!)</div>
+                    <div style="font-weight:700; font-size:0.88rem; margin-top:2px;">(Nếu dạy Tiết 13 ở máy khác, thầy vào <b>⚙️ Thiết đặt → 📁 Nạp CSV Tiết 13</b> để cộng nối tiếp nha!)</div>
                 `;
             }
         }
@@ -2900,7 +2900,7 @@
                 }
                 if (total >= 4 * 1024 * 1024) {
                     const mb = (total / (1024 * 1024)).toFixed(1);
-                    showToast(`⚠️ Bộ nhớ trình duyệt gần đầy (${mb}MB / ~5MB)! Thầy/Cô nhớ xuất CSV rồi bấm "🔄 Dạy Lớp Mới" sau khi xong nhé.`, 'warn');
+                    showToast(`⚠️ Bộ nhớ trình duyệt gần đầy (${mb}MB / ~5MB)! Thầy nhớ xuất CSV rồi bấm "🔄 Dạy Lớp Mới" sau khi xong nha.`, 'warn');
                 }
             } catch (_) {}
         }
@@ -2927,7 +2927,7 @@
                 }));
             } catch (err) {
                 if (err && (err.name === 'QuotaExceededError' || err.code === 22)) {
-                    showToast('⚠️ Bộ nhớ trình duyệt đã đầy! Thầy/Cô xuất CSV rồi dọn lớp cũ nhé!', 'warn');
+                    showToast('⚠️ Bộ nhớ trình duyệt đã đầy! Thầy xuất CSV rồi dọn lớp cũ nha!', 'warn');
                 }
             }
             if (isTeamStationMode() && window.TeamHub && typeof window.TeamHub.scheduleAutoSync === 'function') {
@@ -3677,7 +3677,7 @@
 
         function rerollRandomQuest() {
             if (!isGameActive) {
-                showToast('ℹ️ Bấm "▶ BẮT ĐẦU" để mở thử thách trước nhé!');
+                showToast('ℹ️ Bấm "▶ BẮT ĐẦU" để mở thử thách trước nha!');
                 return;
             }
             pickRandomQuest();
@@ -3758,7 +3758,7 @@
                 void card.offsetWidth;
                 card.classList.add('wrong-shake');
                 playSfxWrong();
-                showToast('🙈 Chưa đúng rồi, thử lại nhé!');
+                showToast('🙈 Chưa đúng rồi, thử lại nha!');
             }
         }
 
@@ -3777,7 +3777,7 @@
                     card.classList.add('wrong-shake');
                 }
                 playSfxWrong();
-                showToast('🙈 Nhầm thẻ rồi! Hãy tìm đúng hình yêu cầu nhé.');
+                showToast('🙈 Nhầm thẻ rồi! Hãy tìm đúng hình yêu cầu nha.');
             }
         }
 
@@ -3878,7 +3878,7 @@
                 }
             } else {
                 playSfxWrong();
-                showToast('🙈 Chưa khớp rồi! Em nhìn kỹ hình và thử lại nhé.');
+                showToast('🙈 Chưa khớp rồi! Em nhìn kỹ hình và thử lại nha.');
             }
         }
 

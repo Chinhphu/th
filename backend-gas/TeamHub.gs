@@ -792,7 +792,7 @@ function handleSubmitArtwork(data) {
     return createJsonResponse({
       status: 'locked',
       phase: cfg.phase,
-      message: 'Thầy/Cô đã khóa cổng nộp tranh để chuẩn bị Triển lãm bình chọn!'
+      message: 'Thầy đã khóa cổng nộp tranh để chuẩn bị Triển lãm bình chọn!'
     });
   }
 

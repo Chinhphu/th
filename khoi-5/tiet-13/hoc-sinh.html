@@ -205,7 +205,7 @@
                         ${window.StudentShell.renderDownloadGuideHtml('Word')}
                        </div>`
                     : `<div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <span style="font-size:0.83rem;font-weight:800;color:#334155;">📝 Làm tiếp ngay trên tệp <b>TreEmHomNay.docx</b> đang mở nhé!</span>
+                        <span style="font-size:0.83rem;font-weight:800;color:#334155;">📝 Làm tiếp ngay trên tệp <b>TreEmHomNay.docx</b> đang mở nha!</span>
                         <button type="button" id="btnRedownloadStarterSmall" style="background:transparent;color:#2563eb;font-size:0.78rem;font-weight:800;text-decoration:underline;padding:0;">Tải lại tệp gốc nếu lỡ xóa</button>
                        </div>`;
 
@@ -330,7 +330,7 @@
                 if (dz && window.OoxmlCore && typeof window.OoxmlCore.setupOfficeDropzone === 'function') {
                     window.OoxmlCore.setupOfficeDropzone(dz, {
                         extension: '.docx',
-                        invalidMsg: '⚠️ Em hãy chọn tệp Word (.docx) nhé!',
+                        invalidMsg: '⚠️ Em hãy chọn tệp Word (.docx) nha!',
                         gradeFile: async (file) => ({ file }),
                         options: {
                             onResult: (_, file) => gradeUploadedDocx(curContract, file)

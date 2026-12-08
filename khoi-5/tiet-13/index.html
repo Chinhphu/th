@@ -1261,7 +1261,7 @@
                 <div class="stage-card">
                     <div class="sgk-badge">⏱️ 5 PHÚT VÀNG CUỐI TIẾT • ACTIVE RECALL</div>
                     <h2 class="slide-title">🧠 Em Ghi Nhớ Trước Khi Kết Thúc Tiết</h2>
-                    <p class="lead-text">Học sinh tự nêu lại 4 thao tác biên tập văn bản, quy tắc chèn ảnh ghi nguồn và định dạng trước khi thầy/cô bấm mở từng thẻ chốt kiến thức!</p>
+                    <p class="lead-text">Học sinh tự nêu lại 4 thao tác biên tập văn bản, quy tắc chèn ảnh ghi nguồn và định dạng trước khi thầy bấm mở từng thẻ chốt kiến thức!</p>
 
                     <div class="summary-card-grid grid-3" id="summaryCardsBox"></div>
 
@@ -1294,7 +1294,7 @@
                 <div class="stage-card">
                     <div class="sgk-badge">📝 CHẾ ĐỘ GIÁO VIÊN • RÀ SOÁT & CHỈNH SỬA TRƯỚC KHI LƯU DRIVE</div>
                     <h2 class="slide-title">📋 Rà Soát Điểm Tổ & Đánh Giá Học Sinh (TT27 / SMAS)</h2>
-                    <p class="lead-text">Chỉ những em trực tiếp thao tác hoặc phát biểu mới được tính lượt tham gia. Thầy/Cô có thể chỉnh điểm tổ, đổi mức <b>T / H / C</b> hoặc sửa nhận xét <b>SMAS</b> trước khi xuất CSV!</p>
+                    <p class="lead-text">Chỉ những em trực tiếp thao tác hoặc phát biểu mới được tính lượt tham gia. Thầy có thể chỉnh điểm tổ, đổi mức <b>T / H / C</b> hoặc sửa nhận xét <b>SMAS</b> trước khi xuất CSV!</p>
 
                     <div style="font-weight:900;font-size:1.05rem;color:var(--k5-dark);margin-bottom:8px;">1. Điểm tổng kết các Tổ / Máy:</div>
                     <div class="review-teams-grid" id="reviewTeamsGrid"></div>
@@ -1372,7 +1372,7 @@
             <div style="font-size:1.25rem;font-weight:900;color:#b45309;" id="gachaModalTitle">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
             <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
             <div style="font-size:1.02rem;font-weight:700;color:#475569;margin-bottom:18px;" id="gachaHintText">
-                Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nhé (không mất lượt)!
+                Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nha (không mất lượt)!
             </div>
             <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
                 <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
@@ -1832,7 +1832,7 @@
             window.switchToDemonTurn = function () {
                 const activeDemons = state.demons.filter(d => d.status !== 'slime');
                 if (activeDemons.length === 0) {
-                    notify('😈 Chưa có học sinh hoạt động trong Phe Quỷ! Hãy thêm trước nhé.', 'warn');
+                    notify('😈 Chưa có học sinh hoạt động trong Phe Quỷ! Hãy thêm trước nha.', 'warn');
                     openDemonManagerModal();
                     return;
                 }
@@ -2198,7 +2198,7 @@
                     const uncalled = eligible.filter(s => !doneSet.has(s));
                     pool = uncalled.length > 0 ? uncalled : (eligible.length > 0 ? eligible : state.students);
                     document.getElementById('gachaModalTitle').textContent = '🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH';
-                    document.getElementById('gachaHintText').textContent = 'Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nhé (không mất lượt)!';
+                    document.getElementById('gachaHintText').textContent = 'Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nha (không mất lượt)!';
                 }
 
                 const box = document.getElementById('gachaDisplayName');
@@ -2276,7 +2276,7 @@
                             btn.textContent = origText;
                         }, 5000);
                     }
-                    notify('📥 Đã tải TreEmHomNay.docx (bản nháp thô của AI)! Mở lên trong Word để dạy nhé.', 'ok', 3500);
+                    notify('📥 Đã tải TreEmHomNay.docx (bản nháp thô của AI)! Mở lên trong Word để dạy nha.', 'ok', 3500);
                 } catch (err) {
                     notify('⚠️ Không thể tạo tệp .docx: ' + (err.message || err), 'bad');
                 }
@@ -2714,7 +2714,7 @@
                 if (isTeamStationMode()) {
                     const failNotice = (cs.gradeResult && !cs.gradeResult.pass)
                         ? `<div style="margin-bottom:10px;">
-                               <div style="font-weight:900;color:#b91c1c;margin-bottom:6px;">⚠️ Vừa chấm: ${cs.gradeResult.passedCount}/${cs.gradeResult.totalCount} tiêu chí đạt — sửa các mục ❌ trong Word rồi kéo thả nộp lại nhé!</div>
+                               <div style="font-weight:900;color:#b91c1c;margin-bottom:6px;">⚠️ Vừa chấm: ${cs.gradeResult.passedCount}/${cs.gradeResult.totalCount} tiêu chí đạt — sửa các mục ❌ trong Word rồi kéo thả nộp lại nha!</div>
                                ${renderGradeDetailsHtml(cs.gradeResult)}
                            </div>`
                         : '';
@@ -2949,7 +2949,7 @@
                     } else {
                         cs.phase = 'work';
                         if (window.SFX) window.SFX.wrong();
-                        notify(`⚠️ Mới đạt ${result.passedCount}/${result.totalCount} tiêu chí. Xem mục ❌ rồi sửa lại trong Word nhé!`, 'warn', 4000);
+                        notify(`⚠️ Mới đạt ${result.passedCount}/${result.totalCount} tiêu chí. Xem mục ❌ rồi sửa lại trong Word nha!`, 'warn', 4000);
                     }
                     renderTeamsSidebar();
                     renderAuctionSlide();
@@ -3035,7 +3035,7 @@
                         notify(`✅ Đã cứu tệp TreEmHomNay.docx thành công! Sẵn sàng cho Hợp đồng kế tiếp!`, 'ok', 3500);
                     } else {
                         if (window.SFX) window.SFX.wrong();
-                        notify(`⚠️ Vẫn còn tiêu chí chưa đạt (${result.passedCount}/${result.totalCount}). Xem mục màu đỏ để sửa tiếp nhé!`, 'warn', 3500);
+                        notify(`⚠️ Vẫn còn tiêu chí chưa đạt (${result.passedCount}/${result.totalCount}). Xem mục màu đỏ để sửa tiếp nha!`, 'warn', 3500);
                     }
                 }
 
@@ -3134,7 +3134,7 @@
                     ? `<button type="button" class="btn-nav-step secondary" onclick="retryDemoContract('${contract.id}')">🔄 Demo lại HĐ này</button>`
                     : '';
                 const doneHint = (stationMode && allContractsDone)
-                    ? `<div style="margin-top:8px;color:#166534;font-weight:900;">👉 Đã xong hết các Hợp đồng! Bấm nút xanh để nộp kết quả về Giáo viên nhé!</div>`
+                    ? `<div style="margin-top:8px;color:#166534;font-weight:900;">👉 Đã xong hết các Hợp đồng! Bấm nút xanh để nộp kết quả về Giáo viên nha!</div>`
                     : '';
                 const doneTitle = teacherDemo
                     ? `✅ Đã Demo Hợp Đồng ${contract.number}!`
@@ -3241,7 +3241,7 @@
 
                 const demoBannerHtml = teacherDemo
                     ? `<div style="background:#e0f2fe;border:1.5px solid #38bdf8;color:#075985;padding:8px 12px;border-radius:11px;font-size:0.9rem;font-weight:800;margin-bottom:10px;">
-                           👁️ <b>Chế độ GV Demo:</b> Không cộng/trừ điểm các tổ. Thầy/Cô có thể chọn thử đáp án hoặc bấm thẳng nút mở đáp án bên dưới.
+                           👁️ <b>Chế độ GV Demo:</b> Không cộng/trừ điểm các tổ. Thầy có thể chọn thử đáp án hoặc bấm thẳng nút mở đáp án bên dưới.
                        </div>`
                     : '';
 
@@ -3378,7 +3378,7 @@
                     notify(`🌟 Có ${winCount}/${state.teams.length} tổ trả lời đúng câu này!`, 'ok');
                 } else {
                     if (window.SFX) window.SFX.wrong();
-                    notify('💡 Chưa có tổ nào đoán trúng câu này, xem giải thích bên dưới nhé!', 'warn');
+                    notify('💡 Chưa có tổ nào đoán trúng câu này, xem giải thích bên dưới nha!', 'warn');
                 }
 
                 renderTeamsSidebar();

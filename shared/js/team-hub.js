@@ -1222,7 +1222,7 @@
                 <div style="font-size:2.4rem;">🎓</div>
                 <h2 style="margin:6px 0 6px;color:#0f172a;font-size:1.38rem;font-weight:900;">Khu vực trình chiếu Giáo viên</h2>
                 <p style="margin:0 0 16px;color:#475569;font-weight:700;font-size:0.93rem;line-height:1.45;">
-                    Nếu con là <b>Học sinh</b>, bấm nút màu xanh bên dưới để vào đúng trang làm bài nhé!
+                    Nếu con là <b>Học sinh</b>, bấm nút màu xanh bên dưới để vào đúng trang làm bài nha!
                 </p>
                 <a href="${esc(studentUrl)}" style="display:block;width:100%;padding:15px 18px;border-radius:15px;background:linear-gradient(135deg,#16a34a,#15803d);color:#ffffff;font-weight:900;font-size:1.14rem;text-decoration:none;box-shadow:0 5px 0 #14532d;margin-bottom:16px;">
                     🚀 VÀO TRANG LÀM BÀI CỦA HỌC SINH
@@ -1752,7 +1752,7 @@
                     </div>
                     <div class="th-progress-list" id="th-team-progress-list"></div>
                     <div id="th-submit-status-box" class="th-submit-status idle">
-                        ☁️ Tự động gửi kết quả về máy Thầy/Cô sau mỗi bước!
+                        ☁️ Tự động gửi kết quả về máy Thầy sau mỗi bước!
                     </div>
                     <div id="th-game-reward-wrap" style="display:none;">
                         <button type="button" class="th-btn-submit" id="th-btn-unlock-game" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;box-shadow:0 4px 0 #b45309;">

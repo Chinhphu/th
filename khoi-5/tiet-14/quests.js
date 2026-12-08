@@ -521,7 +521,7 @@
       case 'm1_authors': {
         if (!a.title) return bad(ruleId, 'Không tìm thấy tên bài hát “Em đi giữa biển vàng” ở đầu bài.');
         if (!a.nhac.length || !a.loi.length) return bad(ruleId, 'Bị mất dòng “Nhạc: …” hoặc “Lời: …”.');
-        if (a.nhac.length > 1 || a.loi.length > 1) return bad(ruleId, 'Tác giả đang bị lặp 2 lần → em đã dùng Copy. Xóa bản thừa dưới tên bài nhé!');
+        if (a.nhac.length > 1 || a.loi.length > 1) return bad(ruleId, 'Tác giả đang bị lặp 2 lần → em đã dùng Copy. Xóa bản thừa dưới tên bài nha!');
         const lastLyric = a.lyrics.length ? a.lyrics[a.lyrics.length - 1].i : -1;
         const nIdx = a.nhac[0].i;
         const lIdx = a.loi[0].i;

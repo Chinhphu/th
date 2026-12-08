@@ -644,7 +644,7 @@
                 <h2>NHIỆM VỤ VÒNG CUỐI</h2>
                 <div class="rules-box">
                     <p style="font-size:24px; font-weight:700; line-height:1.6; margin:6px 0;">
-                        1. Thầy/Cô bấm chọn 1 nhiệm vụ (từ a đến f) ở cột bên phải.<br>
+                        1. Thầy bấm chọn 1 nhiệm vụ (từ a đến f) ở cột bên phải.<br>
                         2. Học sinh đại diện quan sát trang web Hoa Học Trò và <b>click chính xác vào vị trí đó</b>!<br>
                         3. Click đúng sẽ được cộng điểm và mở Túi Mù!
                     </p>
@@ -1297,14 +1297,14 @@
 
             if (clickedEl.dataset.target === v1_tasks[v1_currentTask].target) {
                 flashStage(true);
-                alertBox.innerHTML = `🎉 CHÍNH XÁC! <br><span style="font-size: 15px; color: #087d69">Thầy/Cô hãy cho bạn mở TÚI MÙ nhé!</span>`;
+                alertBox.innerHTML = `🎉 CHÍNH XÁC! <br><span style="font-size: 15px; color: #087d69">Thầy hãy cho bạn mở TÚI MÙ nha!</span>`;
                 alertBox.style.borderColor = 'var(--mint)';
                 alertBox.style.color = '#087d69';
                 alertBox.classList.add('show');
                 rewardActiveTeam(50, 'Vòng 1: Tìm đúng ' + v1_tasks[v1_currentTask].text);
             } else {
                 flashStage(false);
-                alertBox.innerHTML = `🚨 SAI RỒI! <br><span style="font-size: 15px; color: var(--coral)">Hãy nhìn lại thật kỹ nhé!</span>`;
+                alertBox.innerHTML = `🚨 SAI RỒI! <br><span style="font-size: 15px; color: var(--coral)">Hãy nhìn lại thật kỹ nha!</span>`;
                 alertBox.style.borderColor = 'var(--coral)';
                 alertBox.style.color = 'var(--coral)';
                 alertBox.classList.add('show');
@@ -1328,7 +1328,7 @@
             const alertBox = document.getElementById('custom-alert-v2');
             if (doorName === v2_questions[v2_current].ans) {
                 flashStage(true);
-                alertBox.innerHTML = `🎉 CHÍNH XÁC! <br><span style="font-size: 15px; color: #087d69">Giỏi quá, hãy bốc TÚI MÙ đi nào!</span>`;
+                alertBox.innerHTML = `🎉 CHÍNH XÁC! <br><span style="font-size: 15px; color: #087d69">Làm tốt lắm, mời bốc TÚI MÙ!</span>`;
                 alertBox.style.borderColor = 'var(--mint)';
                 alertBox.style.color = '#087d69';
                 alertBox.classList.add('show');
@@ -1359,14 +1359,14 @@
             const alertBox = document.getElementById('custom-alert-v3');
             if (studentAnswer === v3_questions[v3_current].isFile) {
                 flashStage(true);
-                alertBox.innerHTML = `🎉 CHÍNH XÁC! <br><span style="font-size: 15px; color: #087d69">Thầy/Cô hãy cho đội này bốc TÚI MÙ.</span>`;
+                alertBox.innerHTML = `🎉 CHÍNH XÁC! <br><span style="font-size: 15px; color: #087d69">Thầy hãy cho đội này bốc TÚI MÙ.</span>`;
                 alertBox.style.borderColor = 'var(--mint)';
                 alertBox.style.color = '#087d69';
                 alertBox.classList.add('show');
                 rewardActiveTeam(50, 'Vòng 3: ' + v3_questions[v3_current].text);
             } else {
                 flashStage(false);
-                alertBox.innerHTML = `🚨 SAI RỒI! <br><span style="font-size: 15px; color: var(--coral)">Cách này không truyền được tệp đâu nhé!</span>`;
+                alertBox.innerHTML = `🚨 SAI RỒI! <br><span style="font-size: 15px; color: var(--coral)">Cách này không truyền được tệp đâu nha!</span>`;
                 alertBox.style.borderColor = 'var(--coral)';
                 alertBox.style.color = 'var(--coral)';
                 alertBox.classList.add('show');
@@ -1394,7 +1394,7 @@
 
             const alertBox = document.getElementById('custom-alert-v4');
             if (!v4_currentTask) {
-                toast('⚠️ Thầy/Cô hãy chọn Nhiệm vụ bên phải trước!', 2500, 'var(--coral)');
+                toast('⚠️ Thầy hãy chọn Nhiệm vụ bên phải trước!', 2500, 'var(--coral)');
                 return;
             }
 

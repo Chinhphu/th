@@ -961,7 +961,7 @@ window.QUESTS_DATA = {
         },
         "level_1": {
           "title": "Thử Thách Trò Chơi Luyện Ngón 'Bắn Chữ Rơi'",
-          "desc": "Phần mềm Kiran cập nhật các trò chơi luyện ngón cực kỳ hấp dẫn: Chữ cái rơi từ trên trời xuống, gõ đúng phím để phá hủy quả bong bóng chữ!",
+          "desc": "Phần mềm Kiran cập nhật các trò chơi luyện ngón cực kỳ hấp dẫn: Chữ cái rơi từ trên trời xuống, gõ đúng phím để phá hủy trái bong bóng chữ!",
           "choices": [
             {
               "key": "free_download",
@@ -1013,7 +1013,7 @@ window.QUESTS_DATA = {
         },
         "level_3": {
           "title": "Trợ Giảng Nhí Giúp Đỡ Các Bạn Yếu Kỹ Năng Bàn Phím",
-          "desc": "Tổ trở thành những chuyên gia gõ phím 10 ngón xuất sắc nhất (Level MAX)! Thầy cô mời làm Trợ giảng nhí hướng dẫn các bạn trong lớp!",
+          "desc": "Tổ trở thành những chuyên gia gõ phím 10 ngón xuất sắc nhất (Level MAX)! Thầy cô mời làm Trợ giảng hướng dẫn các bạn trong lớp!",
           "choices": [
             {
               "key": "free_download",

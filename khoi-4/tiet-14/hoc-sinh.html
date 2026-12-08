@@ -396,7 +396,7 @@
                         ${window.StudentShell.renderDownloadGuideHtml('PowerPoint')}
                        </div>`
                     : `<div class="k4-continue">
-                        <span>✅ Đã tải <b>${STARTER_NAME}</b> — làm tiếp ngay trên tệp đang mở trong PowerPoint nhé!</span>
+                        <span>✅ Đã tải <b>${STARTER_NAME}</b> — làm tiếp ngay trên tệp đang mở trong PowerPoint nha!</span>
                         <button type="button" class="k4-link" id="btnRedownloadStarter">Tải lại tệp gốc nếu lỡ xóa</button>
                        </div>`;
 
@@ -458,20 +458,20 @@
                         <div class="k4-verdict warn-unedited" id="k4VerdictBox">
                             <div style="font-size:1.06rem;margin-bottom:6px;">⚠️ <b>Tệp con vừa chọn CHƯA CÓ THAY ĐỔI NÀO!</b></div>
                             <div>Có thể con <b>quên bấm Lưu 💾 (File → Save)</b> trong PowerPoint, hoặc vừa <b>chọn nhầm tệp gốc chưa sửa</b> trong mục Downloads (nếu lỡ tải 2 tệp).</div>
-                            <div style="margin-top:6px;">👉 Quay lại PowerPoint bấm <b>💾 (File → Save)</b> → rồi chọn lại tệp mới lưu ở <b>dòng trên cùng của Downloads</b> nhé!</div>
+                            <div style="margin-top:6px;">👉 Quay lại PowerPoint bấm <b>💾 (File → Save)</b> → rồi chọn lại tệp mới lưu ở <b>dòng trên cùng của Downloads</b> nha!</div>
                         </div>`;
                 } else if (res) {
                     const fallbackErrHtml = (!hasStepFailVisible && Array.isArray(res.messages) && res.messages.length)
                         ? `<div style="margin-bottom:6px;font-size:0.94rem;">${res.messages.map(m => `<div>${m}</div>`).join('')}</div>`
                         : '';
                     const partialNote = (isSingleTask && totalMaxScore > 0)
-                        ? `<div style="margin-bottom:6px;color:#166534;">✨ Con đã đạt <b>${totalMaxScore}/${cur.reward} Xu</b>! Cố thêm 1 chút cho đủ hết nhé:</div>`
+                        ? `<div style="margin-bottom:6px;color:#166534;">✨ Em đã đạt <b>${totalMaxScore}/${cur.reward} Xu</b>! Cố thêm 1 chút cho đủ hết nha:</div>`
                         : '';
                     verdictHtml = `
                         <div class="k4-verdict fail" id="k4VerdictBox">
                             ${partialNote}
                             ${fallbackErrHtml}
-                            🔧 ${hasStepFailVisible ? 'Xem mục <b>❌</b> ở trên → sửa trong PowerPoint' : 'Sửa lại trong PowerPoint'} → bấm <b>💾 (File → Save)</b> → chọn lại tệp nhé!
+                            🔧 ${hasStepFailVisible ? 'Xem mục <b>❌</b> ở trên → sửa trong PowerPoint' : 'Sửa lại trong PowerPoint'} → bấm <b>💾 (File → Save)</b> → chọn lại tệp nha!
                             ${rosterCtaHtml}
                         </div>`;
                 }
@@ -543,7 +543,7 @@
                 if (dz && window.OoxmlCore && typeof window.OoxmlCore.setupOfficeDropzone === 'function') {
                     window.OoxmlCore.setupOfficeDropzone(dz, {
                         extension: '.pptx',
-                        invalidMsg: '⚠️ Con hãy chọn tệp PowerPoint (.pptx) nhé!',
+                        invalidMsg: '⚠️ Em hãy chọn tệp PowerPoint (.pptx) nha!',
                         gradeFile: async (file) => ({ file }),
                         options: { onResult: (_, file) => gradeUploadedPptx(file) }
                     });
@@ -611,10 +611,10 @@
                 if (newlyPassed.length && typeof window.showToast === 'function') {
                     window.showToast(`🎉 Đạt chuẩn: ${newlyPassed.join(', ')}!`, 'ok');
                 } else if (out.looksUneditedStarter && !isPassed(cur.id) && typeof window.showToast === 'function') {
-                    window.showToast('⚠️ Tệp chưa có thay đổi! Hãy bấm Lưu 💾 (File → Save) trong PowerPoint rồi nộp lại nhé!', 'warn');
+                    window.showToast('⚠️ Tệp chưa có thay đổi! Hãy bấm Lưu 💾 (File → Save) trong PowerPoint rồi nộp lại nha!', 'warn');
                 }
 
-                // Tự động đồng bộ cả Đạt lẫn Chưa đạt về Bảng Đua Live của Thầy/Cô
+                // Tự động đồng bộ cả Đạt lẫn Chưa đạt về Bảng Đua Live của Thầy
                 persist(true);
                 renderAll(true);
             }

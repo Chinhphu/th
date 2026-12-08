@@ -3046,7 +3046,7 @@
                         <div class="we-search">
                             <span class="glass" ${isStage2 ? 'style="cursor:pointer;" onclick="const inp=document.getElementById(\'we-search-input\'); if(inp) executeExplorerSearch(inp.value);"' : ''}>🔍</span>
                             ${!isStage2 ? `
-                                <input placeholder="Search (Mở khóa ở Mục 2)" readonly onclick="toast('💡 Hãy học xong Mục 2 để mở khóa ô Tìm kiếm nhé!', 2500, 'var(--blue)')">
+                                <input placeholder="Search (Mở khóa ở Mục 2)" readonly onclick="toast('💡 Hãy học xong Mục 2 để mở khóa ô Tìm kiếm nha!', 2500, 'var(--blue)')">
                             ` : `
                                 <input id="we-search-input" type="text" placeholder="Tìm tệp... (Gõ tên & nhấn Enter)" value="${escapeHtml(gameState.searchQuery || '')}" onkeydown="if(event.key==='Enter') executeExplorerSearch(this.value)">
                                 ${gameState.searchQuery ? `<button class="btn-clear-search" onclick="clearExplorerSearch()" title="Xóa tìm kiếm">✕</button>` : ''}

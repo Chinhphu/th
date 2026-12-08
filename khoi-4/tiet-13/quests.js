@@ -192,12 +192,12 @@ window.QUESTS_DATA = {
       uiTarget: "New Slide • File → Save • Đổi tên gợi nhớ • Bấm X thoát",
       title: "Thêm Trang 4 (Lời mời), Lưu đúng thư mục & Thoát an toàn",
       missionDesc: "Bấm New Slide tạo Trang 4 và gõ lời mời đến thăm quê hương. Sau đó vào File → Save, mở đúng thư mục lớp, đặt tên tệp rõ ràng (VD: Canh dep que huong.pptx) rồi bấm dấu X góc trên phải để thoát an toàn!",
-      sampleHint: "Lời mời: Mời các bạn hãy một lần ghé thăm quê hương em nhé! Xin cảm ơn!",
+      sampleHint: "Lời mời: Mời các bạn hãy một lần ghé thăm quê hương em nha! Xin cảm ơn!",
       mockup: {
         fileName: "Canh dep que huong.pptx",
         activeTab: "File",
         actionTag: "Save → ✖ Thoát",
-        inviteTitle: "Mời các bạn hãy một lần ghé thăm quê hương em nhé!",
+        inviteTitle: "Mời các bạn hãy một lần ghé thăm quê hương em nha!",
         inviteSub: "Xin cảm ơn!",
         saveFile: "Canh dep que huong.pptx",
         tip: "New Slide tạo Trang 4, gõ lời mời → File → Save đặt tên gợi nhớ → Bấm X thoát."
@@ -508,8 +508,8 @@ window.QUESTS_DATA = {
                 no: 4,
                 label: "Trang 4: Lời mời",
                 slideTitle: "Cảm ơn & Lời mời",
-                body: "Mời các bạn hãy một lần ghé thăm quê hương em nhé! Xin cảm ơn!",
-                pptxLines: ["Mời các bạn hãy một lần ghé thăm quê hương em nhé! Xin cảm ơn!"],
+                body: "Mời các bạn hãy một lần ghé thăm quê hương em nha! Xin cảm ơn!",
+                pptxLines: ["Mời các bạn hãy một lần ghé thăm quê hương em nha! Xin cảm ơn!"],
                 hasImage: false,
                 hasBug: false,
                 bugHint: "Trang 4 chuẩn lời mời đến thăm thân thiện!"

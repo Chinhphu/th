@@ -55,7 +55,7 @@ window.QUESTS_DATA = [
         "badge":  "🖱️ THỰC HÀNH CHUỘT: VẬN DỤNG 1 (SGK TRANG 23)",
         "title":  "Thao tác thực tế: Dùng ngón giữa NHÁY NÚT PHẢI CHUỘT vào biểu tượng This PC trên màn hình, rồi nháy chuột trái ra vùng trống để đóng bảng chọn!",
         "desktopTask":  "right_click_thispc",
-        "hint":  "Nhớ dùng NGÓN GIỮA để bấm nút PHẢI chuột nhé!"
+        "hint":  "Nhớ dùng NGÓN GIỮA để bấm nút PHẢI chuột nha!"
     },
     {
         "id":  "q_desk_dblclick_word",
@@ -273,7 +273,7 @@ window.QUESTS_DATA = [
         "options":  [
                         {
                             "letter":  "A",
-                            "text":  "Đổ một cốc nước lên màn hình để rửa sạch.",
+                            "text":  "Đổ một ly nước lên màn hình để rửa sạch.",
                             "isCorrect":  false
                         },
                         {

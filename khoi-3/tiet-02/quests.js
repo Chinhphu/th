@@ -120,7 +120,7 @@ window.QUESTS_DATA = {
       "text": "Hôm qua, mẹ dặn Khoa: \"Trời dạo này hay mưa, đi học nhớ mang áo mưa\". Sáng nay Khoa mở cửa thấy trời nắng chói chang. Nếu thông tin thời tiết thay đổi, Khoa nên ra quyết định gì?",
       "answers": [
         "Vẫn mặc áo mưa đi học cho chắc.",
-        "Không mang áo mưa nữa, thay vào đó đội mũ che nắng.",
+        "Không mang áo mưa nữa, thay vào đó đội nón che nắng.",
         "Nghỉ học ở nhà."
       ],
       "correct": 1,

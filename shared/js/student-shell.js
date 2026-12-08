@@ -950,7 +950,7 @@
             }
             if (!teamChosen) {
                 btn.classList.add('is-locked');
-                btn.textContent = '👆 Chạm chọn Tổ của con trước nhé';
+                btn.textContent = '👆 Chạm chọn Tổ của con trước nha';
                 if (hint) hint.textContent = '💡 Chọn đúng Tổ là được vào làm bài — tên các bạn có thể chọn sau!';
             } else if (n === 0) {
                 btn.classList.add('is-quick');
@@ -958,7 +958,7 @@
                 if (hint) hint.textContent = '💡 Chưa kịp chọn tên? Cứ vào làm trước — làm xong chọn tên sau cũng được!';
             } else {
                 btn.textContent = `🚀 VÀO LÀM BÀI NGAY · ${shellState.teamName} (${n} bạn)`;
-                if (hint) hint.textContent = '✅ Đã chọn tên — bấm nút xanh để vào tải bài nhé!';
+                if (hint) hint.textContent = '✅ Đã chọn tên — bấm nút xanh để vào tải bài nha!';
             }
         };
 
@@ -1001,7 +1001,7 @@
             if (!grid) return;
 
             if (!filtered.length) {
-                grid.innerHTML = `<div style="grid-column:1/-1;padding:18px;text-align:center;color:#64748b;font-weight:800;">Không có tên nào ở mục này. Con bấm "Tất cả" hoặc gõ tên vào ô bên dưới nhé!</div>`;
+                grid.innerHTML = `<div style="grid-column:1/-1;padding:18px;text-align:center;color:#64748b;font-weight:800;">Không có tên nào ở mục này. Em bấm "Tất cả" hoặc gõ tên vào ô bên dưới nha!</div>`;
                 return;
             }
             grid.innerHTML = filtered.map(name => {
@@ -1082,14 +1082,14 @@
                 }
                 if (window.SFX && window.SFX.wrong) window.SFX.wrong();
                 if (typeof window.showToast === 'function') {
-                    window.showToast('👆 Con chạm chọn đúng Tổ của mình trước nhé!', 'warn');
+                    window.showToast('👆 Con chạm chọn đúng Tổ của mình trước nha!', 'warn');
                 }
                 return;
             }
             if (shellState.members.length === 0) {
                 if (isEditMode) {
                     if (typeof window.showToast === 'function') {
-                        window.showToast('⚠️ Con chạm vào tên các bạn ngồi chung máy ở danh sách trên nhé!', 'warn');
+                        window.showToast('⚠️ Con chạm vào tên các bạn ngồi chung máy ở danh sách trên nha!', 'warn');
                     }
                     return;
                 }
@@ -1191,11 +1191,11 @@
         }
         bar.innerHTML = allPassed
             ? `<div class="ss-roster-nudge urgent">
-                <div>🎉 <b>Xuất sắc (${totalScore} Xu)!</b> Bước cuối: con bấm nút dưới để <b>chọn tên các bạn trong nhóm</b> cho thầy ghi điểm cả nhóm nhé:</div>
+                <div>🎉 <b>Xuất sắc (${totalScore} Xu)!</b> Bước cuối: con bấm nút dưới để <b>chọn tên các bạn trong nhóm</b> cho thầy ghi điểm cả nhóm nha:</div>
                 <button type="button" class="ss-roster-nudge-btn" id="ssBtnOpenRosterNudge">👥 Chọn tên nhóm ngay</button>
                </div>`
             : `<div class="ss-roster-nudge">
-                <span>✨ Nhóm đang có <b>${totalScore} Xu</b> — sửa tiếp cho đủ điểm hoặc bấm chọn tên nhóm nhé!</span>
+                <span>✨ Nhóm đang có <b>${totalScore} Xu</b> — sửa tiếp cho đủ điểm hoặc bấm chọn tên nhóm nha!</span>
                 <button type="button" class="ss-roster-nudge-btn" id="ssBtnOpenRosterNudge">👥 Chọn tên nhóm</button>
                </div>`;
         document.getElementById('ssBtnOpenRosterNudge')?.addEventListener('click', () => renderEntryGate(true));

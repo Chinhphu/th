@@ -1418,7 +1418,7 @@
     const ARRIVE_BONUS = 200;  // thưởng đội về ga đầu tiên của vòng
     const START_SCORE = (typeof window.STARTING_SCORE === 'number') ? window.STARTING_SCORE : 1000;
     const ROUNDS = {
-      1: { icon: '🍎', title: 'Đếm quả bỏ giỏ', how: 'Nhìn số to, bấm vào quả đúng bấy nhiêu lần!' },
+      1: { icon: '🍎', title: 'Đếm trái bỏ giỏ', how: 'Nhìn số to, bấm vào trái đúng bấy nhiêu lần!' },
       2: { icon: '🎈', title: 'Kén số: nhỏ nhất – lớn nhất', how: 'Nghe và nhìn hình để chọn bong bóng đúng!' },
       3: { icon: '🚃', title: 'Điền toa tàu còn thiếu', how: 'Bấm viên đá có số đúng để tàu chạy về ga!' }
     };
@@ -1495,10 +1495,10 @@
       return q && Array.isArray(q.round1) && q.round1.length && Array.isArray(q.round2) && q.round2.length && Array.isArray(q.round3) && q.round3.length;
     }
     function fallbackQuests() {
-      const fr = [['🍎', 'Quả Táo'], ['🍓', 'Quả Dâu'], ['🍊', 'Quả Cam'], ['🍌', 'Quả Chuối']];
+      const fr = [['🍎', 'Trái Táo'], ['🍓', 'Trái Dâu'], ['🍊', 'Trái Cam'], ['🍌', 'Trái Chuối']];
       const r1 = [], r2 = [], r3 = [];
       for (let t = 1; t <= 9; t++) { const f = fr[t % 4]; r1.push({ target: t, fruitName: f[1], emoji: f[0], poolSize: Math.min(12, t + 3) }); }
-      [[2, 7, 5], [8, 3, 6], [4, 9, 1], [5, 2, 8], [3, 7, 6], [1, 5, 9]].forEach((n, i) => { const min = i % 2 === 0; r2.push({ type: min ? 'min' : 'max', prompt: min ? 'Bé hãy bấm vào số NHỎ NHẤT nào!' : 'Bé hãy bấm vào số LỚN NHẤT nào!', numbers: n, correct: min ? Math.min(...n) : Math.max(...n) }); });
+      [[2, 7, 5], [8, 3, 6], [4, 9, 1], [5, 2, 8], [3, 7, 6], [1, 5, 9]].forEach((n, i) => { const min = i % 2 === 0; r2.push({ type: min ? 'min' : 'max', prompt: min ? 'Em hãy bấm vào số NHỎ NHẤT!' : 'Em hãy bấm vào số LỚN NHẤT!', numbers: n, correct: min ? Math.min(...n) : Math.max(...n) }); });
       [[3, null, 5, 4, [2, 4, 6]], [6, 7, null, 8, [5, 8, 9]], [null, 2, 3, 1, [1, 4, 5]], [4, null, 6, 5, [3, 5, 7]]].forEach(a => r3.push({ train: a.slice(0, 3), correct: a[3], options: a[4] }));
       return { round1: r1, round2: r2, round3: r3 };
     }
@@ -1682,7 +1682,7 @@
     }
     function showWait() {
       cover(`${readyBanner()}<button class="cv-btn" type="button" id="btnGo2">▶ SẴN SÀNG!</button>
-         <div class="cv-sub">Bé bước lên máy rồi bấm sẵn sàng nhé</div>`);
+         <div class="cv-sub">Bé bước lên máy rồi bấm sẵn sàng nha</div>`);
       $('btnGo2').onclick = () => { Snd.unlock(); go(); };
     }
     function countdown(n) {
@@ -1695,9 +1695,9 @@
     function go() {
       clearAll(); uncover(); setPhase('play'); Snd.beep(true);
       cur.t0 = performance.now();
-      if (round === 1) Snd.say(`Bé hãy đếm đủ ${NUM_WORDS[cur.q.target]} quả`);
+      if (round === 1) Snd.say(`Em hãy đếm đủ ${NUM_WORDS[cur.q.target]} trái`);
       else if (round === 2) Snd.say(cur.q.prompt);
-      else Snd.say('Bé hãy chọn số còn thiếu cho toa tàu');
+      else Snd.say('Em hãy chọn số còn thiếu cho toa tàu');
     }
 
     // ---------- VẼ THỬ THÁCH ----------
@@ -1995,7 +1995,7 @@
       const cName = cls.replace('_', '/');
       const has = hasSavedData();
       const msg = has
-        ? `Thầy/Cô có chắc chắn muốn XÓA TOÀN BỘ DỮ LIỆU ĐÃ LƯU của Lớp ${cName}?\n\n• Điểm số và tiến độ đoàn tàu sẽ được đặt lại từ đầu.\n• Nhật ký và xếp loại TT27 của Lớp ${cName} sẽ được làm mới.\n• Dữ liệu các lớp khác hoàn toàn KHÔNG bị ảnh hưởng.`
+        ? `Thầy có chắc chắn muốn XÓA TOÀN BỘ DỮ LIỆU ĐÃ LƯU của Lớp ${cName}?\n\n• Điểm số và tiến độ đoàn tàu sẽ được đặt lại từ đầu.\n• Nhật ký và xếp loại TT27 của Lớp ${cName} sẽ được làm mới.\n• Dữ liệu các lớp khác hoàn toàn KHÔNG bị ảnh hưởng.`
         : `Làm mới lại toàn bộ điểm số và nhật ký của Lớp ${cName}?`;
       if (!confirm(msg)) return;
       try {
@@ -2037,7 +2037,7 @@
       $('bCloseTracks').onclick = closeTracksModal;
       $('miniTeams').onclick = openTracksModal;
       $('tracksModal').onclick = e => { if (e.target === $('tracksModal')) closeTracksModal(); };
-      $('bAuto').onclick = () => { autoStart = !autoStart; updateButtons(); toast(autoStart ? 'Tự đếm 3-2-1 rồi bé làm' : 'Chờ thầy/cô bấm "Sẵn sàng" mỗi lượt'); };
+      $('bAuto').onclick = () => { autoStart = !autoStart; updateButtons(); toast(autoStart ? 'Tự đếm 3-2-1 rồi em làm' : 'Chờ thầy bấm "Sẵn sàng" mỗi lượt'); };
       $('bSnd').onclick = () => { muted = !muted; updateButtons(); if (muted) { try { speechSynthesis.cancel(); } catch (e) { } } };
       $('bFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) { } };
       $('redMenu').innerHTML = TEAMS.map((t, i) => `<button type="button" data-i="${i}" title="Đội ${t.name}">${t.icon}</button>`).join('');
@@ -2186,7 +2186,7 @@
     <div class="setup-card" style="background:#ffffff;color:#0f172a;border-radius:20px;padding:24px 28px;max-width:520px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,0.4);text-align:center;">
       <div style="font-size:2.4rem;">🚂🍎</div>
       <h2 style="margin:6px 0 8px;color:#1e3a8a;font-size:1.5rem;">TIẾT 09: ĐOÀN TÀU VUI NHỘN</h2>
-      <p style="color:#475569;font-weight:700;margin:0 0 14px;">Tiếp sức Đếm Quả 5 Đội · Tin học 1</p>
+      <p style="color:#475569;font-weight:700;margin:0 0 14px;">Tiếp sức Đếm Trái 5 Đội · Tin học 1</p>
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;">
         <label for="setupClassSel" style="font-weight:800;">Lớp học:</label>
         <select id="setupClassSel" style="padding:8px 14px;border-radius:10px;border:2px solid #cbd5e1;font-weight:800;"></select>

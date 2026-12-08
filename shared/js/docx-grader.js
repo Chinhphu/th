@@ -1058,7 +1058,7 @@
     </w:p>
     <w:p>
       <w:r>
-        <w:t>- Sữa đặc: 2 thìa</w:t>
+        <w:t>- Sữa đặc: 2 muỗng</w:t>
       </w:r>
     </w:p>
 
@@ -1128,7 +1128,7 @@
         <w:rPr>
           <w:sz w:val="22"/>
         </w:rPr>
-        <w:t>Lưu ý: Thực hiện cẩn thận khi dùng dao gọt hoa quả và máy xay.</w:t>
+        <w:t>Lưu ý: Thực hiện cẩn thận khi dùng dao gọt trái cây và máy xay.</w:t>
       </w:r>
     </w:p>
   </w:body>
@@ -1205,7 +1205,7 @@
       <w:r><w:t>- Sữa chua: 1 hộp</w:t></w:r>
     </w:p>
     <w:p>
-      <w:r><w:t>- Sữa đặc: 2 thìa</w:t></w:r>
+      <w:r><w:t>- Sữa đặc: 2 muỗng</w:t></w:r>
     </w:p>
     <w:p>
       <w:r><w:t>Dụng cụ:</w:t></w:r>
@@ -1217,7 +1217,7 @@
       <w:r><w:t>- Khuôn làm kem và que kem</w:t></w:r>
     </w:p>
     <w:p>
-      <w:r><w:t>- Dao gọt hoa quả</w:t></w:r>
+      <w:r><w:t>- Dao gọt trái cây</w:t></w:r>
     </w:p>
     <w:p>
       <w:r>

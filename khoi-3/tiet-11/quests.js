@@ -165,10 +165,10 @@ window.TYPING_QUESTS = [
     },
     {
         id: "w-6",
-        stage: "Từ vựng: Quả cam",
+        stage: "Từ vựng: Trái cam",
         display: "O R A N G E",
         keys: ["O", "R", "A", "N", "G", "E"],
-        meaning: "Quả cam / Màu cam",
+        meaning: "Trái cam / Màu cam",
         type: "word"
     },
     {
@@ -197,10 +197,10 @@ window.TYPING_QUESTS = [
     },
     {
         id: "w-10",
-        stage: "Từ vựng: Cục tẩy",
+        stage: "Từ vựng: Cục gôm",
         display: "E R A S E R",
         keys: ["E", "R", "A", "S", "E", "R"],
-        meaning: "Cục gôm / tẩy",
+        meaning: "Cục gôm",
         type: "word"
     },
     {
@@ -253,10 +253,10 @@ window.TYPING_QUESTS = [
     },
     {
         id: "w-17",
-        stage: "Từ vựng: Người bố",
+        stage: "Từ vựng: Ba",
         display: "F A T H E R",
         keys: ["F", "A", "T", "H", "E", "R"],
-        meaning: "Người bố",
+        meaning: "Ba",
         type: "word"
     },
     {

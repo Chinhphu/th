@@ -844,7 +844,7 @@
                     <!-- MODE 1 LAPTOP + 1 TV: THỰC HÀNH PAINT TRÊN MÁY GIÁO VIÊN -->
                     <div id="tvPanel">
                         <div class="demo-banner" id="tvPracticeDemoBanner" style="display:none;">
-                            🎬 Lượt Thầy/Cô làm mẫu: không cần chọn học sinh, không cộng điểm Tổ.
+                            🎬 Lượt Thầy làm mẫu: không cần chọn học sinh, không cộng điểm Tổ.
                         </div>
 
                         <div class="tv-mission-grid" id="tvMissionGrid"></div>
@@ -966,7 +966,7 @@
         <div class="gacha-box">
             <div style="font-size:1.25rem;font-weight:900;color:#b45309;" id="gachaModalTitle">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
             <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
-            <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nhé (không mất lượt)!</div>
+            <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nha (không mất lượt)!</div>
             <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
                 <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                 <button class="btn-nav-step" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="confirmGachaStudent()">✅ Chốt bạn này</button>
@@ -1631,7 +1631,7 @@
                     pool = uncalled.length > 0 ? uncalled : (eligible.length > 0 ? eligible : state.students);
                     document.getElementById('gachaModalTitle').textContent = '🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH';
                     document.getElementById('gachaHintText').textContent = gachaIsTeamTurn
-                        ? `Đang tìm đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nhé!`
+                        ? `Đang tìm đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nha!`
                         : 'Nếu bạn này vắng hoặc chưa sẵn sàng, bấm 🎲 quay tiếp (không mất lượt)!';
                 }
                 const box = document.getElementById('gachaDisplayName');
@@ -1941,7 +1941,7 @@
                 window.ArtGallery.openLightbox(
                     it.previewDataUrl,
                     `${it.displayCode}: ${it.title}`,
-                    `${it.teamName} · ${it.members.join(', ')}${it.suspectPhoto ? ' · ⚠️ Hệ thống gắn cờ nghi ảnh mạng — Thầy/Cô kiểm tra trực tiếp!' : ''}`
+                    `${it.teamName} · ${it.members.join(', ')}${it.suspectPhoto ? ' · ⚠️ Hệ thống gắn cờ nghi ảnh mạng — Thầy kiểm tra trực tiếp!' : ''}`
                 );
             };
 
@@ -2076,7 +2076,7 @@
                     onError: (msg) => window.showToast(msg, 'warn'),
                     onProcessed: (processed) => {
                         if (processed.isBlank) {
-                            window.showToast('📄 Tệp tranh còn trắng trơn — nhớ bấm Ctrl + S trong Paint sau khi vẽ nhé!', 'warn');
+                            window.showToast('📄 Tệp tranh còn trắng trơn — nhớ bấm Ctrl + S trong Paint sau khi vẽ nha!', 'warn');
                             return;
                         }
                         const m = (QDATA.tvMissions || []).find(x => x.id === state.activeTvMissionId) || (QDATA.tvMissions || [])[0];

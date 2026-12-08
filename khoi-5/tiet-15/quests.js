@@ -85,14 +85,14 @@ window.QUESTS_DATA = {
             sgkTag: '🧰 Công cụ Paint',
             question: 'Muốn đổ màu nhanh kín bên trong một hình tròn hoặc mái nhà trong Paint, em chọn công cụ nào?',
             options: [
-                'A. Cục tẩy (Eraser)',
+                'A. Cục gôm (Eraser)',
                 'B. Kính lúp (Magnifier)',
                 'C. Thùng sơn (Fill with color)',
                 'D. Biểu tượng chữ A (Text)'
             ],
             correctIdx: 2,
             points: 50,
-            explain: 'Thùng sơn (Fill with color) đổ màu đầy vào vùng kín. Nhớ vẽ đường viền thật kín để màu không bị tràn ra ngoài nhé!'
+            explain: 'Thùng sơn (Fill with color) đổ màu đầy vào vùng kín. Nhớ vẽ đường viền thật kín để màu không bị tràn ra ngoài nha!'
         },
         {
             id: 'q4',
@@ -167,7 +167,7 @@ window.QUESTS_DATA = {
 
     // 4 nhiệm vụ dùng riêng khi dạy Mode 1 Laptop + 1 TV (không mở phòng máy)
     tvMissions: [
-        { id: 'tv1', icon: '🎈', title: 'Nhiệm vụ 1: Phác thảo Bóng bay & Ngôi sao', desc: 'Dùng công cụ Oval, Star, Line và Thùng sơn (Fill) vẽ tối thiểu 2 quả bóng bay có màu sắc rực rỡ.' },
+        { id: 'tv1', icon: '🎈', title: 'Nhiệm vụ 1: Phác thảo Bóng bay & Ngôi sao', desc: 'Dùng công cụ Oval, Star, Line và Thùng sơn (Fill) vẽ tối thiểu 2 trái bóng bay có màu sắc rực rỡ.' },
         { id: 'tv2', icon: '🏡', title: 'Nhiệm vụ 2: Phác thảo Ngôi nhà mơ ước', desc: 'Dùng hình Chữ nhật, Tam giác và Thùng sơn vẽ ngôi nhà có mái ngói, cửa ra vào và ông mặt trời.' },
         { id: 'tv3', icon: '🚦', title: 'Nhiệm vụ 3: Phác thảo Góc đường phố xanh', desc: 'Dùng hình khối cơ bản vẽ cột đèn giao thông 3 màu (đỏ – vàng – xanh) cùng cây xanh bên đường.' },
         { id: 'tv4', icon: '🎂', title: 'Nhiệm vụ 4: Phác thảo Tấm thiệp sinh nhật', desc: 'Vẽ chiếc bánh kem nhiều tầng bằng hình Chữ nhật, tô màu và dùng chữ A (Text) viết lời chúc ngắn.' }

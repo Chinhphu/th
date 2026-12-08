@@ -724,14 +724,14 @@
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                             <button type="button" class="badge tv-demo-pill" onclick="openHinh40Modal()" title="Xem nhanh bản mẫu Hình 40 (SGK trang 36)" style="background:#fef3c7;border:2px solid #f59e0b;color:#92400e;font-size:0.96rem;padding:8px 14px;border-radius:999px;font-weight:900;">🖼️ Mẫu Hình 40</button>
-                            <button type="button" class="badge tv-demo-pill" id="tvDemoToggle" onclick="toggleTvDemo()" title="Bật/tắt lượt Thầy/Cô làm mẫu (không cộng điểm)" style="display:none;background:#e0f2fe;border:2px solid #38bdf8;color:#075985;font-size:0.96rem;padding:8px 14px;border-radius:999px;font-weight:900;">🎬 GV làm mẫu: TẮT</button>
+                            <button type="button" class="badge tv-demo-pill" id="tvDemoToggle" onclick="toggleTvDemo()" title="Bật/tắt lượt Thầy làm mẫu (không cộng điểm)" style="display:none;background:#e0f2fe;border:2px solid #38bdf8;color:#075985;font-size:0.96rem;padding:8px 14px;border-radius:999px;font-weight:900;">🎬 GV làm mẫu: TẮT</button>
                             <div class="badge" id="arenaTurnBadge" style="background:#ecfdf5;border:2px solid #16b89a;color:#0f8a73;font-size:1.05rem;padding:8px 16px;border-radius:999px;font-weight:900;">🎯 Đang tới lượt: Tổ 1</div>
                         </div>
                     </div>
 
                     <!-- PANEL PHÒNG MÁY: LÀM MẪU + BẢNG ĐUA LIVE -->
                     <div id="labPanel" style="display:none;">
-                        <div class="demo-banner">👁️ Làm mẫu đang BẬT: Thầy/Cô thao tác thử không cộng điểm. Học sinh làm trên máy <b>1 bài duy nhất</b> trên tệp có sẵn chữ (không gõ thêm) — 3 ý, mỗi ý +100 Xu (đủ 3 ý = 300 Xu, Mức T).</div>
+                        <div class="demo-banner">👁️ Làm mẫu đang BẬT: Thầy thao tác thử không cộng điểm. Học sinh làm trên máy <b>1 bài duy nhất</b> trên tệp có sẵn chữ (không gõ thêm) — 3 ý, mỗi ý +100 Xu (đủ 3 ý = 300 Xu, Mức T).</div>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                             <button type="button" class="btn-nav-step" style="background:#7c3aed;box-shadow:0 4px 0 #5b21b6;" onclick="openLiveBoard()">📡 Bảng Đua Tòa Soạn Live</button>
                             <button type="button" class="btn-dl" id="btnLabDlStarter" onclick="labDownload('starter')">📄 Tải tệp gốc làm mẫu (.docx)</button>
@@ -750,7 +750,7 @@
                     <!-- PANEL TV: 6 PHONG BÌ MẬT + ĐƠN HỎA TỐC + KÈO SOI LỖI -->
                     <div id="tvPanel">
                         <div class="demo-banner" id="tvDemoBanner" style="display:none;">
-                            🎬 Lượt Thầy/Cô làm mẫu: không cần chọn học sinh, không cộng điểm, không làm lộ phong bì mật.
+                            🎬 Lượt Thầy làm mẫu: không cần chọn học sinh, không cộng điểm, không làm lộ phong bì mật.
                             <button type="button" class="btn-dl" style="padding:6px 12px;font-size:0.9rem;margin-left:8px;" onclick="downloadTvDemoSample()">📥 Tải tệp mẫu làm thử</button>
                         </div>
                         <div class="pkg-grid" id="pkgGrid"></div>
@@ -803,11 +803,11 @@
                 </div>
             </section>
 
-            <!-- SLIDE 4: CHUYỀN QUẢ BOM MÁY IN — 6 THẺ TÌNH HUỐNG -->
+            <!-- SLIDE 4: CHUYỀN TRÁI BOM MÁY IN — 6 THẺ TÌNH HUỐNG -->
             <section class="slide-view" id="slide-4">
                 <div class="stage-card">
                     <div class="sgk-badge">💣 CHUYỀN BOM MÁY IN • ~5 PHÚT • ĐÚNG +50 XU • SAI NỔ -50 XU</div>
-                    <h2 class="slide-title">💣 Chuyền Quả Bom Máy In</h2>
+                    <h2 class="slide-title">💣 Chuyền Trái Bom Máy In</h2>
 
                     <div id="bombStatusBar" class="bomb-bar"></div>
 
@@ -916,7 +916,7 @@
         <div class="gacha-box">
             <div style="font-size:1.25rem;font-weight:900;color:#b45309;" id="gachaModalTitle">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
             <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
-            <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nhé (không mất lượt)!</div>
+            <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nha (không mất lượt)!</div>
             <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
                 <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                 <button class="btn-nav-step" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="confirmGachaStudent()">✅ Chốt bạn này</button>
@@ -1376,7 +1376,7 @@
                 const team = getActiveTeam();
                 const badge = document.getElementById('arenaTurnBadge');
                 if (badge) {
-                    badge.textContent = (isDemoActive() && !isLabTeacher()) ? '🎬 Lượt: Thầy/Cô làm mẫu' : `🎯 Đang tới lượt: ${team.name}`;
+                    badge.textContent = (isDemoActive() && !isLabTeacher()) ? '🎬 Lượt: Thầy làm mẫu' : `🎯 Đang tới lượt: ${team.name}`;
                 }
                 const rb = document.getElementById('reviewTurnBadge');
                 if (rb) rb.textContent = `🎯 ${team.name}`;
@@ -1560,7 +1560,7 @@
                     pool = uncalled.length > 0 ? uncalled : (eligible.length > 0 ? eligible : state.students);
                     document.getElementById('gachaModalTitle').textContent = '🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH';
                     document.getElementById('gachaHintText').textContent = gachaIsTeamTurn
-                        ? `Đang tìm đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nhé!`
+                        ? `Đang tìm đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nha!`
                         : 'Nếu bạn này vắng hoặc chưa sẵn sàng, bấm 🎲 quay tiếp (không mất lượt)!';
                 }
                 const box = document.getElementById('gachaDisplayName');
@@ -1654,7 +1654,7 @@
                     window.showToast(`🌟 ${team.name} (${studentName}) xuất sắc! +${delta} Xu`, 'ok');
                 } else {
                     if (window.SFX) window.SFX.wrong();
-                    window.showToast(`💡 ${studentName} cần chỉnh thêm — tổ sau sẽ tiếp sức nhé!`, 'warn');
+                    window.showToast(`💡 ${studentName} cần chỉnh thêm — tổ sau sẽ tiếp sức nha!`, 'warn');
                 }
                 state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
                 renderTeamsSidebar();
@@ -1776,7 +1776,7 @@
             window.toggleTvDemo = function () {
                 state.tvDemo = !state.tvDemo;
                 lastPkgReport = null;
-                window.showToast(state.tvDemo ? '🎬 Lượt Thầy/Cô làm mẫu (không cộng điểm)!' : `🎯 Quay lại lượt ${getActiveTeam().name}!`, 'info');
+                window.showToast(state.tvDemo ? '🎬 Lượt Thầy làm mẫu (không cộng điểm)!' : `🎯 Quay lại lượt ${getActiveTeam().name}!`, 'info');
                 updateTurnBadges();
                 saveState();
             };
@@ -1793,7 +1793,7 @@
                 tvToggle.style.background = state.tvDemo ? '#0284c7' : '#e0f2fe';
                 tvToggle.style.color = state.tvDemo ? '#ffffff' : '#075985';
                 const badge = document.getElementById('arenaTurnBadge');
-                if (badge) badge.textContent = ((state.tvDemo && !isLabTeacher()) || labDemo) ? '🎬 Lượt: Thầy/Cô làm mẫu' : `🎯 Đang tới lượt: ${getActiveTeam().name}`;
+                if (badge) badge.textContent = ((state.tvDemo && !isLabTeacher()) || labDemo) ? '🎬 Lượt: Thầy làm mẫu' : `🎯 Đang tới lượt: ${getActiveTeam().name}`;
                 if (labDemo) renderLabPanel();
                 else renderTvPanel();
             }
@@ -2184,7 +2184,7 @@
                 if (!checkPackagePrereqs()) return;
                 const res = await GRADER.gradeFile(file, pkg.rules);
                 if (res.readError) {
-                    window.showToast('⚠️ Không đọc được tệp .docx này — nhấn Ctrl + S trong Word rồi chọn lại, hoặc Thầy/Cô dùng nút Xác nhận.', 'warn', 4200);
+                    window.showToast('⚠️ Không đọc được tệp .docx này — nhấn Ctrl + S trong Word rồi chọn lại, hoặc Thầy dùng nút Xác nhận.', 'warn', 4200);
                     return;
                 }
                 settlePackage(res.pass, res);
@@ -2228,7 +2228,7 @@
                 });
             }
 
-            /* ================= SLIDE 4: CHUYỀN QUẢ BOM MÁY IN ================= */
+            /* ================= SLIDE 4: CHUYỀN TRÁI BOM MÁY IN ================= */
             function renderReviewCards() {
                 const cards = QDATA.reviewCards;
                 if (state.activeCardIdx >= cards.length) state.activeCardIdx = 0;
@@ -2250,7 +2250,7 @@
                         bar.innerHTML = `
                             <div style="display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;">
                                 <span class="bomb-icon">${lastBombExploded ? '💥' : '💣'}</span>
-                                <span>${lastBombExploded ? 'BÙM! Đã nạp bom mới — ' : ''}Quả bom đang ở tay: <b style="color:#facc15;">${esc(team.name)}</b></span>
+                                <span>${lastBombExploded ? 'BÙM! Đã nạp bom mới — ' : ''}Trái bom đang ở tay: <b style="color:#facc15;">${esc(team.name)}</b></span>
                             </div>
                             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                                 <span class="bomb-pill">Đúng +${PTS.reviewCard || 50} → chuyền tiếp</span>
@@ -2347,7 +2347,7 @@
                     renderTeamsSidebar();
                     renderDemonSidebar();
                     updateTurnBadges();
-                    window.showToast(`💥 BÙM! Quả bom nổ trên tay ${team.name} (-${actual} Xu)! Nạp bom mới cho ${getActiveTeam().name}!`, 'bad', 3800);
+                    window.showToast(`💥 BÙM! Trái bom nổ trên tay ${team.name} (-${actual} Xu)! Nạp bom mới cho ${getActiveTeam().name}!`, 'bad', 3800);
                 }
 
                 // Thưởng đồng đội nếu cả 6 thẻ chuyền an toàn không nổ lần nào

@@ -2566,7 +2566,7 @@
                 if (e.button !== 0) {
                     rec.wrongLeftRightClicks++;
                     playErrorSound();
-                    popupAt(mx, my - 30, 'Dùng nút TRÁI (ngón trỏ) để tắt máy nhé!', 'miss');
+                    popupAt(mx, my - 30, 'Dùng nút TRÁI (ngón trỏ) để tắt máy nha!', 'miss');
                 }
                 return;
             }
@@ -2622,7 +2622,7 @@
                         n.x = Math.max(pad, Math.min(canvas.width - pad, G.drag.curX));
                         n.y = Math.max(pad + 60, Math.min(canvas.height - pad, G.drag.curY));
                         playErrorSound();
-                        popupAt(n.x, n.y - 35, 'Nhấn giữ kéo tiếp vào đích B nhé! 🎯', 'miss');
+                        popupAt(n.x, n.y - 35, 'Nhấn giữ kéo tiếp vào đích B nha! 🎯', 'miss');
                         G.drag = null;
                     }
                 } else {
@@ -3077,7 +3077,7 @@
                     rec.dblClickRetries++;
                     G.dblLast = now;
                     playTone(440, 0.08, 'sawtooth', 0.2);
-                    popupAt(note.x, note.y - 36, 'Nháy nhanh 2 lần liên tiếp nhé! ✌️', 'miss');
+                    popupAt(note.x, note.y - 36, 'Nháy nhanh 2 lần liên tiếp nha! ✌️', 'miss');
                 }
             }
         }

@@ -395,7 +395,7 @@
 
         function startGame() {
             const selectedClass = document.getElementById("class-select").value;
-            if (!selectedClass) { alert("Cô/Thầy ơi, chọn lớp đã nhé!"); return; }
+            if (!selectedClass) { alert("Thầy ơi, chọn lớp trước nha!"); return; }
             const raw = classLists[selectedClass] || (typeof window.getClassStudents === 'function' ? window.getClassStudents(selectedClass, '2_2') : []);
             currentClassList = raw.map(n => String(n || '').trim()).filter(Boolean);
             remainingStudents = shuffleArray([...currentClassList]); 
@@ -579,7 +579,7 @@
 
         function nextTurn() {
             if (remainingStudents.length === 0) {
-                alert(`Hoan hô! Lớp đã hoàn thành (Trừ các bạn bị cấm chơi). Tổng điểm: ${score}`);
+                alert(`Xong! Lớp đã hoàn thành (Trừ các bạn bị cấm chơi). Tổng điểm: ${score}`);
                 return;
             }
 

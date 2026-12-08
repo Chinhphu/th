@@ -1463,7 +1463,7 @@
                                 ⏱️ 4. TÍNH GIỜ & PHẠT THỜI GIAN
                             </div>
                             <p style="font-size:1.1rem; font-weight:700; color:#334155; margin:0; line-height:1.5;">
-                                Gõ sai: tự động <strong>phạt +1 giây (+1s)</strong>! Mất trật tự: Thầy/Cô bấm <strong>phạt +5 giây (+5s)</strong>! Tổ có tổng thời gian ít nhất sẽ đăng quang!
+                                Gõ sai: tự động <strong>phạt +1 giây (+1s)</strong>! Mất trật tự: Thầy bấm <strong>phạt +5 giây (+5s)</strong>! Tổ có tổng thời gian ít nhất sẽ đăng quang!
                             </p>
                         </div>
                     </div>
@@ -1878,7 +1878,7 @@
                     </button>
                 </div>
                 <div style="font-size:0.92rem; color:#94a3b8; font-weight:700;">
-                    💡 Thẻ tên to rõ — Em bấm trực tiếp vào tên mình nhé!
+                    💡 Thẻ tên to rõ — Em bấm trực tiếp vào tên mình nha!
                 </div>
             </div>
 
@@ -2218,7 +2218,7 @@
                 localStorage.setItem(getStorageKey(), JSON.stringify(state));
             } catch (error) {
                 console.error('Không thể lưu trạng thái Tiết 11 Khối 3.', error);
-                showToast('⚠️ Không thể lưu phiên học. Thầy/Cô hãy xuất CSV và kiểm tra bộ nhớ trình duyệt.');
+                showToast('⚠️ Không thể lưu phiên học. Thầy hãy xuất CSV và kiểm tra bộ nhớ trình duyệt.');
             }
             if (isTeamStationMode() && window.TeamHub && typeof window.TeamHub.scheduleAutoSync === 'function') {
                 window.TeamHub.refreshProgress();
@@ -2385,7 +2385,7 @@
             if (nextCount < teams.length) {
                 const removedTeams = teams.slice(nextCount);
                 const hasProgress = removedTeams.some(t => t.time > 0 || t.completedRuns > 0 || t.currentStudent);
-                if (hasProgress && !confirm('Giảm số tổ sẽ bỏ dữ liệu của các tổ bị xóa khỏi bảng điểm. Thầy/Cô có muốn tiếp tục không?')) {
+                if (hasProgress && !confirm('Giảm số tổ sẽ bỏ dữ liệu của các tổ bị xóa khỏi bảng điểm. Thầy có muốn tiếp tục không?')) {
                     const select = document.getElementById('teamsCountSelect');
                     if (select) select.value = String(teams.length);
                     return;
@@ -2608,7 +2608,7 @@
             renderTeamsSidebar();
             updateStageRunnerDisplay();
             saveLocalState();
-            showToast('🔄 Đã hủy chọn tên! Em bấm chọn lại đúng tên mình nhé.');
+            showToast('🔄 Đã hủy chọn tên! Em bấm chọn lại đúng tên mình nha.');
         }
 
         function updateStageRunnerDisplay() {

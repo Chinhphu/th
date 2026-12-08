@@ -281,7 +281,7 @@
                 <div class="pkg-sub-hint">Nháy chuột 1 lần vào nút đỏ</div>
             `;
             setPromptBanner('🔴', 'Nháy chuột 1 lần vào nút ĐỎ để đóng nắp hộp!');
-            setRobotTip('Di chuột vào đúng nút tròn màu đỏ rồi bấm 1 cái nhé!');
+            setRobotTip('Di chuột vào đúng nút tròn màu đỏ rồi bấm 1 cái nha!');
         } else if (currentBox.type === 'type') {
             box.classList.add('type-type');
             box.innerHTML = `
@@ -291,7 +291,7 @@
                 <div class="pkg-sub-hint">Gõ thẳng từ trên ổ khóa (không cần bấm chuột)</div>
             `;
             setPromptBanner('🔒', `Gõ nhanh từ "${currentBox.word}" trên bàn phím!`);
-            setRobotTip('Gõ trực tiếp các chữ cái trên bàn phím để mở khóa hộp nhé!');
+            setRobotTip('Gõ trực tiếp các chữ cái trên bàn phím để mở khóa hộp nha!');
         } else if (currentBox.type === 'dblclick') {
             box.classList.add('type-dblclick');
             box.innerHTML = `
@@ -303,7 +303,7 @@
                 <div class="pkg-sub-hint">Nháy ĐÚP chuột (2 lần nhanh) vào tia sét</div>
             `;
             setPromptBanner('⚡', 'Nháy ĐÚP chuột (2 lần nhanh) để sạc đầy pin!');
-            setRobotTip('Bấm chuột trái 2 lần thật nhanh liên tiếp vào ô tia sét ⚡ nhé!');
+            setRobotTip('Bấm chuột trái 2 lần thật nhanh liên tiếp vào ô tia sét ⚡ nha!');
         } else if (currentBox.type === 'drag') {
             const isGreen = currentBox.color === 'green';
             box.classList.add(isGreen ? 'type-drag-green' : 'type-drag-yellow');
@@ -316,7 +316,7 @@
                 <div class="pkg-sub-hint">Kéo thả vào ${isGreen ? 'GIỎ XANH' : 'GIỎ VÀNG'}</div>
             `;
             setPromptBanner(isGreen ? '🟢' : '🟡', `Kéo hộp thả vào đúng ${isGreen ? 'GIỎ XANH' : 'GIỎ VÀNG'}!`);
-            setRobotTip(`Giữ chuột trái vào hộp và kéo thả vào ${isGreen ? 'Giỏ Xanh bên trái' : 'Giỏ Vàng bên phải'} nhé!`);
+            setRobotTip(`Giữ chuột trái vào hộp và kéo thả vào ${isGreen ? 'Giỏ Xanh bên trái' : 'Giỏ Vàng bên phải'} nha!`);
         }
 
         pkgSlot.innerHTML = '';
@@ -354,7 +354,7 @@
                 box.classList.remove('shake');
                 void box.offsetWidth;
                 box.classList.add('shake');
-                setRobotTip('Bấm vào đúng nút tròn ĐỎ ở giữa hộp nhé! 🔴', true);
+                setRobotTip('Bấm vào đúng nút tròn ĐỎ ở giữa hộp nha! 🔴', true);
             });
         } else if (item.type === 'dblclick') {
             const triggerCharge = () => {
@@ -385,7 +385,7 @@
                         if (!isTransitioning && currentBox && currentBox.type === 'dblclick') {
                             boxErrors += 1;
                             boxErrorNotes.push('Bấm đơn thay vì nháy đúp');
-                            setRobotTip('Nháy ĐÚP là bấm 2 lần liên tiếp thật nhanh vào hộp tia sét ⚡ nhé!', true);
+                            setRobotTip('Nháy ĐÚP là bấm 2 lần liên tiếp thật nhanh vào hộp tia sét ⚡ nha!', true);
                         }
                     }, 580);
                 }
@@ -445,10 +445,10 @@
 
                 if (overGreen || overYellow) {
                     boxErrorNotes.push('Thả nhầm màu giỏ');
-                    setRobotTip(`Nhầm giỏ rồi! Hộp nhãn ${expectedGreen ? 'XANH 🟢' : 'VÀNG 🟡'} kéo vào ${expectedGreen ? 'Giỏ Xanh' : 'Giỏ Vàng'} nhé!`, true);
+                    setRobotTip(`Nhầm giỏ rồi! Hộp nhãn ${expectedGreen ? 'XANH 🟢' : 'VÀNG 🟡'} kéo vào ${expectedGreen ? 'Giỏ Xanh' : 'Giỏ Vàng'} nha!`, true);
                 } else {
                     boxErrorNotes.push('Thả trượt ngoài giỏ');
-                    setRobotTip('Giữ chuột kéo hộp vào hẳn bên trong Giỏ màu rồi mới thả tay nhé!', true);
+                    setRobotTip('Giữ chuột kéo hộp vào hẳn bên trong Giỏ màu rồi mới thả tay nha!', true);
                 }
             };
 
@@ -507,7 +507,7 @@
                     void currentBoxEl.offsetWidth;
                     currentBoxEl.classList.add('shake');
                 }
-                setRobotTip(`Chú ý gõ chữ "${expectedChar}" tiếp theo nhé! ⌨️`, true);
+                setRobotTip(`Chú ý gõ chữ "${expectedChar}" tiếp theo nha! ⌨️`, true);
             }
         }
     });
@@ -586,11 +586,11 @@
         if (currentBox.type === 'click') {
             const btn = document.getElementById('box-red-btn');
             if (btn) btn.classList.add('hint-ring');
-            setRobotTip('Gợi ý: Bấm chuột 1 cái vào nút tròn màu ĐỎ đang phát sáng nhé!', true);
+            setRobotTip('Gợi ý: Bấm chuột 1 cái vào nút tròn màu ĐỎ đang phát sáng nha!', true);
         } else if (currentBox.type === 'type') {
             const d = document.getElementById('lock-word-display');
             if (d) d.classList.add('hint-ring');
-            setRobotTip(`Gợi ý: Gõ chữ "${currentBox.word}" trên bàn phím nhé!`, true);
+            setRobotTip(`Gợi ý: Gõ chữ "${currentBox.word}" trên bàn phím nha!`, true);
         } else if (currentBox.type === 'dblclick') {
             const z = document.getElementById('box-battery-zone');
             if (z) z.classList.add('hint-ring');
@@ -598,7 +598,7 @@
         } else if (currentBox.type === 'drag') {
             const bin = currentBox.color === 'green' ? binGreen : binYellow;
             if (bin) bin.classList.add('hint-ring');
-            setRobotTip(`Gợi ý: Kéo hộp thả vào giỏ đang phát sáng viền vàng nhé!`, true);
+            setRobotTip(`Gợi ý: Kéo hộp thả vào giỏ đang phát sáng viền vàng nha!`, true);
         }
     }, 1000);
 

@@ -147,7 +147,7 @@ window.QUESTS_DATA = {
       "type": "VIOLATION",
       "lawTag": "Vi phạm Điều 3 (Tự ý lấy ảnh chụp gia đình của bạn mang đi triển lãm công cộng)",
       "rumor": "<b>{pName} ({pStartup})</b> bất ngờ khi thấy bức ảnh chụp cả gia đình mình đi nghỉ mát bị <b>{dName} ({dStartup})</b> in ra dán lên Bảng tin triển lãm trường!",
-      "knownFacts": "• <b>Nguồn gốc bức ảnh:</b> Bức ảnh chụp bố mẹ và <b>{pName}</b> được đăng trong album gia đình riêng tư trên trang cá nhân của <b>{pName}</b>.<br>• <b>Hành động của {dName}:</b> Thấy ảnh đẹp, <b>{dName}</b> đã tự tải về máy rồi in ra dán vào góc triển lãm ảnh mà chưa từng hỏi xin phép <b>{pName}</b> hay phụ huynh.",
+      "knownFacts": "• <b>Nguồn gốc bức ảnh:</b> Bức ảnh chụp ba mẹ và <b>{pName}</b> được đăng trong album gia đình riêng tư trên trang cá nhân của <b>{pName}</b>.<br>• <b>Hành động của {dName}:</b> Thấy ảnh đẹp, <b>{dName}</b> đã tự tải về máy rồi in ra dán vào góc triển lãm ảnh mà chưa từng hỏi xin phép <b>{pName}</b> hay phụ huynh.",
       "exhibitBox": "🖼️ [Bảng triển lãm trường]: Bức ảnh gia đình của {pName} — Dán kèm lời chú thích: \"Gia đình hạnh phúc tiêu biểu\"",
       "cards": [
         { "id": "EXCUSE", "quote": "\"Tổ em mang ảnh đi triển lãm hoàn toàn vì mục đích tốt đẹp nhằm tôn vinh tấm gương 'Gia đình hạnh phúc tiêu biểu' của trường học, không hề vụ lợi hay nói xấu bạn nên không thể coi là vi phạm quyền riêng tư!\"" },

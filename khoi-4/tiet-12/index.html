@@ -2044,7 +2044,7 @@
                             <span style="font-size: 1.6rem;">✨</span>
                             <div style="font-size: 0.95rem; line-height: 1.5;">
                                 <b>HỆ THỐNG ĐÃ HỖ TRỢ BẬT PHẦN MỀM UNIKEY 100%:</b><br>
-                                • Thầy/Cô và các em cứ <b>BẬT UNIKEY (chữ V màu đỏ)</b> và gõ tiếng Việt kiểu Telex hoặc VNI tự nhiên như trong Word hay PowerPoint.<br>
+                                • Thầy và các em cứ <b>BẬT UNIKEY (chữ V màu đỏ)</b> và gõ tiếng Việt kiểu Telex hoặc VNI tự nhiên như trong Word hay PowerPoint.<br>
                                 • Hệ thống tự động nhận diện cả chữ có dấu, chữ hoa Shift và mọi thói quen bỏ dấu của học sinh! (Cũng hỗ trợ cả khi tắt Unikey).
                             </div>
                         </div>
@@ -2396,7 +2396,7 @@
                 <span class="unikey-modal-badge">🇻🇳 HƯỚNG DẪN TRƯỚC KHI VÀO THI ĐẤU</span>
                 <h2 class="unikey-modal-title">⚙️ Kiểm Tra Unikey & Kiểu Gõ Telex</h2>
                 <p class="unikey-modal-sub">
-                    Thầy/Cô và các em hãy đảm bảo <b>Unikey đã bật chữ V đỏ</b> để bài thi nảy dấu tiếng Việt mượt mà nhất nhé!
+                    Thầy và các em hãy đảm bảo <b>Unikey đã bật chữ V đỏ</b> để bài thi nảy dấu tiếng Việt mượt mà nhất nha!
                 </p>
             </div>
 
@@ -2673,7 +2673,7 @@
                 feed.innerHTML = `🎉 <b>Rất tốt!</b> Unikey đã hiển thị dấu tiếng Việt chuẩn xác! ${hasShiftUpper ? '✨ (Đã gõ chữ hoa Shift ⇧)' : ''}`;
                 feed.style.color = '#059669';
             } else if (/[sfrxjwoaed]/.test(val.toLowerCase())) {
-                feed.innerHTML = `⚠️ Chữ chưa nảy dấu tiếng Việt! Thầy/Cô hãy kiểm tra góc phải màn hình xem Unikey đã chuyển sang chữ <b>V (màu đỏ)</b> chưa nhé! (Hoặc nhấn <b>Ctrl + Shift</b>)`;
+                feed.innerHTML = `⚠️ Chữ chưa nảy dấu tiếng Việt! Thầy hãy kiểm tra góc phải màn hình xem Unikey đã chuyển sang chữ <b>V (màu đỏ)</b> chưa nha! (Hoặc nhấn <b>Ctrl + Shift</b>)`;
                 feed.style.color = '#d97706';
             }
         }
@@ -2707,7 +2707,7 @@
             document.getElementById('tabPowerPoint').classList.toggle('active', screen === 'powerpoint');
 
             if (screen === 'arena') {
-                // Tự động nhắc nhở Thầy/Cô kiểm tra Unikey lần đầu tiên vào đấu trường
+                // Tự động nhắc nhở Thầy kiểm tra Unikey lần đầu tiên vào đấu trường
                 if (!sessionStorage.getItem('bgtieu_unikey_notice_dismissed')) {
                     openUnikeyModal();
                 } else {
@@ -2966,7 +2966,7 @@
             } else {
                 playErrSound();
                 if (statusEl) {
-                    statusEl.innerHTML = `<span style="color:#dc2626; font-weight:800;">❌ Chưa đúng rồi! Mời bạn <b>${guideStudent}</b> hoặc bạn khác thử lại theo bảng gõ Telex nhé!</span>`;
+                    statusEl.innerHTML = `<span style="color:#dc2626; font-weight:800;">❌ Chưa đúng rồi! Mời bạn <b>${guideStudent}</b> hoặc bạn khác thử lại theo bảng gõ Telex nha!</span>`;
                 }
                 if (targetBtn) targetBtn.classList.add('wrong');
             }
@@ -3193,7 +3193,7 @@
             const promptEl = document.getElementById('arenaStatusPrompt');
             if (promptEl) {
                 promptEl.className = 'status-hint racing';
-                promptEl.textContent = '🔥 Đang gõ! Cố lên nào!';
+                promptEl.textContent = '🔥 Đang gõ! Giữ nhịp nha!';
             }
 
             // Đồng hồ thời gian thực tế

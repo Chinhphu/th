@@ -1262,7 +1262,7 @@
                     <p class="lead-text">Chọn chủ đề và chọn một câu lệnh (Prompt) trắc nghiệm rồi bấm <b>Gửi lệnh</b> để xem AI tạo tệp PowerPoint (.pptx). Vì câu lệnh chưa có đầy đủ ngữ cảnh thực tế nên sản phẩm nào AI tạo ra cũng có sai sót — hãy tải tệp <b>.pptx</b> hoặc bấm soi từng trang để bắt lỗi (+100 Xu/lỗi đúng)!</p>
 
                     <div class="student-bar">
-                        <span class="student-bar-label">🙋 Cảnh sát nhí bắt lỗi AI:</span>
+                        <span class="student-bar-label">🙋 Cảnh sát bắt lỗi AI:</span>
                         <select class="student-select" id="sel-ai-student"></select>
                         <button class="btn-gacha" type="button" onclick="openGachaModal('sel-ai-student', true)" title="Bốc thăm ngẫu nhiên">🎲</button>
                     </div>
@@ -1384,7 +1384,7 @@
                 <div class="stage-card">
                     <div class="sgk-badge">📝 CHẾ ĐỘ GIÁO VIÊN • RÀ SOÁT & CHỈNH SỬA TRƯỚC KHI LƯU DRIVE</div>
                     <h2 class="slide-title">📋 Rà Soát Điểm Tổ & Đánh Giá Học Sinh (TT27 / SMAS)</h2>
-                    <p class="lead-text">Chỉ những em có thực hiện chặng hoặc phát biểu mới được tính lượt tham gia. Thầy/Cô có thể bấm chỉnh lại điểm tổ, mức <b>T / H / C</b> hoặc sửa nhận xét <b>SMAS</b> trước khi xuất CSV!</p>
+                    <p class="lead-text">Chỉ những em có thực hiện chặng hoặc phát biểu mới được tính lượt tham gia. Thầy có thể bấm chỉnh lại điểm tổ, mức <b>T / H / C</b> hoặc sửa nhận xét <b>SMAS</b> trước khi xuất CSV!</p>
 
                     <div style="font-weight:900;font-size:1.05rem;color:var(--k4-navy);margin-bottom:8px;">1. Điểm tổng kết các Tổ / Máy:</div>
                     <div class="review-teams-grid" id="reviewTeamsGrid"></div>
@@ -1451,7 +1451,7 @@
             <div style="font-size:1.25rem;font-weight:900;color:#b45309;">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
             <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
             <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">
-                Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nhé (không mất lượt)!
+                Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nha (không mất lượt)!
             </div>
             <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
                 <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Quay tiếp">🎲</button>
@@ -1959,7 +1959,7 @@
                 const box = document.getElementById('gachaDisplayName');
                 const activeT = getActiveTeam();
                 document.getElementById('gachaHintText').textContent = gachaIsTeamTurn && activeT
-                    ? `Đang chọn đại diện cho ${activeT.name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nhé!`
+                    ? `Đang chọn đại diện cho ${activeT.name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nha!`
                     : 'Nếu bạn này vắng hoặc chưa sẵn sàng, bấm 🎲 quay tiếp (không mất lượt)!';
 
                 if (window.SFX) window.SFX.gacha();
@@ -2060,7 +2060,7 @@
             window.handleRightPairClick = function (rightId) {
                 if (!window.requireStudent('sel-warmup-matcher', 'ghép cặp lệnh PowerPoint')) return;
                 if (!selectedLeftPairId) {
-                    window.showToast('👉 Chọn 1 nút lệnh ở cột trái trước nhé!', 'warn');
+                    window.showToast('👉 Chọn 1 nút lệnh ở cột trái trước nha!', 'warn');
                     return;
                 }
                 const studentName = document.getElementById('sel-warmup-matcher').value;
@@ -2083,7 +2083,7 @@
                     const btn = document.getElementById(`pm-right-${rightId}`);
                     if (btn) { btn.classList.add('wrong-flash'); setTimeout(() => btn.classList.remove('wrong-flash'), 450); }
                     playSfx('wrong');
-                    window.showToast('❌ Chưa khớp rồi! Đọc kỹ lại công dụng nhé.', 'bad');
+                    window.showToast('❌ Chưa khớp rồi! Đọc kỹ lại công dụng nha.', 'bad');
                 }
                 renderTeamsSidebar();
                 renderWarmup();
@@ -2106,7 +2106,7 @@
                 logEvent('Khởi động Telex', team ? team.name : '', studentName, tq.question, isCorrect ? 'Đúng' : 'Chưa đúng', delta, isCorrect ? 'T' : 'H');
 
                 playSfx(isCorrect ? 'correct' : 'wrong');
-                window.showToast(isCorrect ? `🌟 ${team ? team.name : ''} (${studentName}) chuẩn xác! +${delta} Xu` : '💡 Chưa đúng, xem giải thích bên dưới nhé!', isCorrect ? 'ok' : 'warn');
+                window.showToast(isCorrect ? `🌟 ${team ? team.name : ''} (${studentName}) chuẩn xác! +${delta} Xu` : '💡 Chưa đúng, xem giải thích bên dưới nha!', isCorrect ? 'ok' : 'warn');
                 state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
                 renderTeamsSidebar();
                 renderWarmup();
@@ -2443,7 +2443,7 @@
                     const peerLine = peerWinners.length > 0 ? `<br><span style="color:#fde047;font-size:0.86rem;">👀 Chấm chéo đúng: ${peerWinners.join(', ')}</span>` : '';
                     const nextPending = state.relayStagesState.findIndex(s => s.status !== 'done');
                     const teamDoneHint = (stationMode && nextPending === -1)
-                        ? `<br><span style="color:#fde047;font-size:0.9rem;">👉 Đã xong cả 4 chặng! Bấm nút xanh <b>🚀 NỘP KẾT QUẢ VỀ GIÁO VIÊN</b> ở cột bên phải nhé!</span>`
+                        ? `<br><span style="color:#fde047;font-size:0.9rem;">👉 Đã xong cả 4 chặng! Bấm nút xanh <b>🚀 NỘP KẾT QUẢ VỀ GIÁO VIÊN</b> ở cột bên phải nha!</span>`
                         : '';
                     document.getElementById('ap-done-summary').innerHTML = teacherDemo
                         ? `${st.finalPass ? '✅ ĐẠT' : '❌ CHƯA ĐẠT'} · 👨‍🏫 <b>Giáo viên Demo mẫu</b><br>Chế độ Demo: <b>Không cộng điểm vào các tổ</b> <span style="color:#cbd5e1;font-size:0.86rem;">(Khi Tổ làm đạt sẽ được +${meta.points} Xu)</span>`
@@ -2531,7 +2531,7 @@
                         setTimeout(() => dz.classList.remove('missing-shake'), 600);
                     }
                     if (window.SFX) window.SFX.wrong();
-                    window.showToast('⚠️ Kéo thả tệp .pptx hoặc bấm "Nghiệm thu trực tiếp trên TV" trước nhé!', 'warn');
+                    window.showToast('⚠️ Kéo thả tệp .pptx hoặc bấm "Nghiệm thu trực tiếp trên TV" trước nha!', 'warn');
                     return;
                 }
 
@@ -2603,7 +2603,7 @@
                         const hasOthers = getOtherTeams(st.teamId).length > 0;
                         window.showToast(hasOthers
                             ? `📎 Đã nạp ${st.submittedFileName}! Các tổ chấm chéo rồi bấm Mở kết quả.`
-                            : `📎 Đã nạp ${st.submittedFileName}! Bấm Mở kết quả nhé.`, 'ok');
+                            : `📎 Đã nạp ${st.submittedFileName}! Bấm Mở kết quả nha.`, 'ok');
                         renderRelayArena();
                         saveState();
                         if (isTeamStationMode() && window.TeamHub && typeof window.TeamHub.scheduleAutoSync === 'function') {
@@ -2891,7 +2891,7 @@
                         imageTheme: topic ? topic.imageTheme : 'landscape'
                     });
                     playSfx('click');
-                    window.showToast(`📥 Đã tải ${prompt.fileName}! Mở bằng PowerPoint để kiểm tra sản phẩm AI tạo nhé.`, 'ok');
+                    window.showToast(`📥 Đã tải ${prompt.fileName}! Mở bằng PowerPoint để kiểm tra sản phẩm AI tạo nha.`, 'ok');
                 } catch (err) {
                     window.showToast(`❌ Không thể tạo tệp .pptx: ${err.message || 'Lỗi không xác định'}`, 'bad');
                 }
@@ -2932,7 +2932,7 @@
                     markStudentDone(studentName);
                     logEvent('Mô phỏng AI & Bắt lỗi', team ? team.name : '', studentName, `${prompt.fileName} - Trang ${slideNo}`, 'Trang này hợp lý', 0, 'H');
                     playSfx('click');
-                    window.showToast(`💡 Trang ${slideNo} này AI làm hợp lý rồi! Thử soi trang khác nhé.`, 'info');
+                    window.showToast(`💡 Trang ${slideNo} này AI làm hợp lý rồi! Thử soi trang khác nha.`, 'info');
                 }
 
                 state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
@@ -3009,7 +3009,7 @@
                 logEvent('Củng cố 5p cuối', team ? team.name : '', studentName, q.question, isCorrect ? 'Đúng' : 'Chưa đúng', delta, isCorrect ? 'T' : 'H');
 
                 if (window.SFX) isCorrect ? window.SFX.correct() : window.SFX.wrong();
-                window.showToast(isCorrect ? `🎉 ${team ? team.name : ''} (${studentName}) ghi thêm +${delta} Xu!` : '💡 Chưa đúng rồi, xem đáp án xanh nhé!', isCorrect ? 'ok' : 'warn');
+                window.showToast(isCorrect ? `🎉 ${team ? team.name : ''} (${studentName}) ghi thêm +${delta} Xu!` : '💡 Chưa đúng rồi, xem đáp án xanh nha!', isCorrect ? 'ok' : 'warn');
 
                 state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
                 document.getElementById('sel-summary').value = '';

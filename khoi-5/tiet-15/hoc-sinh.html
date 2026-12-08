@@ -403,11 +403,11 @@
                     if (window.SFX && window.SFX.win) window.SFX.win();
                     if (window.confetti) window.confetti({ particleCount: 55, spread: 70 });
                     if (typeof window.showToast === 'function') {
-                        window.showToast(`☁️ Đã lưu bản nháp lên Mây (+${REWARD} Xu)! Tuần sau mở lại vẽ tiếp nhé!`, 'ok', 4200);
+                        window.showToast(`☁️ Đã lưu bản nháp lên Mây (+${REWARD} Xu)! Tuần sau mở lại vẽ tiếp nha!`, 'ok', 4200);
                     }
                     persist(true);
                 } catch (err) {
-                    transientError = `❌ Chưa gửi được bản nháp lên Mây: ${err.message || err}. Em bấm chọn lại tệp để gửi lại nhé!`;
+                    transientError = `❌ Chưa gửi được bản nháp lên Mây: ${err.message || err}. Em bấm chọn lại tệp để gửi lại nha!`;
                     if (window.SFX && window.SFX.wrong) window.SFX.wrong();
                 } finally {
                     isUploading = false;
@@ -420,7 +420,7 @@
                 pendingSuspect = null;
 
                 if (processed.isBlank) {
-                    transientError = '📄 Bức tranh còn gần như trắng trơn! Nhóm em nhớ vẽ vài nét màu trong Paint, bấm [Ctrl + S] rồi nộp lại nhé!';
+                    transientError = '📄 Bức tranh còn gần như trắng trơn! Nhóm em nhớ vẽ vài nét màu trong Paint, bấm [Ctrl + S] rồi nộp lại nha!';
                     if (window.SFX && window.SFX.wrong) window.SFX.wrong();
                     renderAll();
                     return;
@@ -480,16 +480,16 @@
 
                 let feedbackHtml = '';
                 if (isUploading) {
-                    feedbackHtml = `<div class="p15-feedback ok">☁️ Đang gửi bản nháp lên Mây cho Thầy/Cô... Em chờ 2 giây nhé!</div>`;
+                    feedbackHtml = `<div class="p15-feedback ok">☁️ Đang gửi bản nháp lên Mây cho Thầy... Em chờ 2 giây nha!</div>`;
                 } else if (transientError) {
                     feedbackHtml = `<div class="p15-feedback err">${transientError}</div>`;
                 } else if (pendingSuspect) {
                     feedbackHtml = `
                         <div class="p15-feedback warn" id="p15SuspectBox">
                             <div>⚠️ <b>Khoan đã!</b> Hệ thống thấy ảnh này có rất nhiều sắc màu giống <b>ảnh tải trên mạng</b>.</div>
-                            <div style="margin-top:4px;font-weight:700;">Nếu đây đúng là bức tranh nhóm em <b>TỰ VẼ 100% trên Paint</b>, hãy nhờ Thầy/Cô nhìn qua rồi bấm nút xác nhận bên dưới:</div>
+                            <div style="margin-top:4px;font-weight:700;">Nếu đây đúng là bức tranh nhóm em <b>TỰ VẼ 100% trên Paint</b>, hãy nhờ Thầy nhìn qua rồi bấm nút xác nhận bên dưới:</div>
                             <img src="${pendingSuspect.previewDataUrl}" class="p15-preview-img" id="p15SuspectImg" alt="Ảnh đang kiểm tra">
-                            <button type="button" class="p15-bypass-btn" id="btnConfirmBypass">✅ Nhóm em tự vẽ 100% trên Paint — Vẫn nộp để Thầy/Cô duyệt</button>
+                            <button type="button" class="p15-bypass-btn" id="btnConfirmBypass">✅ Nhóm em tự vẽ 100% trên Paint — Vẫn nộp để Thầy duyệt</button>
                             <button type="button" class="p15-cancel-btn" id="btnCancelBypass">↩ Chọn tệp tranh Paint khác</button>
                         </div>`;
                 } else if (progress.submitted) {
@@ -497,7 +497,7 @@
                         <div class="p15-feedback ok">
                             <div>🎉 <b>Đã lưu bản nháp lên Mây thành công (+${REWARD} Xu)!</b>${progress.displayTime ? ` (${esc(progress.displayTime)})` : ''}</div>
                             <div style="font-size:0.9rem;font-weight:700;margin-top:3px;">
-                                ${progress.suspectPhoto ? '⚠️ Đã gửi kèm ghi chú nhờ Thầy/Cô xem trực tiếp. ' : ''}Tuần sau (Tiết 16) nhóm em chỉ việc tải đúng bức tranh này về vẽ tiếp! <i>(Còn giờ vẫn có thể vẽ thêm trong Paint → Ctrl + S → thả lại để cập nhật bản mới hơn.)</i>
+                                ${progress.suspectPhoto ? '⚠️ Đã gửi kèm ghi chú nhờ Thầy xem trực tiếp. ' : ''}Tuần sau (Tiết 16) nhóm em chỉ việc tải đúng bức tranh này về vẽ tiếp! <i>(Còn giờ vẫn có thể vẽ thêm trong Paint → Ctrl + S → thả lại để cập nhật bản mới hơn.)</i>
                             </div>
                         </div>
                         ${progress.previewDataUrl ? `

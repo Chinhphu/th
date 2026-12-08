@@ -1621,7 +1621,7 @@
                         <div class="story-member">
                             <div class="story-ava" data-intro-role="dad">👨</div>
                             <div>
-                                <h3>Bố của Khoa</h3>
+                                <h3>Ba của Khoa</h3>
                                 <p>Đọc báo điện tử, cập nhật tin tức thời sự trong ngày.</p>
                             </div>
                         </div>
@@ -1658,7 +1658,7 @@
 
                     <div class="rev" id="rev-warmup" onclick="window.toggleRev(this, 'sel-warmup-1')">
                         <div class="rev-placeholder">🔒 Chọn tên học sinh phát biểu rồi bấm vào đây để mở chốt &amp; giới thiệu câu chuyện Phần 2!</div>
-                        <div class="rev-answer">💡 Không phải thông tin nào trên Internet cũng đúng và phù hợp với lứa tuổi! Hôm nay, lớp bạn An sắp tổ chức <strong>Lễ Kết nạp Đội viên vào Thứ Hai tuần tới</strong> — cả lớp hãy đồng hành cùng các bạn <strong>An, Minh, Lan</strong> học cách chọn nguồn tin đáng tin cậy, sử dụng Internet an toàn và kiểm chứng cả câu trả lời của <strong>Bot AI</strong> nhé!</div>
+                        <div class="rev-answer">💡 Không phải thông tin nào trên Internet cũng đúng và phù hợp với lứa tuổi! Hôm nay, lớp bạn An sắp tổ chức <strong>Lễ Kết nạp Đội viên vào Thứ Hai tuần tới</strong> — cả lớp hãy đồng hành cùng các bạn <strong>An, Minh, Lan</strong> học cách chọn nguồn tin đáng tin cậy, sử dụng Internet an toàn và kiểm chứng cả câu trả lời của <strong>Bot AI</strong> nha!</div>
                     </div>
 
                     <div class="footer-nav">
@@ -1859,7 +1859,7 @@
             <div style="font-size:1.25rem;font-weight:900;color:#b45309;">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
             <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
             <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">
-                Nếu bạn này vắng hoặc thuộc tổ khác, Thầy/Cô bấm 🎲 để quay tiếp nhé (không mất lượt)!
+                Nếu bạn này vắng hoặc thuộc tổ khác, Thầy bấm 🎲 để quay tiếp nha (không mất lượt)!
             </div>
             <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
                 <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
@@ -2023,7 +2023,7 @@
             }
 
             function getStudentShortName(fullName) {
-                if (!fullName) return 'Bạn nhỏ';
+                if (!fullName) return 'Em';
                 if (state.studentShortNames && state.studentShortNames[fullName]) {
                     return state.studentShortNames[fullName];
                 }
@@ -2034,7 +2034,7 @@
                 }
                 const clean = String(fullName).replace(/\s*\(\d+\)$/, '').trim();
                 const parts = clean.split(/\s+/);
-                return parts[parts.length - 1] || clean || 'Bạn nhỏ';
+                return parts[parts.length - 1] || clean || 'Em';
             }
 
             function saveState() {
@@ -2508,7 +2508,7 @@
                 const box = document.getElementById('gachaDisplayName');
                 const hint = document.getElementById('gachaHintText');
                 hint.textContent = gachaIsTeamTurn
-                    ? `Đang tìm chiến sĩ cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nhé!`
+                    ? `Đang tìm chiến sĩ cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nha!`
                     : 'Nếu bạn này vắng hoặc chưa sẵn sàng, bấm 🎲 quay tiếp (không mất lượt)!';
 
                 if (window.SFX) window.SFX.gacha();
@@ -2762,7 +2762,7 @@
             }
 
             function formatDialogueHtml(rawText, heroName) {
-                const safeHero = escapeHtml(heroName || 'Bạn nhỏ');
+                const safeHero = escapeHtml(heroName || 'Em');
                 return String(rawText || '').replace(/\[Tên HS\]/g, safeHero);
             }
 
@@ -2876,7 +2876,7 @@
                         <div style="flex:1;min-width:240px;font-weight:800;font-size:1.12rem;color:#0f172a;">
                             ${sess.gateCorrect
                                 ? `🌟 Chính xác! Bạn <strong>${escapeHtml(sess.heroShortName || getStudentShortName(sess.heroName))}</strong> giúp <strong>${escapeHtml(team.name)}</strong> giữ trọn <strong>${team.score} Xu</strong> Tâm trạng bước vào truyện!`
-                                : `💡 Chưa đúng rồi — <strong>${escapeHtml(team.name)}</strong> bị trừ <strong>-20 Xu</strong> Tâm trạng (còn <strong>${team.score} Xu</strong>), vào truyện gỡ lại nhé!`}<br>
+                                : `💡 Chưa đúng rồi — <strong>${escapeHtml(team.name)}</strong> bị trừ <strong>-20 Xu</strong> Tâm trạng (còn <strong>${team.score} Xu</strong>), vào truyện gỡ lại nha!`}<br>
                             <span style="color:#1e3a8a;font-size:1rem;">📌 ${escapeHtml(gq.explain)}</span>
                         </div>
                         <button type="button" class="vn-btn-gold" style="font-size:1.15rem;padding:13px 24px;" onclick="enterVnStory()">🎬 Vào Tập ${ep.episodeNum}: ${escapeHtml(ep.title)} ▶</button>
@@ -3247,7 +3247,7 @@
                     window.showToast(`🌟 Tuyệt vời ${studentName}! ${targetTeam.name} giữ trọn ${targetTeam.score} Xu Tâm trạng!`, 'ok');
                 } else {
                     if (window.SFX) window.SFX.wrong();
-                    window.showToast(`💡 ${targetTeam.name} bị trừ -20 Xu Tâm trạng (còn ${targetTeam.score} Xu) — cố gắng gỡ ở ${ep.stages.length} chặng nhé!`, 'warn');
+                    window.showToast(`💡 ${targetTeam.name} bị trừ -20 Xu Tâm trạng (còn ${targetTeam.score} Xu) — cố gắng gỡ ở ${ep.stages.length} chặng nha!`, 'warn');
                 }
 
                 renderTeamsSidebar();
@@ -3386,7 +3386,7 @@
                     } else if (window.SFX) {
                         window.SFX.penalty();
                     }
-                    window.showToast(`💀 Xu cà na! ${targetTeam.name} (${sess.heroName}) cần cố gắng hơn ở phần củng cố nhé!`, 'bad');
+                    window.showToast(`💀 Xu cà na! ${targetTeam.name} (${sess.heroName}) cần cố gắng hơn ở phần củng cố nha!`, 'bad');
                 }
 
                 renderTeamsSidebar();
@@ -3538,7 +3538,7 @@
                     window.showToast(`🎉 ${team.name} (${studentName}) ghi thêm +${delta} Xu!`, 'ok');
                 } else {
                     if (window.SFX) window.SFX.wrong();
-                    window.showToast(`💡 Chưa chính xác! Thầy/Cô gợi ý lại cho cả lớp nhé!`, 'warn');
+                    window.showToast(`💡 Chưa chính xác! Thầy gợi ý lại cho cả lớp nha!`, 'warn');
                 }
 
                 state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;

@@ -314,10 +314,10 @@
         const fileName = String(file.name || '');
         const isImgMime = /^image\/(png|jpeg|jpg|bmp|webp)$/i.test(file.type || '');
         if (!isImgMime && !ALLOWED_EXT_RE.test(fileName)) {
-            return { ok: false, error: '⚠️ Em hãy chọn tệp ảnh Paint (.png, .jpg hoặc .bmp) nhé!' };
+            return { ok: false, error: '⚠️ Em hãy chọn tệp ảnh Paint (.png, .jpg hoặc .bmp) nha!' };
         }
         if (file.size > MAX_RAW_FILE_BYTES) {
-            return { ok: false, error: '⚠️ Tệp ảnh quá nặng (>12MB). Em hãy lưu lại trong Paint dưới dạng PNG nhé!' };
+            return { ok: false, error: '⚠️ Tệp ảnh quá nặng (>12MB). Em hãy lưu lại trong Paint dưới dạng PNG nha!' };
         }
 
         const objUrl = URL.createObjectURL(file);

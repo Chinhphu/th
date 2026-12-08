@@ -59,10 +59,10 @@ window.QUESTS_DATA = {
         {
           "round": 2,
           "title": "Màn 2/3: Kể chuyện (Dãy 2)",
-          "scenario": "Mời Dãy 2: Bố vừa kể cho Minh nghe một câu chuyện hay. Minh nghĩ là sẽ kể lại cho An và Khoa. Ghép Cột A với Cột B cho đúng.",
+          "scenario": "Mời Dãy 2: Ba vừa kể cho Minh nghe một câu chuyện hay. Minh nghĩ là sẽ kể lại cho An và Khoa. Ghép Cột A với Cột B cho đúng.",
           "colA": [
             {
-              "label": "1) Câu chuyện bố kể:",
+              "label": "1) Câu chuyện ba kể:",
               "answer": "a"
             },
             {

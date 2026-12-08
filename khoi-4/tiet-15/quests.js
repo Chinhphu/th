@@ -85,7 +85,7 @@ window.QUESTS_DATA = {
   ],
   familyProjectSlides: [
     { no: 1, title: "1. GIA ĐÌNH EM", desc: "Giới thiệu chung về gia đình nhỏ ấm áp cùng ảnh đại diện gia đình." },
-    { no: 2, title: "2. BỐ CỦA EM", desc: "Họ tên, nghề nghiệp, sở thích và gạch đầu dòng những điều em yêu quý ở bố." },
+    { no: 2, title: "2. BA CỦA EM", desc: "Họ tên, nghề nghiệp, sở thích và gạch đầu dòng những điều em yêu quý ở ba." },
     { no: 3, title: "3. MẸ CỦA EM", desc: "Họ tên, nghề nghiệp, sở thích và lời cảm ơn dành cho mẹ." },
     { no: 4, title: "4. EM VÀ GIA ĐÌNH", desc: "Giới thiệu bản thân em, ước mơ và lời hứa chăm ngoan học giỏi." }
   ],
@@ -122,7 +122,7 @@ window.QUESTS_DATA = {
     },
     {
       id: "c2",
-      question: "Muốn BỎ dấu gạch đầu dòng đã tạo trên một đoạn văn bản, em làm thế nào?",
+      question: "Muốn BỎ dấu gạch đầu dòng đã tạo trên một đoạn văn bản, em làm như thế nào?",
       options: ["A. Xóa cả đoạn văn bản", "B. Chọn đoạn văn bản đó rồi nháy lại vào nút lệnh Bullets", "C. Tắt PowerPoint", "D. Đổi phông chữ"],
       correctIdx: 1,
       points: 100

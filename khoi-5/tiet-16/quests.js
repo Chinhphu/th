@@ -73,9 +73,9 @@ window.QUESTS_DATA = {
             no: 1,
             icon: '✂️',
             sgkTag: '📖 Thực hành Hình 48–49',
-            question: 'Để tạo nhanh nhiều quả bóng bay giống nhau từ 1 quả đã vẽ trong Paint, em thực hiện chuỗi thao tác nào?',
+            question: 'Để tạo nhanh nhiều trái bóng bay giống nhau từ 1 trái đã vẽ trong Paint, em thực hiện chuỗi thao tác nào?',
             options: [
-                'A. Xóa quả bóng cũ rồi vẽ lại từ đầu từng quả',
+                'A. Xóa trái bóng cũ rồi vẽ lại từ đầu từng trái',
                 'B. Dùng Select khoanh chọn → Copy → Paste',
                 'C. Bấm phím Delete rồi bấm Ctrl + S',
                 'D. Chỉ cần chọn công cụ Thùng sơn (Fill)'
@@ -105,10 +105,10 @@ window.QUESTS_DATA = {
             no: 3,
             icon: '📐',
             sgkTag: '📖 Thực hành Hình 50',
-            question: 'Sau khi Paste ra quả bóng bay thứ hai, muốn làm quả bóng đó nhỏ hơn quả bóng thứ nhất, em làm thế nào?',
+            question: 'Sau khi Paste ra trái bóng bay thứ hai, muốn làm trái bóng đó nhỏ hơn trái bóng thứ nhất, em làm như thế nào?',
             options: [
                 'A. Kéo thả ô vuông nhỏ ở góc khung nét đứt (Resize)',
-                'B. Dùng cục tẩy xóa bớt xung quanh quả bóng',
+                'B. Dùng cục gôm xóa bớt xung quanh trái bóng',
                 'C. Chọn công cụ chữ A (Text) gõ số nhỏ lại',
                 'D. Bấm nút Save để hình tự nhỏ đi'
             ],
@@ -130,7 +130,7 @@ window.QUESTS_DATA = {
             ],
             correctIdx: 1,
             points: 50,
-            explain: 'Màu thùng sơn sẽ chảy qua khe hở! Khi gặp lỗi này, bấm Ctrl + Z để hoàn tác, nối kín đường viền rồi tô lại nhé.'
+            explain: 'Màu thùng sơn sẽ chảy qua khe hở! Khi gặp lỗi này, bấm Ctrl + Z để hoàn tác, nối kín đường viền rồi tô lại nha.'
         },
         {
             id: 'r5',
@@ -139,7 +139,7 @@ window.QUESTS_DATA = {
             sgkTag: '📖 Vận dụng Hình 54',
             question: 'Để vẽ nhanh Cột đèn giao thông (Hình 54) đẹp và cân đối trong Paint, em nên kết hợp bộ công cụ nào?',
             options: [
-                'A. Chỉ dùng mỗi Cục tẩy (Eraser)',
+                'A. Chỉ dùng mỗi Cục gôm (Eraser)',
                 'B. Hình chữ nhật (Rectangle) + Hình tròn (Oval) + Thùng sơn (Fill)',
                 'C. Công cụ Kính lúp + Chọn màu',
                 'D. Chỉ dùng công cụ Viết chữ A (Text)'
@@ -168,7 +168,7 @@ window.QUESTS_DATA = {
 
     // 4 thử thách cho Mode 1 Laptop + 1 TV (fallback khi không mở phòng máy)
     tvMissions: [
-        { id: 'tv16_1', icon: '🎈', title: 'Thử thách 1: Chùm bóng bay nhiều màu (Hình 45–53)', desc: 'Vẽ 1 quả bóng (Oval + Line + Fill), sau đó dùng Select → Copy/Paste → Resize → Flip horizontal tạo thành chùm 3 quả 3 màu.' },
+        { id: 'tv16_1', icon: '🎈', title: 'Thử thách 1: Chùm bóng bay nhiều màu (Hình 45–53)', desc: 'Vẽ 1 trái bóng (Oval + Line + Fill), sau đó dùng Select → Copy/Paste → Resize → Flip horizontal tạo thành chùm 3 trái 3 màu.' },
         { id: 'tv16_2', icon: '🚦', title: 'Thử thách 2: Cột đèn giao thông sáng tạo (Hình 54)', desc: 'Dùng Rectangle, Oval và Fill vẽ cột đèn giao thông 3 màu Đỏ – Vàng – Xanh và trang trí sáng tạo theo ý thích.' },
         { id: 'tv16_3', icon: '🎂', title: 'Thử thách 3: Nâng cấp thiệp chúc mừng', desc: 'Vẽ khung thiệp sinh nhật có bánh kem, bóng bay nhân bản bằng Copy/Paste và viết lời chúc bằng công cụ chữ A.' },
         { id: 'tv16_4', icon: '🏡', title: 'Thử thách 4: Hoàn thiện tranh tự do & Ký tên', desc: 'Vẽ cảnh thiên nhiên/ngôi nhà hài hòa có tô màu nền và ký tên tác giả ở góc tranh bằng công cụ chữ A.' }

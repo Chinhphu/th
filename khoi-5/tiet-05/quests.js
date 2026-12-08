@@ -41,7 +41,7 @@ window.QUESTS_DATA = {
     {
       "roundIndex": 1,
       "id": "grid-vu1",
-      "situation": "💡 Thương vụ 1: Cả ba bạn An, Khoa, Minh đều chuẩn bị va-li toàn \"quần áo bơi, ô, kính bơi, quần áo mùa hè mát mẻ\". Kết quả là An đi Nha Trang thành công rực rỡ, nhưng Khoa đi Đà Lạt và Minh đi Úc lại thất bại. Theo SGK trang 15, nguyên nhân chính khiến kỳ nghỉ của Khoa và Minh thất bại là gì?",
+      "situation": "💡 Thương vụ 1: Cả ba bạn An, Khoa, Minh đều chuẩn bị va-li toàn \"quần áo bơi, dù, kính bơi, quần áo mùa hè mát mẻ\". Kết quả là An đi Nha Trang thành công rực rỡ, nhưng Khoa đi Đà Lạt và Minh đi Úc lại thất bại. Theo SGK trang 15, nguyên nhân chính khiến kỳ nghỉ của Khoa và Minh thất bại là gì?",
       "multipliers": {
         "A": 0.0,
         "B": 2.0,
@@ -90,7 +90,7 @@ window.QUESTS_DATA = {
         {
           "letter": "B",
           "content": "Dự báo thời tiết (Vào ngày đi tham quan)",
-          "result": "x 2.0 (Tối ưu) Chính xác! Biết nắng hay mưa để chuẩn bị ô, áo mưa, mũ nón."
+          "result": "x 2.0 (Tối ưu) Chính xác! Biết nắng hay mưa để chuẩn bị dù, áo mưa, nón."
         },
         {
           "letter": "C",
@@ -117,7 +117,7 @@ window.QUESTS_DATA = {
       "options": [
         {
           "letter": "A",
-          "content": "Bạn nào giỏi và thích thì làm hộ cả nhóm (Các bạn khác không cần làm gì)",
+          "content": "Bạn nào giỏi và thích thì làm giùm cả nhóm (Các bạn khác không cần làm gì)",
           "result": "x 0 (Trắng tay) Đáp án A SGK: Vi phạm tinh thần trách nhiệm nhóm!"
         },
         {

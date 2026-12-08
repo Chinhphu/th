@@ -560,7 +560,7 @@
             <div style="font-size:1.25rem;font-weight:900;color:#b45309;">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
             <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
             <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">
-                Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nhé (không mất lượt)!
+                Nếu bạn này vắng hoặc thuộc tổ khác, bấm 🎲 quay tiếp nha (không mất lượt)!
             </div>
             <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
                 <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
@@ -938,7 +938,7 @@
                 const list = pool.length > 0 ? pool : state.students;
                 const box = document.getElementById('gachaDisplayName');
                 document.getElementById('gachaHintText').textContent = gachaIsTeamTurn
-                    ? `Đang chọn đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nhé!`
+                    ? `Đang chọn đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nha!`
                     : 'Nếu bạn này vắng hoặc chưa sẵn sàng, bấm 🎲 quay tiếp (không mất lượt)!';
 
                 if (window.SFX) window.SFX.gacha();
@@ -1012,7 +1012,7 @@
                 logEvent('Vòng quay ôn Tiết 1', 'Cá nhân (Không tính điểm tổ)', studentName, q.question, isCorrect ? 'Đúng' : 'Chưa đúng', 0, isCorrect ? 'T' : 'H');
 
                 if (window.SFX) isCorrect ? window.SFX.correct() : window.SFX.wrong();
-                window.showToast(isCorrect ? `🌟 Tuyệt vời! ${studentName} nhớ bài rất chắc.` : `💡 Xem lại gợi ý để nhớ nhé!`, isCorrect ? 'ok' : 'warn');
+                window.showToast(isCorrect ? `🌟 Tuyệt vời! ${studentName} nhớ bài rất chắc.` : `💡 Xem lại gợi ý để nhớ nha!`, isCorrect ? 'ok' : 'warn');
                 document.getElementById('sel-warmup-1').value = '';
                 renderWarmupWheel();
                 saveState();
@@ -1132,7 +1132,7 @@
                     window.showToast(`🎉 ${labelTeam} (${studentName}) hoàn thành ${ord.title}! +${delta} Xu`, 'ok');
                 } else {
                     if (window.SFX) window.SFX.wrong();
-                    window.showToast(`📝 ${labelTeam} bổ sung lại theo góp ý nhé!`, 'warn');
+                    window.showToast(`📝 ${labelTeam} bổ sung lại theo góp ý nha!`, 'warn');
                 }
 
                 if (!stationMode) {
@@ -1219,7 +1219,7 @@
                 logEvent('Củng cố 5p cuối', team.name, studentName, q.question, isCorrect ? 'Đúng' : 'Chưa đúng', delta, isCorrect ? 'T' : 'H');
 
                 if (window.SFX) isCorrect ? window.SFX.correct() : window.SFX.wrong();
-                window.showToast(isCorrect ? `🎉 ${team.name} (${studentName}) ghi thêm +${delta} Xu!` : `💡 Chưa đúng rồi, nhắc lại bài cho cả lớp nhé!`, isCorrect ? 'ok' : 'warn');
+                window.showToast(isCorrect ? `🎉 ${team.name} (${studentName}) ghi thêm +${delta} Xu!` : `💡 Chưa đúng rồi, nhắc lại bài cho cả lớp nha!`, isCorrect ? 'ok' : 'warn');
 
                 state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
                 document.getElementById('sel-summary').value = '';

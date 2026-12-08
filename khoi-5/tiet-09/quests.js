@@ -30,7 +30,7 @@ window.QUESTS_DATA = {
       "rulingReport": "<b>PHÁN QUYẾT SAI:</b> Đối tác đã làm đúng cả 2 vế của Điều 1. {pName} báo cáo sai bị phạt trừ <b>-50 Xu</b>!"
     },
     {
-      "fact": "{dName} thấy bài tóm tắt kiến thức Tin học của {pName} soạn rất đẹp liền <u>sao chép nguyên văn</u> dán vào bài của mình nộp cô chấm điểm mà <u>không hề hỏi ý kiến</u> {pName}.",
+      "fact": "{dName} thấy bài tóm tắt kiến thức Tin học của {pName} soạn rất đẹp liền <u>sao chép nguyên văn</u> dán vào bài của mình nộp thầy chấm điểm mà <u>không hề hỏi ý kiến</u> {pName}.",
       "action": "REPORT",
       "rulingReport": "<b>PHÁN QUYẾT: VI PHẠM ĐIỀU 1!</b><br>Tự ý sao chép bài làm của người khác mà chưa được phép là vi phạm bản quyền. {pName} báo cáo chính xác được thưởng <b>+100 Xu</b>!",
       "rulingAllow": "<b>PHÁN QUYẾT SAI:</b> Sao chép không xin phép là sai trái! {pName} bị phạt trừ <b>-50 Xu</b>!"
@@ -108,7 +108,7 @@ window.QUESTS_DATA = {
     },
     {
       "fact": "Thành viên của <b>{dName}</b> <u>nhìn trộm bài làm trên máy tính</u> của bạn ở <b>{pName}</b> trong giờ kiểm tra thực hành rồi sao chép vào bài nộp của mình.",
-      "rulingApologize": "<b>ĐẠO ĐỨC XUẤT SẮC: TỰ GIÁC SỬA SAI!</b><br>Tự giác nhận lỗi với cô và tự làm lại bài bằng chính năng lực của mình. {dName} được cộng <b>+100 Xu</b>!",
+      "rulingApologize": "<b>ĐẠO ĐỨC XUẤT SẮC: TỰ GIÁC SỬA SAI!</b><br>Tự giác nhận lỗi với thầy và tự làm lại bài bằng chính năng lực của mình. {dName} được cộng <b>+100 Xu</b>!",
       "rulingDefend": "<b>PHẠT NẶNG: VI PHẠM ĐIỀU 3!</b><br>Gian dối trong học tập là hành vi không thể bao che! {dName} bị phạt trừ <b>-50 Xu</b>!"
     }
   ]

@@ -357,7 +357,7 @@
                         ${endings.map((l, i) => `<div class="k5-pg-red">${l.text}${i === 0 ? ' <span class="k5-mark">3</span>' : ''}</div>`).join('')}
                         ${authors.map((a, i) => `<div class="k5-pg-author">${a}${i === 0 ? ' <span class="k5-mark">1</span>' : ''}</div>`).join('')}
                     </div>
-                    <div class="k5-order-hint">💡 Làm đúng thứ tự <b>1 → 2 → 3</b> bên phải: dời Nhạc / Lời xuống cuối <b>trước</b>, tô màu <b>sau</b> để không bị lẫn màu chữ nhé!</div>`;
+                    <div class="k5-order-hint">💡 Làm đúng thứ tự <b>1 → 2 → 3</b> bên phải: dời Nhạc / Lời xuống cuối <b>trước</b>, tô màu <b>sau</b> để không bị lẫn màu chữ nha!</div>`;
             }
 
             function renderAll(scrollAfterGrade) {
@@ -370,7 +370,7 @@
                         ${window.StudentShell.renderDownloadGuideHtml('Word')}
                        </div>`
                     : `<div class="k5-continue">
-                        <span>✅ Đã tải <b>${STARTER_NAME}</b> — làm tiếp ngay trên tệp đang mở trong Word nhé!</span>
+                        <span>✅ Đã tải <b>${STARTER_NAME}</b> — làm tiếp ngay trên tệp đang mở trong Word nha!</span>
                         <button type="button" class="k5-link" id="btnRedownloadStarter">Tải lại tệp gốc nếu lỡ xóa</button>
                        </div>`;
 
@@ -412,16 +412,16 @@
                         <div class="k5-verdict warn-unedited" id="k5VerdictBox">
                             <div style="font-size:1.06rem;margin-bottom:6px;">⚠️ <b>Tệp em vừa chọn CHƯA CÓ THAY ĐỔI NÀO!</b></div>
                             <div>Có thể em <b>quên bấm Lưu 💾 (File → Save / Ctrl + S)</b> trong Word, hoặc vừa <b>chọn nhầm tệp gốc chưa sửa</b> trong mục <b>[Downloads] (Tải xuống)</b> (nếu lỡ tải 2 tệp).</div>
-                            <div style="margin-top:6px;">👉 Quay lại Word bấm <b>💾 (Ctrl + S)</b> → rồi chọn lại tệp mới lưu ở <b>dòng trên cùng của [Downloads]</b> nhé!</div>
+                            <div style="margin-top:6px;">👉 Quay lại Word bấm <b>💾 (Ctrl + S)</b> → rồi chọn lại tệp mới lưu ở <b>dòng trên cùng của [Downloads]</b> nha!</div>
                         </div>`;
                 } else if (res) {
                     const partialNote = score > 0
-                        ? `<div style="margin-bottom:6px;color:#166534;">✨ Em đã đạt <b>${score}/${TASK.reward} Xu</b> (${passedCount}/${RULES.length} ý)! Cố thêm chút cho đủ hết nhé:</div>`
+                        ? `<div style="margin-bottom:6px;color:#166534;">✨ Em đã đạt <b>${score}/${TASK.reward} Xu</b> (${passedCount}/${RULES.length} ý)! Cố thêm chút cho đủ hết nha:</div>`
                         : '';
                     verdictHtml = `
                         <div class="k5-verdict fail" id="k5VerdictBox">
                             ${partialNote}
-                            🔧 Xem mục <b>❌</b> ở trên → sửa trong Word → bấm <b>💾 (File → Save / Ctrl + S)</b> → chọn lại tệp nhé!
+                            🔧 Xem mục <b>❌</b> ở trên → sửa trong Word → bấm <b>💾 (File → Save / Ctrl + S)</b> → chọn lại tệp nha!
                             ${rosterCtaHtml}
                         </div>`;
                 }
@@ -473,7 +473,7 @@
                 if (dz && window.OoxmlCore && typeof window.OoxmlCore.setupOfficeDropzone === 'function') {
                     window.OoxmlCore.setupOfficeDropzone(dz, {
                         extension: '.docx',
-                        invalidMsg: '⚠️ Em hãy chọn tệp Word (.docx) nhé!',
+                        invalidMsg: '⚠️ Em hãy chọn tệp Word (.docx) nha!',
                         gradeFile: async (file) => ({ file }),
                         options: { onResult: (_, file) => gradeUploadedDocx(file) }
                     });
@@ -524,11 +524,11 @@
                 } else {
                     if (window.SFX && window.SFX.wrong) window.SFX.wrong();
                     if (progress.result.looksUneditedStarter && typeof window.showToast === 'function') {
-                        window.showToast('⚠️ Tệp chưa có thay đổi! Hãy bấm Ctrl + S trong Word rồi nộp lại nhé!', 'warn');
+                        window.showToast('⚠️ Tệp chưa có thay đổi! Hãy bấm Ctrl + S trong Word rồi nộp lại nha!', 'warn');
                     }
                 }
 
-                // Tự động gửi cả Đạt lẫn Chưa đạt về Bảng Đua Live của Thầy/Cô
+                // Tự động gửi cả Đạt lẫn Chưa đạt về Bảng Đua Live của Thầy
                 persist(true);
                 renderAll(true);
             }

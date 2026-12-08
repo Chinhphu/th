@@ -118,7 +118,7 @@ window.QUESTS_DATA = {
       "w": "Âm thanh và video là những dạng thông tin có thể xuất hiện trên trang web; chúng không bắt buộc phải đi cùng nhau."
     },
     {
-      "s": "Bài viết trên trang có chữ, ảnh và nút dẫn đến phần giải thích ở cuối trang. Cô hỏi vì sao trang web được gọi là siêu văn bản.",
+      "s": "Bài viết trên trang có chữ, ảnh và nút dẫn đến phần giải thích ở cuối trang. Thầy hỏi vì sao trang web được gọi là siêu văn bản.",
       "g": "Vì trang web là văn bản có thể chứa nhiều loại thông tin và siêu liên kết",
       "b": "Vì trang web chỉ có chữ viết và không chứa loại thông tin nào khác",
       "w": "Siêu văn bản chứa các dạng thông tin như chữ, hình, âm thanh, video và siêu liên kết; trang web là siêu văn bản."
@@ -137,7 +137,7 @@ window.QUESTS_DATA = {
     },
     {
       "s": "Bạn em nhận được nhiều tin nhắn chê bai, đe dọa trên một trang web và định im lặng vì sợ bị trêu thêm.",
-      "g": "Khuyên bạn báo cho bố mẹ hoặc thầy cô để được giúp đỡ",
+      "g": "Khuyên bạn báo cho ba mẹ hoặc thầy cô để được giúp đỡ",
       "b": "Khuyên bạn giữ kín và tự nhắn tin cãi lại người gửi",
       "w": "Tin nhắn chê bai, đe dọa có thể là bắt nạt trên mạng. Báo người lớn giúp bạn được hỗ trợ."
     },
