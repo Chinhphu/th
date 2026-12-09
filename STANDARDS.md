@@ -1218,6 +1218,13 @@ Mẫu CSS chuẩn:
 }
 ```
 
+### 13.4 Quy Chuẩn Phím Kép 2 Tầng, Đủ 5 Hàng & Cấm Bấm Chuột Gõ Phím Ảo
+* **Đủ 5 hàng ANSI 60 cột & không để CSS nội tuyến đè vỡ lưới:** Không cắt bỏ hàng phím giữa hoặc hàng `Spacebar` làm lệch tương quan vị trí giữa các hàng (muốn nhấn mạnh 1 hàng thì giữ đủ 5 hàng và làm mờ các hàng còn lại). Khuyến nghị lưới 60 cột (`grid-template-columns: repeat(60, 1fr)`, `1U = 4` cột) và luôn scope CSS bàn phím (`.windows-keyboard .kb-row .key`) để không bị các class `.key` đơn lẻ ngoài slide ghi đè `width` hay `flex-direction`.
+* **Phím kép 2 ký tự bắt buộc xếp dọc 2 tầng (trên/dưới):** Mọi phím kép (`` ~/` ``, `!/1`…`)/0`, `_/-`, `+/=`, `{/[`, `}/]`, `|/\`, `:/;`, `"/ '`, `</,`, `>/.`, `?//`) phải đặt `flex-direction: column` với ký tự Shift ở **trên** (màu nổi, ví dụ đỏ `#dc2626`) và ký tự thường ở **dưới**. Tuyệt đối cấm viết ngang kiểu `=+`, `= +`, `!1`.
+* **Trong bài luyện gõ phím: Cấm click chuột nhập chữ trên bàn phím ảo & bắt buộc có chỉ dẫn gõ phím thật:**
+  * Bàn phím ảo chỉ để minh họa/gợi ý (`cursor: default`), không gắn handler nhập chữ khi bấm chuột. Nếu học sinh click lên hình bàn phím ảo thì rung nhẹ banner và hiện Toast nhắc gõ trên bàn phím thật.
+  * Bắt buộc hiển thị banner rõ ràng (`⌨️ DÙNG BÀN PHÍM THẬT ĐỂ GÕ — KHÔNG BẤM CHUỘT`), đặc biệt ở các bài trộn câu Chuột và câu Bàn phím; hiện Toast khi chuyển từ câu Chuột sang câu Bàn phím, và hiện nhắc riêng khi cần giữ `Shift` để gõ ký tự tầng trên (ví dụ `+`).
+
 ---
 
 ## 14. HỆ THỐNG CHỌN LỚP ĐA KHỐI LINH HOẠT & NẠP DỮ LIỆU HỌC SINH TOÀN REPO

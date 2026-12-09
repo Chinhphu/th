@@ -726,53 +726,165 @@
             animation: shakeInput 0.35s ease;
         }
 
-        /* BÀN PHÍM ẢO SIZE NHỎ GỌN GỢI Ý PHÍM */
+        /* BÀN PHÍM MINH HỌA CHUẨN ANSI 60 CỘT (5 HÀNG) — CHỈ ĐỂ NHÌN GỢI Ý, KHÔNG BẤM CHUỘT */
+        .kb-mode-banner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #eff6ff;
+            border: 2px solid #38bdf8;
+            color: #0369a1;
+            border-radius: 12px;
+            padding: 6px 14px;
+            margin-bottom: 8px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.1);
+        }
+
+        .kb-mode-banner.kb-warn-shake {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+            animation: shakeInput 0.35s ease;
+        }
+
+        .kb-shift-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fef2f2;
+            border: 2px solid #fca5a5;
+            color: #b91c1c;
+            border-radius: 10px;
+            padding: 4px 12px;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
         .visual-kb {
-            background: #e2e8f0;
+            background: #cbd5e1;
+            border: 2px solid #94a3b8;
             border-radius: 14px;
-            padding: 8px 10px;
+            padding: 7px 9px;
             display: flex;
             flex-direction: column;
             gap: 4px;
-            max-width: 580px;
+            max-width: 680px;
             width: 100%;
             user-select: none;
+            cursor: default;
         }
 
         .kb-row {
-            display: flex;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(60, 1fr);
+            width: 100%;
             gap: 4px;
         }
 
         .kb-key {
-            min-width: 34px;
-            height: 32px;
-            padding: 0 6px;
+            height: 36px;
+            padding: 0 2px;
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
-            border-radius: 7px;
+            border-radius: 6px;
             box-shadow: 0 2px 0 #94a3b8;
             font-family: inherit;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 900;
-            color: #334155;
-            display: inline-flex;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
+            cursor: default;
             transition: all 0.12s;
+            min-width: 0;
+            position: relative;
         }
 
-        .kb-key.wide { min-width: 64px; font-size: 0.8rem; }
-        .kb-key.space-key { min-width: 150px; font-size: 0.8rem; }
+        .kb-key.kb-mod {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .kb-key.kb-space {
+            height: 32px;
+            font-size: 0.76rem;
+            color: #475569;
+        }
+
+        .kb-row.kb-row-bottom .kb-key {
+            height: 32px;
+        }
+
+        .kb-key.kb-dual {
+            line-height: 1;
+            gap: 1px;
+        }
+
+        .kb-key.kb-dual .kb-top {
+            font-size: 0.68rem;
+            font-weight: 900;
+            color: #dc2626;
+        }
+
+        .kb-key.kb-dual .kb-bot {
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: #1e293b;
+        }
+
+        .kb-key.kb-bump::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 2px;
+            background: #f59e0b;
+            border-radius: 2px;
+        }
+
+        /* Tỷ lệ chuẩn ANSI 60 cột (1U = 4 cột) */
+        .kb-key.u-4  { grid-column: span 4; }
+        .kb-key.u-5  { grid-column: span 5; }
+        .kb-key.u-6  { grid-column: span 6; }
+        .kb-key.u-7  { grid-column: span 7; }
+        .kb-key.u-8  { grid-column: span 8; }
+        .kb-key.u-9  { grid-column: span 9; }
+        .kb-key.u-11 { grid-column: span 11; }
+        .kb-key.u-25 { grid-column: span 25; }
 
         .kb-key.target-hint {
-            background: #f59e0b;
-            color: #ffffff;
-            border-color: #d97706;
-            box-shadow: 0 3px 0 #b45309;
-            transform: translateY(-2px) scale(1.07);
+            background: #f59e0b !important;
+            color: #ffffff !important;
+            border-color: #d97706 !important;
+            box-shadow: 0 3px 0 #b45309 !important;
+            transform: translateY(-2px) scale(1.06);
+            z-index: 3;
+        }
+
+        .kb-key.target-hint .kb-top,
+        .kb-key.target-hint .kb-bot {
+            color: #ffffff !important;
+        }
+
+        .kb-key.target-shift-top .kb-top {
+            color: #fef08a !important;
+            font-size: 0.85rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+
+        .kb-key.target-shift-top .kb-bot {
+            opacity: 0.75;
+            font-size: 0.72rem;
         }
 
         /* SIDEBAR BẢNG ĐIỂM */
@@ -2205,8 +2317,10 @@
             if (!stage || !activeQuest) return;
 
             if (activeQuestType === 'mouse_click') {
+                prevRenderedQuestKind = 'mouse';
                 renderMouseClickQuest(stage, activeQuest);
             } else if (activeQuestType === 'mouse_drag') {
+                prevRenderedQuestKind = 'mouse';
                 renderMouseDragQuest(stage, activeQuest);
             } else if (activeQuestType === 'keyboard_word') {
                 renderKeyboardWordQuest(stage, activeQuest);
@@ -2397,22 +2511,81 @@
         }
 
         // --- DẠNG 3 & 4: GÕ PHÍM (TỪ TIẾNG ANH & PHÉP TÍNH TOÁN HỌC) ---
-        const VISUAL_KB_ROWS = [
-            ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='],
-            ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
-            ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
-            ['Shift', 'z', 'x', 'c', 'v', 'b', 'n', 'm']
+        const ANSI_KB_ROWS = [
+            // Hàng 1: Hàng phím số (13*4 + 8 = 60 cột)
+            [
+                { k: '`', top: '~', bot: '`', mod: true, u: 'u-4' },
+                { k: '1', top: '!', bot: '1', u: 'u-4' }, { k: '2', top: '@', bot: '2', u: 'u-4' },
+                { k: '3', top: '#', bot: '3', u: 'u-4' }, { k: '4', top: '$', bot: '4', u: 'u-4' },
+                { k: '5', top: '%', bot: '5', u: 'u-4' }, { k: '6', top: '^', bot: '6', u: 'u-4' },
+                { k: '7', top: '&', bot: '7', u: 'u-4' }, { k: '8', top: '*', bot: '8', u: 'u-4' },
+                { k: '9', top: '(', bot: '9', u: 'u-4' }, { k: '0', top: ')', bot: '0', u: 'u-4' },
+                { k: '-', top: '_', bot: '-', u: 'u-4' }, { k: '=', top: '+', bot: '=', u: 'u-4' },
+                { k: 'Backspace', l: '⌫', mod: true, u: 'u-8' }
+            ],
+            // Hàng 2: Hàng phím trên (6 + 12*4 + 6 = 60 cột)
+            [
+                { k: 'Tab', l: 'Tab', mod: true, u: 'u-6' },
+                { k: 'q', l: 'Q', u: 'u-4' }, { k: 'w', l: 'W', u: 'u-4' }, { k: 'e', l: 'E', u: 'u-4' },
+                { k: 'r', l: 'R', u: 'u-4' }, { k: 't', l: 'T', u: 'u-4' }, { k: 'y', l: 'Y', u: 'u-4' },
+                { k: 'u', l: 'U', u: 'u-4' }, { k: 'i', l: 'I', u: 'u-4' }, { k: 'o', l: 'O', u: 'u-4' },
+                { k: 'p', l: 'P', u: 'u-4' },
+                { k: '[', top: '{', bot: '[', mod: true, u: 'u-4' },
+                { k: ']', top: '}', bot: ']', mod: true, u: 'u-4' },
+                { k: '\\', top: '|', bot: '\\', mod: true, u: 'u-6' }
+            ],
+            // Hàng 3: Hàng phím cơ sở (7 + 11*4 + 9 = 60 cột)
+            [
+                { k: 'Caps', l: 'Caps', mod: true, u: 'u-7' },
+                { k: 'a', l: 'A', u: 'u-4' }, { k: 's', l: 'S', u: 'u-4' }, { k: 'd', l: 'D', u: 'u-4' },
+                { k: 'f', l: 'F', u: 'u-4', bump: true }, { k: 'g', l: 'G', u: 'u-4' }, { k: 'h', l: 'H', u: 'u-4' },
+                { k: 'j', l: 'J', u: 'u-4', bump: true }, { k: 'k', l: 'K', u: 'u-4' }, { k: 'l', l: 'L', u: 'u-4' },
+                { k: ';', top: ':', bot: ';', mod: true, u: 'u-4' },
+                { k: "'", top: '"', bot: "'", mod: true, u: 'u-4' },
+                { k: 'Enter', l: 'Enter ↵', mod: true, u: 'u-9' }
+            ],
+            // Hàng 4: Hàng phím dưới (9 + 10*4 + 11 = 60 cột)
+            [
+                { k: 'Shift', l: 'Shift ⇧', mod: true, u: 'u-9' },
+                { k: 'z', l: 'Z', u: 'u-4' }, { k: 'x', l: 'X', u: 'u-4' }, { k: 'c', l: 'C', u: 'u-4' },
+                { k: 'v', l: 'V', u: 'u-4' }, { k: 'b', l: 'B', u: 'u-4' }, { k: 'n', l: 'N', u: 'u-4' },
+                { k: 'm', l: 'M', u: 'u-4' },
+                { k: ',', top: '<', bot: ',', mod: true, u: 'u-4' },
+                { k: '.', top: '>', bot: '.', mod: true, u: 'u-4' },
+                { k: '/', top: '?', bot: '/', mod: true, u: 'u-4' },
+                { k: 'ShiftR', l: 'Shift ⇧', mod: true, u: 'u-11' }
+            ],
+            // Hàng 5: Hàng phím cách (5+5+5 + 25 + 5+5+5+5 = 60 cột)
+            [
+                { k: 'CtrlL', l: 'Ctrl', mod: true, u: 'u-5' },
+                { k: 'WinL', l: 'Win', mod: true, u: 'u-5' },
+                { k: 'AltL', l: 'Alt', mod: true, u: 'u-5' },
+                { k: ' ', l: 'Space (Phím cách)', mod: true, u: 'u-25', space: true },
+                { k: 'AltR', l: 'Alt', mod: true, u: 'u-5' },
+                { k: 'WinR', l: 'Win', mod: true, u: 'u-5' },
+                { k: 'Menu', l: 'Menu', mod: true, u: 'u-5' },
+                { k: 'CtrlR', l: 'Ctrl', mod: true, u: 'u-5' }
+            ]
         ];
+
+        let lastKbClickWarnAt = 0;
+        let prevRenderedQuestKind = '';
 
         function buildVisualKeyboardHtml() {
             return `
-                <div class="visual-kb" id="visualKeyboard">
-                    ${VISUAL_KB_ROWS.map(row => `
-                        <div class="kb-row">
-                            ${row.map(k => {
-                                const cls = k === 'Shift' ? 'kb-key wide' : (k === 'Space' ? 'kb-key space-key' : 'kb-key');
-                                const label = k === '=' ? '=+ ' : (k === 'Space' ? 'Space (Cách)' : k.toUpperCase());
-                                return `<button type="button" class="${cls}" data-kb-key="${k}" onclick="handleVirtualKeyClick('${k}')">${label}</button>`;
+                <div class="kb-shift-hint" id="kbShiftHint" style="display:none;">
+                    💡 Dấu <b>+</b> nằm ở TRÊN → Nhấn giữ phím <b>Shift ⇧</b> rồi bấm phím <b>+/=</b> trên bàn phím thật nha!
+                </div>
+                <div class="visual-kb" id="visualKeyboard" onclick="onVisualKeyboardClick()" title="Sơ đồ gợi ý vị trí phím — Hãy gõ trên bàn phím thật!">
+                    ${ANSI_KB_ROWS.map((row, rIdx) => `
+                        <div class="kb-row ${rIdx === 4 ? 'kb-row-bottom' : ''}">
+                            ${row.map(item => {
+                                const isDual = Boolean(item.top !== undefined && item.bot !== undefined);
+                                const cls = ['kb-key', item.u || 'u-4', item.mod ? 'kb-mod' : '', isDual ? 'kb-dual' : '', item.bump ? 'kb-bump' : '', item.space ? 'kb-space' : ''].filter(Boolean).join(' ');
+                                const inner = isDual
+                                    ? `<span class="kb-top">${escapeHtml(item.top)}</span><span class="kb-bot">${escapeHtml(item.bot)}</span>`
+                                    : escapeHtml(item.l);
+                                return `<div class="${cls}" data-kb-key="${escapeHtml(item.k)}">${inner}</div>`;
                             }).join('')}
                         </div>
                     `).join('')}
@@ -2420,22 +2593,48 @@
             `;
         }
 
+        function onVisualKeyboardClick() {
+            const now = Date.now();
+            const banner = document.getElementById('kbModeBanner');
+            if (banner) {
+                banner.classList.remove('kb-warn-shake');
+                void banner.offsetWidth;
+                banner.classList.add('kb-warn-shake');
+            }
+            if (now - lastKbClickWarnAt > 1200) {
+                lastKbClickWarnAt = now;
+                playSfxWrong();
+                showToast('⌨️ Đây là bài GÕ PHÍM — Em hãy gõ trên BÀN PHÍM THẬT, không bấm chuột vào hình nha!');
+            }
+        }
+
+        function notifyKeyboardModeIfSwitched() {
+            if (prevRenderedQuestKind !== 'keyboard') {
+                prevRenderedQuestKind = 'keyboard';
+                showToast('⌨️ Nhiệm vụ GÕ PHÍM — Hãy dùng BÀN PHÍM THẬT để gõ nha!');
+            }
+        }
+
         function renderKeyboardWordQuest(stage, q) {
             typingTargetStr = q.word;
             typingCursor = 0;
 
             stage.innerHTML = `
-                <div class="quest-header-bar" style="margin-bottom:10px; padding-bottom:8px;">
-                    <span class="quest-type-pill pill-keyboard">🔤 Gõ Từ Tiếng Anh</span>
+                <div class="quest-header-bar" style="margin-bottom:6px; padding-bottom:6px;">
+                    <span class="quest-type-pill pill-keyboard">⌨️ Gõ Từ Tiếng Anh (Bàn phím thật)</span>
                 </div>
-                <div class="typing-prompt-pill">
-                    <span style="font-size:2rem; line-height:1;">${q.icon}</span>
+                <div class="kb-mode-banner" id="kbModeBanner">
+                    ⌨️ <b>DÙNG BÀN PHÍM THẬT ĐỂ GÕ</b> — Không bấm chuột vào hình bàn phím bên dưới!
+                </div>
+                <div class="typing-prompt-pill" style="margin-bottom:6px;">
+                    <span style="font-size:1.85rem; line-height:1;">${q.icon}</span>
                     <span>${escapeHtml(q.vi)}</span>
                 </div>
-                <div class="typing-slots-row" id="typingSlotsRow"></div>
+                <div class="typing-slots-row" id="typingSlotsRow" style="margin:2px 0 8px;"></div>
                 ${buildVisualKeyboardHtml()}
             `;
             updateTypingDisplay();
+            notifyKeyboardModeIfSwitched();
         }
 
         function renderKeyboardMathQuest(stage, q) {
@@ -2443,17 +2642,21 @@
             typingCursor = 0;
 
             stage.innerHTML = `
-                <div class="quest-header-bar" style="margin-bottom:10px; padding-bottom:8px;">
-                    <span class="quest-type-pill pill-keyboard">🔢 Gõ Phép Tính</span>
+                <div class="quest-header-bar" style="margin-bottom:6px; padding-bottom:6px;">
+                    <span class="quest-type-pill pill-keyboard">⌨️ Gõ Phép Tính (Bàn phím thật)</span>
                 </div>
-                <div class="typing-prompt-pill">
-                    <span style="font-size:2rem; line-height:1;">${q.icon}</span>
+                <div class="kb-mode-banner" id="kbModeBanner">
+                    ⌨️ <b>DÙNG BÀN PHÍM THẬT ĐỂ GÕ</b> — Không bấm chuột vào hình bàn phím bên dưới!
+                </div>
+                <div class="typing-prompt-pill" style="margin-bottom:6px;">
+                    <span style="font-size:1.85rem; line-height:1;">${q.icon}</span>
                     <span>${escapeHtml(q.hint)}</span>
                 </div>
-                <div class="typing-slots-row" id="typingSlotsRow"></div>
+                <div class="typing-slots-row" id="typingSlotsRow" style="margin:2px 0 8px;"></div>
                 ${buildVisualKeyboardHtml()}
             `;
             updateTypingDisplay();
+            notifyKeyboardModeIfSwitched();
         }
 
         function updateTypingDisplay() {
@@ -2468,30 +2671,36 @@
                 return `<div class="typing-char-box ${isSpace ? 'is-space' : ''} ${stateCls}" id="tChar_${idx}">${isSpace ? '␣' : escapeHtml(ch)}</div>`;
             }).join('');
 
-            // Highlight phím tiếp theo trên bàn phím ảo
-            document.querySelectorAll('#visualKeyboard .kb-key').forEach(btn => btn.classList.remove('target-hint'));
+            // Highlight phím tiếp theo trên bàn phím minh họa
+            document.querySelectorAll('#visualKeyboard .kb-key').forEach(btn => {
+                btn.classList.remove('target-hint', 'target-shift-top');
+            });
+            const shiftHint = document.getElementById('kbShiftHint');
+            if (shiftHint) shiftHint.style.display = 'none';
+
             if (typingCursor < typingTargetStr.length) {
                 const nextCh = typingTargetStr[typingCursor];
                 if (nextCh === ' ') {
-                    highlightKbKey('Space');
+                    highlightKbKey(' ');
                 } else if (nextCh === '+') {
                     highlightKbKey('Shift');
-                    highlightKbKey('=');
+                    highlightKbKey('ShiftR');
+                    highlightKbKey('=', true);
+                    if (shiftHint) shiftHint.style.display = 'inline-flex';
                 } else {
                     highlightKbKey(nextCh.toLowerCase());
                 }
             }
         }
 
-        function highlightKbKey(keyName) {
-            const el = document.querySelector(`#visualKeyboard .kb-key[data-kb-key="${keyName}"]`);
-            if (el) el.classList.add('target-hint');
-        }
-
-        function handleVirtualKeyClick(keyName) {
-            if (keyName === 'Shift') return;
-            const charToProcess = keyName === 'Space' ? ' ' : keyName;
-            processTypedChar(charToProcess);
+        function highlightKbKey(keyName, isShiftTop) {
+            const btns = document.querySelectorAll('#visualKeyboard .kb-key');
+            btns.forEach(el => {
+                if (el.getAttribute('data-kb-key') === keyName) {
+                    el.classList.add('target-hint');
+                    if (isShiftTop) el.classList.add('target-shift-top');
+                }
+            });
         }
 
         function processTypedChar(typed) {
@@ -2510,12 +2719,7 @@
             if (typed.toLowerCase() === expected.toLowerCase()) {
                 typingCursor++;
                 playTone(660 + typingCursor * 30, 0.08, 'sine', 0.12);
-                // Tự động lướt qua dấu cách kế tiếp nếu có để mượt tay
-                if (typingCursor < typingTargetStr.length && typingTargetStr[typingCursor] === ' ') {
-                    updateTypingDisplay();
-                } else {
-                    updateTypingDisplay();
-                }
+                updateTypingDisplay();
 
                 if (typingCursor >= typingTargetStr.length) {
                     const modeName = activeQuestType === 'keyboard_word' ? 'Gõ từ tiếng Anh' : 'Gõ phép tính Toán';
@@ -2532,6 +2736,9 @@
                     box.classList.add('wrong-key');
                 }
                 playSfxWrong();
+                if (expected === '+' && typed === '=') {
+                    showToast('💡 Dấu + nằm ở TRÊN! Em hãy nhấn giữ phím Shift ⇧ rồi bấm phím +/= nha!');
+                }
             }
         }
 

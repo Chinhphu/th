@@ -34,9 +34,15 @@
 
         .key-btn { 
             height: 52px; background: #fff; border: 2px solid #94a3b8; border-radius: 8px; 
-            font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; 
+            font-weight: 900; font-size: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; 
             color: var(--ink); box-shadow: 0 4px 0 #94a3b8; user-select: none; transition: 0.1s; cursor: pointer;
         }
+        .key-btn.dual { line-height: 1.05; gap: 1px; }
+        .key-btn.dual .top { font-size: 0.8rem; font-weight: 900; color: #dc2626; }
+        .key-btn.dual .bot { font-size: 1.05rem; font-weight: 900; color: var(--ink); }
+        .key-btn.key-func.dual .top { color: #fca5a5; }
+        .key-btn.key-func.dual .bot { color: #f8fafc; }
+        .key-btn.active-key .top, .key-btn.active-key .bot { color: #fff !important; }
         .key-btn:hover { border-color: #38bdf8; transform: translateY(-2px); }
         .key-btn.active-key { 
             background: var(--coral) !important; color: #fff !important; 
@@ -195,19 +201,19 @@
                         <div class="windows-keyboard" id="visualKeyboard">
                             <!-- Hàng 1: Phím số (60 cột) -->
                             <div class="kb-row">
-                                <div class="key-btn span-4 key-func">`</div>
-                                <div class="key-btn span-4" data-key="1">1</div>
-                                <div class="key-btn span-4" data-key="2">2</div>
-                                <div class="key-btn span-4" data-key="3">3</div>
-                                <div class="key-btn span-4" data-key="4">4</div>
-                                <div class="key-btn span-4" data-key="5">5</div>
-                                <div class="key-btn span-4" data-key="6">6</div>
-                                <div class="key-btn span-4" data-key="7">7</div>
-                                <div class="key-btn span-4" data-key="8">8</div>
-                                <div class="key-btn span-4" data-key="9">9</div>
-                                <div class="key-btn span-4" data-key="0">0</div>
-                                <div class="key-btn span-4">-</div>
-                                <div class="key-btn span-4">=</div>
+                                <div class="key-btn span-4 dual key-func"><span class="top">~</span><span class="bot">`</span></div>
+                                <div class="key-btn span-4 dual" data-key="1"><span class="top">!</span><span class="bot">1</span></div>
+                                <div class="key-btn span-4 dual" data-key="2"><span class="top">@</span><span class="bot">2</span></div>
+                                <div class="key-btn span-4 dual" data-key="3"><span class="top">#</span><span class="bot">3</span></div>
+                                <div class="key-btn span-4 dual" data-key="4"><span class="top">$</span><span class="bot">4</span></div>
+                                <div class="key-btn span-4 dual" data-key="5"><span class="top">%</span><span class="bot">5</span></div>
+                                <div class="key-btn span-4 dual" data-key="6"><span class="top">^</span><span class="bot">6</span></div>
+                                <div class="key-btn span-4 dual" data-key="7"><span class="top">&amp;</span><span class="bot">7</span></div>
+                                <div class="key-btn span-4 dual" data-key="8"><span class="top">*</span><span class="bot">8</span></div>
+                                <div class="key-btn span-4 dual" data-key="9"><span class="top">(</span><span class="bot">9</span></div>
+                                <div class="key-btn span-4 dual" data-key="0"><span class="top">)</span><span class="bot">0</span></div>
+                                <div class="key-btn span-4 dual"><span class="top">_</span><span class="bot">-</span></div>
+                                <div class="key-btn span-4 dual"><span class="top">+</span><span class="bot">=</span></div>
                                 <div class="key-btn span-8 key-func">⌫</div>
                             </div>
                             <!-- Hàng 2: Hàng trên (60 cột) -->
@@ -223,9 +229,9 @@
                                 <div class="key-btn span-4" data-key="I">I</div>
                                 <div class="key-btn span-4" data-key="O">O</div>
                                 <div class="key-btn span-4" data-key="P">P</div>
-                                <div class="key-btn span-4">[</div>
-                                <div class="key-btn span-4">]</div>
-                                <div class="key-btn span-6 key-func">\</div>
+                                <div class="key-btn span-4 dual"><span class="top">{</span><span class="bot">[</span></div>
+                                <div class="key-btn span-4 dual"><span class="top">}</span><span class="bot">]</span></div>
+                                <div class="key-btn span-6 dual key-func"><span class="top">|</span><span class="bot">\</span></div>
                             </div>
                             <!-- Hàng 3: Hàng cơ sở (60 cột) -->
                             <div class="kb-row">
@@ -239,8 +245,8 @@
                                 <div class="key-btn span-4" data-key="J">J</div>
                                 <div class="key-btn span-4" data-key="K">K</div>
                                 <div class="key-btn span-4" data-key="L">L</div>
-                                <div class="key-btn span-4">;</div>
-                                <div class="key-btn span-4">'</div>
+                                <div class="key-btn span-4 dual"><span class="top">:</span><span class="bot">;</span></div>
+                                <div class="key-btn span-4 dual"><span class="top">&quot;</span><span class="bot">&#39;</span></div>
                                 <div class="key-btn span-9 key-enter">Enter ↵</div>
                             </div>
                             <!-- Hàng 4: Hàng dưới (60 cột) -->
@@ -253,9 +259,9 @@
                                 <div class="key-btn span-4" data-key="B">B</div>
                                 <div class="key-btn span-4" data-key="N">N</div>
                                 <div class="key-btn span-4" data-key="M">M</div>
-                                <div class="key-btn span-4">,</div>
-                                <div class="key-btn span-4">.</div>
-                                <div class="key-btn span-4">/</div>
+                                <div class="key-btn span-4 dual"><span class="top">&lt;</span><span class="bot">,</span></div>
+                                <div class="key-btn span-4 dual"><span class="top">&gt;</span><span class="bot">.</span></div>
+                                <div class="key-btn span-4 dual"><span class="top">?</span><span class="bot">/</span></div>
                                 <div class="key-btn span-11 key-func">Shift ⇧</div>
                             </div>
                             <!-- Hàng 5: Hàng phím cách (60 cột) -->

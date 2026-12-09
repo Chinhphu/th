@@ -108,8 +108,9 @@
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
         }
 
-        /* --- PHÍM BÀN PHÍM CHUNG --- */
-        .key {
+        /* --- PHÍM ĐƠN LẺ CHO SLIDE 3 & SLIDE 6 (KHÔNG GHI ĐÈ .windows-keyboard) --- */
+        #slide-3 .key,
+        #slide-6 .key {
             display: inline-flex;
             justify-content: center;
             align-items: center;
@@ -124,6 +125,13 @@
             transition: all 0.15s ease;
             position: relative;
             color: #37474F;
+        }
+
+        .windows-keyboard .key.key-bottom-highlight {
+            background: #fef08a;
+            border-color: #eab308;
+            border-bottom-color: #ca8a04;
+            color: #991b1b;
         }
 
         .key.left {
@@ -277,17 +285,17 @@
             gap: 8px;
         }
 
-        /* SO LE CHUẨN TRÊN LƯỚI TRÒ CHƠI: phím 60px + gap 8px = 68px => nửa phím = 34px */
+        /* SO LE CHUẨN ANSI TRÊN LƯỚI TRÒ CHƠI: phím 60px + gap 8px = 68px => Q->A thụt 0.25U (17px), A->Z thụt 0.5U (+34px = 51px) */
         .game-offset-top {
             margin-left: 0px;
         }
 
         .game-offset-home {
-            margin-left: 34px;
+            margin-left: 17px;
         }
 
         .game-offset-bottom {
-            margin-left: 68px;
+            margin-left: 51px;
         }
 
         .game-slot {

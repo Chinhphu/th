@@ -402,9 +402,16 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
     * **Hàng 3 (Hàng phím cơ sở - Home Row ASDF):** Bắt đầu bằng phím `Caps Lock` rộng ($1.75\text{U}$) $\rightarrow$ đẩy phím `A` **thụt sâu hơn** phím `Q`. Phím `Enter` lớn ($2.25\text{U}$) ở cuối hàng.
     * **Hàng 4 (Hàng phím chữ dưới - Bottom Row ZXCV):** Bắt đầu bằng phím `Shift Trái` rộng ($2.25\text{U}$) $\rightarrow$ đẩy phím `Z` **thụt sâu hơn** phím `A`. Phím `Shift Phải` lớn ($2.75\text{U}$) ở cuối hàng.
     * **Hàng 5 (Hàng phím chức năng đáy - Spacebar):** Bắt đầu bằng `Ctrl` ($1.25\text{U}$), `Win` ($1.25\text{U}$), `Alt` ($1.25\text{U}$), phím `Space` dài ở giữa ($6.25\text{U}$), khép lại bằng `Alt`, `Win`, `Menu`, `Ctrl`.
-* **2. CANH ĐỀU TUYỆT ĐỐI 2 BÊN MÉP (Justified Flat Edges - 100% Width):**
-  * **CẤM:** Không được để mép ngoài của các hàng phím thò thụt, lồi lõm xộc xệch kỳ lạ.
-  * **Quy chuẩn CSS:** Mỗi hàng phím (`.kb-row`) phải có tổng tỷ lệ phím tương đương chính xác 15 units ($15\text{U}$) và luôn chiếm trọn `width: 100%` (dùng Flexbox với `flex: var(--u, 1)` hoặc CSS Grid tỷ lệ). Mép trái thẳng tắp và mép phải phẳng tắp 100%!
+* **2. CANH ĐỀU TUYỆT ĐỐI 2 BÊN MÉP (Justified Flat Edges - 100% Width) & ĐỦ 5 HÀNG ANSI:**
+  * **CẤM:** Không được để mép ngoài của các hàng phím thò thụt, lồi lõm xộc xệch, và **KHÔNG cắt bỏ hàng giữa/hàng cuối** làm lệch vị trí tương đối giữa các hàng (ví dụ bỏ hàng ZXCV khiến Hàng Cơ Sở dính sát Spacebar). Nếu muốn nhấn mạnh 1 hàng phím, giữ đủ 5 hàng và làm mờ (`opacity: 0.3`) các hàng tham chiếu.
+  * **Quy chuẩn CSS:** Mỗi hàng phím (`.kb-row`) phải có tổng tỷ lệ chính xác **15U** (khuyến nghị lưới 60 cột `grid-template-columns: repeat(60, 1fr)` với `1U = 4` cột: `span-4 / 5 / 6 / 7 / 8 / 9 / 11 / 25`) và chiếm trọn `width: 100%`. Tuyệt đối không viết rule `.key { width: ... }` toàn cục đè lên `.windows-keyboard .kb-row .key` làm vỡ lưới.
+* **3. PHÍM KÉP 2 KÝ TỰ BẮT BUỘC XẾP DỌC 2 TẦNG (TRÊN / DƯỚI):**
+  * Mọi phím có 2 ký tự (`` ~/` ``, `!/1`…`)/0`, `_/-`, `+/=`, `{/[`, `}/]`, `|/\`, `:/;`, `"/ '`, `</,`, `>/.`, `?//`) **BẮT BUỘC** dùng `flex-direction: column` để xếp **ký tự Shift ở TRÊN** (màu nổi, ví dụ đỏ) và **ký tự thường ở DƯỚI** (ví dụ `+` ở trên, `=` ở dưới).
+  * **TUYỆT ĐỐI CẤM** viết ngang như `=+`, `= +`, `!1`, `_-` khiến học sinh không nhận ra cần giữ `Shift` để gõ ký tự phía trên.
+* **4. BÀI LUYỆN GÕ PHÍM: CẤM CLICK CHUỘT LÊN BÀN PHÍM ẢO & BẮT BUỘC CÓ NHÃN BÁO CHẾ ĐỘ BÀN PHÍM THẬT:**
+  * Trong các bài/câu luyện gõ phím thật, bàn phím ảo chỉ dùng để **minh họa & gợi ý vị trí phím** (`cursor: default`), **TUYỆT ĐỐI KHÔNG** gắn `onclick` cho phép bấm chuột nhập chữ thay bàn phím thật (trừ bài nhận diện/đố vui chọn phím bằng chuột như tìm vị trí phím trên bảng).
+  * Nếu học sinh lỡ bấm chuột lên hình bàn phím ảo: **không nhập chữ**, mà rung nhẹ banner và hiện Toast nhắc *"⌨️ Hãy gõ trên BÀN PHÍM THẬT nha, không bấm chuột vào hình!"*.
+  * **Bắt buộc có nhãn/banner nổi bật** (`⌨️ DÙNG BÀN PHÍM THẬT ĐỂ GÕ — KHÔNG BẤM CHUỘT`) — đặc biệt ở các bài trộn câu Chuột và câu Bàn phím (như Khối 2 Tiết 13, 14) phải thông báo rõ khi chuyển sang câu gõ phím; khi gặp ký tự tầng trên (như `+`), highlight đồng thời phím `Shift` + phím kép và hiện dòng nhắc `Giữ Shift ⇧ + bấm phím +/=`.
 
 ### 20. Quy Chuẩn Nút Hamburger (`☰`) & Điều Khiển Sidebar / Menu: Nút Vuông Độc Lập Ở Cạnh Trên Bên Trái
 * **Bối cảnh & Ý nghĩa sư phạm trên màn chiếu TV:**
@@ -670,7 +677,7 @@ Trước khi gửi phản hồi hoàn thành cho Giáo viên, AI phải tự rà
 - [ ] Nếu bài có sinh/chấm tệp `.docx` hoặc `.pptx`: Đã nạp `shared/js/ooxml-core.js` trước `docx-grader.js` / `pptx-grader.js` để dùng chung lõi ZIP/Color/Dropzone (DRY) chưa?
 - [ ] Có badge đối chiếu tài liệu Sách giáo khoa (`📖 SGK Trang...`) ở các nội dung chi tiết không?
 - [ ] Khái niệm trừu tượng/kỹ năng có được trực quan hóa gần gũi với lứa tuổi (so sánh đời sống, mã màu, làm mẫu) thay vì số liệu khô khan không?
-- [ ] Nếu có bàn phím ảo: Đã canh đều phẳng 2 bên mép và đúng độ thụt hàng công thái học ANSI (Q thụt so với 1, A thụt so với Q, Z thụt so với A) chưa?
+- [ ] Nếu có bàn phím ảo: Đã đủ 5 hàng chuẩn ANSI 60 cột (không bị CSS `.key` nội tuyến đè vỡ lưới), phím kép 2 ký tự xếp dọc trên/dưới (không viết ngang `=+`), và trong bài luyện gõ phím đã **tắt hoàn toàn bấm chuột gõ phím ảo** + có banner báo rõ **dùng bàn phím thật** chưa?
 - [ ] Khẩu lệnh và lời dẫn sư phạm có dứt khoát, mang tính định hướng hành động rõ ràng không? (Không hỏi ngược nước đôi)
 - [ ] Trước bảng vinh danh đã có slide chốt kiến thức / ghi nhớ (2-3-4 card, ít chữ, chữ lớn, dành trọn 5 phút cuối cho học sinh Active Recall) chưa? Có đủ câu hỏi củng cố cho tất cả các tổ tham gia không?
 - [ ] Toàn bộ quests / câu hỏi đã được tách ra DUY NHẤT 1 file `quests.js` (`window.QUESTS_DATA = [...]`) bên cạnh, KHÔNG dùng `quests.json` và không tích hợp vào HTML chưa?

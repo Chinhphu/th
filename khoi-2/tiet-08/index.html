@@ -147,6 +147,32 @@
             color: #991b1b;
         }
 
+        .k-cap.dual-inline,
+        .inline-key.dual-inline {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            line-height: 1.05;
+            padding: 3px 12px;
+            min-width: 44px;
+        }
+
+        .k-cap.dual-inline .top,
+        .inline-key.dual-inline .top {
+            color: var(--danger, #dc2626);
+            font-size: 0.72em;
+            font-weight: 900;
+        }
+
+        .k-cap.dual-inline .bot,
+        .inline-key.dual-inline .bot {
+            color: var(--text-main, #0f172a);
+            font-size: 0.85em;
+            font-weight: 900;
+        }
+
         .reveal-btn {
             background: var(--primary-light);
             color: var(--primary-dark);
@@ -686,7 +712,7 @@
                     </div>
                     <div class="combo-demo" style="justify-content: space-between; padding: 10px 24px;">
                         <span style="font-size: 1.55rem; color: #475569;">Gõ phím 2 kí tự:</span>
-                        <span class="k-cap"><sup style="color: #dc2626;">$</sup> 4</span>
+                        <span class="k-cap dual-inline"><span class="top">$</span><span class="bot">4</span></span>
                         <span>➔</span>
                         <span class="k-result" style="background: #f1f5f9; border-color: #94a3b8; color: #1e293b; font-size: 2.3rem;">4</span>
                     </div>
@@ -718,7 +744,7 @@
                     <div class="combo-demo" style="justify-content: space-between; padding: 10px 24px; background: white;">
                         <span class="k-cap shift">Shift ⇧</span>
                         <span>+</span>
-                        <span class="k-cap"><sup style="color: #dc2626;">$</sup> 4</span>
+                        <span class="k-cap dual-inline"><span class="top">$</span><span class="bot">4</span></span>
                         <span>➔</span>
                         <span class="k-result">$</span>
                     </div>
@@ -762,15 +788,15 @@
                     <td><button class="reveal-btn" data-ans="P" onclick="toggleAnswer(this)">?</button></td>
                 </tr>
                 <tr>
-                    <td>Nhấn phím <span class="inline-key"><sup style="color:var(--danger); font-size: 1.1rem;">$</sup> 4</span> (Không nhấn Shift)</td>
+                    <td>Nhấn phím <span class="inline-key dual-inline"><span class="top">$</span><span class="bot">4</span></span> (Không nhấn Shift)</td>
                     <td><button class="reveal-btn" data-ans="4" onclick="toggleAnswer(this)">?</button></td>
                 </tr>
                 <tr>
-                    <td>Nhấn giữ phím <span class="inline-key shift">Shift</span> và phím <span class="inline-key"><sup style="color:var(--danger); font-size: 1.1rem;">$</sup> 4</span></td>
+                    <td>Nhấn giữ phím <span class="inline-key shift">Shift</span> và phím <span class="inline-key dual-inline"><span class="top">$</span><span class="bot">4</span></span></td>
                     <td><button class="reveal-btn" data-ans="$" onclick="toggleAnswer(this)">?</button></td>
                 </tr>
                 <tr>
-                    <td>Nhấn giữ phím <span class="inline-key shift">Shift</span> và phím <span class="inline-key"><sup style="color:var(--danger); font-size: 1.1rem;">?</sup> /</span></td>
+                    <td>Nhấn giữ phím <span class="inline-key shift">Shift</span> và phím <span class="inline-key dual-inline"><span class="top">?</span><span class="bot">/</span></span></td>
                     <td><button class="reveal-btn" data-ans="?" onclick="toggleAnswer(this)">?</button></td>
                 </tr>
             </tbody>

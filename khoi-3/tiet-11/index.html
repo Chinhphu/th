@@ -529,11 +529,34 @@
             font-size: 0.95rem;
             font-weight: 800;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             box-shadow: 0 2px 0 #020617;
             transition: all 0.12s ease;
             position: relative;
+        }
+
+        .ansi-key.dual {
+            line-height: 1;
+            gap: 1px;
+        }
+
+        .ansi-key.dual .top {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #f87171;
+        }
+
+        .ansi-key.dual .bot {
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: #e2e8f0;
+        }
+
+        .ansi-key.target-lit .top,
+        .ansi-key.target-lit .bot {
+            color: #ffffff !important;
         }
 
         .ansi-key.has-bump::after {
@@ -1526,19 +1549,19 @@
                     <div class="ansi-kb-compact" id="ansiKeyboard">
                         <!-- Hàng 1 -->
                         <div class="ansi-kb-row">
-                            <div class="ansi-key u-4 f-pink-left" data-key="~">~</div>
-                            <div class="ansi-key u-4 f-pink-left" data-key="1">1</div>
-                            <div class="ansi-key u-4 f-orange-left" data-key="2">2</div>
-                            <div class="ansi-key u-4 f-yellow-left" data-key="3">3</div>
-                            <div class="ansi-key u-4 f-blue-left" data-key="4">4</div>
-                            <div class="ansi-key u-4 f-blue-left" data-key="5">5</div>
-                            <div class="ansi-key u-4 f-green-right" data-key="6">6</div>
-                            <div class="ansi-key u-4 f-green-right" data-key="7">7</div>
-                            <div class="ansi-key u-4 f-yellow-right" data-key="8">8</div>
-                            <div class="ansi-key u-4 f-orange-right" data-key="9">9</div>
-                            <div class="ansi-key u-4 f-pink-right" data-key="0">0</div>
-                            <div class="ansi-key u-4 f-pink-right" data-key="-">-</div>
-                            <div class="ansi-key u-4 f-pink-right" data-key="=">=</div>
+                            <div class="ansi-key u-4 dual f-pink-left" data-key="~"><span class="top">~</span><span class="bot">`</span></div>
+                            <div class="ansi-key u-4 dual f-pink-left" data-key="1"><span class="top">!</span><span class="bot">1</span></div>
+                            <div class="ansi-key u-4 dual f-orange-left" data-key="2"><span class="top">@</span><span class="bot">2</span></div>
+                            <div class="ansi-key u-4 dual f-yellow-left" data-key="3"><span class="top">#</span><span class="bot">3</span></div>
+                            <div class="ansi-key u-4 dual f-blue-left" data-key="4"><span class="top">$</span><span class="bot">4</span></div>
+                            <div class="ansi-key u-4 dual f-blue-left" data-key="5"><span class="top">%</span><span class="bot">5</span></div>
+                            <div class="ansi-key u-4 dual f-green-right" data-key="6"><span class="top">^</span><span class="bot">6</span></div>
+                            <div class="ansi-key u-4 dual f-green-right" data-key="7"><span class="top">&amp;</span><span class="bot">7</span></div>
+                            <div class="ansi-key u-4 dual f-yellow-right" data-key="8"><span class="top">*</span><span class="bot">8</span></div>
+                            <div class="ansi-key u-4 dual f-orange-right" data-key="9"><span class="top">(</span><span class="bot">9</span></div>
+                            <div class="ansi-key u-4 dual f-pink-right" data-key="0"><span class="top">)</span><span class="bot">0</span></div>
+                            <div class="ansi-key u-4 dual f-pink-right" data-key="-"><span class="top">_</span><span class="bot">-</span></div>
+                            <div class="ansi-key u-4 dual f-pink-right" data-key="="><span class="top">+</span><span class="bot">=</span></div>
                             <div class="ansi-key u-8 f-pink-right" data-key="Backspace">⌫</div>
                         </div>
 
@@ -1555,9 +1578,9 @@
                             <div class="ansi-key u-4 f-yellow-right" data-key="I">I</div>
                             <div class="ansi-key u-4 f-orange-right" data-key="O">O</div>
                             <div class="ansi-key u-4 f-pink-right" data-key="P">P</div>
-                            <div class="ansi-key u-4 f-pink-right" data-key="[">[</div>
-                            <div class="ansi-key u-4 f-pink-right" data-key="]">]</div>
-                            <div class="ansi-key u-6 f-pink-right" data-key="\">\\</div>
+                            <div class="ansi-key u-4 dual f-pink-right" data-key="["><span class="top">{</span><span class="bot">[</span></div>
+                            <div class="ansi-key u-4 dual f-pink-right" data-key="]"><span class="top">}</span><span class="bot">]</span></div>
+                            <div class="ansi-key u-6 dual f-pink-right" data-key="\"><span class="top">|</span><span class="bot">\</span></div>
                         </div>
 
                         <!-- Hàng 3 (Gờ F & J) -->
@@ -1572,8 +1595,8 @@
                             <div class="ansi-key u-4 f-green-right has-bump" data-key="J">J</div>
                             <div class="ansi-key u-4 f-yellow-right" data-key="K">K</div>
                             <div class="ansi-key u-4 f-orange-right" data-key="L">L</div>
-                            <div class="ansi-key u-4 f-pink-right" data-key=";">;</div>
-                            <div class="ansi-key u-4 f-pink-right" data-key="'">'</div>
+                            <div class="ansi-key u-4 dual f-pink-right" data-key=";"><span class="top">:</span><span class="bot">;</span></div>
+                            <div class="ansi-key u-4 dual f-pink-right" data-key="'"><span class="top">&quot;</span><span class="bot">&#39;</span></div>
                             <div class="ansi-key u-9 f-pink-right" data-key="Enter">Enter ↵</div>
                         </div>
 
@@ -1587,9 +1610,9 @@
                             <div class="ansi-key u-4 f-blue-left" data-key="B">B</div>
                             <div class="ansi-key u-4 f-green-right" data-key="N">N</div>
                             <div class="ansi-key u-4 f-green-right" data-key="M">M</div>
-                            <div class="ansi-key u-4 f-yellow-right" data-key=",">,</div>
-                            <div class="ansi-key u-4 f-orange-right" data-key=".">.</div>
-                            <div class="ansi-key u-4 f-pink-right" data-key="/">/</div>
+                            <div class="ansi-key u-4 dual f-yellow-right" data-key=","><span class="top">&lt;</span><span class="bot">,</span></div>
+                            <div class="ansi-key u-4 dual f-orange-right" data-key="."><span class="top">&gt;</span><span class="bot">.</span></div>
+                            <div class="ansi-key u-4 dual f-pink-right" data-key="/"><span class="top">?</span><span class="bot">/</span></div>
                             <div class="ansi-key u-11 f-pink-right" data-key="Shift">Shift ⇧</div>
                         </div>
 

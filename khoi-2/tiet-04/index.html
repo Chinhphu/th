@@ -99,6 +99,14 @@
 
 
 
+        .keyboard-row.row-1 {
+            margin-left: 0;
+        }
+
+        .keyboard-row.row-2 {
+            margin-left: 30px; /* Thụt 0.25U chuẩn ANSI giữa hàng Q và hàng A */
+        }
+
         .key-group {
             display: flex;
             flex-direction: column;
@@ -106,7 +114,7 @@
             gap: 10px;
         }
 
-        .key {
+        .keyboard-area .key {
             width: 100px;
             height: 100px;
             background-color: var(--key-bg);
@@ -124,7 +132,7 @@
             user-select: none;
         }
 
-        .key:active {
+        .keyboard-area .key:active {
             transform: translateY(10px);
             box-shadow: 0 0 0 var(--key-shadow);
         }
@@ -135,6 +143,13 @@
             border-color: var(--left-hand);
             color: var(--left-hand-shadow);
             box-shadow: 0 10px 0 var(--left-hand-shadow);
+        }
+
+        .windows-keyboard .key.left,
+        .windows-keyboard .key.right {
+            box-shadow: none;
+            border-bottom-width: 4px;
+            line-height: 1.05;
         }
 
         .key.left:active {
@@ -224,7 +239,24 @@
         <h1>Hoạt động: Khởi Động 🚀</h1>
         <div class="content">
             <p>Nhắc lại cách đặt tay lên <b>Hàng Phím Cơ Sở</b></p>
-            <div class="windows-keyboard" style="max-width: 1060px; margin: 15px auto;">
+            <div class="windows-keyboard" style="max-width: 1060px; margin: 12px auto;">
+                <!-- Hàng 1: Phím số (mờ để giữ đúng vị trí ANSI 5 hàng) -->
+                <div class="kb-row" style="opacity: 0.3;">
+                    <div class="key span-4 dual"><span class="top">~</span><span class="bot">`</span></div>
+                    <div class="key span-4 dual"><span class="top">!</span><span class="bot">1</span></div>
+                    <div class="key span-4 dual"><span class="top">@</span><span class="bot">2</span></div>
+                    <div class="key span-4 dual"><span class="top">#</span><span class="bot">3</span></div>
+                    <div class="key span-4 dual"><span class="top">$</span><span class="bot">4</span></div>
+                    <div class="key span-4 dual"><span class="top">%</span><span class="bot">5</span></div>
+                    <div class="key span-4 dual"><span class="top">^</span><span class="bot">6</span></div>
+                    <div class="key span-4 dual"><span class="top">&amp;</span><span class="bot">7</span></div>
+                    <div class="key span-4 dual"><span class="top">*</span><span class="bot">8</span></div>
+                    <div class="key span-4 dual"><span class="top">(</span><span class="bot">9</span></div>
+                    <div class="key span-4 dual"><span class="top">)</span><span class="bot">0</span></div>
+                    <div class="key span-4 dual"><span class="top">_</span><span class="bot">-</span></div>
+                    <div class="key span-4 dual"><span class="top">+</span><span class="bot">=</span></div>
+                    <div class="key span-8 key-func">Backspace ⌫</div>
+                </div>
                 <!-- Hàng 2: Hàng phím trên (mờ để tham chiếu) -->
                 <div class="kb-row" style="opacity: 0.35;">
                     <div class="key span-6 key-func">Tab ⇥</div>
@@ -237,21 +269,31 @@
                 <!-- Hàng 3: HÀNG PHÍM CƠ SỞ (Khởi động) -->
                 <div class="kb-row">
                     <div class="key span-7 key-func">Caps Lock</div>
-                    <div class="key span-4 left"><span style="font-size:1.5rem;">A</span><span style="font-size:0.75rem; color:#15803d; font-weight:800;">Út</span></div>
-                    <div class="key span-4 left"><span style="font-size:1.5rem;">S</span><span style="font-size:0.75rem; color:#15803d; font-weight:800;">Áp út</span></div>
-                    <div class="key span-4 left"><span style="font-size:1.5rem;">D</span><span style="font-size:0.75rem; color:#15803d; font-weight:800;">Giữa</span></div>
-                    <div class="key span-4 left bump"><span style="font-size:1.5rem;">F</span><span style="font-size:0.75rem; color:#15803d; font-weight:800;">Trỏ</span></div>
+                    <div class="key span-4 left"><span style="font-size:1.45rem;">A</span><span style="font-size:0.72rem; color:#15803d; font-weight:800;">Út</span></div>
+                    <div class="key span-4 left"><span style="font-size:1.45rem;">S</span><span style="font-size:0.72rem; color:#15803d; font-weight:800;">Áp út</span></div>
+                    <div class="key span-4 left"><span style="font-size:1.45rem;">D</span><span style="font-size:0.72rem; color:#15803d; font-weight:800;">Giữa</span></div>
+                    <div class="key span-4 left bump"><span style="font-size:1.45rem;">F</span><span style="font-size:0.72rem; color:#15803d; font-weight:800;">Trỏ</span></div>
                     <div class="key span-4">G</div>
                     <div class="key span-4">H</div>
-                    <div class="key span-4 right bump"><span style="font-size:1.5rem;">J</span><span style="font-size:0.75rem; color:#b91c1c; font-weight:800;">Trỏ</span></div>
-                    <div class="key span-4 right"><span style="font-size:1.5rem;">K</span><span style="font-size:0.75rem; color:#b91c1c; font-weight:800;">Giữa</span></div>
-                    <div class="key span-4 right"><span style="font-size:1.5rem;">L</span><span style="font-size:0.75rem; color:#b91c1c; font-weight:800;">Áp út</span></div>
-                    <div class="key span-4 right dual"><span class="top">:</span><span class="bot">;</span><span style="font-size:0.75rem; color:#b91c1c; font-weight:800;">Út</span></div>
+                    <div class="key span-4 right bump"><span style="font-size:1.45rem;">J</span><span style="font-size:0.72rem; color:#b91c1c; font-weight:800;">Trỏ</span></div>
+                    <div class="key span-4 right"><span style="font-size:1.45rem;">K</span><span style="font-size:0.72rem; color:#b91c1c; font-weight:800;">Giữa</span></div>
+                    <div class="key span-4 right"><span style="font-size:1.45rem;">L</span><span style="font-size:0.72rem; color:#b91c1c; font-weight:800;">Áp út</span></div>
+                    <div class="key span-4 right dual"><span class="top">:</span><span class="bot">;</span><span style="font-size:0.7rem; color:#b91c1c; font-weight:800;">Út</span></div>
                     <div class="key span-4 dual"><span class="top">"</span><span class="bot">'</span></div>
                     <div class="key span-9 key-enter">Enter ↵</div>
                 </div>
-                <!-- Hàng 4: Hàng phím cách -->
-                <div class="kb-row" style="opacity: 0.35;">
+                <!-- Hàng 4: Hàng phím dưới (mờ để giữ đúng vị trí ANSI 5 hàng) -->
+                <div class="kb-row" style="opacity: 0.3;">
+                    <div class="key span-9 key-func">Shift ⇧</div>
+                    <div class="key span-4">Z</div><div class="key span-4">X</div><div class="key span-4">C</div><div class="key span-4">V</div><div class="key span-4">B</div>
+                    <div class="key span-4">N</div><div class="key span-4">M</div>
+                    <div class="key span-4 dual"><span class="top">&lt;</span><span class="bot">,</span></div>
+                    <div class="key span-4 dual"><span class="top">&gt;</span><span class="bot">.</span></div>
+                    <div class="key span-4 dual"><span class="top">?</span><span class="bot">/</span></div>
+                    <div class="key span-11 key-func">Shift ⇧</div>
+                </div>
+                <!-- Hàng 5: Hàng phím cách -->
+                <div class="kb-row" style="opacity: 0.3;">
                     <div class="key span-5 key-func">Ctrl</div>
                     <div class="key span-5 key-func">Win</div>
                     <div class="key span-5 key-func">Alt</div>
@@ -324,8 +366,19 @@
                     <div class="key span-9 key-enter">Enter ↵</div>
                 </div>
 
-                <!-- Hàng 4: Hàng phím cách -->
-                <div class="kb-row" style="opacity: 0.35;">
+                <!-- Hàng 4: Hàng phím dưới (mờ để giữ đúng vị trí ANSI 5 hàng) -->
+                <div class="kb-row" style="opacity: 0.3;">
+                    <div class="key span-9 key-func">Shift ⇧</div>
+                    <div class="key span-4">Z</div><div class="key span-4">X</div><div class="key span-4">C</div><div class="key span-4">V</div><div class="key span-4">B</div>
+                    <div class="key span-4">N</div><div class="key span-4">M</div>
+                    <div class="key span-4 dual"><span class="top">&lt;</span><span class="bot">,</span></div>
+                    <div class="key span-4 dual"><span class="top">&gt;</span><span class="bot">.</span></div>
+                    <div class="key span-4 dual"><span class="top">?</span><span class="bot">/</span></div>
+                    <div class="key span-11 key-func">Shift ⇧</div>
+                </div>
+
+                <!-- Hàng 5: Hàng phím cách -->
+                <div class="kb-row" style="opacity: 0.3;">
                     <div class="key span-5 key-func">Ctrl</div>
                     <div class="key span-5 key-func">Win</div>
                     <div class="key span-5 key-func">Alt</div>
