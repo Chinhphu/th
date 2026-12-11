@@ -4,119 +4,608 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tin học 1 - Tiết 01: Làm Quen Với Chuột Máy Tính</title>
-  <!-- Thư viện SheetJS xuất Excel -->
 
-  <!-- Thư viện dùng chung Khối 1 -->
   <link rel="stylesheet" href="../shared/style.css">
+  <script src="../../shared/js/prevent-reload.js"></script>
   <script src="../../assets/data/students_all_2026_2027.js"></script>
+  <script src="../../shared/js/core.js"></script>
+  <script src="../../shared/js/sfx.js"></script>
+  <script src="../../shared/js/confetti.js"></script>
+  <script src="../../shared/js/team-hub.js"></script>
+  <script src="../../shared/js/review-export.js"></script>
   <script src="../shared/gacha.js"></script>
   <script src="../shared/components.js"></script>
-    <script src="../../shared/js/prevent-reload.js"></script>
-    <script src="../../shared/js/core.js"></script>
-    <script src="../../shared/js/team-hub.js"></script>
-    <script src="../../shared/js/review-export.js"></script>
+
+  <style>
+    /* Nút Hamburger độc lập top-left (chuẩn AGENTS.md §20) */
+    .k1-hamburger-btn {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100020;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid #0284c7;
+      background: #ffffff;
+      color: #0284c7;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .k1-hamburger-btn:hover {
+      background: #e0f2fe;
+      transform: scale(1.04);
+    }
+    .k1-sb-header {
+      padding-left: 62px !important;
+    }
+    body.k1-sb-collapsed #k1-sidebar {
+      display: none !important;
+    }
+    body.k1-sb-collapsed .k1-stage-header {
+      padding-left: 64px;
+    }
+
+    .k1t1-turn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .k1t1-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      padding: 8px 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      flex-shrink: 0;
+    }
+
+    .k1t1-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .k1t1-panel.active {
+      display: flex;
+    }
+
+    /* Card sư phạm chung */
+    .k1t1-card {
+      background: #ffffff;
+      border: 3px solid var(--k1-border);
+      border-radius: 22px;
+      padding: 18px 22px;
+      box-shadow: 0 5px 0 var(--k1-border);
+    }
+
+    .k1t1-student-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin: 12px 0;
+    }
+
+    .k1t1-student-select {
+      flex: 1;
+      min-width: 210px;
+      max-width: 340px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid #94a3b8;
+      font-family: var(--k1-font);
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    @keyframes k1t1Shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .k1t1-need-student {
+      border-color: #ef4444 !important;
+      background: #fef2f2 !important;
+      animation: k1t1Shake 0.4s ease;
+    }
+
+    .k1t1-reveal-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #dcfce7;
+      border: 2.5px solid #22c55e;
+      color: #14532d;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .k1t1-reveal-box.show {
+      display: block;
+    }
+
+    /* Nút Fullscreen Trang ghi bài chuẩn AGENTS.md §1.3 */
+    .notebook-zoom-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #0284c7;
+      background: #e0f2fe;
+      color: #0284c7;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .notebook-close-btn {
+      display: none !important;
+      position: fixed;
+      top: 20px;
+      right: 28px;
+      z-index: 10000000;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid #be123c;
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .notebook.clean.fullscreen-mode .notebook-zoom-btn {
+      display: none !important;
+    }
+    .notebook.clean.fullscreen-mode .notebook-close-btn {
+      display: flex !important;
+    }
+
+    /* Interactive Mouse SVG */
+    .k1t1-mouse-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    .k1t1-svg-part {
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+    .k1t1-svg-part:hover {
+      filter: brightness(1.08);
+    }
+    .k1t1-svg-part.lit {
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.95));
+    }
+    .k1t1-anchor-card {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border-left: 6px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .k1t1-anchor-card:hover {
+      transform: translateX(4px);
+    }
+    .k1t1-anchor-card.active {
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      transform: scale(1.02);
+    }
+
+    /* Practice Playground (3 bước cơ bản Lớp 1) */
+    .k1t1-practice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .k1t1-mode-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .k1t1-playground {
+      position: relative;
+      min-height: 330px;
+      border-radius: 20px;
+      border: 3px solid #94a3b8;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      overflow: hidden;
+    }
+    .k1t1-playground.bg-stars {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0284c7 65%, #38bdf8 100%);
+      border-color: #1d4ed8;
+    }
+    .k1t1-playground.bg-apples {
+      background: linear-gradient(180deg, #bae6fd 0%, #bbf7d0 72%, #4ade80 100%);
+      border-color: #16a34a;
+    }
+    .k1t1-playground.bg-balloons {
+      background: linear-gradient(180deg, #fef3c7 0%, #fce7f3 55%, #e0f2fe 100%);
+      border-color: #ec4899;
+    }
+    .k1t1-target-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(96px, 145px));
+      gap: 20px 26px;
+      justify-content: center;
+      width: 100%;
+      max-width: 560px;
+    }
+    .k1t1-target {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto;
+      border-radius: 26px;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
+      font-size: 54px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .k1t1-target:hover:not(:disabled) {
+      transform: scale(1.08);
+    }
+    .k1t1-target.bob {
+      animation: k1DuckBob 2s ease-in-out infinite alternate;
+    }
+    .k1t1-target.done {
+      opacity: 0.28;
+      transform: scale(0.85);
+      background: #dcfce7;
+      border-color: #22c55e;
+      box-shadow: none;
+      animation: none;
+      cursor: default;
+    }
+    .k1t1-target.star-lit {
+      opacity: 1;
+      background: #fef08a;
+      border-color: #facc15;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.9);
+      animation: none;
+      cursor: default;
+    }
+    .k1t1-rc-hint {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff1f2;
+      border: 3px solid #f43f5e;
+      color: #be123c;
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 17px;
+      font-weight: 900;
+      display: none;
+      z-index: 15;
+      white-space: nowrap;
+    }
+    .k1t1-rc-hint.show {
+      display: inline-block;
+    }
+
+    .k1t1-recall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .k1t1-recall-card {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .k1t1-mouse-grid,
+      .k1t1-recall-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
+  <button type="button" id="k1-hamburger-btn" class="k1-hamburger-btn" onclick="toggleK1Sidebar()" aria-label="Ẩn hoặc hiện danh sách lớp" title="Ẩn/Hiện danh sách lớp">◀</button>
+
   <div class="k1-layout">
-    <!-- SIDEBAR 250px QUẢN LÝ LỚP HỌC -->
+    <!-- SIDEBAR 255px QUẢN LÝ LỚP HỌC -->
     <khoi1-sidebar default-class="1_6"></khoi1-sidebar>
 
     <!-- SÂN KHẤU CHÍNH -->
     <main class="k1-stage">
       <header class="k1-stage-header">
         <div>
-          <div class="nb-date" id="current-date-line" style="font-size:14px; font-weight:700; color:#64748B; margin-bottom:4px;">Đang cập nhật ngày...</div>
+          <div class="nb-date" id="current-date-line" style="font-size:14px; font-weight:700; color:#64748B; margin-bottom:2px;">Đang cập nhật ngày...</div>
           <div class="k1-lesson-badge">🎒 TIẾT 01 • CHỦ ĐỀ: MÁY TÍNH VÀ EM</div>
-          <h1 class="k1-lesson-title">🖱️ BÀI 1: LÀM QUEN VỚI CON CHUỘT MÁY TÍNH</h1>
+          <h1 class="k1-lesson-title">🖱️ BÀI 1: LÀM QUEN VỚI CHUỘT MÁY TÍNH</h1>
         </div>
         <div class="k1-stage-tools">
-          <button class="k1-btn k1-btn-yellow k1-btn-sm" type="button" onclick="Khoi1Audio.startBGM()">
-            🎵 Nhạc nền
+          <div class="k1t1-turn-pill" id="k1t01-active-pill" title="Học sinh đang được gọi">
+            👤 Đang thực hành: <span id="k1t01-active-name">Chưa chọn</span>
+          </div>
+          <button class="k1-btn k1-btn-amber k1-btn-sm" type="button" onclick="Khoi1Gacha.open('pond')" title="Bốc thăm ngẫu nhiên / Gọi tên">
+            🎲
           </button>
-          <button class="k1-btn k1-btn-blue k1-btn-sm" type="button" onclick="if(window.openReviewOverlay)window.openReviewOverlay();" title="Rà soát TT27 & Xuất CSV">
-            📋 Rà soát & CSV
+          <button class="k1-btn k1-btn-sky k1-btn-sm" type="button" onclick="Khoi1Components.openMouseModal()" title="Kiểm tra tư thế cầm chuột">
+            🖱️ Tư thế
           </button>
-          <button class="k1-btn k1-btn-white k1-btn-sm" type="button" onclick="Khoi1Audio.toggleMute()">
-            🔊 Bật/Tắt âm
+          <button class="k1-btn k1-btn-mint k1-btn-sm" type="button" onclick="if(window.openReviewOverlay)window.openReviewOverlay();" title="Rà soát TT27 & Xuất CSV">
+            📋 Rà soát &amp; CSV
+          </button>
+          <button class="k1-btn k1-btn-white k1-btn-sm" id="btn-sound-toggle" type="button" onclick="toggleK1T01Mute()">
+            🔊 Âm thanh
           </button>
         </div>
       </header>
 
-      <!-- BẢNG BÀI HỌC VÀ TRÒ CHƠI NHẤP CHUỘT -->
-      <section class="k1-lesson-grid">
-        <!-- Cột trái: Hướng dẫn cầm chuột 3D -->
-        <div class="k1-lesson-card" style="text-align:center;">
-          <div style="font-size:20px; font-weight:900; color:var(--k1-blue-dark); margin-bottom:10px;">
-            🖐️ BÀN TAY EM CẦM CHUỘT
-          </div>
-          
-          <div style="background:#F8FAFC; border:2px dashed #94A3B8; border-radius:16px; padding:12px; margin-bottom:14px;">
-            <div style="font-size:15px; font-weight:800; color:#EF4444; margin-bottom:4px;">
-              🔴 Ngón trỏ: Bấm nút chuột TRÁI
-            </div>
-            <div style="font-size:15px; font-weight:800; color:#0284C7; margin-bottom:4px;">
-              🔵 Ngón giữa: Bấm nút chuột PHẢI
-            </div>
-            <div style="font-size:15px; font-weight:800; color:#16A34A;">
-              🟢 Cổ tay: Thả lỏng, lắc nhẹ nhàng
-            </div>
-          </div>
-
-          <button class="k1-btn k1-btn-blue k1-btn-lg" style="width:100%;" type="button" onclick="Khoi1Components.openMouseWidget()">
-            🖱️ KIỂM TRA TƯ THẾ (5s)
+      <!-- THANH CHUYỂN CHẶNG SƯ PHẠM -->
+      <nav class="k1t1-nav-bar" aria-label="Tiến trình bài học">
+        <div class="k1-nav-pills">
+          <button class="k1-nav-pill active" id="nav-tab-0" type="button" onclick="switchK1T01Tab(0)">
+            👋 1. Khởi động &amp; Ghi bài
+          </button>
+          <button class="k1-nav-pill" id="nav-tab-1" type="button" onclick="switchK1T01Tab(1)">
+            🖐️ 2. Cầm chuột
+          </button>
+          <button class="k1-nav-pill" id="nav-tab-2" type="button" onclick="switchK1T01Tab(2)">
+            🎮 3. Thực hành cơ bản
+          </button>
+          <button class="k1-nav-pill" id="nav-tab-3" type="button" onclick="switchK1T01Tab(3)">
+            🏆 4. Chốt bài &amp; Bảng vàng
           </button>
         </div>
+        <div style="font-size:13px; font-weight:800; color:#475569;" id="k1t01-mode-hint">
+          🖱️ Chỉ cần thao tác cơ bản: Cầm chuột → Di chuột → Nháy chuột trái
+        </div>
+      </nav>
 
-        <!-- Cột phải: Minigame Luyện Nhấp Chuột (Thu hoạch táo ngọt) -->
-        <div class="k1-lesson-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <div style="font-size:22px; font-weight:900; color:var(--k1-green-dark);">
-              🍎 TRÒ CHƠI: THU HOẠCH TÁO NGỌT
-            </div>
-            <div role="status" aria-live="polite" style="font-size:18px; font-weight:900; background:var(--k1-yellow); border:2px solid var(--k1-border); padding:4px 12px; border-radius:12px;" id="apple-score">
-              ⭐ Táo thu được: 0 trái
-            </div>
+      <!-- CHẶNG 1: KHỞI ĐỘNG & TRANG GHI BÀI -->
+      <section class="k1t1-panel active" id="panel-0">
+        <div class="k1t1-card">
+          <div style="font-size:20px; font-weight:900; color:#c2410c; margin-bottom:6px;">
+            ❓ KHỞI ĐỘNG: CÂU ĐỐ VUI VỀ MÁY TÍNH
           </div>
-
-          <p style="font-size:16px; font-weight:700; color:#64748B; margin-bottom:16px;">
-            👉 Em hãy dùng <strong>ngón trỏ nhấp nút chuột trái</strong> vào từng trái táo trên cây để hái táo vào giỏ!
+          <p style="font-size:18px; font-weight:800; color:#1e293b; line-height:1.45;">
+            “Trên bàn máy tính có một thiết bị nhỏ nằm gọn trong lòng bàn tay, có dây dài như chiếc đuôi, giúp em chỉ vào hình trên màn hình — đó là bộ phận nào?”
           </p>
 
-          <div id="apple-orchard" style="min-height:260px; background:linear-gradient(180deg, #BAE6FD 0%, #BBF7D0 80%, #86EFAC 100%); border:3px solid var(--k1-border); border-radius:16px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; padding:20px;">
-            <!-- Trái táo được sinh tự động -->
+          <div class="k1t1-student-bar">
+            <label for="hookStudentSel" style="font-weight:900; color:#0f172a;">🙋 Học sinh phát biểu:</label>
+            <select id="hookStudentSel" class="k1t1-student-select"></select>
+            <button class="k1-btn k1-btn-amber k1-btn-sm" type="button" onclick="Khoi1Gacha.open('pond')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+            <button class="k1-btn k1-btn-sky k1-btn-sm" type="button" onclick="revealHookAnswer()">🔍 Xem đáp án</button>
+          </div>
+
+          <div class="k1t1-reveal-box" id="hookRevealBox">
+            <div>🖱️ Đáp án: <strong>Con chuột máy tính!</strong> (Giúp em chỉ, chọn và mở bài trên màn hình.)</div>
+            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="k1-btn k1-btn-mint k1-btn-sm" type="button" onclick="logOralAnswer('hookStudentSel', 'Khởi động: Đoán con chuột máy tính', 'T')">
+                ✅ Ghi nhận ĐÚNG (Mức T)
+              </button>
+              <button class="k1-btn k1-btn-white k1-btn-sm" type="button" onclick="logOralAnswer('hookStudentSel', 'Khởi động: Đoán con chuột máy tính', 'H')">
+                📝 Cần gợi ý thêm (Mức H)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRANG GHI BÀI CHUẨN AGENTS.MD §1.3 -->
+        <div class="notebook clean" id="notebook-slide-2">
+          <button type="button" class="notebook-zoom-btn" onclick="toggleNotebookFullscreen(true)" title="Chế độ toàn màn hình chép bài">⛶</button>
+          <button type="button" class="notebook-close-btn" onclick="toggleNotebookFullscreen(false)" title="Thu nhỏ (Esc)">✖</button>
+          <div class="nb-date" id="nb-date-line">Đang cập nhật ngày...</div>
+          <div class="nb-subject">Tin học</div>
+          <div class="nb-title">BÀI 1: LÀM QUEN VỚI CHUỘT MÁY TÍNH (TIẾT 1)</div>
+          <div class="nb-content">
+            Đặt <b>ngón trỏ</b> lên <b>nút trái</b>, <b>ngón giữa</b> lên <b>nút phải</b>; cầm chuột nhẹ nhàng.
           </div>
         </div>
       </section>
 
-      <!-- HÀNG NÚT GỌI TÊN GACHA VÀ ĐỔI CHẾ ĐỘ -->
-      <section class="k1-gacha-controls">
-        <div>
-          <div style="font-size:20px; font-weight:900; color:var(--k1-orange-dark);">
-            🎲 ĐẾN LƯỢT AI LÊN BẢNG THỰC HÀNH?
+      <!-- CHẶNG 2: KHÁM PHÁ CÁCH CẦM CHUỘT TRỰC QUAN -->
+      <section class="k1t1-panel" id="panel-1">
+        <div class="k1t1-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <div style="font-size:21px; font-weight:900; color:#0284c7;">
+                🖐️ BÀN TAY EM CẦM CHUỘT (Bấm vào từng phần trên hình để xem!)
+              </div>
+              <div style="font-size:14px; font-weight:700; color:#64748b;">
+                📖 Xem hình minh họa trong SGK — chỉ cần nhớ Nút Trái (ngón trỏ) và Nút Phải (ngón giữa)
+              </div>
+            </div>
+            <button class="k1-btn k1-btn-blue" type="button" onclick="Khoi1Components.openMouseModal()">
+              🖱️ Kiểm tra tư thế cầm chuột
+            </button>
           </div>
-          <div style="font-size:14px; font-weight:700; color:#64748B;">
-            Giáo viên chọn 1 trong 6 chế độ Gacha để gọi học sinh lên bảng:
+
+          <div class="k1t1-mouse-grid">
+            <div style="text-align:center; background:#f8fafc; border:2px dashed #94a3b8; border-radius:18px; padding:14px;">
+              <svg width="220" height="255" viewBox="0 0 240 280" role="img" aria-label="Mô hình chuột máy tính tương tác">
+                <defs>
+                  <linearGradient id="t1MouseBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F8FAFC"/>
+                    <stop offset="100%" stop-color="#CBD5E1"/>
+                  </linearGradient>
+                </defs>
+                <!-- Dây chuột -->
+                <path d="M 120 25 C 120 8, 138 6, 140 0" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+                <!-- Thân chuột -->
+                <rect id="svgMouseBody" class="k1t1-svg-part" x="45" y="25" width="150" height="225" rx="75" fill="url(#t1MouseBody)" stroke="#475569" stroke-width="5" onclick="highlightMousePart('body')"/>
+                <!-- Nút Trái Đỏ -->
+                <path id="svgMouseLeft" class="k1t1-svg-part" d="M 48 100 L 48 118 L 116 118 L 116 28 C 75 28, 48 58, 48 100 Z" fill="#F43F5E" stroke="#BE123C" stroke-width="3" onclick="highlightMousePart('left')"/>
+                <!-- Nút Phải Xanh -->
+                <path id="svgMouseRight" class="k1t1-svg-part" d="M 124 28 L 124 118 L 192 118 L 192 100 C 192 58, 165 28, 124 28 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3" onclick="highlightMousePart('right')"/>
+                <!-- Con lăn giữa -->
+                <rect id="svgMouseWheel" class="k1t1-svg-part" x="111" y="50" width="18" height="42" rx="9" fill="#FACC15" stroke="#B45309" stroke-width="2.5" onclick="highlightMousePart('wheel')"/>
+                <text x="82" y="84" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle" pointer-events="none">TRÁI</text>
+                <text x="158" y="84" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle" pointer-events="none">PHẢI</text>
+              </svg>
+              <div id="mousePartCaption" style="margin-top:6px; font-size:16px; font-weight:900; color:#be123c;">
+                🔴 Nút TRÁI: Ngón trỏ bấm chọn
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div id="card-part-left" class="k1t1-anchor-card active" style="background:#fff1f2; border-left-color:#f43f5e; color:#be123c;" onclick="highlightMousePart('left')">
+                🔴 Ngón trỏ → Đặt lên <strong>nút TRÁI</strong> (dùng để bấm chọn)
+              </div>
+              <div id="card-part-right" class="k1t1-anchor-card" style="background:#f0f9ff; border-left-color:#0284c7; color:#0369a1;" onclick="highlightMousePart('right')">
+                🔵 Ngón giữa → Đặt lên <strong>nút PHẢI</strong> (đặt nhẹ nhàng)
+              </div>
+              <div id="card-part-wheel" class="k1t1-anchor-card" style="background:#fefce8; border-left-color:#eab308; color:#854d0e;" onclick="highlightMousePart('wheel')">
+                🟡 Con lăn → Ở giữa hai nút (cuộn lên xuống)
+              </div>
+              <div id="card-part-body" class="k1t1-anchor-card" style="background:#f0fdf4; border-left-color:#16a34a; color:#15803d;" onclick="highlightMousePart('body')">
+                🟢 Cổ tay → Thả lỏng, đặt chuột phẳng trên bàn để di chuyển
+              </div>
+
+              <div class="k1t1-student-bar" style="margin-top:4px;">
+                <label for="exploreStudentSel" style="font-weight:900;">🙋 Kiểm tra nhanh:</label>
+                <select id="exploreStudentSel" class="k1t1-student-select"></select>
+                <button class="k1-btn k1-btn-amber k1-btn-sm" type="button" onclick="Khoi1Gacha.open('pond')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                <button class="k1-btn k1-btn-mint k1-btn-sm" type="button" onclick="logOralAnswer('exploreStudentSel', 'Nhận biết nút trái & cách cầm chuột', 'T')">✅ Đúng (T)</button>
+                <button class="k1-btn k1-btn-white k1-btn-sm" type="button" onclick="logOralAnswer('exploreStudentSel', 'Nhận biết nút trái & cách cầm chuột', 'H')">📝 Nhắc lại (H)</button>
+              </div>
+            </div>
           </div>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="k1-btn k1-btn-yellow k1-btn-lg k1-btn-pulse" type="button" onclick="Khoi1Gacha.open('duck_crane')">
-            🦆 Cần Cẩu Bắt Vịt
-          </button>
-          <button class="k1-btn k1-btn-blue k1-btn-lg" type="button" onclick="Khoi1Gacha.open('duck_race')">
-            🏁 Đua Vịt Siêu Tốc
-          </button>
-          <button class="k1-btn k1-btn-orange k1-btn-lg" type="button" onclick="Khoi1Gacha.open('tug_war')">
-            🪢 Kéo Co
-          </button>
-          <button class="k1-btn k1-btn-purple k1-btn-lg" type="button" onclick="Khoi1Gacha.open('dino_egg')">
-            🥚 Đập Trứng
-          </button>
-          <button class="k1-btn k1-btn-green k1-btn-lg" type="button" onclick="Khoi1Gacha.open('rainbow_wheel')">
-            🎡 Vòng Quay
-          </button>
-          <button class="k1-btn k1-btn-red k1-btn-lg" type="button" onclick="Khoi1Gacha.open('treasure_chest')">
-            🎁 Mở Rương
-          </button>
+      </section>
+
+      <!-- CHẶNG 3: THỰC HÀNH CƠ BẢN 3 BƯỚC -->
+      <section class="k1t1-panel" id="panel-2">
+        <div class="k1t1-card">
+          <div class="k1t1-practice-bar">
+            <div class="k1t1-mode-pills">
+              <button class="k1-btn k1-btn-sky k1-btn-sm" id="pmode-move" type="button" onclick="setPracticeMode('move')">
+                🌟 1. Di chuột chạm Sao
+              </button>
+              <button class="k1-btn k1-btn-white k1-btn-sm" id="pmode-apple" type="button" onclick="setPracticeMode('apple')">
+                🍎 2. Nháy trái Hái Táo
+              </button>
+              <button class="k1-btn k1-btn-white k1-btn-sm" id="pmode-balloon" type="button" onclick="setPracticeMode('balloon')">
+                🎈 3. Bấm Bong Bóng
+              </button>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div role="status" aria-live="polite" id="practice-score-pill" style="font-size:18px; font-weight:900; background:var(--k1-yellow); border:2px solid #ca8a04; padding:5px 14px; border-radius:999px; color:#713f12;">
+                ⭐ 0 / 6
+              </div>
+              <button class="k1-btn k1-btn-amber k1-btn-sm" type="button" onclick="Khoi1Gacha.open('pond')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+              <button class="k1-btn k1-btn-white k1-btn-sm" type="button" onclick="resetPracticeRound()">🔄 Lượt mới</button>
+            </div>
+          </div>
+
+          <div id="practice-guide-banner" style="font-size:18px; font-weight:900; color:#0f172a; margin-bottom:12px;">
+            👆 Bước 1: Em chỉ cần <strong>di chuyển chuột</strong> chạm vào 6 ngôi sao (chưa cần bấm nút nha)!
+          </div>
+
+          <div class="k1t1-playground bg-stars" id="k1t1-playground">
+            <div class="k1t1-rc-hint" id="k1t1-rc-hint">🔴 Bấm nút TRÁI (ngón trỏ) nha!</div>
+            <div class="k1t1-target-grid" id="k1t1-target-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHẶNG 4: CHỐT KIẾN THỨC 5 PHÚT CUỐI & BẢNG VÀNG -->
+      <section class="k1t1-panel" id="panel-3">
+        <div class="k1t1-card">
+          <div style="font-size:21px; font-weight:900; color:#0284c7; margin-bottom:12px;">
+            🧠 CHỐT KIẾN THỨC: 3 ĐIỀU CẦN NHỚ VỀ CHUỘT MÁY TÍNH
+          </div>
+          <div class="k1t1-recall-grid">
+            <div class="k1t1-recall-card">
+              <div style="font-size:38px;">🖐️</div>
+              <div style="font-size:19px; font-weight:900; color:#be123c;">1. Đặt tay đúng</div>
+              <div style="font-size:16px; font-weight:700; color:#334155;">Ngón trỏ ở nút trái, ngón giữa ở nút phải.</div>
+            </div>
+            <div class="k1t1-recall-card">
+              <div style="font-size:38px;">👆</div>
+              <div style="font-size:19px; font-weight:900; color:#0284c7;">2. Di chuột</div>
+              <div style="font-size:16px; font-weight:700; color:#334155;">Đẩy nhẹ chuột trên bàn để mũi tên di chuyển theo.</div>
+            </div>
+            <div class="k1t1-recall-card">
+              <div style="font-size:38px;">🔴</div>
+              <div style="font-size:19px; font-weight:900; color:#15803d;">3. Nháy chuột trái</div>
+              <div style="font-size:16px; font-weight:700; color:#334155;">Bấm 1 cái nút trái để chọn hoặc mở hình.</div>
+            </div>
+          </div>
+
+          <div class="k1t1-student-bar" style="margin-top:16px;">
+            <label for="recallStudentSel" style="font-weight:900;">🙋 Ôn tập cuối giờ:</label>
+            <select id="recallStudentSel" class="k1t1-student-select"></select>
+            <button class="k1-btn k1-btn-amber k1-btn-sm" type="button" onclick="Khoi1Gacha.open('pond')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+            <button class="k1-btn k1-btn-mint k1-btn-sm" type="button" onclick="logOralAnswer('recallStudentSel', 'Chốt bài: Nhắc lại cách cầm & nháy chuột trái', 'T')">✅ Trả lời Đúng (T)</button>
+            <button class="k1-btn k1-btn-white k1-btn-sm" type="button" onclick="logOralAnswer('recallStudentSel', 'Chốt bài: Nhắc lại cách cầm & nháy chuột trái', 'H')">📝 Cần nhắc lại (H)</button>
+          </div>
+        </div>
+
+        <div class="k1t1-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+          <div>
+            <div style="font-size:20px; font-weight:900; color:#15803d;">🏆 TỔNG KẾT TIẾT HỌC &amp; XUẤT BÁO CÁO</div>
+            <div id="k1t01-summary-line" style="font-size:16px; font-weight:800; color:#475569; margin-top:4px;">
+              Chưa có lượt thực hành được ghi nhận.
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="k1-btn k1-btn-mint k1-btn-lg" type="button" onclick="if(window.openReviewOverlay)window.openReviewOverlay();">
+              📋 Rà soát TT27 &amp; Xuất CSV
+            </button>
+            <button class="k1-btn k1-btn-amber k1-btn-lg" type="button" onclick="Khoi1Confetti.fire(); Khoi1Audio.playVictoryFanfare();">
+              🎉 Tuyên dương cả lớp
+            </button>
+          </div>
         </div>
       </section>
     </main>
@@ -126,6 +615,8 @@
     const LESSON_KEY = 'K1_T01';
     const STORAGE_PREFIX = 'bgtieu_hoc_k1_tiet_01_';
     let currentClassId = '1_6';
+    let isSoundMuted = false;
+
     const __hubState = {
       studentOverrides: {},
       manualOffsetByStation: {},
@@ -134,15 +625,294 @@
       doneStudents: [],
       logs: []
     };
+
+    const PRACTICE_MODES = {
+      move: {
+        title: 'Di chuột chạm Sao',
+        bgClass: 'bg-stars',
+        guide: '👆 Bước 1: Em chỉ cần <strong>di chuyển chuột</strong> chạm vào 6 ngôi sao (chưa cần bấm nút nha)!',
+        icons: ['⭐', '🌟', '✨', '⭐', '🌟', '✨'],
+        isHover: true
+      },
+      apple: {
+        title: 'Nháy chuột trái Hái Táo',
+        bgClass: 'bg-apples',
+        guide: '🔴 Bước 2: Dùng <strong>ngón trỏ nháy nút chuột TRÁI</strong> 1 cái vào từng trái táo để hái vào giỏ!',
+        icons: ['🍎', '🍏', '🍎', '🍎', '🍏', '🍎'],
+        isHover: false
+      },
+      balloon: {
+        title: 'Nháy chuột trái Bấm Bong Bóng',
+        bgClass: 'bg-balloons',
+        guide: '🎈 Bước 3: Dùng <strong>ngón trỏ nháy nút chuột TRÁI</strong> đập vỡ 6 bong bóng nha!',
+        icons: ['🎈', '🎈', '🎈', '🎈', '🎈', '🎈'],
+        isHover: false
+      }
+    };
+
+    let practiceMode = 'move';
+    let practiceHits = [false, false, false, false, false, false];
+    let rcWarnTimer = null;
+    let totalPracticeCompleted = 0;
+
+    function toggleK1Sidebar() {
+      const collapsed = document.body.classList.toggle('k1-sb-collapsed');
+      const btn = document.getElementById('k1-hamburger-btn');
+      if (btn) btn.textContent = collapsed ? '☰' : '◀';
+    }
+
+    function toggleK1T01Mute() {
+      isSoundMuted = Khoi1Audio.toggleMute();
+      const btn = document.getElementById('btn-sound-toggle');
+      if (btn) {
+        btn.textContent = isSoundMuted ? '🔇 Đã tắt âm' : '🔊 Âm thanh';
+      }
+    }
+
+    function switchK1T01Tab(idx) {
+      document.querySelectorAll('.k1-nav-pill').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.querySelectorAll('.k1t1-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+      updateSummaryLine();
+    }
+
+    function toggleNotebookFullscreen(on) {
+      const nb = document.getElementById('notebook-slide-2');
+      if (!nb) return;
+      nb.classList.toggle('fullscreen-mode', !!on);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        toggleNotebookFullscreen(false);
+      }
+    });
+
+    function populateStudentSelects() {
+      const names = (typeof window.getClassStudents === 'function')
+        ? window.getClassStudents(currentClassId, '1_6')
+        : [];
+      const active = (window.Khoi1Components && window.Khoi1Components.getActiveStudent()) || '';
+      const ids = ['hookStudentSel', 'exploreStudentSel', 'recallStudentSel'];
+      ids.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">-- Chọn hoặc bấm 🎲 gọi tên --</option>` +
+          names.map(n => `<option value="${String(n).replace(/"/g, '&quot;')}">${n}</option>`).join('');
+        if (active && names.includes(active)) sel.value = active;
+        else if (prev && names.includes(prev)) sel.value = prev;
+      });
+    }
+
+    function requireStudentSelected(selectId) {
+      const sel = document.getElementById(selectId);
+      const val = sel ? String(sel.value || '').trim() : '';
+      if (val) return val;
+      if (sel) {
+        sel.classList.remove('k1t1-need-student');
+        void sel.offsetWidth;
+        sel.classList.add('k1t1-need-student');
+        setTimeout(() => sel.classList.remove('k1t1-need-student'), 1200);
+      }
+      if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+      if (typeof window.showToast === 'function') {
+        window.showToast('⚠️ Vui lòng chọn hoặc bấm 🎲 gọi tên học sinh trước nha!', 'warn');
+      }
+      return '';
+    }
+
+    function revealHookAnswer() {
+      const stu = requireStudentSelected('hookStudentSel');
+      if (!stu) return;
+      const box = document.getElementById('hookRevealBox');
+      if (box) box.classList.add('show');
+      Khoi1Audio.playClick();
+    }
+
+    function logOralAnswer(selectId, actionLabel, grade) {
+      const stu = requireStudentSelected(selectId);
+      if (!stu) return;
+      if (!__hubState.doneStudents.includes(stu)) {
+        __hubState.doneStudents.push(stu);
+      }
+      __hubState.logs.push({
+        team: 'Cả lớp',
+        student: stu,
+        action: actionLabel,
+        result: grade === 'T' ? 'Trả lời tốt (Mức T)' : 'Cần gợi ý thêm (Mức H)',
+        delta: 0
+      });
+      if (grade === 'T') {
+        Khoi1Audio.playVictoryFanfare();
+        Khoi1Confetti.fire();
+      } else {
+        Khoi1Audio.playClick();
+      }
+      updateSummaryLine();
+      if (typeof window.showToast === 'function') {
+        window.showToast(`✅ Đã ghi nhận ${stu} (${grade === 'T' ? 'Mức T' : 'Mức H'})`, 'ok');
+      }
+    }
+
+    function highlightMousePart(part) {
+      Khoi1Audio.playClick();
+      const map = {
+        left: { svg: 'svgMouseLeft', card: 'card-part-left', text: '🔴 Nút TRÁI: Ngón trỏ bấm chọn', color: '#be123c' },
+        right: { svg: 'svgMouseRight', card: 'card-part-right', text: '🔵 Nút PHẢI: Ngón giữa đặt nhẹ', color: '#0369a1' },
+        wheel: { svg: 'svgMouseWheel', card: 'card-part-wheel', text: '🟡 Con lăn: Cuộn lên xuống', color: '#854d0e' },
+        body: { svg: 'svgMouseBody', card: 'card-part-body', text: '🟢 Thân chuột: Thả lỏng cổ tay khi di chuột', color: '#15803d' }
+      };
+      ['svgMouseLeft', 'svgMouseRight', 'svgMouseWheel', 'svgMouseBody'].forEach(id => {
+        document.getElementById(id)?.classList.remove('lit');
+      });
+      ['card-part-left', 'card-part-right', 'card-part-wheel', 'card-part-body'].forEach(id => {
+        document.getElementById(id)?.classList.remove('active');
+      });
+      const info = map[part] || map.left;
+      document.getElementById(info.svg)?.classList.add('lit');
+      document.getElementById(info.card)?.classList.add('active');
+      const cap = document.getElementById('mousePartCaption');
+      if (cap) {
+        cap.textContent = info.text;
+        cap.style.color = info.color;
+      }
+    }
+
+    function setPracticeMode(mode) {
+      practiceMode = PRACTICE_MODES[mode] ? mode : 'move';
+      practiceHits = [false, false, false, false, false, false];
+      ['move', 'apple', 'balloon'].forEach(m => {
+        const b = document.getElementById(`pmode-${m}`);
+        if (!b) return;
+        b.className = `k1-btn k1-btn-sm ${m === practiceMode ? 'k1-btn-sky' : 'k1-btn-white'}`;
+      });
+      renderPracticeStage();
+    }
+
+    function resetPracticeRound() {
+      practiceHits = [false, false, false, false, false, false];
+      renderPracticeStage();
+    }
+
+    function showRightClickHint() {
+      const el = document.getElementById('k1t1-rc-hint');
+      if (!el) return;
+      el.classList.add('show');
+      if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+      clearTimeout(rcWarnTimer);
+      rcWarnTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function handlePracticeHit(idx) {
+      if (practiceHits[idx]) return;
+      practiceHits[idx] = true;
+      const hitCount = practiceHits.filter(Boolean).length;
+      if (window.SFX && window.SFX.correct) window.SFX.correct();
+
+      if (hitCount >= practiceHits.length) {
+        totalPracticeCompleted++;
+        Khoi1Audio.playVictoryFanfare();
+        Khoi1Confetti.fire();
+        const finisher = window.Khoi1Components ? window.Khoi1Components.getActiveStudent() : '';
+        const modeInfo = PRACTICE_MODES[practiceMode];
+        if (finisher) {
+          if (!__hubState.doneStudents.includes(finisher)) {
+            __hubState.doneStudents.push(finisher);
+          }
+          __hubState.logs.push({
+            team: 'Cả lớp',
+            student: finisher,
+            action: `Thực hành: ${modeInfo.title}`,
+            result: 'Hoàn thành (Mức T)',
+            delta: 100
+          });
+          if (window.Khoi1Components && typeof window.Khoi1Components.markStudentDone === 'function') {
+            window.Khoi1Components.markStudentDone(finisher, 100);
+          }
+          if (typeof window.showToast === 'function') {
+            window.showToast(`🎉 ${finisher} hoàn thành ${modeInfo.title}!`, 'ok');
+          }
+        } else if (typeof window.showToast === 'function') {
+          window.showToast(`🎉 Hoàn thành ${modeInfo.title}! Bấm 🎲 để gọi bạn tiếp theo nha!`, 'ok');
+        }
+        updateSummaryLine();
+        setTimeout(() => {
+          practiceHits = [false, false, false, false, false, false];
+          renderPracticeStage();
+        }, 1200);
+      }
+      renderPracticeStage();
+    }
+
+    function renderPracticeStage() {
+      const cfg = PRACTICE_MODES[practiceMode];
+      const hitCount = practiceHits.filter(Boolean).length;
+      const scorePill = document.getElementById('practice-score-pill');
+      if (scorePill) scorePill.textContent = `⭐ ${hitCount} / ${practiceHits.length}`;
+
+      const guide = document.getElementById('practice-guide-banner');
+      if (guide) guide.innerHTML = cfg.guide;
+
+      const pg = document.getElementById('k1t1-playground');
+      if (pg) {
+        pg.className = `k1t1-playground ${cfg.bgClass}`;
+      }
+
+      const grid = document.getElementById('k1t1-target-grid');
+      if (!grid) return;
+
+      const balloonBgs = ['#fda4af', '#93c5fd', '#fde047', '#86efac', '#d8b4fe', '#fdba74'];
+      grid.innerHTML = '';
+      cfg.icons.forEach((ico, idx) => {
+        const hit = practiceHits[idx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `k1t1-target ${hit ? (cfg.isHover ? 'star-lit' : 'done') : 'bob'}`;
+        btn.style.animationDelay = `${(idx * 0.2).toFixed(2)}s`;
+        if (practiceMode === 'balloon' && !hit) {
+          btn.style.background = balloonBgs[idx % balloonBgs.length];
+        }
+        btn.disabled = hit;
+        btn.setAttribute('aria-label', `${cfg.title} ${idx + 1}`);
+        btn.textContent = hit ? (cfg.isHover ? '🌟' : '✅') : ico;
+
+        if (cfg.isHover) {
+          btn.addEventListener('pointerenter', () => handlePracticeHit(idx));
+          btn.addEventListener('click', () => handlePracticeHit(idx));
+        } else {
+          btn.addEventListener('click', e => {
+            if (e.button && e.button !== 0) return;
+            handlePracticeHit(idx);
+          });
+        }
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateSummaryLine() {
+      const el = document.getElementById('k1t01-summary-line');
+      if (!el) return;
+      const sbStudents = window.Khoi1Components ? window.Khoi1Components.getAllStudents() : [];
+      const sbDone = sbStudents.filter(s => s.status === 'called').map(s => s.name);
+      const uniqueDone = Array.from(new Set([...sbDone, ...__hubState.doneStudents]));
+      el.textContent = uniqueDone.length > 0
+        ? `✅ Đã ghi nhận ${uniqueDone.length} học sinh thực hành (${__hubState.logs.length} lượt ghi nhận).`
+        : 'Chưa có lượt thực hành được ghi nhận. Thầy bấm 🎲 để gọi học sinh lên bảng nha!';
+    }
+
     function isTeamStationMode() {
       return Boolean(window.TeamHub && typeof window.TeamHub.getRole === 'function' && window.TeamHub.getRole() === 'team');
     }
+
     function syncK1T01Live(items, opts) {
       if (!window.TeamHub || typeof window.TeamHub.applyLiveSubmissions !== 'function') return;
+      const names = (typeof window.getClassStudents === 'function')
+        ? window.getClassStudents(currentClassId, '1_6')
+        : [];
       const bridge = {
         startingScore: 0,
-        teams: [{ id: 1, name: 'Cả lớp', score: harvestedApples * 10 }],
-        students: (typeof window.getClassStudents === 'function' ? window.getClassStudents(currentClassId, '1_6') : []),
+        teams: [{ id: 1, name: 'Cả lớp', score: totalPracticeCompleted * 100 }],
+        students: names,
         doneStudents: __hubState.doneStudents,
         studentTeamMap: __hubState.studentTeamMap,
         manualOffsetByStation: __hubState.manualOffsetByStation,
@@ -150,114 +920,150 @@
         logs: __hubState.logs
       };
       window.TeamHub.applyLiveSubmissions(bridge, items, Object.assign({
-        stageLabel: 'Thu hoạch Táo (Live)',
-        defaultItemLabel: 'Luyện nhấp chuột trái',
+        stageLabel: 'Làm quen chuột (Live)',
+        defaultItemLabel: 'Di chuột & Nháy chuột trái',
         onNotify: (msg, type) => window.showToast && window.showToast(msg, type),
-        onAfterApply: () => { __hubState.logs = bridge.logs; }
+        onAfterApply: () => {
+          __hubState.logs = bridge.logs;
+          updateSummaryLine();
+        }
       }, opts || {}));
     }
-    function recordK1T01Penalty(delta) {
-      if (delta && window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
-        window.TeamHub.recordManualOffset(__hubState, 'Cả lớp', delta);
-      }
-      if (delta < 0 && typeof window.announcePointDeduction === 'function') {
-        window.announcePointDeduction('Cả lớp', Math.abs(delta), 'điểm');
-      }
-    }
+
     const __reviewCtrl = (window.ReviewExport && typeof window.ReviewExport.mountReviewOverlay === 'function')
       ? window.ReviewExport.mountReviewOverlay({
           grade: '1',
           lessonNo: '01',
-          getState: () => ({
-            classId: currentClassId,
-            teams: [{ id: 1, name: 'Thu hoạch Táo', score: harvestedApples * 10 }],
-            students: (typeof window.getClassStudents === 'function' ? window.getClassStudents(currentClassId, '1_6') : []),
-            doneStudents: __hubState.doneStudents,
-            logs: __hubState.logs,
-            studentTeamMap: __hubState.studentTeamMap,
-            studentOverrides: __hubState.studentOverrides
-          }),
+          getDefaultSmasForTt27: (tt27) => {
+            if (tt27 === 'T') {
+              return 'Biết cầm chuột đúng cách, di chuột và nháy chuột trái nhẹ nhàng để hoàn thành bài thực hành.';
+            }
+            if (tt27 === 'C') {
+              return 'Cần rèn thêm cách cầm chuột thả lỏng tay và bấm đúng nút chuột trái.';
+            }
+            if (tt27 === 'H') {
+              return 'Thực hiện được thao tác di chuột và nháy chuột trái theo hướng dẫn của thầy.';
+            }
+            return 'Chú ý quan sát hướng dẫn cách cầm chuột và giữ trật tự trong phòng máy.';
+          },
+          getState: () => {
+            const sbStudents = window.Khoi1Components ? window.Khoi1Components.getAllStudents() : [];
+            const sbDone = sbStudents.filter(s => s.status === 'called');
+            const names = sbStudents.length
+              ? sbStudents.map(s => s.name)
+              : (typeof window.getClassStudents === 'function' ? window.getClassStudents(currentClassId, '1_6') : []);
+            const sbLogs = sbDone.map(s => ({
+              team: 'Cả lớp',
+              student: s.name,
+              action: `Thực hành chuột (${s.mouseSkill || 'Tốt'})`,
+              result: 'Hoàn thành (Mức T)',
+              delta: s.score || 100
+            }));
+            const mergedDone = Array.from(new Set([...sbDone.map(s => s.name), ...__hubState.doneStudents]));
+            const totalScore = sbDone.reduce((sum, s) => sum + (s.score || 100), 0);
+            return {
+              classId: currentClassId,
+              teams: [{ id: 1, name: 'Làm quen Chuột', score: totalScore }],
+              students: names,
+              doneStudents: mergedDone,
+              logs: sbLogs.concat(__hubState.logs),
+              studentTeamMap: __hubState.studentTeamMap,
+              studentOverrides: __hubState.studentOverrides
+            };
+          },
           onSave: () => {},
           onToast: (msg, type) => window.showToast && window.showToast(msg, type)
         })
       : null;
 
-    // Logic Minigame Hái Táo Cho Lớp 1
-    let harvestedApples = 0;
-    function spawnApples() {
-      const orchard = document.getElementById('apple-orchard');
-      if (!orchard) return;
-      orchard.innerHTML = '';
-      for (let i = 0; i < 6; i++) {
-        const apple = document.createElement('button');
-        apple.type = 'button';
-        apple.className = 'k1-btn k1-btn-red k1-btn-xl';
-        apple.style.fontSize = '38px';
-        apple.style.padding = '12px 20px';
-        apple.style.animation = `k1DuckBob ${1.8 + i * 0.2}s ease-in-out infinite alternate`;
-        apple.textContent = '🍎';
-        apple.setAttribute('aria-label', `Hái trái táo ${i + 1}`);
-        apple.title = 'Nhấp chuột trái để hái táo!';
-        apple.onclick = function() {
-          if (this.disabled) return;
-          this.disabled = true;
-          harvestedApples++;
-          document.getElementById('apple-score').textContent = `⭐ Táo thu được: ${harvestedApples} trái`;
-          Khoi1Audio.playVictoryFanfare();
-          Khoi1Confetti.fire();
-          if (isTeamStationMode() && window.TeamHub && typeof window.TeamHub.scheduleAutoSync === 'function') {
-            window.TeamHub.refreshProgress();
-            window.TeamHub.scheduleAutoSync();
-          }
-          this.style.transform = 'scale(1.4)';
-          this.style.opacity = '0';
-          setTimeout(() => {
-            this.remove();
-            if (orchard.children.length === 0) {
-              setTimeout(spawnApples, 800);
-            }
-          }, 250);
-        };
-        orchard.appendChild(apple);
-      }
-    }
-
-    window.startK1T01Lesson = function () {
+    window.startK1T01Lesson = async function () {
       const profile = (window.TeamHub && typeof window.TeamHub.readSetupProfile === 'function')
         ? window.TeamHub.readSetupProfile({ classSelectId: 'setupClassSel' })
         : null;
       const sel = document.getElementById('setupClassSel');
       currentClassId = (profile && profile.classId) || (sel ? sel.value : '1_6');
+      if (window.Khoi1Components && typeof window.Khoi1Components.setClass === 'function' && currentClassId !== '1_6') {
+        await window.Khoi1Components.setClass(currentClassId);
+      }
+      populateStudentSelects();
+      updateSummaryLine();
+
       const sc = document.getElementById('setup-screen');
       if (sc) sc.style.display = 'none';
+
       if (window.TeamHub && typeof window.TeamHub.initRuntime === 'function') {
         window.TeamHub.initRuntime({
           lessonKey: LESSON_KEY,
           lessonTitle: 'Tin học 1 · Tiết 01: Làm quen với Chuột máy tính',
           classId: currentClassId,
           storagePrefix: STORAGE_PREFIX,
-          activityType: 'game',
+          hasStudentPage: true,
+          activityType: 'mouse',
           studentShell: {
             layout: 'full-focus',
-            hideSelectors: []
+            hideSelectors: ['#k1-sidebar', '#k1-hamburger-btn', '.k1-stage-tools']
           },
           getStageItems: () => [{
-            id: 'harvest_apples',
-            label: `Thu hoạch ${harvestedApples} trái táo`,
-            done: harvestedApples > 0,
-            pass: harvestedApples > 0,
-            score: harvestedApples * 10
+            id: 'basic_mouse',
+            label: `Thực hành chuột cơ bản (${totalPracticeCompleted} lượt)`,
+            done: totalPracticeCompleted > 0,
+            pass: totalPracticeCompleted > 0,
+            score: totalPracticeCompleted * 100
           }],
-          getTotalScore: () => harvestedApples * 10,
-          getSummaryMetric: () => `${harvestedApples} trái táo`,
+          getTotalScore: () => totalPracticeCompleted * 100,
+          getSummaryMetric: () => `${totalPracticeCompleted} lượt xong`,
           onApplySubmissions: (items) => syncK1T01Live(items, { silent: false }),
           onLiveUpdated: (items) => syncK1T01Live(items, { silent: true })
         });
       }
     };
 
+    window.addEventListener('k1-turn-changed', e => {
+      const main = (e && e.detail && e.detail.main) || '';
+      const nameEl = document.getElementById('k1t01-active-name');
+      if (nameEl) nameEl.textContent = main || 'Chưa chọn';
+      if (main) {
+        ['hookStudentSel', 'exploreStudentSel', 'recallStudentSel'].forEach(id => {
+          const sel = document.getElementById(id);
+          if (sel && Array.from(sel.options).some(o => o.value === main)) {
+            sel.value = main;
+          }
+        });
+      }
+      updateSummaryLine();
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target && e.target.classList && e.target.classList.contains('k1-class-select')) {
+        currentClassId = e.target.value || currentClassId;
+        populateStudentSelects();
+        updateSummaryLine();
+      }
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
-      spawnApples();
+      if (typeof window.updateVietnameseDate === 'function') {
+        window.updateVietnameseDate('current-date-line');
+        window.updateVietnameseDate('nb-date-line');
+      }
+
+      const pg = document.getElementById('k1t1-playground');
+      if (pg) {
+        pg.addEventListener('contextmenu', e => {
+          e.preventDefault();
+          showRightClickHint();
+        });
+        pg.addEventListener('mousedown', e => {
+          if (e.button === 2) {
+            e.preventDefault();
+            showRightClickHint();
+          }
+        });
+      }
+
+      renderPracticeStage();
+      populateStudentSelects();
+
       const sel = document.getElementById('setupClassSel');
       if (sel && typeof window.renderAllClassOptions === 'function') {
         sel.innerHTML = window.renderAllClassOptions('1_6');
@@ -265,16 +1071,18 @@
       if (window.TeamHub && typeof window.TeamHub.mountSetup === 'function') {
         window.TeamHub.mountSetup({
           lessonKey: LESSON_KEY,
-          classSelectId: 'setupClassSel'
+          classSelectId: 'setupClassSel',
+          hasStudentPage: true
         });
       }
     });
   </script>
+
   <div id="setup-screen" style="position:fixed;inset:0;z-index:9500;background:rgba(15,23,42,0.88);display:flex;align-items:center;justify-content:center;padding:16px;">
     <div class="setup-card" style="background:#ffffff;color:#0f172a;border-radius:20px;padding:24px 28px;max-width:520px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,0.4);text-align:center;">
       <div style="font-size:2.4rem;">🖱️🍎</div>
-      <h2 style="margin:6px 0 8px;color:#1e3a8a;font-size:1.5rem;">BÀI 1: LÀM QUEN VỚI CON CHUỘT</h2>
-      <p style="color:#475569;font-weight:700;margin:0 0 14px;">Thu hoạch táo ngọt · Tin học 1 (Tiết 01)</p>
+      <h2 style="margin:6px 0 8px;color:#1e3a8a;font-size:1.5rem;">BÀI 1: LÀM QUEN VỚI CHUỘT MÁY TÍNH</h2>
+      <p style="color:#475569;font-weight:700;margin:0 0 14px;">Thao tác chuột cơ bản · Tin học 1 (Tiết 01)</p>
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;">
         <label for="setupClassSel" style="font-weight:800;">Lớp học:</label>
         <select id="setupClassSel" style="padding:8px 14px;border-radius:10px;border:2px solid #cbd5e1;font-weight:800;"></select>

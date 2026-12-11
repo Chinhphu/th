@@ -17,7 +17,7 @@
 
     const LESSONS = [
         // ================= KHỐI 1 (5 TIẾT ĐÃ PHÁT HÀNH) =================
-        { key: 'K1_T01', code: '101', grade: 1, tiet: '01', path: 'khoi-1/tiet-01', title: 'Tiết 01: Làm quen với chuột máy tính', type: 'mouse', hasStudentPage: false },
+        { key: 'K1_T01', code: '101', grade: 1, tiet: '01', path: 'khoi-1/tiet-01', title: 'Tiết 01: Làm quen với chuột máy tính', type: 'mouse', hasStudentPage: true },
         { key: 'K1_T05', code: '105', grade: 1, tiet: '05', path: 'khoi-1/tiet-05', title: 'Tiết 05: Trạm Gacha nháy đúp chuột (Bài 5)', type: 'mouse', hasStudentPage: false },
         { key: 'K1_T08', code: '108', grade: 1, tiet: '08', path: 'khoi-1/tiet-08', title: 'Tiết 08: Vui học bảng chữ cái cùng máy tính (Bài 7 - Tiết 2)', type: 'game', hasStudentPage: false },
         { key: 'K1_T09', code: '109', grade: 1, tiet: '09', path: 'khoi-1/tiet-09', title: 'Tiết 09: Đoàn tàu vui nhộn – Tiếp sức đếm quả', type: 'game', hasStudentPage: false },

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Hành: Làm Quen Với Chuột Máy Tính – Tin Học 1</title>
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/sfx.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/student-shell.js"></script>
+    <style>
+        body {
+            font-family: 'Baloo 2', 'Nunito', 'Be Vietnam Pro', sans-serif !important;
+            background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%) !important;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .k1s-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .k1s-tab {
+            min-height: 54px;
+            padding: 10px 12px;
+            border-radius: 16px;
+            border: 3px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #334155;
+            box-shadow: 0 4px 0 #cbd5e1;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .k1s-tab:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #cbd5e1;
+        }
+
+        .k1s-tab.active {
+            background: #0284c7;
+            border-color: #0369a1;
+            color: #ffffff;
+            box-shadow: 0 4px 0 #075985;
+        }
+
+        .k1s-tab.done {
+            background: #dcfce7;
+            border-color: #22c55e;
+            color: #14532d;
+            box-shadow: 0 4px 0 #16a34a;
+        }
+
+        .k1s-tab.done.active {
+            background: #16a34a;
+            border-color: #15803d;
+            color: #ffffff;
+            box-shadow: 0 4px 0 #14532d;
+        }
+
+        .k1s-card {
+            background: #ffffff;
+            border: 4px solid #0284c7;
+            border-radius: 26px;
+            padding: 18px 20px 22px;
+            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
+        }
+
+        .k1s-guide-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 10px 16px;
+            margin-bottom: 14px;
+        }
+
+        .k1s-guide-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .k1s-mouse-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .k1s-mouse-pill.move {
+            background: #e0f2fe;
+            border: 2px solid #0284c7;
+            color: #0369a1;
+        }
+
+        .k1s-mouse-pill.left {
+            background: #ffe4e6;
+            border: 2px solid #f43f5e;
+            color: #be123c;
+        }
+
+        .k1s-guide-text {
+            font-size: 1.28rem;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.3;
+        }
+
+        .k1s-prog-badge {
+            background: #fef08a;
+            border: 3px solid #eab308;
+            color: #713f12;
+            border-radius: 999px;
+            padding: 6px 18px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .k1s-playground {
+            position: relative;
+            min-height: 360px;
+            border-radius: 22px;
+            border: 3.5px solid #94a3b8;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .k1s-playground.bg-stars {
+            background: linear-gradient(180deg, #1e3a8a 0%, #0284c7 65%, #38bdf8 100%);
+            border-color: #1d4ed8;
+        }
+
+        .k1s-playground.bg-apples {
+            background: linear-gradient(180deg, #bae6fd 0%, #bbf7d0 72%, #4ade80 100%);
+            border-color: #16a34a;
+        }
+
+        .k1s-playground.bg-balloons {
+            background: linear-gradient(180deg, #fef3c7 0%, #fce7f3 55%, #e0f2fe 100%);
+            border-color: #ec4899;
+        }
+
+        .k1s-target-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(110px, 160px));
+            gap: 24px 30px;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 620px;
+        }
+
+        .k1s-target-btn {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto;
+            border-radius: 28px;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
+            font-size: 3.8rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 7px 0 rgba(15, 23, 42, 0.18), 0 12px 24px rgba(15, 23, 42, 0.14);
+            transition: transform 0.16s ease, opacity 0.22s ease, background 0.16s ease;
+            cursor: pointer;
+        }
+
+        .k1s-target-btn:hover:not(:disabled) {
+            transform: scale(1.08) translateY(-3px);
+        }
+
+        .k1s-target-btn:active:not(:disabled) {
+            transform: scale(0.95) translateY(3px);
+        }
+
+        .k1s-target-btn.bob {
+            animation: k1sBob 2.2s ease-in-out infinite alternate;
+        }
+
+        .k1s-target-btn.collected {
+            opacity: 0.25;
+            transform: scale(0.84);
+            background: #dcfce7;
+            border-color: #22c55e;
+            box-shadow: none;
+            cursor: default;
+            animation: none;
+        }
+
+        .k1s-target-btn.star-lit {
+            background: #fef08a;
+            border-color: #facc15;
+            box-shadow: 0 0 26px rgba(250, 204, 21, 0.9);
+            transform: scale(1.06);
+            opacity: 1;
+            cursor: default;
+        }
+
+        @keyframes k1sBob {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-10px); }
+        }
+
+        .k1s-rightclick-warn {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff1f2;
+            border: 3px solid #f43f5e;
+            color: #be123c;
+            border-radius: 999px;
+            padding: 8px 20px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            box-shadow: 0 8px 24px rgba(244, 63, 94, 0.28);
+            z-index: 20;
+            display: none;
+            white-space: nowrap;
+        }
+
+        .k1s-rightclick-warn.show {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .k1s-done-box {
+            text-align: center;
+            padding: 20px 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .k1s-action-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .k1s-btn-big {
+            min-height: 54px;
+            padding: 12px 26px;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border: 3px solid transparent;
+            transition: transform 0.1s ease;
+        }
+
+        .k1s-btn-big:active {
+            transform: translateY(3px);
+        }
+
+        .k1s-btn-green {
+            background: #16a34a;
+            border-color: #14532d;
+            color: #ffffff;
+            box-shadow: 0 5px 0 #14532d;
+        }
+
+        .k1s-btn-gray {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+            color: #0f172a;
+            box-shadow: 0 5px 0 #94a3b8;
+        }
+
+        @media (max-width: 680px) {
+            .k1s-tabs {
+                grid-template-columns: 1fr;
+            }
+            .k1s-target-grid {
+                grid-template-columns: repeat(2, minmax(100px, 140px));
+                gap: 16px;
+            }
+            .k1s-target-btn {
+                width: 96px;
+                height: 96px;
+                font-size: 3.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="studentAppRoot"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const TARGETS_PER_STAGE = 6;
+            const POINTS_PER_STAGE = 100;
+
+            const STAGES = [
+                {
+                    id: 's1_move',
+                    number: 1,
+                    tabLabel: '🌟 1. Di chuột',
+                    mode: 'move',
+                    pillClass: 'move',
+                    pillText: '🖱️ Không cần bấm',
+                    guideText: 'Rê mũi tên chạm 6 ngôi sao!',
+                    bgClass: 'bg-stars',
+                    icons: ['⭐', '🌟', '✨', '⭐', '🌟', '✨']
+                },
+                {
+                    id: 's2_apple',
+                    number: 2,
+                    tabLabel: '🍎 2. Hái táo',
+                    mode: 'click',
+                    pillClass: 'left',
+                    pillText: '🔴 Ngón trỏ · Nút TRÁI',
+                    guideText: 'Nháy nút TRÁI hái 6 trái táo!',
+                    bgClass: 'bg-apples',
+                    icons: ['🍎', '🍏', '🍎', '🍎', '🍏', '🍎']
+                },
+                {
+                    id: 's3_balloon',
+                    number: 3,
+                    tabLabel: '🎈 3. Bấm bóng',
+                    mode: 'click',
+                    pillClass: 'left',
+                    pillText: '🔴 Ngón trỏ · Nút TRÁI',
+                    guideText: 'Nháy nút TRÁI đập 6 bong bóng!',
+                    bgClass: 'bg-balloons',
+                    icons: ['🎈', '🎈', '🎈', '🎈', '🎈', '🎈']
+                }
+            ];
+
+            let progress = {
+                activeIdx: 0,
+                stages: {}
+            };
+
+            // Trạng thái lượt chơi đang hiển thị (tách với trạng thái đã đạt để chơi lại vẫn giữ điểm)
+            let sessionHits = {};
+            let warnTimer = null;
+
+            function ensureProgress() {
+                const saved = window.StudentShell.loadProgress();
+                if (saved && saved.stages) {
+                    progress = saved;
+                }
+                STAGES.forEach(st => {
+                    if (!progress.stages[st.id]) {
+                        progress.stages[st.id] = { bestHits: 0, done: false };
+                    }
+                    if (!Array.isArray(sessionHits[st.id])) {
+                        sessionHits[st.id] = Array(TARGETS_PER_STAGE).fill(false);
+                        const pre = progress.stages[st.id].done ? TARGETS_PER_STAGE : (progress.stages[st.id].bestHits || 0);
+                        for (let i = 0; i < Math.min(TARGETS_PER_STAGE, pre); i++) {
+                            sessionHits[st.id][i] = true;
+                        }
+                    }
+                });
+            }
+
+            function saveAndSync(forceSync) {
+                window.StudentShell.saveProgress(progress);
+                if (forceSync) {
+                    window.StudentShell.notifySync(350);
+                } else {
+                    window.StudentShell.updateStatus();
+                }
+            }
+
+            function buildStageItemsForHub() {
+                const prof = window.StudentShell.getProfile();
+                return STAGES.map(st => {
+                    const d = progress.stages[st.id] || { bestHits: 0, done: false };
+                    const best = Math.min(TARGETS_PER_STAGE, Number(d.bestHits) || 0);
+                    const done = !!d.done || best > 0;
+                    const pass = !!d.done || best >= TARGETS_PER_STAGE;
+                    const score = pass ? POINTS_PER_STAGE : Math.round((best / TARGETS_PER_STAGE) * POINTS_PER_STAGE);
+                    return {
+                        id: st.id,
+                        label: st.tabLabel,
+                        shortLabel: st.tabLabel,
+                        performer: prof.primaryStudent,
+                        done,
+                        pass,
+                        passed: pass,
+                        score,
+                        details: [`Đạt ${best}/${TARGETS_PER_STAGE}`]
+                    };
+                });
+            }
+
+            function getTotalScoreForHub() {
+                return buildStageItemsForHub().reduce((s, x) => s + x.score, 0);
+            }
+
+            function getSummaryMetricForHub() {
+                const doneStages = STAGES.filter(st => progress.stages[st.id] && progress.stages[st.id].done).length;
+                return `${doneStages}/${STAGES.length} bài 🌟 (${getTotalScoreForHub()} Xu)`;
+            }
+
+            function showRightClickHint() {
+                const el = document.getElementById('k1sRightWarn');
+                if (!el) return;
+                el.classList.add('show');
+                if (window.SFX && window.SFX.wrong) window.SFX.wrong();
+                clearTimeout(warnTimer);
+                warnTimer = setTimeout(() => {
+                    el.classList.remove('show');
+                }, 1800);
+            }
+
+            function hitTarget(stage, idx) {
+                const arr = sessionHits[stage.id];
+                if (!arr || arr[idx]) return;
+                arr[idx] = true;
+
+                const count = arr.filter(Boolean).length;
+                const stData = progress.stages[stage.id];
+                if (count > (stData.bestHits || 0)) {
+                    stData.bestHits = count;
+                }
+                if (window.SFX && window.SFX.correct) window.SFX.correct();
+
+                if (count >= TARGETS_PER_STAGE) {
+                    stData.done = true;
+                    stData.bestHits = TARGETS_PER_STAGE;
+                    if (window.confetti) window.confetti({ particleCount: 70, spread: 80 });
+                    if (window.SFX && window.SFX.win) window.SFX.win();
+                    saveAndSync(true);
+                } else {
+                    saveAndSync(count % 3 === 0);
+                }
+                renderWorkspace();
+            }
+
+            function renderWorkspace() {
+                const root = document.getElementById('ss-stage-wrap');
+                if (!root) return;
+
+                const cur = STAGES[progress.activeIdx] || STAGES[0];
+                const stData = progress.stages[cur.id];
+                const arr = sessionHits[cur.id] || Array(TARGETS_PER_STAGE).fill(false);
+                const curCount = arr.filter(Boolean).length;
+
+                const tabsHtml = STAGES.map((st, idx) => {
+                    const d = progress.stages[st.id];
+                    const cls = [
+                        'k1s-tab',
+                        idx === progress.activeIdx ? 'active' : '',
+                        d && d.done ? 'done' : ''
+                    ].filter(Boolean).join(' ');
+                    return `<button type="button" class="${cls}" data-idx="${idx}">${d && d.done ? '✅ ' : ''}${st.tabLabel} (${d ? d.bestHits : 0}/${TARGETS_PER_STAGE})</button>`;
+                }).join('');
+
+                const isViewingComplete = curCount >= TARGETS_PER_STAGE;
+
+                if (isViewingComplete) {
+                    const allDone = STAGES.every(s => progress.stages[s.id] && progress.stages[s.id].done);
+                    const nextIdx = STAGES.findIndex(s => !(progress.stages[s.id] && progress.stages[s.id].done));
+                    const needNames = window.StudentShell && typeof window.StudentShell.needsRoster === 'function' && window.StudentShell.needsRoster();
+
+                    root.innerHTML = `
+                        <div class="k1s-tabs">${tabsHtml}</div>
+                        <div class="k1s-card">
+                            <div class="k1s-done-box">
+                                <div style="font-size:4.4rem;line-height:1;">${allDone ? '🏆' : '🎉'}</div>
+                                <h2 style="margin:10px 0 8px;font-size:1.95rem;font-weight:900;color:#15803d;">
+                                    ${allDone ? 'Hoàn thành cả 3 bài rồi!' : `Hoàn thành ${cur.tabLabel}!`}
+                                </h2>
+                                <p style="font-size:1.2rem;font-weight:800;color:#334155;margin:0 0 12px;">
+                                    Điểm của nhóm: <b style="color:#ea580c;font-size:1.4rem;">${getTotalScoreForHub()} Xu</b> · Đã tự gửi về máy Thầy!
+                                </p>
+                                ${needNames ? `
+                                    <button type="button" class="ss-roster-cta" id="btnPickRosterEnd">
+                                        ${allDone
+                                            ? '👥 BƯỚC CUỐI: Chạm chọn tên các bạn trong nhóm để Thầy ghi điểm!'
+                                            : '👥 Chạm chọn tên các bạn trong nhóm (chọn ngay hoặc làm xong hết rồi chọn)'}
+                                    </button>
+                                ` : ''}
+                                <div class="k1s-action-row">
+                                    ${!allDone && nextIdx >= 0
+                                        ? `<button type="button" class="k1s-btn-big k1s-btn-green" id="btnNextK1Stage">Sang ${STAGES[nextIdx].tabLabel} ▶</button>`
+                                        : ''}
+                                    <button type="button" class="k1s-btn-big k1s-btn-gray" id="btnReplayK1Stage">🔄 Chơi lại bài này</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    bindCommonEvents(root);
+                    document.getElementById('btnPickRosterEnd')?.addEventListener('click', () => window.StudentShell.openRosterPicker());
+                    document.getElementById('btnNextK1Stage')?.addEventListener('click', () => {
+                        progress.activeIdx = nextIdx;
+                        saveAndSync(false);
+                        renderWorkspace();
+                    });
+                    document.getElementById('btnReplayK1Stage')?.addEventListener('click', () => {
+                        sessionHits[cur.id] = Array(TARGETS_PER_STAGE).fill(false);
+                        renderWorkspace();
+                    });
+                    return;
+                }
+
+                const balloonColors = ['#fda4af', '#93c5fd', '#fde047', '#86efac', '#d8b4fe', '#fdba74'];
+                const targetsHtml = cur.icons.map((ico, idx) => {
+                    const hit = !!arr[idx];
+                    const hitClass = hit ? (cur.mode === 'move' ? 'star-lit' : 'collected') : 'bob';
+                    const bgStyle = (cur.id === 's3_balloon' && !hit)
+                        ? `background:${balloonColors[idx % balloonColors.length]};`
+                        : '';
+                    return `
+                        <button type="button"
+                            class="k1s-target-btn ${hitClass}"
+                            data-tidx="${idx}"
+                            style="${bgStyle} animation-delay:${(idx * 0.25).toFixed(2)}s"
+                            ${hit ? 'disabled' : ''}
+                            aria-label="${cur.tabLabel} ${idx + 1}">
+                            ${hit && cur.mode === 'move' ? '🌟' : (hit ? '✅' : ico)}
+                        </button>
+                    `;
+                }).join('');
+
+                root.innerHTML = `
+                    <div class="k1s-tabs">${tabsHtml}</div>
+                    <div class="k1s-card">
+                        <div class="k1s-guide-bar">
+                            <div class="k1s-guide-left">
+                                <span class="k1s-mouse-pill ${cur.pillClass}">${cur.pillText}</span>
+                                <span class="k1s-guide-text">${cur.guideText}</span>
+                            </div>
+                            <div class="k1s-prog-badge" role="status" aria-live="polite">
+                                ⭐ ${curCount} / ${TARGETS_PER_STAGE}
+                            </div>
+                        </div>
+
+                        <div class="k1s-playground ${cur.bgClass}" id="k1sPlayground">
+                            <div class="k1s-rightclick-warn" id="k1sRightWarn">
+                                🔴 Dùng ngón trỏ bấm nút TRÁI nha!
+                            </div>
+                            <div class="k1s-target-grid">
+                                ${targetsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                bindCommonEvents(root);
+
+                const pg = document.getElementById('k1sPlayground');
+                if (pg) {
+                    pg.addEventListener('contextmenu', e => {
+                        e.preventDefault();
+                        showRightClickHint();
+                    });
+                    pg.addEventListener('mousedown', e => {
+                        if (e.button === 2) {
+                            e.preventDefault();
+                            showRightClickHint();
+                        }
+                    });
+                }
+
+                root.querySelectorAll('.k1s-target-btn').forEach(btn => {
+                    const idx = Number(btn.dataset.tidx);
+                    if (cur.mode === 'move') {
+                        btn.addEventListener('pointerenter', () => hitTarget(cur, idx));
+                        btn.addEventListener('click', () => hitTarget(cur, idx));
+                    } else {
+                        btn.addEventListener('click', e => {
+                            if (e.button && e.button !== 0) return;
+                            hitTarget(cur, idx);
+                        });
+                    }
+                });
+            }
+
+            function bindCommonEvents(root) {
+                root.querySelectorAll('.k1s-tab').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        progress.activeIdx = Number(btn.dataset.idx) || 0;
+                        saveAndSync(false);
+                        renderWorkspace();
+                    });
+                });
+            }
+
+            window.StudentShell.mount({
+                lessonKey: 'K1_T01',
+                lessonPath: 'khoi-1/tiet-01',
+                lessonTitle: 'Bài 1: Làm quen với chuột máy tính',
+                defaultClass: '1_6',
+                layout: 'full-focus',
+                activityType: 'mouse',
+                getStageItems: buildStageItemsForHub,
+                getTotalScore: getTotalScoreForHub,
+                getSummaryMetric: getSummaryMetricForHub,
+                onStart: () => {
+                    ensureProgress();
+                    renderWorkspace();
+                },
+                onProfileUpdated: () => {
+                    progress = { activeIdx: 0, stages: {} };
+                    sessionHits = {};
+                    ensureProgress();
+                    renderWorkspace();
+                },
+                onCloudResume: (cloud) => {
+                    const details = Array.isArray(cloud && cloud.details) ? cloud.details : [];
+                    let restoredAny = false;
+                    details.forEach(d => {
+                        const st = STAGES.find(s => s.id === d.id);
+                        if (!st || !progress.stages[st.id]) return;
+                        const stData = progress.stages[st.id];
+                        const cloudDone = !!d.pass || (Number(d.score) || 0) >= POINTS_PER_STAGE;
+                        const cloudHits = cloudDone
+                            ? TARGETS_PER_STAGE
+                            : Math.min(TARGETS_PER_STAGE, Math.max(0, Math.round(((Number(d.score) || 0) / POINTS_PER_STAGE) * TARGETS_PER_STAGE)));
+                        if (cloudHits > (stData.bestHits || 0) || (cloudDone && !stData.done)) {
+                            stData.bestHits = cloudHits;
+                            stData.done = cloudDone;
+                            sessionHits[st.id] = Array.from({ length: TARGETS_PER_STAGE }, (_, i) => i < cloudHits);
+                            restoredAny = true;
+                        }
+                    });
+                    if (!restoredAny) return false;
+                    const firstTodo = STAGES.findIndex(s => !(progress.stages[s.id] && progress.stages[s.id].done));
+                    progress.activeIdx = firstTodo >= 0 ? firstTodo : (STAGES.length - 1);
+                    window.StudentShell.saveProgress(progress);
+                    renderWorkspace();
+                    return true;
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
