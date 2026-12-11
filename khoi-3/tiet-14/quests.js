@@ -1153,6 +1153,166 @@ window.QUESTS_DATA = {
           desc: "[Tên HS] suýt quên vài quy tắc an toàn ở chặng cuối rồi! Về nhà nhớ luôn có ba mẹ đồng hành và dừng máy đúng giờ nha!"
         }
       }
+    },
+    /* =========================================================================
+     * TẬP 5: RIÊNG CHO TỔ 5
+     * ========================================================================= */
+    {
+      id: "ep5",
+      episodeNum: 5,
+      defaultTeam: 5,
+      title: "Dự Án Góc Học Tập Số Của Bạn An",
+      topic: "Nội dung Internet cho học tập & trách nhiệm của người dùng",
+      theme: { accent: "#0ea5e9", glow: "rgba(14, 165, 233, 0.28)" },
+      memoTitle: "GHI NHỚ TẬP 5",
+      memoText: "Internet có thể hỗ trợ học tập, nhưng em phải chọn thông tin phù hợp, xin phép người lớn và kiểm tra lại kết quả trước khi tin.",
+      stages: [
+        {
+          stageNum: 1,
+          title: "Trang Tìm Kiếm Mở Ra Quá Nhiều Tin",
+          situation: "Bạn An và <span class=\"vn-kw\">[Tên HS]</span> cùng chuẩn bị góc học tập số. Khi gõ từ khóa <span class=\"vn-kw\">cách học thuộc bài nhanh</span>, màn hình xuất hiện hàng loạt quảng cáo và bài viết. <span class=\"vn-kw\">[Tên HS]</span> nên làm gì?",
+          isTeamVote: false,
+          visualWidget: { type: "search_results", query: "Cách học thuộc bài nhanh", items: ["Quảng cáo bán khóa học", "Bài hướng dẫn của trường học", "Lời hứa thuộc bài trong 1 phút"] },
+          choices: [
+            { text: "Chọn bài hướng dẫn của trường hoặc nguồn có thầy cô tin cậy.", moodDelta: 20, sourceType: "internet", sourceLabel: "Nguồn học đường đáng tin", propName: "Thẻ Kế Hoạch Học Tập", propIcon: "📚", reaction: "sparkle", comment: "Chuẩn! [Tên HS] đã chọn nguồn tin phù hợp để hỗ trợ việc học." },
+            { text: "Bấm vào quảng cáo đầu tiên chỉ vì nó hiện rực rỡ.", moodDelta: -15, sourceType: "guess", sourceLabel: "Tin theo quảng cáo", propName: "Cửa sổ quảng cáo", propIcon: "📢", reaction: "worried", comment: "Quảng cáo có thể không cung cấp thông tin đúng. [Tên HS] hãy kiểm tra nguồn trước!" },
+            { text: "Tin ngay bài hứa thuộc bài trong một phút mà không kiểm tra.", moodDelta: -25, sourceType: "guess", sourceLabel: "Tin lời hứa quá nhanh", propName: "Thẻ hứa hẹn", propIcon: "⏱️", reaction: "crying", comment: "Muốn học tốt [Tên HS] cần luyện tập đều, không nên tin lời hứa quá nhanh!" }
+          ]
+        },
+        {
+          stageNum: 2,
+          title: "Bài Viết Có Sai Thông Tin",
+          situation: "<span class=\"vn-kw\">[Tên HS]</span> phát hiện một bài viết nói <span class=\"vn-kw\">mỗi cây xanh đều bắt buộc có rễ thật dài</span>. Em nhớ lại bài học về rễ cây. <span class=\"vn-kw\">[Tên HS]</span> xử lý thế nào?",
+          isTeamVote: false,
+          visualWidget: { type: "article_compare", title: "KIỂM TRA BÀI VIẾT", leftLabel: "Bài mạng", rightLabel: "Kiến thức SGK" },
+          choices: [
+            { text: "So sánh với SGK và hỏi thầy cô hoặc ba mẹ trước khi ghi vào bài.", moodDelta: 20, sourceType: "action", sourceLabel: "Kiểm tra chéo", propName: "Sách giáo khoa", propIcon: "📖", reaction: "sparkle", comment: "Rất tốt! [Tên HS] đã không tin mọi thông tin trên mạng." },
+            { text: "Chép nguyên câu đó vào bài vì đã đọc trên Internet.", moodDelta: -15, sourceType: "guess", sourceLabel: "Tin máy móc", propName: "Trang viết sai", propIcon: "📰", reaction: "worried", comment: "Internet có thể sai. [Tên HS] cần kiểm tra với nguồn tin đáng tin!" },
+            { text: "Thêm tin đó vào mục tin bịa vui cho cả lớp.", moodDelta: -25, sourceType: "guess", sourceLabel: "Lan truyền tin sai", propName: "Tin lan truyền", propIcon: "⚠️", reaction: "crying", comment: "Lan truyền tin sai có thể làm bạn hiểu nhầm bài học!" }
+          ]
+        },
+        {
+          stageNum: 3,
+          title: "Xin Phép Trước Khi Tìm Thêm",
+          situation: "Muốn xem video thí nghiệm, <span class=\"vn-kw\">[Tên HS]</span> nhớ mình đang ở máy tính lớp. Em nên làm gì?",
+          isTeamVote: false,
+          visualWidget: { type: "safe_desktop", header: "🖥️ QUY TẮC TRƯỚC KHI TRUY CẬP", icons: [{ emoji: "🙋", label: "Xin phép", sub: "Hỏi thầy cô" }, { emoji: "🌐", label: "Trình duyệt", sub: "Mở có hướng dẫn" }] },
+          choices: [
+            { text: "Xin phép thầy cô, dùng trình duyệt và tìm trang phù hợp.", moodDelta: 20, sourceType: "internet", sourceLabel: "Xin phép & truy cập có hướng dẫn", propName: "Quyền Truy Cập An Toàn", propIcon: "🛡️", reaction: "sparkle", comment: "Chuẩn! [Tên HS] biết xin phép và làm theo hướng dẫn." },
+            { text: "Tự vào trang video ẩn chứa quảng cáo.", moodDelta: -15, sourceType: "guess", sourceLabel: "Tự ý truy cập", propName: "Quảng cáo lạ", propIcon: "🚫", reaction: "worried", comment: "[Tên HS] cần tránh trang chưa được thầy cô kiểm duyệt." },
+            { text: "Bấm mọi liên kết đỏ vì tò mò.", moodDelta: -25, sourceType: "guess", sourceLabel: "Bấm liên kết không kiểm tra", propName: "Liên kết lạ", propIcon: "🔗", reaction: "crying", comment: "Liên kết lạ có thể dẫn tới nội dung không phù hợp!" }
+          ]
+        },
+        {
+          stageNum: 4,
+          title: "Bảo Vệ Thông Tin Cá Nhân",
+          situation: "Trong lúc xem video, trang web yêu cầu <span class=\"vn-kw\">[Tên HS]</span> nhập họ tên, địa chỉ và số điện thoại để nhận quà. Em nên làm thế nào?",
+          isTeamVote: false,
+          visualWidget: { type: "privacy_form", title: "NHẬN QUÀ MIỄN PHÍ", fields: ["Họ tên", "Địa chỉ nhà", "Số điện thoại"] },
+          choices: [
+            { text: "Không nhập thông tin cá nhân và báo cho thầy cô hoặc ba mẹ.", moodDelta: 20, sourceType: "action", sourceLabel: "Bảo vệ thông tin", propName: "Khiên An Toàn", propIcon: "🛡️", reaction: "sparkle", comment: "Rất an toàn! [Tên HS] không để lộ thông tin cá nhân." },
+            { text: "Nhập số điện thoại ba mẹ mà không hỏi ý kiến.", moodDelta: -15, sourceType: "guess", sourceLabel: "Tiết lộ thông tin", propName: "Phiếu nhận quà", propIcon: "🎁", reaction: "worried", comment: "Không được nhập thông tin gia đình khi chưa xin phép người lớn!" },
+            { text: "Gửi địa chỉ nhà để trang web giao quà.", moodDelta: -25, sourceType: "guess", sourceLabel: "Cung cấp địa chỉ", propName: "Gói quà lạ", propIcon: "📦", reaction: "crying", comment: "Địa chỉ nhà là thông tin riêng cần bảo vệ!" }
+          ]
+        },
+        {
+          stageNum: 5,
+          title: "Chia Sẻ Bài Tìm Được",
+          situation: "Sau khi kiểm tra, <span class=\"vn-kw\">[Tên HS]</span> chọn được một video học tập hay. Em muốn chia sẻ với cả lớp. Cách nào đúng?",
+          isTeamVote: false,
+          visualWidget: { type: "share_board", title: "CHIA SẺ TÀI NGUYÊN HỌC TẬP", items: ["Video đã kiểm tra", "Nguồn tên trang", "Ghi rõ không bắt buộc"] },
+          choices: [
+            { text: "Giới thiệu video cùng nguồn gốc và nhờ thầy cô xem lại trước.", moodDelta: 20, sourceType: "action", sourceLabel: "Chia sẻ có kiểm soát", propName: "Tài Nguyên Học Tập", propIcon: "✅", reaction: "sparkle", comment: "Chia sẻ có kiểm tra là cách [Tên HS] dùng Internet có trách nhiệm!" },
+            { text: "Gửi link cho mọi người nhưng không nêu nguồn.", moodDelta: -15, sourceType: "guess", sourceLabel: "Chia sẻ không ghi nguồn", propName: "Liên kết chưa rõ", propIcon: "🔗", reaction: "worried", comment: "Ghi rõ nguồn giúp cả lớp biết tài liệu đến từ đâu!" },
+            { text: "Tải mọi video rồi đăng lên mạng xã hội công khai.", moodDelta: -25, sourceType: "guess", sourceLabel: "Chia sẻ không xin phép", propName: "Album công khai", propIcon: "📢", reaction: "crying", comment: "Không chia sẻ tùy ý tài liệu hoặc thông tin cá nhân!" }
+          ]
+        }
+      ],
+      endings: {
+        e1: { title: "Nhà Sưu Tầm Tin Cậy", desc: "[Tên HS] đã biết tìm nguồn phù hợp, kiểm tra thông tin, xin phép và bảo vệ thông tin cá nhân!" },
+        e2: { title: "Người Dùng Internet Thận Trọng", desc: "[Tên HS] đã hoàn thành Tập 5. Hãy tiếp tục kiểm tra nguồn và hỏi người lớn khi chưa chắc!" },
+        e3: { title: "Dấu Hiệu Cần Kiểm Tra Thêm", desc: "[Tên HS] còn chọn thiếu thận trọng một số chặng. Hãy nhớ: không tin mọi thứ trên mạng và luôn báo người lớn!" }
+      }
+    },
+    /* =========================================================================
+     * TẬP 6: RIÊNG CHO TỔ 6
+     * ========================================================================= */
+    {
+      id: "ep6",
+      episodeNum: 6,
+      defaultTeam: 6,
+      title: "Thử Thách An Toàn Cuối Buổi",
+      topic: "Tổng hợp kỹ năng dùng Internet an toàn",
+      theme: { accent: "#f97316", glow: "rgba(249, 115, 22, 0.28)" },
+      memoTitle: "GHI NHỚ TẬP 6",
+      memoText: "Internet giúp học và giải trí, nhưng em cần xin phép, chọn nội dung lành mạnh, kiểm tra nguồn và dừng lại khi gặp nguy hiểm.",
+      stages: [
+        {
+          stageNum: 1,
+          title: "Chọn Nội Dung Phù Hợp",
+          situation: "Cuối buổi học, <span class=\"vn-kw\">[Tên HS]</span> muốn nghỉ giải lao bằng Internet. Ba lựa chọn xuất hiện trên màn hình. Em nên chọn gì?",
+          isTeamVote: false,
+          visualWidget: { type: "content_choices", items: ["Video lành mạnh", "Nội dung bạo lực", "Cửa sổ người lạ"] },
+          choices: [
+            { text: "Chọn video lành mạnh đã được thầy cô hoặc ba mẹ cho phép.", moodDelta: 20, sourceType: "internet", sourceLabel: "Giải trí lành mạnh", propName: "Thẻ Giải Lao Tích Cực", propIcon: "🎬", reaction: "sparkle", comment: "Đúng! [Tên HS] biết chọn nội dung phù hợp lứa tuổi." },
+            { text: "Mở video bạo lực để xem thử.", moodDelta: -15, sourceType: "guess", sourceLabel: "Nội dung không phù hợp", propName: "Cảnh báo đỏ", propIcon: "🚫", reaction: "worried", comment: "Nội dung bạo lực không phù hợp với học sinh lớp 3!" },
+            { text: "Trò chuyện với cửa sổ người lạ.", moodDelta: -25, sourceType: "guess", sourceLabel: "Liên hệ người lạ", propName: "Tài khoản lạ", propIcon: "👤", reaction: "crying", comment: "Không chia sẻ thông tin hay trò chuyện với người lạ!" }
+          ]
+        },
+        {
+          stageNum: 2,
+          title: "Gặp Nội Dung Bắt Nạt Trực Tuyến",
+          situation: "Trong một trò chơi, ai đó gửi lời mỉa mai cho <span class=\"vn-kw\">[Tên HS]</span>. Em cần làm gì?",
+          isTeamVote: false,
+          visualWidget: { type: "cyber_bullying", title: "TIN NHẮN TỪ NGƯỜI LẠ", text: "Lời mỉa mai xuất hiện trong hộp chat." },
+          choices: [
+            { text: "Không trả lời, lưu lại nếu cần và báo thầy cô hoặc ba mẹ.", moodDelta: 20, sourceType: "action", sourceLabel: "Báo người lớn tin cậy", propName: "Nút Dừng & Báo", propIcon: "🛑", reaction: "sparkle", comment: "Rất an toàn! [Tên HS] biết dừng lại và nhờ người lớn hỗ trợ." },
+            { text: "Cãi lại thật to để người kia sợ.", moodDelta: -15, sourceType: "guess", sourceLabel: "Cãi nhau trực tuyến", propName: "Cửa Chat Căng Thẳng", propIcon: "💬", reaction: "worried", comment: "Cãi lại có thể làm tình huống căng thẳng hơn!" },
+            { text: "Chia sẻ số điện thoại để hẹn nói chuyện riêng.", moodDelta: -25, sourceType: "guess", sourceLabel: "Chia sẻ thông tin", propName: "Thông tin cá nhân", propIcon: "☎️", reaction: "crying", comment: "Không chia sẻ số điện thoại với người lạ!" }
+          ]
+        },
+        {
+          stageNum: 3,
+          title: "Bấm Nút Tải Tệp Lạ",
+          situation: "Trang web hiện nút <span class=\"vn-kw\">Tải phần thưởng</span>. <span class=\"vn-kw\">[Tên HS]</span> chưa biết tệp đó là gì. Em làm sao?",
+          isTeamVote: false,
+          visualWidget: { type: "download_warning", title: "TẢI TỆP KHÔNG RÕ NGUỒN", items: ["Tệp.exe", "Trang quảng cáo", "Không có thầy cô xác nhận"] },
+          choices: [
+            { text: "Không tải và hỏi thầy cô hoặc ba mẹ.", moodDelta: 20, sourceType: "action", sourceLabel: "Tránh tệp lạ", propName: "Nút Tải Đã Khóa", propIcon: "🔒", reaction: "sparkle", comment: "Đúng! [Tên HS] không mở tệp không rõ nguồn." },
+            { text: "Tải xuống vì trong nút có chữ phần thưởng.", moodDelta: -15, sourceType: "guess", sourceLabel: "Tin phần thưởng", propName: "Tệp không rõ", propIcon: "🎁", reaction: "worried", comment: "Phần thưởng có thể chỉ là chiêu dụ!" },
+            { text: "Mở ngay tệp để xem có quà gì.", moodDelta: -25, sourceType: "guess", sourceLabel: "Mở tệp lạ", propName: "Tệp ẩn độc", propIcon: "⚠️", reaction: "crying", comment: "Tệp lạ có thể gây hỏng máy hoặc tốn dữ liệu!" }
+          ]
+        },
+        {
+          stageNum: 4,
+          title: "Kiểm Tra Tin AI Trả Lời",
+          situation: "Chatbot AI vừa trả lời rằng <span class=\"vn-kw\">rễ cây không cần nước</span>. <span class=\"vn-kw\">[Tên HS]</span> biết rõ điều này sai. Em nên làm gì?",
+          isTeamVote: false,
+          visualWidget: { type: "ai_check", title: "AI CÓ THỂ MẮC LỖI", items: ["Câu trả lời nhanh", "Cần đối chiếu SGK", "Cần hỏi thầy cô"] },
+          choices: [
+            { text: "Không tin ngay, đối chiếu SGK và hỏi thầy cô.", moodDelta: 20, sourceType: "action", sourceLabel: "Kiểm chứng AI", propName: "Cặp Sách & SGK", propIcon: "✅", reaction: "sparkle", comment: "Rất đúng! [Tên HS] biết AI có thể trả lời sai." },
+            { text: "Tin luôn câu trả lời vì AI rất nhanh.", moodDelta: -15, sourceType: "guess", sourceLabel: "Tin AI tuyệt đối", propName: "Câu Trả Lời AI", propIcon: "🤖", reaction: "worried", comment: "AI nhanh không có nghĩa là luôn đúng!" },
+            { text: "Dán câu trả lời đó lên bài mà không đọc lại.", moodDelta: -25, sourceType: "guess", sourceLabel: "Sao chép không kiểm tra", propName: "Bài Nộp Sai", propIcon: "📄", reaction: "crying", comment: "Cần đọc lại và kiểm chứng thông tin trước khi nộp bài!" }
+          ]
+        },
+        {
+          stageNum: 5,
+          title: "Dừng Máy Đúng Giờ",
+          situation: "Đã hết giờ dùng máy, <span class=\"vn-kw\">[Tên HS]</span> còn xem video yêu thích. Em nên làm thế nào?",
+          isTeamVote: false,
+          visualWidget: { type: "time_stop", title: "HẾT GIỜ GIẢI TRÍ", desc: "Hướng tới thói quen nghỉ mắt và tắt máy đúng cách." },
+          choices: [
+            { text: "Lưu nơi đang xem, tắt máy đúng cách và nghỉ mắt.", moodDelta: 20, sourceType: "action", sourceLabel: "Ngừng đúng giờ", propName: "Lịch Nghỉ Giải Lao", propIcon: "⏰", reaction: "sparkle", comment: "Tuyệt vời [Tên HS]! Dừng đúng giờ là thói quen bảo vệ sức khỏe." },
+            { text: "Đóng màn hình nhưng để máy chạy suốt đêm.", moodDelta: -15, sourceType: "guess", sourceLabel: "Không tắt máy", propName: "Máy Chạy Suốt Đêm", propIcon: "💤", reaction: "worried", comment: "Không nên để máy chạy suốt đêm!" },
+            { text: "Rút dây điện ngay lập tức.", moodDelta: -25, sourceType: "guess", sourceLabel: "Tắt không đúng cách", propName: "Dây Nguồn", propIcon: "🔌", reaction: "crying", comment: "Cần tắt máy theo quy trình thay vì rút dây ngay!" }
+          ]
+        }
+      ],
+      endings: {
+        e1: { title: "Chiến Binh An Toàn Số", desc: "[Tên HS] đã chọn lọc, bảo vệ thông tin, kiểm tra AI và dừng máy đúng giờ!" },
+        e2: { title: "Người Dùng Internet Cẩn Thận", desc: "[Tên HS] đã hoàn thành Tập 6. Hãy tiếp tục dùng mạng an toàn, có hướng dẫn và có trách nhiệm!" },
+        e3: { title: "Nhắc Nhở Lần Cuối", desc: "[Tên HS] còn vài lựa chọn thiếu an toàn. Hãy nhớ xin phép, tránh tệp lạ, kiểm tra AI và dừng máy đúng giờ!" }
+      }
     }
   ],
 

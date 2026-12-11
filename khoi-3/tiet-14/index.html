@@ -2146,7 +2146,24 @@
                         delete state.vnSessions[epId];
                         return;
                     }
-                    const epObj = (QDATA && Array.isArray(QDATA.vnEpisodes)) ? QDATA.vnEpisodes.find(e => e.id === epId) : null;
+                    let epKey = epId;
+                    let epTeamId = s.teamId;
+                    if (epId.includes('::team:')) {
+                        epKey = epId.split('::team:')[0];
+                        epTeamId = epId.split('::team:')[1];
+                    } else {
+                        const legacyTeam = state.teams.find(t => t.id === s.teamId) ||
+                            state.teams[getEpisodeTeamIdx(QDATA.vnEpisodes.find(e => e.id === epId) || {})] ||
+                            state.teams[0];
+                        if (legacyTeam) {
+                            epTeamId = legacyTeam.id;
+                            const normalizedKey = `${epId}::team:${legacyTeam.id}`;
+                            if (!state.vnSessions[normalizedKey]) state.vnSessions[normalizedKey] = s;
+                            delete state.vnSessions[epId];
+                            epId = normalizedKey;
+                        }
+                    }
+                    const epObj = (QDATA && Array.isArray(QDATA.vnEpisodes)) ? QDATA.vnEpisodes.find(e => e.id === epKey) : null;
                     if (!['gate', 'story', 'ending'].includes(s.phase)) s.phase = 'gate';
                     const stageCount = (epObj && Array.isArray(epObj.stages)) ? epObj.stages.length : 1;
                     s.stageIdx = Math.max(0, Math.min(stageCount - 1, Number(s.stageIdx) || 0));
@@ -2317,13 +2334,16 @@
                 state.activeTeamIdx = idx;
                 // Nhảy tới tập truyện của tổ này (ưu tiên tập chưa kết thúc)
                 const eps = getActiveEpisodes();
-                const owned = eps.map((e, i) => ({ e, i })).filter(x => getEpisodeTeamIdx(x.e) === idx);
+                const owned = eps.map((e, i) => ({ e, i })).filter(x => getTeamEpisodeIdx(idx) === i);
                 if (owned.length) {
-                    const pending = owned.find(x => !(state.vnSessions[x.e.id] && state.vnSessions[x.e.id].phase === 'ending'));
+                    const pending = owned.find(x => {
+                        const key = getEpisodeSessionKey(x.e, state.teams[idx]);
+                        return !(state.vnSessions[key] && state.vnSessions[key].phase === 'ending');
+                    });
                     state.activeEpisodeIdx = (pending || owned[0]).i;
                 }
                 const ep = getActiveEpisode();
-                const sess = ensureEpisodeSession(ep);
+                const sess = ensureEpisodeSession(ep, state.teams[idx]);
                 if (sess.phase === 'gate' && !sess.gateAnswered) {
                     sess.teamId = state.teams[idx].id;
                     sess.teamNameWhenPlayed = state.teams[idx].name;
@@ -2582,14 +2602,29 @@
             };
 
             /* ================= SLIDE 3–4: ĐỊNH DANH & TRUYỆN RẼ NHÁNH (HÀNH TRÌNH INTERNET) ================= */
-            // Luôn chạy đủ 4 tập (Tập 3 = mục tiêu AI) bất kể số tổ; tập chia vòng cho các tổ.
+            // Tổ 5 và Tổ 6 có tập riêng; bài 2–4 tổ hiển thị 4 tập gốc.
             function getActiveEpisodes() {
-                return QDATA.vnEpisodes || [];
+                const eps = QDATA.vnEpisodes || [];
+                const n = (state.teams && state.teams.length) || 1;
+                if (n <= 4) return eps.filter(ep => ep.episodeNum <= 4);
+                if (n === 5) return eps.filter(ep => ep.episodeNum <= 5);
+                return eps.filter(ep => ep.episodeNum <= 6);
             }
 
             function getEpisodeTeamIdx(ep) {
                 const n = (state.teams && state.teams.length) || 1;
                 return ((Number(ep && ep.episodeNum) || 1) - 1) % n;
+            }
+
+            function getTeamEpisodeIdx(teamIdx) {
+                const eps = getActiveEpisodes();
+                if (!eps.length) return 0;
+                return Math.max(0, Math.min(eps.length - 1, Number(teamIdx) || 0));
+            }
+
+            function getEpisodeSessionKey(ep, team) {
+                const targetTeam = team || getActiveTeam();
+                return `${ep.id}::team:${targetTeam ? targetTeam.id : 'default'}`;
             }
 
             function getActiveEpisode() {
@@ -2635,10 +2670,14 @@
                 return getActiveTeam();
             }
 
-            function ensureEpisodeSession(ep) {
-                if (!state.vnSessions[ep.id]) {
-                    const targetTeam = state.teams[getEpisodeTeamIdx(ep)] || getActiveTeam();
-                    state.vnSessions[ep.id] = {
+            function ensureEpisodeSession(ep, teamOverride) {
+                const teamCount = (state.teams && state.teams.length) || 1;
+                const targetTeam = teamOverride ||
+                    (teamCount > 4 ? getActiveTeam() :
+                        ((getEpisodeTeamIdx(ep) >= 0 && state.teams[getEpisodeTeamIdx(ep)]) || getActiveTeam()));
+                const sessionKey = getEpisodeSessionKey(ep, targetTeam);
+                if (!state.vnSessions[sessionKey]) {
+                    state.vnSessions[sessionKey] = {
                         phase: 'gate',           // 'gate' | 'story' | 'ending'
                         stageIdx: 0,             // 0..4
                         stagePhase: 'choosing',  // 'choosing' | 'feedback'
@@ -2660,7 +2699,7 @@
                         unlockedEndings: []
                     };
                 }
-                const sess = state.vnSessions[ep.id];
+                const sess = state.vnSessions[sessionKey];
                 if (sess.phase === 'gate' && !sess.gateAnswered) {
                     const liveTeam = getEpisodeTeam(ep, sess);
                     if (liveTeam) {
@@ -2725,10 +2764,10 @@
 
             function getTeamVisualMeta(team, teamIdx) {
                 const eps = getActiveEpisodes();
-                const ownedEps = eps.filter(e => getEpisodeTeamIdx(e) === teamIdx);
+                const ownedEps = eps.filter((e, epIdx) => getTeamEpisodeIdx(teamIdx) === epIdx);
                 // Ưu tiên tập đang chơi/đã chơi gần nhất của tổ
                 const ownedSess = ownedEps
-                    .map(e => ({ e, s: state.vnSessions[e.id] }))
+                    .map(e => ({ e, s: state.vnSessions[getEpisodeSessionKey(e, team)] }))
                     .filter(x => x.s && x.s.heroName);
                 const pick = ownedSess.length ? ownedSess[ownedSess.length - 1] : null;
                 const sess = pick ? pick.s : null;
@@ -2827,7 +2866,8 @@
 
             function buildEpisodePillsMarkup() {
                 return getActiveEpisodes().map((item, idx) => {
-                    const s = state.vnSessions[item.id];
+                    const activeTeam = getActiveTeam();
+                    const s = state.vnSessions[getEpisodeSessionKey(item, activeTeam)];
                     let icon = '📖';
                     let extraCls = '';
                     if (s && s.phase === 'ending') {
