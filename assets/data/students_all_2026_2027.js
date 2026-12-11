@@ -6553,7 +6553,7 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nam"
     },
     {
-      "hoTen": "Trương Ngoc Toàn",
+      "hoTen": "Trương Ngọc Toàn",
       "ten": "Toàn",
       "ngaySinh": "28/07/2018",
       "gioiTinh": "Nam"
