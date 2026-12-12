@@ -1,22 +1,22 @@
 #!/usr/bin/env node
 /**
- * Máy chủ tĩnh mô phỏng GitHub Pages: phục vụ thư mục dưới tiền tố /bai-giang-tieu-hoc/ nên đường dẫn
+ * Máy chủ tĩnh mô phỏng GitHub Pages: phục vụ thư mục dưới tiền tố /th/ (tên repo trên Pages) nên đường dẫn
  * tuyệt đối dạng "/assets/..." bị 404 ngay khi thử cục bộ, giống khi chạy trên Pages.
  *
- *   node tools/serve.mjs [thư mục] [cổng]
- *   node tools/serve.mjs            thư mục gốc repo, cổng 8080
+ *   node tools/serve.mjs [thư mục] [cổng] [tiền tố]
+ *   node tools/serve.mjs            thư mục gốc repo, cổng 8080, tiền tố th
  *
- * Mở: http://127.0.0.1:8080/bai-giang-tieu-hoc/gv/
+ * Mở: http://127.0.0.1:8080/th/gv/
  */
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [dirArg, portArg] = process.argv.slice(2);
+const [dirArg, portArg, prefixArg] = process.argv.slice(2);
 const root = path.resolve(dirArg || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const port = Number(portArg) || 8080;
-const PREFIX = '/bai-giang-tieu-hoc';
+const PREFIX = '/' + String(prefixArg || 'th').replace(/^\/+|\/+$/g, '');
 const TYPES = {
     '.html': 'text/html; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
