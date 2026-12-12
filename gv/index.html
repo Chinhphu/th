@@ -587,6 +587,12 @@
                     ? window.SubjectRegistry.get(subjectId)
                     : null;
                 state.subjectId = subject ? subject.id : 'tin-hoc';
+                if (state.subjectId === 'cong-nghe') {
+                    state.gradeFilter = 'all';
+                    document.querySelectorAll('#gradeTabs .grade-tab').forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.grade === 'all');
+                    });
+                }
                 document.querySelectorAll('#subjectTabs .subject-tab').forEach(btn => {
                     btn.classList.toggle('active', btn.dataset.subject === state.subjectId);
                 });

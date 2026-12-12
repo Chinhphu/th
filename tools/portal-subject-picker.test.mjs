@@ -38,6 +38,7 @@ test('/gv/ nạp subjects trước lesson-catalog và có bộ chọn môn', () 
     assert.match(gvSource, /setSubjectFilter/);
     assert.match(gvSource, /listByGrade\([\s\S]*state\.subjectId/);
     assert.match(gvSource, /listBySubject\(state\.subjectId\)/);
+    assert.match(gvSource, /state\.gradeFilter = 'all'/);
     assert.doesNotMatch(gvSource, /Tất cả \(55 tiết\)/);
     assert.match(gvSource, /id="gvSubjectTitle"/);
     assert.match(gvSource, /updateSubjectHeading/);
