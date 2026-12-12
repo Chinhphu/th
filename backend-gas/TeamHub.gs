@@ -398,6 +398,12 @@ function getOrCreateSubmissionsSheet() {
 function handleSetActiveRoom(data) {
   var lessonPath = String(data.lessonPath || '').trim();
   var lessonKey = String(data.lessonKey || '').trim();
+  var subjectId = String(data.subjectId || '').trim();
+  if (!subjectId) {
+    subjectId = /(?:^|\/)cn\/khoi-\d+\/tiet-\d+(?:\/|$)/i.test(lessonPath)
+      ? 'cong-nghe'
+      : 'tin-hoc';
+  }
   var lessonTitle = String(data.lessonTitle || '').trim();
   var classId = String(data.classId || '').trim();
   var signature = String(data.signature || '').trim().toLowerCase();
@@ -417,6 +423,7 @@ function handleSetActiveRoom(data) {
   var room = {
     lessonPath: lessonPath,
     lessonKey: lessonKey,
+    subjectId: subjectId,
     lessonTitle: lessonTitle,
     classId: classId,
     hasStudentPage: !!data.hasStudentPage,

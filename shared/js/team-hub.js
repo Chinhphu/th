@@ -381,6 +381,8 @@
         members: [],
         clientId: getOrCreateClientId(),
         lessonKey: '',
+        subjectId: 'tin-hoc',
+        lessonPath: '',
         lessonTitle: '',
         storagePrefix: '',
         classSelectId: '',
@@ -1325,6 +1327,8 @@
         injectStyles();
         readUrlRoleHints();
         hubState.lessonKey = opts.lessonKey || 'LESSON';
+        hubState.subjectId = resolveSubjectId(opts.subjectId);
+        hubState.lessonPath = detectLessonPath();
         hubState.lessonTitle = opts.lessonTitle || document.title;
         hubState.hasStudentPage = !!opts.hasStudentPage;
         if (opts.storagePrefix) hubState.storagePrefix = opts.storagePrefix;
@@ -1921,6 +1925,7 @@
 
         const payload = {
             lessonKey: hubState.lessonKey,
+            ...getSubjectContext(hubState.subjectId),
             sessionDate: getTodayIso(),
             classId: hubState.classId,
             clientId: submissionClientId,
@@ -2141,13 +2146,67 @@
 
     function detectLessonPath() {
         if (hubState.runtimeCfg && hubState.runtimeCfg.lessonPath) {
-            return String(hubState.runtimeCfg.lessonPath).replace(/^\/+/, '');
+            return String(hubState.runtimeCfg.lessonPath)
+                .replace(/\\/g, '/')
+                .replace(/[?#].*$/, '')
+                .replace(/^\/+/, '')
+                .replace(/\/(?:index|hoc-sinh)\.html$/i, '')
+                .replace(/\/+$/, '');
         }
         try {
-            const m = String(window.location.pathname || '').match(/((?:khoi-\d+|games|arena)\/[^/]+(?:\/[^/]+)*?)(?:\/(?:index|hoc-sinh)\.html)?\/?$/i);
-            if (m && m[1]) return m[1].replace(/\/?$/, '/');
+            const pathname = String(window.location.pathname || '')
+                .replace(/\\/g, '/')
+                .replace(/[?#].*$/, '');
+
+            if (window.SubjectRegistry && typeof window.SubjectRegistry.all === 'function') {
+                const folders = window.SubjectRegistry.all()
+                    .map(s => s.folder)
+                    .filter(Boolean)
+                    .map(s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+                if (folders.length) {
+                    const subjectRe = new RegExp(`(?:^|/)(${folders.join('|')}/khoi-\\d+/tiet-\\d+)(?:/(?:index|hoc-sinh)\\.html)?/?$`, 'i');
+                    const subjectMatch = pathname.match(subjectRe);
+                    if (subjectMatch && subjectMatch[1]) return subjectMatch[1].replace(/\/+$/, '');
+                }
+            }
+
+            const legacyMatch = pathname.match(/(?:^|\/)(khoi-\d+\/tiet-\d+)(?:\/(?:index|hoc-sinh)\.html)?\/?$/i);
+            if (legacyMatch && legacyMatch[1]) return legacyMatch[1];
+
+            const areaMatch = pathname.match(/(?:^|\/)((?:games|arena)\/[^/]+(?:\/[^/]+)*?)(?:\/(?:index|hoc-sinh)\.html)?\/?$/i);
+            if (areaMatch && areaMatch[1]) return areaMatch[1].replace(/\/+$/, '');
         } catch (_) {}
         return '';
+    }
+
+    function resolveSubjectId(explicitSubjectId) {
+        if (window.SubjectRegistry && typeof window.SubjectRegistry.get === 'function') {
+            if (explicitSubjectId) {
+                const explicit = window.SubjectRegistry.get(explicitSubjectId);
+                if (explicit) return explicit.id;
+            }
+            if (hubState.runtimeCfg && hubState.runtimeCfg.subjectId) {
+                const cfg = window.SubjectRegistry.get(hubState.runtimeCfg.subjectId);
+                if (cfg) return cfg.id;
+            }
+            const lessonPath = detectLessonPath();
+            if (lessonPath && typeof window.SubjectRegistry.fromPath === 'function') {
+                const inferred = window.SubjectRegistry.fromPath(lessonPath);
+                if (inferred) return inferred.id;
+            }
+            if (typeof window.SubjectRegistry.current === 'function') {
+                const current = window.SubjectRegistry.current();
+                if (current) return current.id;
+            }
+        }
+        return 'tin-hoc';
+    }
+
+    function getSubjectContext(explicitSubjectId) {
+        return {
+            subjectId: resolveSubjectId(explicitSubjectId),
+            lessonPath: detectLessonPath()
+        };
     }
 
     async function publishActiveRoomToPortal(opts = {}) {
@@ -2181,6 +2240,7 @@
                     action: 'set_room',
                     lessonPath,
                     lessonKey: hubState.lessonKey,
+                    ...getSubjectContext(hubState.subjectId),
                     lessonTitle: hubState.lessonTitle,
                     classId: hubState.classId,
                     hasStudentPage,
@@ -2884,6 +2944,8 @@
         hubState.cameFromStudentPortal = true;
         hubState.runtimeCfg = cfg;
         hubState.lessonKey = cfg.lessonKey || 'LESSON';
+        hubState.subjectId = resolveSubjectId(cfg.subjectId);
+        hubState.lessonPath = detectLessonPath();
         hubState.lessonTitle = cfg.lessonTitle || document.title;
         hubState.classId = cfg.classId || '4_1';
         hubState.teamName = cfg.teamName || 'Tổ 1';
@@ -2915,6 +2977,9 @@
         mountStandaloneStudent,
         readSetupProfile,
         getGasUrl,
+        detectLessonPath,
+        resolveSubjectId,
+        getSubjectContext,
         isTeacherUnlocked,
         buildGroupStationName,
         buildDeterministicGroupId,
@@ -2943,6 +3008,8 @@
         initRuntime(cfg) {
             hubState.runtimeCfg = cfg || {};
             hubState.lessonKey = cfg.lessonKey || hubState.lessonKey || 'LESSON';
+            hubState.subjectId = resolveSubjectId(cfg.subjectId);
+            hubState.lessonPath = detectLessonPath();
             if (cfg.lessonTitle) hubState.lessonTitle = cfg.lessonTitle;
             if (cfg.hasStudentPage !== undefined) hubState.hasStudentPage = !!cfg.hasStudentPage;
             hubState.classId = cfg.classId || hubState.classId || '4_1';
