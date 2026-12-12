@@ -60,7 +60,8 @@ bai-giang-tieu-hoc/
 │       ├── ooxml-core.js      # Lõi ZIP, màu sắc, XML & setupOfficeDropzone dùng chung (.docx/.pptx)
 │       ├── docx-grader.js     # Bộ chấm XML Word offline kế thừa OoxmlCore
 │       ├── pptx-grader.js     # Bộ chấm XML PowerPoint offline kế thừa OoxmlCore
-│       ├── lesson-catalog.js  # Danh mục 55 bài giảng trung tâm & định tuyến GV/HS V3
+│       ├── lesson-catalog.js  # Danh mục bài giảng đa môn & định tuyến GV/HS
+│       ├── subjects.js         # Registry môn học: Tin học / Công nghệ
 │       ├── team-hub.js        # Trạm điều phối 2 Mode GV (1 TV / Phòng máy Hybrid) & thu bài Live
 │       ├── student-shell.js   # Bộ khung độc lập cho trang Học sinh (hoc-sinh.html)
 │       ├── review-export.js   # Render Slide 6-7 (Bảng vàng, Rà soát TT27/SMAS) & xuất CSV Multi-Section
@@ -78,6 +79,15 @@ bai-giang-tieu-hoc/
 │   │   ├── index.html         # Bản Giáo viên (Mode 1 TV & Mode Phòng máy Hybrid)
 │   │   └── hoc-sinh.html      # Bản Học sinh Phòng máy độc lập (Chuẩn V3)
 │   └── tiet-35/
+├── cn/                        # Môn Công nghệ (TV-only, không dùng subjects/)
+│   └── khoi-N/
+│       ├── shared/            # Dùng lại theme khoi-N/shared hoặc khoi-N/theme
+│       └── tiet-NN/
+│           ├── quests.js      # Ngân hàng câu hỏi / đề bài duy nhất
+│           └── index.html     # Bài Công nghệ chỉ dạy 1 Laptop + 1 TV
+├── tools/
+│   ├── new-lesson.mjs         # Sinh tiết mới, hỗ trợ --dry-run / --force
+│   └── *.test.mjs             # Kiểm tra môn, CSV, catalog, cách ly và tiết mẫu
 ├── arena/                     # Phân khu Đấu Trường Đua Top Toàn Trường (độc lập, xem arena/README.md)
 └── games/                     # Phân khu mini-games độc lập dùng chung cho người khác (xem games/README.md)
 ```

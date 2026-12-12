@@ -1,5 +1,13 @@
 # bai-giang-tieu-hoc
-Slide bài giảng HTML/CSS/JS cho khối 1, 2, 3, 4, 5 và Kho mini-games.
+Slide bài giảng HTML/CSS/JS đa môn cho Tiểu học:
+
+- **Tin học:** `khoi-1/` đến `khoi-5/`
+- **Công nghệ:** `cn/khoi-N/tiet-NN/` (`tvOnly: true`, chỉ 1 Laptop + 1 TV)
+- **Kho mini-games:** `games/`
+- **Đấu trường:** `arena/`
+
+Repo không dùng thư mục `subjects/` vì giữ URL GitHub Pages ngắn.
+URL GitHub Pages: `https://chinhphu.github.io/th/`.
 
 ## 🛡️ Hệ thống chống tải lại trang & bảo vệ dữ liệu tiết học (`prevent-reload`)
 
