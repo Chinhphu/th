@@ -117,7 +117,8 @@
         { key: 'K5_T13', code: '513', grade: 5, tiet: '13', path: 'khoi-5/tiet-13', title: 'Tiết 13: Bài 7 – Thực hành soạn thảo văn bản Word (Tiết 1)', type: 'docx', hasStudentPage: true },
         { key: 'K5_T14', code: '514', grade: 5, tiet: '14', path: 'khoi-5/tiet-14', title: 'Tiết 14: Bài 7 – Thực hành soạn thảo văn bản Word (Tiết 2)', type: 'docx', hasStudentPage: true },
         { key: 'K5_T15', code: '515', grade: 5, tiet: '15', path: 'khoi-5/tiet-15', title: 'Tiết 15: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 1)', type: 'paint', hasStudentPage: true },
-        { key: 'K5_T16', code: '516', grade: 5, tiet: '16', path: 'khoi-5/tiet-16', title: 'Tiết 16: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 2: Triển lãm & Bình chọn)', type: 'paint', hasStudentPage: true }
+        { key: 'K5_T16', code: '516', grade: 5, tiet: '16', path: 'khoi-5/tiet-16', title: 'Tiết 16: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 2: Triển lãm & Bình chọn)', type: 'paint', hasStudentPage: true },
+        { key: "CN_K3_T01", code: "CN301", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "01", path: "cn/khoi-3/tiet-01", title: "Nhận diện nguồn điện", type: "quiz", hasStudentPage: false, tvOnly: true },
     ].map(normalizedLesson);
 
     const TYPE_LABELS = {
