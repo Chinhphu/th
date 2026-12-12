@@ -4,7 +4,8 @@
  * =========================================================================
  * - Bộ xuất báo cáo CSV UTF-8 có BOM (\uFEFF) & Đồng bộ Google Drive qua GAS.
  * - Quy cách đặt tên file chuẩn ISO sắp xếp tự nhiên theo thời gian:
- *   KetQua_TinHoc{Khoi}_Lop_{Lop}_Tiet_{Tiet}_Ngay_{YYYY}-{MM}-{DD}_{HH}h{MM}p{SS}s.csv
+ *   KetQua_{Mon}{Khoi}_Lop_{Lop}_Tiet_{Tiet}_Ngay_{YYYY}-{MM}-{DD}_{HH}h{MM}p{SS}s.csv
+ *   ({Mon} mặc định là TinHoc; môn khác lấy từ SubjectRegistry, vd CongNghe)
  * - Tiện ích cập nhật ngày tháng Tiếng Việt tự động cho Slide 1 (updateVietnameseDate).
  * =========================================================================
  */
@@ -596,7 +597,30 @@
 
     const GAS_UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbywqn9mgeON9fTqp3xmnGbuqWW-eChABhvaotV4qHezosaqlYuWpF0c4vnB7APkuXBSRw/exec';
 
-    function buildExportFileName({ grade = '1', classId = '1_1', lesson = '01', prefix = null, date = new Date() } = {}) {
+    // Môn của trang hiện tại cho tên CSV và ngữ cảnh báo cáo. Trang không nạp subjects.js (các tiết Tin học cũ) là Tin học.
+    const LEGACY_SUBJECT = { name: 'Tin học', csvPrefix: 'TinHoc' };
+
+    function resolveSubject(subjectId) {
+        const registry = window.SubjectRegistry;
+        if (!registry) return LEGACY_SUBJECT;
+        return (subjectId && registry.get(subjectId)) || registry.current();
+    }
+
+    function csvPrefixes() {
+        const registry = window.SubjectRegistry;
+        return registry ? registry.all().map(s => s.csvPrefix) : [LEGACY_SUBJECT.csvPrefix];
+    }
+
+    // Mẫu regex khớp tiền tố môn trong tên tệp (TinHoc|CongNghe...)
+    function csvPrefixPattern() {
+        return csvPrefixes().map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    }
+
+    function canonicalCsvPrefix(word) {
+        return csvPrefixes().find(p => p.toLowerCase() === String(word).toLowerCase()) || word;
+    }
+
+    function buildExportFileName({ grade = '1', classId = '1_1', lesson = '01', prefix = null, subjectId = null, date = new Date() } = {}) {
         let c = String(classId || '').trim();
         c = c.replace(/^(?:l[oớ]p)[_\s-]*/i, '');
         c = c.replace(/\//g, '-').replace(/_/g, '-');
@@ -627,8 +651,11 @@
         const sortDateStr = `Ngay_${yyyy}-${mo}-${dd}_${timeStr}`;
 
         let mainPrefix = prefix;
-        if (!mainPrefix || /^KetQua_TinHoc\d*$/i.test(mainPrefix)) {
-            mainPrefix = `KetQua_TinHoc${g}`;
+        const knownPrefix = mainPrefix && String(mainPrefix).match(new RegExp(`^KetQua_(${csvPrefixPattern()})\\d*$`, 'i'));
+        if (!mainPrefix) {
+            mainPrefix = `KetQua_${resolveSubject(subjectId).csvPrefix}${g}`;
+        } else if (knownPrefix) {
+            mainPrefix = `KetQua_${canonicalCsvPrefix(knownPrefix[1])}${g}`;
         }
         return `${mainPrefix}_Lop_${c}_Tiet_${l}_${sortDateStr}.csv`;
     }
@@ -691,13 +718,13 @@
             name += '.csv';
         }
 
-        // Tự động nhận diện và đồng bộ số Khối trong tiền tố KetQua_TinHocX theo mã lớp thực tế
+        // Tự động nhận diện và đồng bộ số Khối trong tiền tố KetQua_{Môn}X theo mã lớp thực tế
         // Ví dụ: KetQua_TinHoc5_Lop_4-2_... -> KetQua_TinHoc4_Lop_4-2_...
-        const match = name.match(/KetQua_TinHoc\d*(_Lop_([1-5])[-_].*)/i);
+        const match = name.match(new RegExp(`KetQua_(${csvPrefixPattern()})\\d*(_Lop_([1-5])[-_].*)`, 'i'));
         if (match) {
-            const actualGrade = match[2];
-            const restOfName = match[1];
-            name = `KetQua_TinHoc${actualGrade}${restOfName}`;
+            const actualGrade = match[3];
+            const restOfName = match[2];
+            name = `KetQua_${canonicalCsvPrefix(match[1])}${actualGrade}${restOfName}`;
         }
         return name;
     }
@@ -718,7 +745,7 @@
 
     function parseExportFileMeta(fileName) {
         const name = String(fileName || '').trim();
-        const gradeMatch = name.match(/KetQua_TinHoc(\d+)/i);
+        const gradeMatch = name.match(new RegExp(`KetQua_(?:${csvPrefixPattern()})(\\d+)`, 'i'));
         const classMatch = name.match(/_Lop_([1-5][-_][A-Za-z0-9]+)/i);
         const lessonMatch = name.match(/_Tiet_(\d+)/i);
         const dateMatch = name.match(/_Ngay_(\d{4})-(\d{2})-(\d{2})_(\d{2})h(\d{2})p(\d{2})s/i);
@@ -775,7 +802,8 @@
             });
         }
 
-        const lessonTitle = custom.title || nbTitle || docTitle || 'Bài giảng Tin học Tiểu học';
+        const subject = resolveSubject();
+        const lessonTitle = custom.title || nbTitle || docTitle || `Bài giảng ${subject.name} Tiểu học`;
         const gradeVal = custom.grade || meta.grade;
         const classVal = custom.className || meta.className;
         const lessonVal = custom.lessonNo || meta.lessonNo;
@@ -785,7 +813,7 @@
             : (custom.activities || activities.slice(0, 10).join(' | '));
 
         const rows = [
-            { 'Thông Tin': 'Môn học', 'Nội Dung': 'Tin học Tiểu học (CTGDPT 2018)' },
+            { 'Thông Tin': 'Môn học', 'Nội Dung': `${subject.name} Tiểu học (CTGDPT 2018)` },
             { 'Thông Tin': 'Khối / Lớp', 'Nội Dung': [gradeVal ? `Khối ${gradeVal}` : '', classVal ? `Lớp ${classVal}` : ''].filter(Boolean).join(' - ') || 'Chưa xác định' },
             { 'Thông Tin': 'Tiết học', 'Nội Dung': lessonVal ? `Tiết ${lessonVal}` : 'Chưa xác định' },
             { 'Thông Tin': 'Tên bài học', 'Nội Dung': lessonTitle }
