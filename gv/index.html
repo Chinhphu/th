@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cổng Điều Hành Giáo Viên – Tin Học Tiểu Học</title>
+    <title>Cổng Điều Hành Giáo Viên – Tiểu Học</title>
     <link rel="stylesheet" href="../shared/css/core.css">
     <script src="../assets/data/students_all_2026_2027.js"></script>
     <script src="../shared/js/subjects.js"></script>
@@ -243,6 +243,21 @@
             margin-bottom: 16px;
         }
         .grade-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .subject-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .subject-tab {
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            font-weight: 900;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+        .subject-tab.active {
+            background: #0f766e;
+            color: #ffffff;
+            border-color: #0f766e;
+        }
         .grade-tab {
             padding: 10px 18px;
             border-radius: 14px;
@@ -389,8 +404,8 @@
     <div id="gvShell" class="gv-shell">
         <header class="gv-header">
             <div>
-                <h1 class="gv-title">🎛️ TRUNG TÂM ĐIỀU HÀNH GIẢNG DẠY TIN HỌC</h1>
-                <p class="gv-sub">Tách biệt hoàn toàn Role Giáo viên &amp; Học sinh · Hỗ trợ Dạy 1 TV &amp; Dạy Phòng máy Hybrid</p>
+                <h1 class="gv-title" id="gvSubjectTitle">🎛️ TRUNG TÂM ĐIỀU HÀNH GIẢNG DẠY</h1>
+                <p class="gv-sub" id="gvSubjectSub">Chọn môn học · Tách biệt Role Giáo viên &amp; Học sinh · Hỗ trợ 1 TV / Phòng máy</p>
             </div>
             <div class="gv-head-actions">
                 <a class="btn-head" href="../vao/index.html" target="_blank">💻 Mở thử Cổng HS (/vao/)</a>
@@ -432,13 +447,16 @@
         </div>
 
         <div class="filter-bar">
-            <div class="grade-tabs" id="gradeTabs">
-                <button type="button" class="grade-tab" data-grade="1" onclick="setGradeFilter(1)">Khối 1</button>
-                <button type="button" class="grade-tab" data-grade="2" onclick="setGradeFilter(2)">Khối 2</button>
-                <button type="button" class="grade-tab" data-grade="3" onclick="setGradeFilter(3)">Khối 3</button>
-                <button type="button" class="grade-tab" data-grade="4" onclick="setGradeFilter(4)">Khối 4</button>
-                <button type="button" class="grade-tab" data-grade="5" onclick="setGradeFilter(5)">Khối 5</button>
-                <button type="button" class="grade-tab" data-grade="all" onclick="setGradeFilter('all')">Tất cả (55 tiết)</button>
+            <div>
+                <div class="subject-tabs" id="subjectTabs"></div>
+                <div class="grade-tabs" id="gradeTabs">
+                    <button type="button" class="grade-tab" data-grade="1" onclick="setGradeFilter(1)">Khối 1</button>
+                    <button type="button" class="grade-tab" data-grade="2" onclick="setGradeFilter(2)">Khối 2</button>
+                    <button type="button" class="grade-tab" data-grade="3" onclick="setGradeFilter(3)">Khối 3</button>
+                    <button type="button" class="grade-tab" data-grade="4" onclick="setGradeFilter(4)">Khối 4</button>
+                    <button type="button" class="grade-tab" data-grade="5" onclick="setGradeFilter(5)">Khối 5</button>
+                    <button type="button" class="grade-tab" data-grade="all" onclick="setGradeFilter('all')" id="gradeAllBtn">Tất cả (58 tiết)</button>
+                </div>
             </div>
             <input id="lessonSearch" class="search-box" type="text" placeholder="🔍 Tìm tên bài hoặc mã tiết (VD: 413, Word, Bàn phím)..." oninput="renderLessons()">
         </div>
@@ -457,7 +475,8 @@
             const state = {
                 classId: '4_1',
                 mode: 'lab', // 'tv' | 'lab'
-                gradeFilter: 4
+                gradeFilter: 4,
+                subjectId: 'tin-hoc'
             };
 
             function esc(s) {
@@ -475,6 +494,7 @@
                         if (saved.classId) state.classId = saved.classId;
                         if (saved.mode === 'tv' || saved.mode === 'lab') state.mode = saved.mode;
                         if (saved.gradeFilter) state.gradeFilter = saved.gradeFilter;
+                        if (saved.subjectId) state.subjectId = saved.subjectId;
                     }
                 } catch (_) {}
             }
@@ -550,9 +570,57 @@
                 renderLessons();
             };
 
+            function renderSubjectTabs() {
+                const tabs = document.getElementById('subjectTabs');
+                if (!tabs) return;
+                const subjects = window.SubjectRegistry
+                    ? window.SubjectRegistry.all()
+                    : [{ id: 'tin-hoc', name: 'Tin học' }];
+                tabs.innerHTML = subjects.map(subject => {
+                    const active = state.subjectId === subject.id;
+                    return `<button type="button" class="subject-tab ${active ? 'active' : ''}" data-subject="${esc(subject.id)}" onclick="setSubjectFilter('${esc(subject.id)}')">${esc(subject.name)}</button>`;
+                }).join('');
+            }
+
+            window.setSubjectFilter = function (subjectId) {
+                const subject = window.SubjectRegistry
+                    ? window.SubjectRegistry.get(subjectId)
+                    : null;
+                state.subjectId = subject ? subject.id : 'tin-hoc';
+                document.querySelectorAll('#subjectTabs .subject-tab').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.subject === state.subjectId);
+                });
+                updateSubjectHeading(subject);
+                updateFilterCounts();
+                savePrefs();
+                renderLessons();
+            };
+
+            function updateSubjectHeading(subject) {
+                const titleEl = document.getElementById('gvSubjectTitle');
+                const subEl = document.getElementById('gvSubjectSub');
+                const name = subject ? subject.name : 'Tiểu học';
+                if (titleEl) titleEl.textContent = `🎛️ TRUNG TÂM ĐIỀU HÀNH GIẢNG DẠY ${String(name).toUpperCase()}`;
+                if (subEl) subEl.textContent = subject
+                    ? `Môn ${subject.name} · Tách biệt Role Giáo viên & Học sinh · Hỗ trợ ${subject.features?.lab === false ? '1 TV' : '1 TV / Phòng máy'}`
+                    : 'Chọn môn học · Tách biệt Role Giáo viên & Học sinh';
+            }
+
+            function updateFilterCounts() {
+                const allBtn = document.getElementById('gradeAllBtn');
+                if (!allBtn) return;
+                const all = window.LessonCatalog
+                    ? window.LessonCatalog.listBySubject(state.subjectId)
+                    : [];
+                allBtn.textContent = `Tất cả (${all.length} tiết)`;
+            }
+
             window.renderLessons = function () {
                 const q = String(document.getElementById('lessonSearch').value || '').trim().toLowerCase();
-                const base = window.LessonCatalog.listByGrade(q ? 'all' : state.gradeFilter);
+                const base = window.LessonCatalog.listByGrade(
+                    q ? 'all' : state.gradeFilter,
+                    state.subjectId
+                );
                 const list = q
                     ? base.filter(item =>
                         item.title.toLowerCase().includes(q) ||
@@ -668,6 +736,9 @@
 
                 updateClassCountBadge();
                 setTeachingMode(state.mode);
+                renderSubjectTabs();
+                updateFilterCounts();
+                setSubjectFilter(state.subjectId);
                 setGradeFilter(state.gradeFilter);
                 checkActiveRoom();
             }

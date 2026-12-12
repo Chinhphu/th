@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tin Học Tiểu Học</title>
+    <title>Cổng Học Sinh Tiểu Học</title>
     <link rel="stylesheet" href="../shared/css/core.css">
     <script src="../shared/js/prevent-reload.js"></script>
     <script src="../assets/data/students_all_2026_2027.js"></script>
@@ -240,7 +240,7 @@
 <body>
     <main id="portalCard" class="portal-card">
         <div class="portal-top-row">
-            <span class="class-badge">💻 TIN HỌC</span>
+            <span class="class-badge">📚 TIỂU HỌC</span>
             <span class="status-badge waiting">⏳ Đang tải...</span>
         </div>
         <div class="waiting-body">
@@ -334,6 +334,22 @@
 
             window.enterActiveRoom = function () {
                 if (!activeRoom || !activeRoom.lessonPath) return;
+                const subject = window.SubjectRegistry
+                    ? (activeRoom.subjectId
+                        ? window.SubjectRegistry.get(activeRoom.subjectId)
+                        : window.SubjectRegistry.fromPath(activeRoom.lessonPath))
+                    : null;
+                const tvOnly = Boolean(
+                    subject &&
+                    subject.features &&
+                    subject.features.lab === false
+                ) || Boolean(window.LessonCatalog && activeRoom.lessonKey && window.LessonCatalog.isTvOnly(activeRoom.lessonKey));
+                if (tvOnly) {
+                    if (typeof window.showToast === 'function') {
+                        window.showToast('📺 Tiết này dạy trên TV, con không cần vào máy nha!', 'warn');
+                    }
+                    return;
+                }
                 window.location.href = resolveStudentTargetUrl(activeRoom.lessonPath, activeRoom.classId, activeRoom);
             };
 
@@ -367,18 +383,35 @@
             function renderOpenRoom(room) {
                 const card = document.getElementById('portalCard');
                 if (!card) return;
-                const classLabel = room.classId ? `LỚP ${String(room.classId).replace('_', '/')}` : 'TIN HỌC';
+                const subject = window.SubjectRegistry
+                    ? (room.subjectId
+                        ? window.SubjectRegistry.get(room.subjectId)
+                        : window.SubjectRegistry.fromPath(room.lessonPath || ''))
+                    : null;
+                const subjectName = subject ? subject.name : 'Tiểu học';
+                const classLabel = room.classId
+                    ? `LỚP ${String(room.classId).replace('_', '/')} · ${subjectName.toUpperCase()}`
+                    : subjectName.toUpperCase();
                 const titleText = room.lessonTitle || room.lessonPath;
                 document.title = `${classLabel} · ${titleText}`;
+                const tvOnly = Boolean(
+                    subject &&
+                    subject.features &&
+                    subject.features.lab === false
+                ) || Boolean(window.LessonCatalog && room.lessonKey && window.LessonCatalog.isTvOnly(room.lessonKey));
+
+                const actionHtml = tvOnly
+                    ? `<div class="waiting-body" style="padding:18px 12px 6px;">
+                        <p class="waiting-msg" style="color:#b45309;">📺 Tiết này dạy trên TV, con không cần vào máy nha!</p>
+                       </div>`
+                    : `<button type="button" class="btn-start-tactile" onclick="enterActiveRoom()">BẮT ĐẦU HỌC ➔</button>`;
                 card.innerHTML = `
                     <div class="portal-top-row">
                         <span class="class-badge">🏫 ${esc(classLabel)}</span>
-                        <span class="status-badge open">🟢 Đang mở lớp</span>
+                        <span class="status-badge ${tvOnly ? 'warn' : 'open'}">${tvOnly ? '📺 Chỉ dạy TV' : '🟢 Đang mở lớp'}</span>
                     </div>
                     <h1 class="lesson-hero-title">${esc(titleText)}</h1>
-                    <button type="button" class="btn-start-tactile" onclick="enterActiveRoom()">
-                        BẮT ĐẦU HỌC ➔
-                    </button>
+                    ${actionHtml}
                 `;
             }
 
@@ -387,7 +420,7 @@
                 if (!card) return;
                 card.innerHTML = `
                     <div class="portal-top-row">
-                        <span class="class-badge">💻 TIN HỌC</span>
+                        <span class="class-badge">📚 TIỂU HỌC</span>
                         <span class="status-badge ${isWarn ? 'warn' : 'waiting'}">${isWarn ? '⚠️ Mạng chậm' : '⏳ Chờ mở lớp'}</span>
                     </div>
                     <div class="waiting-body">
@@ -414,7 +447,7 @@
                     if (card) {
                         card.innerHTML = `
                             <div class="portal-top-row">
-                                <span class="class-badge">💻 TIN HỌC</span>
+                                <span class="class-badge">📚 TIỂU HỌC</span>
                                 <span class="status-badge waiting">⏳ Đang kết nối...</span>
                             </div>
                             <div class="waiting-body">
