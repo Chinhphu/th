@@ -10,9 +10,19 @@ const source = fs.readFileSync(
     'utf8'
 );
 
-function load(pathname = '/') {
-    const window = { location: { pathname } };
+function loadWindow(pathname = '/') {
+    const window = {
+        location: {
+            pathname,
+            href: `https://chinhphu.github.io/th${pathname}`
+        }
+    };
     vm.runInNewContext(source, { window });
+    return window;
+}
+
+function load(pathname = '/') {
+    const window = loadWindow(pathname);
     return window.SubjectRegistry;
 }
 
@@ -60,4 +70,34 @@ test('get: rỗng là Tin học, id lạ là null, không phân biệt hoa thư�
         [congNghe.name, congNghe.folder, congNghe.keyPrefix, congNghe.csvPrefix, congNghe.features.lab],
         ['Công nghệ', 'cn', 'CN', 'CongNghe', false]
     );
+});
+
+test('GradeIdentity ánh xạ 5 khối tới đúng font, layout và CSS gốc', () => {
+    const window = loadWindow('/th/cn/khoi-4/tiet-01/');
+    const grade = window.GradeIdentity;
+    assert.equal(grade.all().length, 5);
+
+    const expected = {
+        1: ['Baloo 2', 'khoi-1/shared/style.css', 'k1-layout'],
+        2: ['Nunito', 'khoi-2/theme/style.css', 'k2-slide-scroll-bottom-nav'],
+        3: ['Quicksand', 'khoi-3/shared/style.css', 'k3-main-sidebar-pc'],
+        4: ['Be Vietnam Pro', 'khoi-4/theme/style.css', 'k4-header-grid'],
+        5: ['Be Vietnam Pro', 'khoi-5/shared/style.css', 'k5-web-components']
+    };
+    for (const [gradeNo, data] of Object.entries(expected)) {
+        const identity = grade.get(Number(gradeNo));
+        assert.equal(identity.fontName, data[0]);
+        assert.equal(identity.cssPath, data[1]);
+        assert.equal(identity.layout, data[2]);
+        assert.equal(grade.getStylePath(Number(gradeNo)), data[1]);
+        assert.ok(fs.existsSync(path.join(
+            path.dirname(fileURLToPath(import.meta.url)),
+            '..',
+            data[1].replace(/\//g, path.sep)
+        )), data[1]);
+        assert.doesNotMatch(identity.cssPath, /^cn\//);
+    }
+
+    assert.equal(grade.get(6), null);
+    assert.equal(grade.getStylePath(6), '');
 });
