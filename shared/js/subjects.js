@@ -141,6 +141,13 @@
         const href = resolveGradeStyleHref(identity.grade);
         if (document.head && href) {
             let link = document.getElementById('grade-identity-css');
+            if (!link && typeof document.querySelectorAll === 'function') {
+                const candidates = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+                link = candidates.find(candidate => {
+                    const rawHref = candidate.getAttribute('href') || candidate.href || '';
+                    return rawHref.replace(/[?#].*$/, '').endsWith(identity.cssPath);
+                }) || null;
+            }
             if (!link) {
                 link = document.createElement('link');
                 link.id = 'grade-identity-css';

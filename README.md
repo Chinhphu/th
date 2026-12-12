@@ -149,6 +149,29 @@ Phòng máy tính tiểu học thường xuyên gặp sự cố cúp điện đ�
 
 ---
 
+## 🛠️ Công cụ Tạo Tiết Mới Đa Môn
+
+Chạy công cụ tạo file bài giảng:
+
+```powershell
+node tools/new-lesson.mjs --subject cn --grade 4 --lesson 01 --title "Nhận diện nguồn điện"
+```
+
+- Thư mục tạo ra: `cn/khoi-4/tiet-01/`
+- Tự sinh `index.html` và `quests.js`
+- Tự thêm mục vào [lesson-catalog.js](./shared/js/lesson-catalog.js)
+- Tự nạp theme của Khối 4, không tạo hoặc sao chép CSS mới vào `cn/`
+- Công nghệ mặc định chỉ dạy 1 TV (`tvOnly`)
+- Để xem trước không ghi file:
+
+```powershell
+node tools/new-lesson.mjs --subject cn --grade 4 --lesson 01 --dry-run
+```
+
+- Mặc định CẤM ghi đè đường dẫn hoặc mục catalog đã có; thêm `--force` khi chủ động muốn ghi đè.
+
+---
+
 ## 🖥️ Kiến Trúc Phòng Máy `TeamHub`, `Student Shell` & Phân Khu `arena/`
 
 * **Phòng máy 3 chế độ (`shared/js/team-hub.js`, `vao/index.html`, `backend-gas/TeamHub.gs` — Áp dụng 100% toàn repo tiết dạy):**

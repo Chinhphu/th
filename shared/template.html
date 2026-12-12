@@ -182,6 +182,9 @@
         ? 'K5_T01'
         : `${SUBJECT.keyPrefix || SUBJECT.id.toUpperCase()}_K5_T01`
     };
+    const LESSON_STORAGE_PREFIX = LESSON_META.subjectId === 'tin-hoc'
+      ? `bgtieu_hoc_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`
+      : `bgtieu_hoc_${LESSON_META.subjectId}_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`;
     const state = {
       classId: '5_1',
       startingScore: window.STARTING_SCORE || 1000,
@@ -204,9 +207,7 @@
             ? `khoi-${LESSON_META.grade}/tiet-${LESSON_META.lesson}`
             : `${SUBJECT.folder}/khoi-${LESSON_META.grade}/tiet-${LESSON_META.lesson}`,
           lessonTitle: document.title,
-          storagePrefix: LESSON_META.subjectId === 'tin-hoc'
-            ? `bgtieu_hoc_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`
-            : `bgtieu_hoc_${LESSON_META.subjectId}_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`
+          storagePrefix: LESSON_STORAGE_PREFIX
         });
       }
     });
@@ -261,9 +262,13 @@
       if (window.TeamHub) {
         window.TeamHub.initRuntime({
           lessonKey: LESSON_META.key,
+          subjectId: LESSON_META.subjectId,
+          lessonPath: LESSON_META.subjectId === 'tin-hoc'
+            ? `khoi-${LESSON_META.grade}/tiet-${LESSON_META.lesson}`
+            : `${SUBJECT.folder}/khoi-${LESSON_META.grade}/tiet-${LESSON_META.lesson}`,
           lessonTitle: document.title,
           classId: state.classId,
-          storagePrefix: `bgtieu_hoc_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`,
+          storagePrefix: LESSON_STORAGE_PREFIX,
           activityType: 'quiz',
           studentShell: { layout: 'full-focus', hideSelectors: ['#slide-1', '#slide-3', '#slide-6', '#slide-7'] },
           getStageItems: () => [],
@@ -282,7 +287,7 @@
     }
 
     function initSession() {
-      const storagePrefix = `bgtieu_hoc_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`;
+      const storagePrefix = LESSON_STORAGE_PREFIX;
       const key = (window.TeamHub && typeof window.TeamHub.buildStorageKey === 'function')
         ? window.TeamHub.buildStorageKey(storagePrefix, state.classId)
         : `${storagePrefix}${state.classId.replace('_', '-')}_state`;
