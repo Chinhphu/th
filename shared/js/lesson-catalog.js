@@ -15,6 +15,41 @@
 
     if (typeof window === 'undefined') return;
 
+    const getSubject = (subjectId) => {
+        if (window.SubjectRegistry && typeof window.SubjectRegistry.get === 'function') {
+            return window.SubjectRegistry.get(subjectId || 'tin-hoc');
+        }
+        return {
+            id: 'tin-hoc',
+            name: 'Tin học',
+            folder: '',
+            keyPrefix: '',
+            csvPrefix: 'TinHoc',
+            features: { lab: true }
+        };
+    };
+
+    const normalizeSubjectId = (subjectId) => {
+        const raw = String(subjectId || 'tin-hoc').trim().toLowerCase();
+        if (!raw) return 'tin-hoc';
+        const subject = getSubject(raw);
+        return (subject && subject.id) ? subject.id : 'tin-hoc';
+    };
+
+    const normalizedLesson = (lesson) => {
+        if (!lesson || typeof lesson !== 'object') return lesson;
+        const subjectId = normalizeSubjectId(lesson.subjectId);
+        const subject = getSubject(subjectId);
+        const tvOnly = Boolean(lesson.tvOnly)
+            || Boolean(subject && subject.features && subject.features.lab === false);
+        return {
+            ...lesson,
+            subjectId,
+            subjectName: lesson.subjectName || subject.name,
+            tvOnly
+        };
+    };
+
     const LESSONS = [
         // ================= KHỐI 1 (5 TIẾT ĐÃ PHÁT HÀNH) =================
         { key: 'K1_T01', code: '101', grade: 1, tiet: '01', path: 'khoi-1/tiet-01', title: 'Tiết 01: Làm quen với chuột máy tính', type: 'mouse', hasStudentPage: true },
@@ -83,7 +118,7 @@
         { key: 'K5_T14', code: '514', grade: 5, tiet: '14', path: 'khoi-5/tiet-14', title: 'Tiết 14: Bài 7 – Thực hành soạn thảo văn bản Word (Tiết 2)', type: 'docx', hasStudentPage: true },
         { key: 'K5_T15', code: '515', grade: 5, tiet: '15', path: 'khoi-5/tiet-15', title: 'Tiết 15: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 1)', type: 'paint', hasStudentPage: true },
         { key: 'K5_T16', code: '516', grade: 5, tiet: '16', path: 'khoi-5/tiet-16', title: 'Tiết 16: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 2: Triển lãm & Bình chọn)', type: 'paint', hasStudentPage: true }
-    ];
+    ].map(normalizedLesson);
 
     const TYPE_LABELS = {
         mouse: { icon: '🖱️', label: 'Luyện Chuột' },
@@ -116,26 +151,68 @@
     function parseCodeInput(rawCode) {
         const raw = String(rawCode || '').trim();
         if (!raw) return null;
+
+        const compact = raw.toUpperCase().replace(/[\s_-]+/g, '');
+        let subjectId = 'tin-hoc';
+        let code = compact;
+
+        const subjects = (window.SubjectRegistry && typeof window.SubjectRegistry.all === 'function')
+            ? window.SubjectRegistry.all()
+            : [];
+
+        for (const subject of subjects) {
+            if (!subject || subject.id === 'tin-hoc') continue;
+            const aliases = [subject.keyPrefix, subject.folder, subject.id, subject.name]
+                .filter(Boolean)
+                .map(alias => String(alias).toUpperCase().replace(/[^A-Z0-9]/g, ''));
+            for (const alias of aliases) {
+                if (!alias || compact.indexOf(alias) !== 0) continue;
+                const remainder = compact.slice(alias.length);
+                if (!remainder) continue;
+                subjectId = subject.id;
+                code = remainder;
+                break;
+            }
+            if (subjectId !== 'tin-hoc') break;
+        }
+
+        // Alias ngắn TH dành cho việc nhập mã Tin học thủ công; mã gốc vẫn là 101/414/K4_T14.
+        if (subjectId === 'tin-hoc' && /^TH\d/.test(compact)) {
+            code = compact.slice(2);
+        }
+
         let grade = '';
         let tiet = '';
-        const m3 = raw.match(/^([1-5])(\d{1,2})$/);
-        const mFlex = raw.match(/^[kK]?([1-5])[-_tT\s]+(\d{1,2})$/);
+        const m3 = code.match(/^([1-5])(\d{1,2})$/);
+        const mFlex = code.match(/^[kK]?([1-5])[-_tT\s]+(\d{1,2})$/);
+        const mKey = code.match(/^K([1-5])T(\d{1,2})$/i);
         if (m3) {
             grade = Number(m3[1]);
             tiet = String(Number(m3[2])).padStart(2, '0');
         } else if (mFlex) {
             grade = Number(mFlex[1]);
             tiet = String(Number(mFlex[2])).padStart(2, '0');
+        } else if (mKey) {
+            grade = Number(mKey[1]);
+            tiet = String(Number(mKey[2])).padStart(2, '0');
         } else {
             return null;
         }
-        const key = `K${grade}_T${tiet}`;
+        const subject = getSubject(subjectId);
+        const key = subjectId === 'tin-hoc'
+            ? `K${grade}_T${tiet}`
+            : `${subject.keyPrefix || subject.id.toUpperCase()}_K${grade}_T${tiet}`;
+        const folder = subject.folder
+            ? `${subject.folder}/khoi-${grade}/tiet-${tiet}`
+            : `khoi-${grade}/tiet-${tiet}`;
         return {
             validSyntax: true,
             grade,
             tiet,
             key,
-            path: `khoi-${grade}/tiet-${tiet}`,
+            subjectId,
+            subjectName: subject.name,
+            path: folder,
             lesson: findByKey(key)
         };
     }
@@ -145,10 +222,17 @@
         return parsed ? parsed.lesson : null;
     }
 
-    function listByGrade(grade) {
-        if (!grade || grade === 'all') return LESSONS.slice();
+    function listBySubject(subjectId = 'tin-hoc') {
+        if (!subjectId || String(subjectId).toLowerCase() === 'all') return LESSONS.slice();
+        const normalized = normalizeSubjectId(subjectId);
+        return LESSONS.filter(x => x.subjectId === normalized);
+    }
+
+    function listByGrade(grade, subjectId = 'tin-hoc') {
+        let subjectLessons = listBySubject(subjectId);
+        if (!grade || grade === 'all') return subjectLessons;
         const g = Number(grade);
-        return LESSONS.filter(x => x.grade === g);
+        return subjectLessons.filter(x => x.grade === g);
     }
 
     function buildTeacherUrl(lessonOrPath, opts = {}) {
@@ -156,11 +240,12 @@
             ? (findByPath(lessonOrPath) || findByKey(lessonOrPath) || { path: cleanPath(lessonOrPath) })
             : lessonOrPath;
         if (!item || !item.path) return '';
+        const normalized = normalizedLesson(item);
         const basePrefix = opts.basePrefix !== undefined ? opts.basePrefix : '../';
         const isFileProto = typeof window.location !== 'undefined' && window.location.protocol === 'file:';
         const entry = isFileProto ? '/index.html' : '/';
         const q = new URLSearchParams();
-        if (item.tvOnly) {
+        if (normalized.tvOnly) {
             q.set('mode', 'tv');
         } else if (opts.mode === 'lab') {
             q.set('mode', 'lab');
@@ -169,7 +254,7 @@
         }
         if (opts.classId) q.set('class', opts.classId);
         const qs = q.toString();
-        return `${basePrefix}${cleanPath(item.path)}${entry}${qs ? '?' + qs : ''}`;
+        return `${basePrefix}${cleanPath(normalized.path)}${entry}${qs ? '?' + qs : ''}`;
     }
 
     function buildStudentUrl(lessonOrPath, opts = {}) {
@@ -179,10 +264,12 @@
             : (findByPath(rawPath) || findByKey(lessonOrPath));
         const targetPath = (item && item.path) ? cleanPath(item.path) : rawPath;
         if (!targetPath) return '';
+        const normalized = item ? normalizedLesson(item) : null;
+        if (normalized && isTvOnly(normalized)) return '';
 
         const basePrefix = opts.basePrefix !== undefined ? opts.basePrefix : '../';
         const useDedicatedStudentPage = Boolean(
-            (item && item.hasStudentPage) ||
+            (normalized && normalized.hasStudentPage) ||
             opts.forceStudentPage ||
             (typeof lessonOrPath === 'string' && /hoc-sinh\.html/i.test(lessonOrPath))
         );
@@ -202,22 +289,51 @@
         return `${basePrefix}${targetPath}${entry}?${q.toString()}`;
     }
 
+    function isTvOnly(lessonOrKey) {
+        const item = typeof lessonOrKey === 'string'
+            ? (findByKey(lessonOrKey) || findByPath(lessonOrKey))
+            : lessonOrKey;
+        if (!item) return false;
+        const normalized = normalizedLesson(item);
+        const subject = getSubject(normalized.subjectId);
+        return Boolean(normalized.tvOnly || (subject && subject.features && subject.features.lab === false));
+    }
+
+    function registerLesson(lesson) {
+        if (!lesson || typeof lesson !== 'object') return null;
+        const normalized = normalizedLesson(lesson);
+        if (!normalized.key || !normalized.path) return null;
+
+        const key = normalized.key.toUpperCase();
+        const path = cleanPath(normalized.path).toLowerCase();
+        const foundIndex = LESSONS.findIndex(x =>
+            x.key.toUpperCase() === key ||
+            cleanPath(x.path).toLowerCase() === path
+        );
+        if (foundIndex >= 0) LESSONS[foundIndex] = normalized;
+        else LESSONS.push(normalized);
+        return normalized;
+    }
+
+    function registerLessons(items) {
+        if (!Array.isArray(items)) return [];
+        return items.map(registerLesson).filter(Boolean);
+    }
+
     window.LESSON_CATALOG = LESSONS;
     window.LessonCatalog = {
         all: () => LESSONS.slice(),
         listByGrade,
+        listBySubject,
         findByKey,
         findByPath,
         findByCode,
-        isTvOnly: (lessonOrKey) => {
-            const item = typeof lessonOrKey === 'string'
-                ? (findByKey(lessonOrKey) || findByPath(lessonOrKey))
-                : lessonOrKey;
-            return Boolean(item && item.tvOnly);
-        },
+        isTvOnly,
         parseCodeInput,
         getTypeMeta: (type) => TYPE_LABELS[type] || TYPE_LABELS.quiz,
         buildTeacherUrl,
-        buildStudentUrl
+        buildStudentUrl,
+        registerLesson,
+        registerLessons
     };
 })(window);

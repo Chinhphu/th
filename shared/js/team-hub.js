@@ -1334,7 +1334,15 @@
         const tvOnlyCat = window.LessonCatalog && window.LessonCatalog.findByKey
             ? window.LessonCatalog.findByKey(hubState.lessonKey)
             : null;
-        hubState.tvOnly = !!opts.tvOnly || !!(tvOnlyCat && tvOnlyCat.tvOnly);
+        const subject = window.SubjectRegistry && typeof window.SubjectRegistry.current === 'function'
+            ? window.SubjectRegistry.current()
+            : null;
+        const tvOnlySubject = Boolean(
+            subject &&
+            subject.features &&
+            subject.features.lab === false
+        );
+        hubState.tvOnly = !!opts.tvOnly || !!(tvOnlyCat && tvOnlyCat.tvOnly) || tvOnlySubject;
         if (hubState.tvOnly) {
             hubState.role = 'legacy';
             hubState.wantLabModeFromUrl = false;
