@@ -16,6 +16,10 @@
 
     function isGrade5Page(opts) {
         if (opts && opts.grade !== undefined) return Number(opts.grade) === 5;
+        if (window.SubjectRegistry && typeof window.SubjectRegistry.current === 'function') {
+            const subject = window.SubjectRegistry.current();
+            if (subject && subject.id !== 'tin-hoc') return false;
+        }
         const path = (typeof location !== 'undefined' ? location.pathname : '') || '';
         if (/khoi-[1-4]\b/i.test(path)) return false;
         if (/khoi-5\b/i.test(path)) return true;

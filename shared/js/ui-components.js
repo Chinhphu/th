@@ -24,6 +24,67 @@
   const safeIdentifier = (value, fallback) => /^[A-Za-z_$][\w$-]*$/.test(value || '') ? value : fallback;
   const safeHandler = (value, fallback) => /^[A-Za-z_$][\w$]*$/.test(value || '') ? value : fallback;
 
+  function resolveSubject(subjectId) {
+    if (subjectId && window.SubjectRegistry && typeof window.SubjectRegistry.get === 'function') {
+      const explicit = window.SubjectRegistry.get(subjectId);
+      if (explicit) return explicit;
+    }
+    if (window.SubjectRegistry && typeof window.SubjectRegistry.current === 'function') {
+      const current = window.SubjectRegistry.current();
+      if (current) return current;
+    }
+    return { id: 'tin-hoc', name: 'Tin học', csvPrefix: 'TinHoc', features: { lab: true } };
+  }
+
+  function resolveSetupHeading(heading, subjectName, grade, isKhoi3) {
+    const raw = String(heading || '').trim();
+    if (raw) {
+      const subjectAware = raw
+        .replace(/TIN\s+HỌC|TIN HOC|Tin\s+học|Tin hoc/gi, subjectName)
+        .replace(/CÔNG NGHỆ|Cong Nghe|Cong nghê/gi, subjectName);
+      if (/^(?:TIN\s+HỌC|TIN HOC|Tin\s+học|Tin hoc|CÔNG NGHỆ|Cong Nghe|Cong nghê)/i.test(subjectAware)) {
+        return subjectAware;
+      }
+      if (/^BÀI\b|^Bai\b|^TÊN BÀI\b|^Ten bai\b/i.test(subjectAware)) {
+        return `${String(subjectName).toUpperCase()} · ${subjectAware}`;
+      }
+      return subjectAware;
+    }
+    if (isKhoi3) return `🛠️ ${String(subjectName).toUpperCase()} · BÀI HỌC 🛠️`;
+    return `${String(subjectName).toUpperCase()} ${grade} · BÀI HỌC`;
+  }
+
+  function applySubjectNameToDom() {
+    if (!document || typeof document.querySelectorAll !== 'function') return;
+    const subject = resolveSubject();
+    const subjectName = subject.name || 'Tin học';
+
+    document.querySelectorAll('[data-subject-name], .nb-subject').forEach(el => {
+      el.textContent = subjectName;
+    });
+
+    const title = document.querySelector('title[data-subject-title]');
+    const suffix = title ? title.getAttribute('data-subject-title') : '';
+    if (title && suffix) {
+      title.textContent = `${subjectName} Tiểu học - ${suffix}`;
+    }
+  }
+
+  window.UiSubject = Object.freeze({
+    resolveSubject,
+    resolveName: (subjectId) => resolveSubject(subjectId).name,
+    resolveSetupHeading,
+    applySubjectNameToDom
+  });
+
+  if (document && typeof document.addEventListener === 'function') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', applySubjectNameToDom);
+    } else {
+      applySubjectNameToDom();
+    }
+  }
+
   function renderTeamOptions(selectedTeams) {
     return Array.from({ length: 5 }, (_, idx) => {
       const value = String(idx + 2);
@@ -40,7 +101,13 @@
 
         const isKhoi3 = this.tagName === 'KHOI3-SETUP' || this.getAttribute('ui') === 'khoi3';
         const grade = this.getAttribute('grade') || (isKhoi3 ? '3' : defaultGrade);
-        const heading = escapeHtml(this.getAttribute('heading') || (isKhoi3 ? '🛠️ XƯỞNG RÁP PC 🛠️' : `TIN HỌC ${grade}`));
+        const subject = window.UiSubject
+          ? window.UiSubject.resolveSubject(this.getAttribute('subject-id') || this.getAttribute('subject'))
+          : { name: 'Tin học' };
+        const subjectName = subject.name || 'Tin học';
+        const heading = escapeHtml(window.UiSubject
+          ? window.UiSubject.resolveSetupHeading(this.getAttribute('heading'), subjectName, grade, isKhoi3)
+          : (this.getAttribute('heading') || (isKhoi3 ? '🛠️ XƯỞNG RÁP PC 🛠️' : `TIN HỌC ${grade}`)));
         const description = escapeHtml(this.getAttribute('description') || '');
         const teamLabel = escapeHtml(this.getAttribute('team-label') || 'Số lượng tổ (Tối đa 6):');
         const teamUnit = escapeHtml(this.getAttribute('team-unit') || 'Tổ');
@@ -60,7 +127,7 @@
           this.innerHTML = `
             <div id="setup-screen">
               <div class="setup-box">
-                <div class="tag">Tin học ${escapeHtml(grade)}</div>
+                <div class="tag">${escapeHtml(subjectName)} ${escapeHtml(grade)}</div>
                 <h1>${heading}</h1>
                 <p class="setup-lesson-description">${description}</p>
                 <div class="setup-row">

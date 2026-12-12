@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tin học Tiểu học - Khung Bài Giảng Chuẩn (AGENTS.md)</title>
+  <title data-subject-title="Khung Bài Giảng Chuẩn">Tiểu học - Khung Bài Giảng Chuẩn (AGENTS.md)</title>
 
   <!-- 1. TÀI NGUYÊN OFFLINE-FIRST DÙNG CHUNG TOÀN HỆ THỐNG -->
   <link rel="stylesheet" href="../shared/css/core.css">
@@ -11,6 +11,7 @@
 
   <script src="../shared/js/prevent-reload.js"></script>
   <script src="../assets/data/students_all_2026_2027.js"></script>
+  <script src="../shared/js/subjects.js"></script>
   <script src="../shared/js/core.js"></script>
   <script src="../shared/js/sfx.js"></script>
   <script src="../shared/js/confetti.js"></script>
@@ -93,7 +94,7 @@
 <body>
   <!-- Cài đặt đầu giờ (tự động nạp đủ 48 lớp Khối 1-5) -->
   <lesson-setup
-    heading="TIN HỌC · BÀI ..."
+    heading="BÀI ..."
     description="TÊN BÀI HỌC (TIẾT ...)"
     default-class="5_1"
     default-teams="4">
@@ -107,7 +108,7 @@
           <button type="button" class="btn-fs-toggle" onclick="window.toggleNotebookFullscreen('#notebook-slide-2')" title="Chế độ toàn màn hình chép bài">⛶</button>
           <button type="button" class="btn-fs-close" onclick="window.toggleNotebookFullscreen('#notebook-slide-2')" title="Thu nhỏ (Esc)">✖</button>
           <div class="nb-date currentDateDisplay" id="current-date-line">Đang cập nhật ngày...</div>
-          <div class="nb-subject">Tin học</div>
+          <div class="nb-subject" data-subject-name>Tin học</div>
           <h1 class="nb-title">BÀI ...: TÊN BÀI HỌC (TIẾT 1)</h1>
           <div class="nb-content">
             Nội dung cốt lõi cô đọng ngắn gọn (chỉ dùng cho Tiết 1; Tiết 2+ bỏ .nb-content).
@@ -169,7 +170,18 @@
   <lesson-summary></lesson-summary>
 
   <script>
-    const LESSON_META = { grade: 5, lesson: '01', key: 'K5_T01' };
+    const SUBJECT = window.SubjectRegistry
+      ? window.SubjectRegistry.current()
+      : { id: 'tin-hoc', name: 'Tin học', keyPrefix: '', csvPrefix: 'TinHoc', features: { lab: true } };
+    const LESSON_META = {
+      subjectId: SUBJECT.id,
+      subjectName: SUBJECT.name,
+      grade: 5,
+      lesson: '01',
+      key: SUBJECT.id === 'tin-hoc'
+        ? 'K5_T01'
+        : `${SUBJECT.keyPrefix || SUBJECT.id.toUpperCase()}_K5_T01`
+    };
     const state = {
       classId: '5_1',
       startingScore: window.STARTING_SCORE || 1000,
@@ -187,8 +199,14 @@
       if (window.TeamHub) {
         window.TeamHub.mountSetup({
           lessonKey: LESSON_META.key,
+          subjectId: LESSON_META.subjectId,
+          lessonPath: LESSON_META.subjectId === 'tin-hoc'
+            ? `khoi-${LESSON_META.grade}/tiet-${LESSON_META.lesson}`
+            : `${SUBJECT.folder}/khoi-${LESSON_META.grade}/tiet-${LESSON_META.lesson}`,
           lessonTitle: document.title,
-          storagePrefix: `bgtieu_hoc_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`
+          storagePrefix: LESSON_META.subjectId === 'tin-hoc'
+            ? `bgtieu_hoc_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`
+            : `bgtieu_hoc_${LESSON_META.subjectId}_k${LESSON_META.grade}_tiet_${LESSON_META.lesson}_`
         });
       }
     });
