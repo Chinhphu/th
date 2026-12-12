@@ -29,6 +29,7 @@ function load(pathname, { withSubjects = true, scriptSrc = null, href = null } =
     return {
         fileName: (args) => window.buildExportFileName({ date, ...args }),
         context: (fileName) => window.LessonExport.ensureLessonContext('A,B', fileName),
+        storageKey: (args) => window.buildLessonStorageKey(args),
         repoRoot: window.getRepoRootUrl(),
         resolve: (p) => window.resolveRepoUrl(p),
         relative: (p) => window.resolveRepoRelativeUrl(p)
@@ -118,4 +119,21 @@ test('TeamHub không còn đường dẫn tương đối phụ thuộc độ sâ
     assert.match(teamHub, /resolveRepoRelativeUrl\('gv\/index\.html'\)/);
     assert.match(teamHub, /resolveRepoRelativeUrl\('vao\/index\.html'\)/);
     assert.match(teamHub, /window\.loadLessonStudents\(classId\)/);
+});
+
+test('buildLessonStorageKey sinh khóa độc lập theo môn không cần team-hub.js', () => {
+    const thPage = load('/th/khoi-3/tiet-01/index.html', { withSubjects: false });
+    const cnPage = load('/th/cn/khoi-3/tiet-01/index.html', { withSubjects: true });
+    assert.equal(
+        thPage.storageKey({ grade: 3, lesson: 1, classId: '3_2' }),
+        'bgtieu_hoc_k3_tiet_01_3_2_state'
+    );
+    assert.equal(
+        cnPage.storageKey({ grade: 3, lesson: 1, classId: '3_2' }),
+        'bgtieu_hoc_cong-nghe_k3_tiet_01_3_2_state'
+    );
+    assert.equal(
+        cnPage.storageKey({ prefix: 'bgtieu_hoc_custom_', classId: '3/2' }),
+        'bgtieu_hoc_custom_3-2_state'
+    );
 });

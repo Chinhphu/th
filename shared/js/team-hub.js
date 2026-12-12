@@ -30,6 +30,7 @@
     const SS_TEACHER_UNLOCKED_KEY = 'bgtieu_hoc_teamhub_teacher_unlocked_v1';
 
     window.TEAM_HUB_CONFIG = Object.assign({}, DEFAULT_CONFIG, window.TEAM_HUB_CONFIG || {});
+    const _teamHubScriptSrc = (document.currentScript && document.currentScript.src) || '';
 
     function resolveRepoRelativeUrl(relativeFromRoot) {
         if (typeof window.resolveRepoRelativeUrl === 'function') {
@@ -37,9 +38,8 @@
         }
         const clean = String(relativeFromRoot || '').replace(/^\/+/, '');
         try {
-            const scriptEl = document.currentScript;
-            const root = scriptEl && scriptEl.src
-                ? new URL('../../', scriptEl.src).href
+            const root = _teamHubScriptSrc
+                ? new URL('../../', _teamHubScriptSrc).href
                 : new URL('./', window.location.href || window.location.pathname).href;
             const target = new URL(clean, root);
             const page = new URL(window.location.href || window.location.pathname, root);
@@ -1338,8 +1338,8 @@
         const tvOnlyCat = window.LessonCatalog && window.LessonCatalog.findByKey
             ? window.LessonCatalog.findByKey(hubState.lessonKey)
             : null;
-        const subject = window.SubjectRegistry && typeof window.SubjectRegistry.current === 'function'
-            ? window.SubjectRegistry.current()
+        const subject = window.SubjectRegistry
+            ? (window.SubjectRegistry.get(hubState.subjectId) || window.SubjectRegistry.current())
             : null;
         const tvOnlySubject = Boolean(
             subject &&
@@ -1518,7 +1518,7 @@
 
     function mountTvOnlySetupNote() {
         const setupCard = document.querySelector('#setup-screen .setup-card, #setup-screen .setup-box');
-        if (!setupCard || document.getElementById('th-setup-box')) return;
+        if (!setupCard || document.getElementById('th-setup-box') || setupCard.querySelector('[data-tv-portal-bar]')) return;
         injectStyles();
         const startBtn = setupCard.querySelector('.btn-start-lesson, .btn-setup, button[onclick*="start"]');
         const gvHref = esc(resolveRepoRelativeUrl('gv/index.html'));
@@ -3018,7 +3018,11 @@
                 if (hubState.role === 'team') purgeStaleLessonStorage(cfg.storagePrefix);
             }
             hubState.runtimeInitialized = true;
-            if (cfg.tvOnly) hubState.tvOnly = true;
+            const runtimeSubject = window.SubjectRegistry
+                ? (window.SubjectRegistry.get(hubState.subjectId) || window.SubjectRegistry.current())
+                : null;
+            const tvOnlySubject = Boolean(runtimeSubject && runtimeSubject.features && runtimeSubject.features.lab === false);
+            if (cfg.tvOnly || tvOnlySubject) hubState.tvOnly = true;
             if (hubState.tvOnly) hubState.role = 'legacy';
 
             if (hubState.role === 'legacy') return;

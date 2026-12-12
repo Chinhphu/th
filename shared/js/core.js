@@ -78,7 +78,26 @@
         let relative = ups ? '../'.repeat(ups) : '';
         relative += downs.join('/');
         if (!relative) relative = './';
+        else if (clean.endsWith('/') && !relative.endsWith('/')) relative += '/';
         return relative + (target.search || '') + (target.hash || '');
+    };
+
+    // Sinh khóa lưu trữ LocalStorage chuẩn theo môn (không phụ thuộc team-hub.js)
+    window.buildLessonStorageKey = function ({ subjectId = null, grade = '1', lesson = '01', classId = '1_1', prefix = null } = {}) {
+        const safeCls = String(classId || '1_1').trim().replace(/[^a-zA-Z0-9_-]/g, '-');
+        if (prefix) {
+            return `${String(prefix).replace(/_+$/, '')}_${safeCls}_state`;
+        }
+        const reg = window.SubjectRegistry;
+        const subject = reg
+            ? ((subjectId && reg.get(subjectId)) || reg.current())
+            : { id: 'tin-hoc', folder: '' };
+        const g = String(grade || '1').replace(/\D/g, '') || '1';
+        const l = String(lesson || '01').replace(/\D/g, '').padStart(2, '0');
+        const base = subject && subject.folder
+            ? `bgtieu_hoc_${subject.id}_k${g}_tiet_${l}`
+            : `bgtieu_hoc_k${g}_tiet_${l}`;
+        return `${base}_${safeCls}_state`;
     };
 
     // HẰNG SỐ ĐIỂM SÀN MẶC ĐỊNH TOÀN HỆ THỐNG (QUY CHUẨN 12)

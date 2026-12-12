@@ -332,25 +332,29 @@
                 return `../${clean}${suffix}?${q.toString()}`;
             }
 
+            function resolveRoomSubject(room) {
+                if (!window.SubjectRegistry || !room) return null;
+                return (room.subjectId && window.SubjectRegistry.get(room.subjectId))
+                    || window.SubjectRegistry.fromPath(room.lessonPath || '');
+            }
+
+            function isRoomTvOnly(room, subject) {
+                const subj = subject || resolveRoomSubject(room);
+                if (subj && subj.features && subj.features.lab === false) return true;
+                const lookup = (room && (room.lessonKey || room.lessonPath)) || '';
+                return Boolean(window.LessonCatalog && lookup && window.LessonCatalog.isTvOnly(lookup));
+            }
+
             window.enterActiveRoom = function () {
                 if (!activeRoom || !activeRoom.lessonPath) return;
-                const subject = window.SubjectRegistry
-                    ? (activeRoom.subjectId
-                        ? window.SubjectRegistry.get(activeRoom.subjectId)
-                        : window.SubjectRegistry.fromPath(activeRoom.lessonPath))
-                    : null;
-                const tvOnly = Boolean(
-                    subject &&
-                    subject.features &&
-                    subject.features.lab === false
-                ) || Boolean(window.LessonCatalog && activeRoom.lessonKey && window.LessonCatalog.isTvOnly(activeRoom.lessonKey));
-                if (tvOnly) {
+                if (isRoomTvOnly(activeRoom)) {
                     if (typeof window.showToast === 'function') {
                         window.showToast('📺 Tiết này dạy trên TV, con không cần vào máy nha!', 'warn');
                     }
                     return;
                 }
-                window.location.href = resolveStudentTargetUrl(activeRoom.lessonPath, activeRoom.classId, activeRoom);
+                const targetUrl = resolveStudentTargetUrl(activeRoom.lessonPath, activeRoom.classId, activeRoom);
+                if (targetUrl) window.location.href = targetUrl;
             };
 
             window.enterByLessonCode = function () {
@@ -373,32 +377,25 @@
                         errEl.textContent = '📺 Tiết này thầy dạy trên TV, con không cần vào máy nha!';
                         return;
                     }
-                    window.location.href = window.LessonCatalog.buildStudentUrl(parsed.lesson, {
+                    const targetUrl = window.LessonCatalog.buildStudentUrl(parsed.lesson, {
                         classId,
                         basePrefix: '../'
                     });
+                    if (targetUrl) window.location.href = targetUrl;
                 }
             };
 
             function renderOpenRoom(room) {
                 const card = document.getElementById('portalCard');
                 if (!card) return;
-                const subject = window.SubjectRegistry
-                    ? (room.subjectId
-                        ? window.SubjectRegistry.get(room.subjectId)
-                        : window.SubjectRegistry.fromPath(room.lessonPath || ''))
-                    : null;
+                const subject = resolveRoomSubject(room);
                 const subjectName = subject ? subject.name : 'Tiểu học';
                 const classLabel = room.classId
                     ? `LỚP ${String(room.classId).replace('_', '/')} · ${subjectName.toUpperCase()}`
                     : subjectName.toUpperCase();
                 const titleText = room.lessonTitle || room.lessonPath;
                 document.title = `${classLabel} · ${titleText}`;
-                const tvOnly = Boolean(
-                    subject &&
-                    subject.features &&
-                    subject.features.lab === false
-                ) || Boolean(window.LessonCatalog && room.lessonKey && window.LessonCatalog.isTvOnly(room.lessonKey));
+                const tvOnly = isRoomTvOnly(room, subject);
 
                 const actionHtml = tvOnly
                     ? `<div class="waiting-body" style="padding:18px 12px 6px;">

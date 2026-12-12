@@ -15,11 +15,16 @@
     const IS_ACTIVE = urlParams.get('mode') === 'mavuong' || sessionStorage.getItem('bg_demon_mode') === 'true';
 
     function isGrade5Page(opts) {
-        if (opts && opts.grade !== undefined) return Number(opts.grade) === 5;
-        if (window.SubjectRegistry && typeof window.SubjectRegistry.current === 'function') {
-            const subject = window.SubjectRegistry.current();
-            if (subject && subject.id !== 'tin-hoc') return false;
+        if (window.SubjectRegistry) {
+            const subject = (opts && opts.subjectId && typeof window.SubjectRegistry.get === 'function')
+                ? window.SubjectRegistry.get(opts.subjectId)
+                : (typeof window.SubjectRegistry.current === 'function' ? window.SubjectRegistry.current() : null);
+            if (subject) {
+                if (subject.features && subject.features.demonMode === false) return false;
+                if (!subject.features && subject.id !== 'tin-hoc') return false;
+            }
         }
+        if (opts && opts.grade !== undefined) return Number(opts.grade) === 5;
         const path = (typeof location !== 'undefined' ? location.pathname : '') || '';
         if (/khoi-[1-4]\b/i.test(path)) return false;
         if (/khoi-5\b/i.test(path)) return true;

@@ -31,9 +31,14 @@ test('Cây thư mục STANDARDS có cn/ và tools/', () => {
     assert.match(standards, /Quy Chuẩn Riêng Môn Công Nghệ/);
 });
 
-test('Tiết mẫu Công nghệ thực tế tồn tại', () => {
+test('Tiết mẫu Công nghệ và hạ tầng Tầng 1 thực tế tồn tại', () => {
     const lessonDir = path.join(repoRoot, 'cn', 'khoi-3', 'tiet-01');
     assert.equal(fs.existsSync(path.join(lessonDir, 'index.html')), true);
     assert.equal(fs.existsSync(path.join(lessonDir, 'quests.js')), true);
     assert.equal(fs.existsSync(path.join(lessonDir, 'hoc-sinh.html')), false);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'shared', 'css', 'lesson-shell.css')), true);
+    assert.equal(fs.existsSync(path.join(repoRoot, 'shared', 'template-tv.html')), true);
+    assert.match(read('AGENTS.md'), /lesson-shell\.css/);
+    assert.match(read('STANDARDS.md'), /lesson-shell\.css/);
+    assert.match(read('GEMINI.md'), /lesson-shell\.css/);
 });

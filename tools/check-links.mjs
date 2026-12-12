@@ -15,6 +15,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const argv = process.argv.slice(2);
@@ -23,7 +24,22 @@ const repoRoot = path.resolve(opt('--root') || path.join(path.dirname(fileURLToP
 const baselineRoot = opt('--baseline') ? path.resolve(opt('--baseline')) : null;
 const asJson = argv.includes('--json');
 
-const TOP_DIRS = 'assets|shared|gv|vao|arena|games|backend-gas|cn|khoi-\\d';
+function loadSubjectFolders(root) {
+    const file = path.join(root, 'shared', 'js', 'subjects.js');
+    if (!fs.existsSync(file)) return ['cn'];
+    try {
+        const window = { location: { pathname: '/' } };
+        vm.runInNewContext(fs.readFileSync(file, 'utf8'), { window });
+        return window.SubjectRegistry
+            ? window.SubjectRegistry.all().map(s => s.folder).filter(Boolean)
+            : ['cn'];
+    } catch {
+        return ['cn'];
+    }
+}
+
+const SUBJECT_FOLDERS = loadSubjectFolders(repoRoot).map(f => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const TOP_DIRS = ['assets', 'shared', 'gv', 'vao', 'arena', 'games', 'backend-gas', ...SUBJECT_FOLDERS, 'khoi-\\d'].join('|');
 const IGNORED = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?|$)/i;
 const DYNAMIC = /\$\{|\{\{|<%/;
 const ATTR_RE = /(?<![\w-])(?:src|href|poster|action)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;

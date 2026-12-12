@@ -47,22 +47,24 @@ bai-giang-tieu-hoc/
 │   └── images/
 │       └── minh-hoa/          # Kho ảnh minh họa dùng chung toàn hệ thống
 ├── shared/
-│   ├── template.html          # Bộ khung bài giảng chuẩn duy nhất toàn hệ thống
+│   ├── template.html          # Khung bài giảng chuẩn có Phòng máy (Tầng 1 + Tầng 2 · Tin học)
+│   ├── template-tv.html       # Khung bài giảng chuẩn 1 TV (Tầng 1 thuần · Công nghệ & môn TV-only)
 │   ├── css/
 │   │   ├── fonts.css          # Bộ @font-face cục bộ (.woff2) dùng chung (cả arena/)
-│   │   └── core.css           # CSS cơ bản toàn hệ thống
+│   │   ├── core.css           # CSS cơ bản toàn hệ thống (ghi bài .notebook.clean, thẻ chốt)
+│   │   └── lesson-shell.css   # Khung giao diện chuẩn đa môn + 5 bộ Theme Token [data-grade="1..5"]
 │   └── js/
-│       ├── core.js            # Toast, Fullscreen Overlay, CSV UTF-8 BOM, học sinh đa khối
+│       ├── core.js            # Toast, Fullscreen Overlay, CSV UTF-8 BOM, buildLessonStorageKey, học sinh đa khối
 │       ├── sfx.js             # Bộ tổng hợp âm thanh Web Audio API dùng chung
 │       ├── confetti.js        # Hiệu ứng pháo hoa HTML5 Canvas nội bộ
 │       ├── ui-components.js   # Bộ Web Components thống nhất (<lesson-*>, alias <khoi5-*>, <khoi3-setup>)
-│       ├── demon-mode.js      # Logic Phe Quỷ v2 (Độc quyền dành riêng cho Khối 5)
+│       ├── demon-mode.js      # Logic Phe Quỷ v2 (Độc quyền dành riêng cho Khối 5 Tin học)
 │       ├── ooxml-core.js      # Lõi ZIP, màu sắc, XML & setupOfficeDropzone dùng chung (.docx/.pptx)
 │       ├── docx-grader.js     # Bộ chấm XML Word offline kế thừa OoxmlCore
 │       ├── pptx-grader.js     # Bộ chấm XML PowerPoint offline kế thừa OoxmlCore
 │       ├── lesson-catalog.js  # Danh mục bài giảng đa môn & định tuyến GV/HS
-│       ├── subjects.js         # Registry môn học: Tin học / Công nghệ
-│       ├── team-hub.js        # Trạm điều phối 2 Mode GV (1 TV / Phòng máy Hybrid) & thu bài Live
+│       ├── subjects.js        # SSOT danh mục môn học & bảng cờ features ({ lab, demonMode, office })
+│       ├── team-hub.js        # Trạm điều phối 2 Mode GV (1 TV / Phòng máy Hybrid) & thu bài Live (chỉ Tầng 2)
 │       ├── student-shell.js   # Bộ khung độc lập cho trang Học sinh (hoc-sinh.html)
 │       ├── review-export.js   # Render Slide 6-7 (Bảng vàng, Rà soát TT27/SMAS) & xuất CSV Multi-Section
 │       └── prevent-reload.js  # Bộ bảo vệ chống bấm nhầm phím/chuột làm mất dữ liệu
@@ -79,12 +81,11 @@ bai-giang-tieu-hoc/
 │   │   ├── index.html         # Bản Giáo viên (Mode 1 TV & Mode Phòng máy Hybrid)
 │   │   └── hoc-sinh.html      # Bản Học sinh Phòng máy độc lập (Chuẩn V3)
 │   └── tiet-35/
-├── cn/                        # Môn Công nghệ (TV-only, không dùng subjects/)
+├── cn/                        # Môn Công nghệ (TV-only, không dùng subjects/, dùng chung lesson-shell.css)
 │   └── khoi-N/
-│       ├── shared/            # Dùng lại theme khoi-N/shared hoặc khoi-N/theme
 │       └── tiet-NN/
 │           ├── quests.js      # Ngân hàng câu hỏi / đề bài duy nhất
-│           └── index.html     # Bài Công nghệ chỉ dạy 1 Laptop + 1 TV
+│           └── index.html     # Bài Công nghệ chỉ nạp Tầng 1 (1 Laptop + 1 TV)
 ├── tools/
 │   ├── new-lesson.mjs         # Sinh tiết mới, hỗ trợ --dry-run / --force
 │   └── *.test.mjs             # Kiểm tra môn, CSV, catalog, cách ly và tiết mẫu
@@ -1389,10 +1390,10 @@ Mẫu CSS chuẩn:
 * Tên môn hiển thị bắt buộc là **Công nghệ** trên slide, `.nb-subject`, tiêu đề setup và báo cáo.
 
 ### 17.2 Chế Độ Dạy Mặc Định
-* Công nghệ mặc định chỉ dạy bằng **1 Laptop + 1 TV**.
-* **CẤM** mở `/vao/`, tạo `hoc-sinh.html`, dùng phòng máy, chọn số máy, `Student Shell`, `TeamHub Auto-Sync` hoặc thu bài Live trong tiết Công nghệ.
-* Không nạp `team-hub.js` theo luồng HS; nếu dùng thanh công cụ thi đua chung thì xử lý hoàn toàn tại TV của giáo viên.
-* Không sử dụng Phe Quỷ/Demon Mode; không sử dụng Office `.docx/.pptx`, `ooxml-core.js`, Dropzone Office hoặc chấm XML Word/PowerPoint.
+* Công nghệ mặc định chỉ dạy bằng **1 Laptop + 1 TV** (chỉ nạp **Tầng 1** từ `shared/template-tv.html`).
+* **CẤM** nạp `team-hub.js`, mở `/vao/`, tạo `hoc-sinh.html`, dùng phòng máy, chọn số máy, `Student Shell`, `TeamHub Auto-Sync` hoặc thu bài Live trong tiết Công nghệ.
+* Nút `🏠 Cổng GV` trên màn Setup được `<lesson-setup>` tự dựng sẵn cho mọi môn `features.lab === false`; khóa lưu trữ tạo qua `window.buildLessonStorageKey(...)` trong `shared/js/core.js`.
+* Không sử dụng Phe Quỷ/Demon Mode (`features.demonMode: false`); không sử dụng Office `.docx/.pptx`, `ooxml-core.js`, Dropzone Office hoặc chấm XML Word/PowerPoint (`features.office: false`).
 * Không dùng bàn phím ảo/gõ phím như môn Tin học trừ khi chủ đề Công nghệ thật sự có yêu cầu thao tác bàn phím cụ thể được giáo viên ghi rõ trong tiết.
 
 ### 17.3 Ghi Bài Vào Vở
@@ -1418,13 +1419,9 @@ Mẫu CSS chuẩn:
 
 ### 17.6 Nạp Dữ Liệu & Bản Sắc Khối
 * Danh sách học sinh dùng `assets/data/students_all_2026_2027.js` và bộ chọn 48 lớp toàn trường.
-* Reuse đúng theme theo Khối; không copy CSS sang `cn/khoi-N/tiet-NN/`:
-  * K1: `khoi-1/shared/style.css`
-  * K2: `khoi-2/theme/style.css`
-  * K3: `khoi-3/shared/style.css`
-  * K4: `khoi-4/theme/style.css`
-  * K5: `khoi-5/shared/style.css`
-* Dùng `GradeIdentity.apply(grade)` / thẻ `<link id="grade-identity-css">` để nạp CSS gốc.
+* Dùng chung **`shared/css/lesson-shell.css`** kèm `<html lang="vi" data-grade="N">` để nhận đúng bản sắc font & bảng màu của Khối 1–5 (K1 Baloo 2, K2 Nunito, K3 Quicksand, K4–K5 Be Vietnam Pro).
+* **KHÔNG** kéo CSS game Tin học cũ (`khoi-N/shared/style.css`, `khoi-N/theme/style.css`) sang `cn/` (vì chứa layout/modal đặc thù Tin học dễ xung đột) và **không** copy CSS riêng vào `cn/khoi-N/tiet-NN/`.
+* `GradeIdentity.apply(grade)` chỉ cập nhật `data-grade` và biến CSS (`--grade-font`, `--grade-primary`), không tự tiêm thẻ `<link>` CSS cũ.
 
 ### 17.7 LocalStorage & CSV
 * Key phiên chuẩn:
@@ -1438,5 +1435,6 @@ Mẫu CSS chuẩn:
 ### 17.8 Sinh Tiết Mới
 * Mặc định chạy công cụ với `--dry-run` trước khi tạo file.
 * Không ghi đè thư mục hoặc mục catalog có sẵn; dùng `--force` chỉ khi chủ động xác nhận thay thế.
-* Công cụ bắt buộc tạo `index.html` và `quests.js` cạnh nhau trong `cn/khoi-N/tiet-NN/`.
-* Tiết mới vẫn phải có `prevent-reload.js`, `core.js`, `subjects.js`, `ui-components.js`, `review-export.js` theo đúng độ sâu tương đối.
+* Công cụ đọc danh mục môn trực tiếp từ `shared/js/subjects.js`, tự chọn `shared/template-tv.html` (môn `lab: false`) hoặc `shared/template.html` (môn `lab: true`), tự tính đúng độ sâu đường dẫn và tạo `index.html` + `quests.js` cạnh nhau.
+* Tiết Công nghệ mới chỉ nạp Tầng 1 (`lesson-shell.css`, `prevent-reload.js`, `students_all_2026_2027.js`, `subjects.js`, `core.js`, `sfx.js`, `confetti.js`, `review-export.js`, `ui-components.js`) theo đúng độ sâu tương đối, **không nạp `team-hub.js`**.
+* Kiểm tra tổng thể sau khi tạo/sửa: `node --test tools/*.test.mjs` và `node tools/check-links.mjs`.

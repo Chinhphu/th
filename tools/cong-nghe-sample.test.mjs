@@ -12,14 +12,17 @@ const questsPath = path.join(lessonDir, 'quests.js');
 const indexHtml = fs.readFileSync(indexPath, 'utf8');
 const questsSource = fs.readFileSync(questsPath, 'utf8');
 
-test('Tiết mẫu Công nghệ 3 – Tiết 1 có khóa, subject và storage đúng', () => {
+test('Tiết mẫu Công nghệ 3 – Tiết 1 có khóa, subject, storage đúng và dùng Tầng 1 lesson-shell.css', () => {
+    assert.match(indexHtml, /<html lang="vi" data-grade="3">/);
     assert.match(indexHtml, /subjectId:\s*"cong-nghe"/);
     assert.match(indexHtml, /grade:\s*3/);
     assert.match(indexHtml, /lesson:\s*"01"/);
     assert.match(indexHtml, /key:\s*"CN_K3_T01"/);
     assert.match(indexHtml, /bgtieu_hoc_cong-nghe_k3_tiet_01_/);
     assert.match(indexHtml, /<title>Công nghệ - Tiết 01: Nhận diện nguồn điện<\/title>/);
-    assert.match(indexHtml, /khoi-3\/shared\/style\.css/);
+    assert.match(indexHtml, /\.\.\/\.\.\/\.\.\/shared\/css\/lesson-shell\.css/);
+    assert.doesNotMatch(indexHtml, /khoi-3\/shared\/style\.css/);
+    assert.doesNotMatch(indexHtml, /TÊN BÀI HỌC \(TIẾT \.\.\.\)|heading="CÔNG NGHỆ · BÀI \.\.\."/);
 });
 
 test('Tiết mẫu trọn vòng có Ghi bài, 4 câu, chốt, vận dụng, bảng vàng', () => {
@@ -35,12 +38,17 @@ test('Tiết mẫu trọn vòng có Ghi bài, 4 câu, chốt, vận dụng, bả
     assert.match(indexHtml, /goToSlide\(7\)/);
 });
 
-test('Không mở phòng máy, hoc-sinh.html, Phe Quỷ, Office hoặc Student Shell', () => {
-    assert.doesNotMatch(indexHtml, /TeamHub\.initRuntime|initRuntime\s*\(/);
+test('Không mở phòng máy, không nạp team-hub.js, hoc-sinh.html, Phe Quỷ, Office hoặc Student Shell', () => {
+    assert.doesNotMatch(indexHtml, /team-hub\.js|TeamHub/);
+    assert.doesNotMatch(indexHtml, /initRuntime\s*\(/);
     assert.doesNotMatch(indexHtml, /role\s*===?\s*['"]team['"]/);
-    assert.doesNotMatch(indexHtml, /hoc-sinh\.html|\/vao\/|TeamHub\.applyLive|TeamHub\.submitWork/);
+    assert.doesNotMatch(indexHtml, /hoc-sinh\.html|\/vao\//);
     assert.doesNotMatch(indexHtml, /Phe Quỷ|Demon Mode|demon-mode\.js/);
     assert.doesNotMatch(indexHtml, /\\.docx|\\.pptx|Ooxml|Dropzone|studentShell/);
+    assert.match(indexHtml, /renderTeamsSidebar:\s*renderTeams/);
+    assert.match(indexHtml, /role === 'leaderboard'/);
+    assert.match(indexHtml, /state\.answeredMap/);
+    assert.match(indexHtml, /buildLessonStorageKey/);
 });
 
 test('Quest có đúng 4 câu và đáp án hợp lệ', () => {

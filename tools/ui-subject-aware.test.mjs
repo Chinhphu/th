@@ -10,6 +10,7 @@ const subjectsSource = fs.readFileSync(path.join(jsDir, 'subjects.js'), 'utf8');
 const uiSource = fs.readFileSync(path.join(jsDir, 'ui-components.js'), 'utf8');
 const templateSource = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'shared', 'template.html'), 'utf8');
 const demonSource = fs.readFileSync(path.join(jsDir, 'demon-mode.js'), 'utf8');
+const reviewExportSource = fs.readFileSync(path.join(jsDir, 'review-export.js'), 'utf8');
 
 function loadUi(location) {
     const url = new URL(location);
@@ -75,14 +76,18 @@ test('UiSubject trả Tin học khi trang cũ không nạp subjects.js', () => {
     vm.runInContext(source, context);
     assert.equal(context.window.UiSubject.resolveName(), 'Tin học');
     assert.equal(context.window.UiSubject.resolveSetupHeading('TIN HỌC · BÀI ...', 'Tin học', 4, false),
-        'Tin học · BÀI ...');
+        'TIN HỌC · BÀI ...');
+    assert.equal(context.window.UiSubject.resolveSetupHeading('Tin học · Bài 1', 'Tin học', 4, false),
+        'Tin học · Bài 1');
 });
 
-test('UiSubject nhận Công nghệ theo đường dẫn cn và thay nhãn setup/ghi bài', () => {
+test('UiSubject nhận Công nghệ theo đường dẫn cn và thay nhãn setup/ghi bài (giữ hoa/thường)', () => {
     const { window, nbSubject, titleElement } = loadUi('https://chinhphu.github.io/th/cn/khoi-4/tiet-01/index.html');
     assert.equal(window.UiSubject.resolveName(), 'Công nghệ');
     assert.equal(window.UiSubject.resolveSetupHeading('TIN HỌC · BÀI ...', 'Công nghệ', 4, false),
-        'Công nghệ · BÀI ...');
+        'CÔNG NGHỆ · BÀI ...');
+    assert.equal(window.UiSubject.resolveSetupHeading('Tin học · Bài 1', 'Công nghệ', 4, false),
+        'Công nghệ · Bài 1');
     assert.equal(window.UiSubject.resolveSetupHeading('BÀI ...', 'Công nghệ', 4, false),
         'CÔNG NGHỆ · BÀI ...');
     assert.equal(window.UiSubject.resolveSetupHeading('', 'Công nghệ', 4, true),
@@ -104,6 +109,53 @@ test('template tiền đề dùng subjects.js, data-subject-name và subjectId �
     assert.doesNotMatch(templateSource, /heading="TIN HỌC/);
 });
 
-test('demon-mode chặn Công nghệ thay vì xem như Khối 5', () => {
-    assert.match(demonSource, /subject && subject\.id !== 'tin-hoc'/);
+test('demon-mode chặn Công nghệ Khối 5 ngay cả khi truyền opts.grade = 5, nhưng vẫn cho Tin học Khối 5', () => {
+    function runDemon(pathname) {
+        const document = {
+            readyState: 'loading',
+            title: 'Tiết 01',
+            getElementById: () => null,
+            addEventListener() {}
+        };
+        const location = { pathname, search: '?mode=mavuong' };
+        const sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+        const window = { location, sessionStorage, document };
+        const context = vm.createContext({ window, document, location, sessionStorage, URLSearchParams });
+        vm.runInContext(subjectsSource, context);
+        vm.runInContext(demonSource, context);
+        window.DemonMode.hasCustomInlineUI = () => true;
+        window.DemonMode.init({ grade: 5 });
+        return window.DemonMode.isActive;
+    }
+
+    assert.equal(runDemon('/th/cn/khoi-5/tiet-01/index.html'), false);
+    assert.equal(runDemon('/th/khoi-5/tiet-14/index.html'), true);
+});
+
+test('ReviewExport sinh nhận xét SMAS theo cờ lab của môn (Công nghệ không nhắc máy tính)', () => {
+    function runSmas(pathname) {
+        const document = {
+            readyState: 'complete',
+            head: { appendChild() {} },
+            getElementById: () => null,
+            createElement: () => ({ id: '', textContent: '' }),
+            addEventListener() {}
+        };
+        const window = { location: { pathname } };
+        const context = vm.createContext({ window, document });
+        vm.runInContext(subjectsSource, context);
+        vm.runInContext(reviewExportSource, context);
+        return {
+            T: window.ReviewExport.defaultSmasForTt27('T'),
+            C: window.ReviewExport.defaultSmasForTt27('C'),
+            N: window.ReviewExport.defaultSmasForTt27('Chưa phát biểu')
+        };
+    }
+
+    const th = runSmas('/th/khoi-4/tiet-14/index.html');
+    const cn = runSmas('/th/cn/khoi-3/tiet-01/index.html');
+    assert.match(th.C, /máy tính/i);
+    assert.doesNotMatch(cn.T, /máy tính|trên máy/i);
+    assert.doesNotMatch(cn.C, /máy tính|trên máy/i);
+    assert.doesNotMatch(cn.N, /máy tính|trên máy/i);
 });

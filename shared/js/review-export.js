@@ -53,17 +53,41 @@
         }));
     }
 
-    function defaultSmasForTt27(tt27) {
+    function resolvePageSubject(subjectId) {
+        if (window.SubjectRegistry) {
+            if (subjectId && typeof window.SubjectRegistry.get === 'function') {
+                const explicit = window.SubjectRegistry.get(subjectId);
+                if (explicit) return explicit;
+            }
+            if (typeof window.SubjectRegistry.current === 'function') {
+                return window.SubjectRegistry.current();
+            }
+        }
+        return { id: 'tin-hoc', name: 'Tin học', csvPrefix: 'TinHoc', features: { lab: true } };
+    }
+
+    function defaultSmasForTt27(tt27, subjectOrId) {
+        const subject = (subjectOrId && typeof subjectOrId === 'object')
+            ? subjectOrId
+            : resolvePageSubject(subjectOrId);
+        const hasLab = !(subject && subject.features && subject.features.lab === false);
+
         if (tt27 === 'T') {
-            return 'Hoàn thành tốt các nhiệm vụ thực hành và tương tác tích cực tại lớp.';
+            return hasLab
+                ? 'Hoàn thành tốt các nhiệm vụ thực hành và tương tác tích cực tại lớp.'
+                : 'Hoàn thành tốt các nhiệm vụ học tập, vận dụng kiến thức và tương tác tích cực tại lớp.';
         }
         if (tt27 === 'C') {
-            return 'Cần rèn thêm thao tác thực hành trên máy tính và chú ý hướng dẫn của giáo viên.';
+            return hasLab
+                ? 'Cần rèn thêm thao tác thực hành trên máy tính và chú ý hướng dẫn của giáo viên.'
+                : 'Cần chú ý lắng nghe hướng dẫn và ôn tập thêm kiến thức, kỹ năng cơ bản của bài học.';
         }
         if (tt27 === 'H') {
             return 'Hoàn thành nhiệm vụ học tập tại lớp theo hướng dẫn.';
         }
-        return 'Có tham gia hoạt động học tập tại lớp (chưa trực tiếp thao tác trên máy).';
+        return hasLab
+            ? 'Có tham gia hoạt động học tập tại lớp (chưa trực tiếp thao tác trên máy).'
+            : 'Có tham gia theo dõi hoạt động học tập tại lớp (chưa trực tiếp phát biểu trả lời).';
     }
 
     function defaultDemonRows(state) {
@@ -132,10 +156,15 @@
     function createController(cfg = {}) {
         injectReviewStyles();
         const getState = typeof cfg.getState === 'function' ? cfg.getState : () => ({});
-        const saveState = typeof cfg.saveState === 'function' ? cfg.saveState : () => {};
+        const saveState = typeof cfg.saveState === 'function'
+            ? cfg.saveState
+            : (typeof cfg.onStateChanged === 'function' ? cfg.onStateChanged : () => {});
         const renderTeamsSidebar = typeof cfg.renderTeamsSidebar === 'function' ? cfg.renderTeamsSidebar : () => {};
         const notify = typeof cfg.onNotify === 'function' ? cfg.onNotify : defaultNotify;
-        const getSmas = typeof cfg.getDefaultSmasForTt27 === 'function' ? cfg.getDefaultSmasForTt27 : defaultSmasForTt27;
+        const pageSubject = resolvePageSubject(cfg.subjectId);
+        const getSmas = typeof cfg.getDefaultSmasForTt27 === 'function'
+            ? cfg.getDefaultSmasForTt27
+            : (tt27) => defaultSmasForTt27(tt27, pageSubject);
         const isTeamMode = typeof cfg.isTeamStationMode === 'function'
             ? cfg.isTeamStationMode
             : () => !!(window.TeamHub && typeof window.TeamHub.getRole === 'function' && window.TeamHub.getRole() === 'team');
@@ -442,11 +471,12 @@
 
             const fileName = (window.LessonExport && typeof window.LessonExport.buildFileName === 'function')
                 ? window.LessonExport.buildFileName({
+                    subjectId: cfg.subjectId || undefined,
                     grade: cfg.grade || '4',
                     classId: state.classId || '4_1',
                     lesson: cfg.lessonNo || '14'
                 })
-                : `KetQua_TinHoc_${cfg.grade || '4'}_Tiet_${cfg.lessonNo || '14'}.csv`;
+                : `KetQua_${pageSubject.csvPrefix || 'TinHoc'}_${cfg.grade || '4'}_Tiet_${cfg.lessonNo || '14'}.csv`;
 
             if (typeof window.uploadCsvToDrive === 'function') {
                 window.uploadCsvToDrive(sections, fileName);

@@ -9,8 +9,8 @@
 
 ### 0.1 Phạm vi và cổng dạy
 * Môn Công nghệ nằm tại `cn/khoi-N/tiet-NN/` và **không dùng thư mục `subjects/`**.
-* Mỗi trang Công nghệ khai báo `subjectId: "cong-nghe"` và `tvOnly: true`; mặc định chỉ dạy bằng **1 Laptop + 1 TV**.
-* Tuyệt đối không mở `/vao/`, không tạo `hoc-sinh.html`, không dùng `TeamHub` phòng máy và không nộp bài qua Google Sheets trong môn Công nghệ.
+* Mỗi trang Công nghệ khai báo `subjectId: "cong-nghe"` và `tvOnly: true`; mặc định chỉ dạy bằng **1 Laptop + 1 TV** (khung chuẩn tại `shared/template-tv.html`).
+* Tuyệt đối **không nạp `team-hub.js`**, không mở `/vao/`, không tạo `hoc-sinh.html`, không dùng `TeamHub` phòng máy và không nộp bài qua Google Sheets trong môn Công nghệ. Khóa lưu trữ dùng `window.buildLessonStorageKey(...)` từ `shared/js/core.js`.
 
 ### 0.2 Ghi bài và chốt kiến thức
 * Ghi đúng tên môn **Công nghệ**; không ghi “Tin học”, không ghi cụm `Tin học · Khối N`.
@@ -26,12 +26,11 @@
 * Không gán tổ cố định cho học sinh; gacha đến khi trúng tổ đang có lượt thì dừng.
 * Không dùng Phe Quỷ, Slime, Demon Mode, Office `.docx/.pptx`, Bàn phím ảo Tin học hoặc Dropzone Office.
 
-### 0.4 Bản sắc Khối và CSV
-* Công nghệ tái sử dụng đúng theme của Khối:
-  K1 `khoi-1/shared/style.css`, K2 `khoi-2/theme/style.css`, K3 `khoi-3/shared/style.css`,
-  K4 `khoi-4/theme/style.css`, K5 `khoi-5/shared/style.css`.
-* Không nhân bản hoặc tạo CSS mới trong `cn/khoi-N/tiet-NN/` nếu theme Khối đã đáp ứng.
-* LocalStorage dùng prefix `bgtieu_hoc_cong-nghe_k{Khoi}_tiet_{Tiet}_{Lop}_state`.
+### 0.4 Bản sắc Khối, SSOT và CSV
+* Khai báo môn học tập trung duy nhất tại `shared/js/subjects.js` (`features: { lab, demonMode, office }`); mọi module/công cụ đọc theo cờ năng lực này.
+* Công nghệ (và các môn mới) dùng chung **`shared/css/lesson-shell.css`** kèm thuộc tính **`<html lang="vi" data-grade="N">`** (chứa sẵn 5 bộ biến màu & font chuẩn Khối 1–5: Baloo 2, Nunito, Quicksand, Be Vietnam Pro).
+* **KHÔNG** kéo CSS game Tin học cũ (`khoi-N/shared/style.css`, `khoi-N/theme/style.css`) sang `cn/` và **không** tạo/copy CSS riêng vào `cn/khoi-N/tiet-NN/`.
+* LocalStorage dùng prefix `bgtieu_hoc_cong-nghe_k{Khoi}_tiet_{Tiet}_{Lop}_state` (sinh qua `window.buildLessonStorageKey`).
 * CSV dùng tên `KetQua_CongNghe{Khoi}_Lop_{Lop}_Tiet_{Tiet}_Ngay_{YYYY}-{MM}-{DD}_{HH}h{MM}p{SS}s.csv`.
 * Khóa bài dùng `CN_K{Khoi}_T{Tiet}`; mã thủ công ngắn là `CN{Khoi}{Tiet}`.
 

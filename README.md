@@ -165,11 +165,12 @@ Chạy công cụ tạo file bài giảng:
 node tools/new-lesson.mjs --subject cn --grade 4 --lesson 01 --title "Nhận diện nguồn điện"
 ```
 
-- Thư mục tạo ra: `cn/khoi-4/tiet-01/`
-- Tự sinh `index.html` và `quests.js`
-- Tự thêm mục vào [lesson-catalog.js](./shared/js/lesson-catalog.js)
-- Tự nạp theme của Khối 4, không tạo hoặc sao chép CSS mới vào `cn/`
-- Công nghệ mặc định chỉ dạy 1 TV (`tvOnly`)
+- Thư mục tạo ra: `cn/khoi-4/tiet-01/` (hoặc `khoi-4/tiet-16/` với `--subject th`)
+- Tự sinh `index.html` và `quests.js` (tự chọn `shared/template-tv.html` sạch không có `team-hub.js` cho môn `lab: false`, hoặc `shared/template.html` cho Tin học phòng máy)
+- Tự thêm mục vào [lesson-catalog.js](./shared/js/lesson-catalog.js) và tự tính đúng độ sâu đường dẫn tương đối (`../../` hay `../../../`)
+- Dùng chung [lesson-shell.css](./shared/css/lesson-shell.css) kèm `data-grade="1..5"` (5 bộ biến màu & font theo Khối), không tạo CSS mới vào `cn/` và không kéo CSS game Tin học cũ
+- Công nghệ mặc định chỉ dạy 1 TV (`tvOnly`), không nạp `team-hub.js`; khi cần thêm môn mới sau này chỉ cần khai báo thêm 1 dòng trong [subjects.js](./shared/js/subjects.js)
+- Kiểm tra toàn hệ thống bằng `node --test tools/*.test.mjs` và `node tools/check-links.mjs`
 - Để xem trước không ghi file:
 
 ```powershell

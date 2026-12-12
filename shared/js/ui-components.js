@@ -13,6 +13,18 @@
 (() => {
   'use strict';
 
+  const _uiScriptSrc = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) || '';
+
+  function resolveGvHref() {
+    if (typeof window.resolveRepoRelativeUrl === 'function') {
+      return window.resolveRepoRelativeUrl('gv/index.html');
+    }
+    try {
+      if (_uiScriptSrc) return new URL('gv/index.html', new URL('../../', _uiScriptSrc)).href;
+    } catch (_) {}
+    return 'gv/index.html';
+  }
+
   const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
     '<': '&lt;',
@@ -36,15 +48,44 @@
     return { id: 'tin-hoc', name: 'Tin học', csvPrefix: 'TinHoc', features: { lab: true } };
   }
 
+  function stripDiacritics(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+  }
+
+  function escapeRegex(str) {
+    return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function buildSubjectNamePattern() {
+    const names = [];
+    if (window.SubjectRegistry && typeof window.SubjectRegistry.all === 'function') {
+      window.SubjectRegistry.all().forEach(s => {
+        if (s && s.name) names.push(s.name);
+      });
+    }
+    if (!names.length) names.push('Tin học', 'Công nghệ');
+    const variants = [];
+    const seen = new Set();
+    names.forEach(name => {
+      [name, stripDiacritics(name)].forEach(v => {
+        const key = v.toLowerCase();
+        if (v && !seen.has(key)) {
+          seen.add(key);
+          variants.push(escapeRegex(v).replace(/\s+/g, '\\s+'));
+        }
+      });
+    });
+    return new RegExp(variants.join('|'), 'gi');
+  }
+
   function resolveSetupHeading(heading, subjectName, grade, isKhoi3) {
     const raw = String(heading || '').trim();
     if (raw) {
-      const subjectAware = raw
-        .replace(/TIN\s+HỌC|TIN HOC|Tin\s+học|Tin hoc/gi, subjectName)
-        .replace(/CÔNG NGHỆ|Cong Nghe|Cong nghê/gi, subjectName);
-      if (/^(?:TIN\s+HỌC|TIN HOC|Tin\s+học|Tin hoc|CÔNG NGHỆ|Cong Nghe|Cong nghê)/i.test(subjectAware)) {
-        return subjectAware;
-      }
+      const pattern = buildSubjectNamePattern();
+      const subjectAware = raw.replace(pattern, (matched) => {
+        const isAllCaps = matched === matched.toUpperCase() && matched !== matched.toLowerCase();
+        return isAllCaps ? String(subjectName).toUpperCase() : subjectName;
+      });
       if (/^BÀI\b|^Bai\b|^TÊN BÀI\b|^Ten bai\b/i.test(subjectAware)) {
         return `${String(subjectName).toUpperCase()} · ${subjectAware}`;
       }
@@ -123,6 +164,15 @@
           ? window.renderAllClassOptions(selectedClass)
           : `<option value="${escapeHtml(selectedClass)}" selected>Lớp ${escapeHtml(selectedClass.replace('_', '/'))}</option>`;
 
+        const isTvOnlySubject = Boolean(subject && subject.features && subject.features.lab === false);
+        const gvHref = resolveGvHref();
+        const tvPortalBarMarkup = isTvOnlySubject
+          ? `<div class="setup-tv-portal-bar" data-tv-portal-bar="true" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#eff6ff;border:2px solid #bfdbfe;border-radius:12px;padding:10px 14px;margin:14px 0 4px;font-size:0.92rem;font-weight:800;color:#1e3a8a;">
+               <span>📺 Chế độ dạy 1 Laptop + 1 TV</span>
+               <a href="${escapeHtml(gvHref)}" style="text-decoration:none;background:#ffffff;color:#1d4ed8;border:1.5px solid #93c5fd;border-radius:9px;padding:5px 10px;font-weight:900;white-space:nowrap;" title="Về Cổng Điều Hành Giáo Viên (/gv/)">🏠 Cổng GV</a>
+             </div>`
+          : '';
+
         if (isKhoi3) {
           this.innerHTML = `
             <div id="setup-screen">
@@ -146,6 +196,7 @@
                   <span>${startingScoreLabel}</span>
                   <input id="s-score" type="number" min="0" step="10" value="${defaultScore}" class="setup-score-input" />
                 </div>
+                ${tvPortalBarMarkup}
                 <button class="btn-setup" type="button" onclick="if(typeof startPhase1==='function')startPhase1();else if(typeof startGame==='function')startGame();">${startLabel}</button>
               </div>
             </div>`;
@@ -176,6 +227,7 @@
                 <span>${startingScoreLabel}</span>
                 <input id="s-score" type="number" min="0" step="50" value="${defaultScore}" class="setup-score-input" />
               </div>
+              ${tvPortalBarMarkup}
               <button class="btn-setup" onclick="startGame()">${startLabel}</button>
             </div>
           </div>`;

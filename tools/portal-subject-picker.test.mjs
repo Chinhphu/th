@@ -68,7 +68,25 @@ test('/gv/ lọc Tin học giữ 58; Công nghệ thực tế là 1', () => {
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
 });
 
-test('/vao/ nhận diện môn theo room.subjectId và không cho môn TV bắt đầu học', () => {
+test('/gv/ đọc theo cờ features.lab, tìm mã không phân biệt hoa/thường và không hardcode cong-nghe', () => {
+    assert.doesNotMatch(gvSource, /state\.subjectId === ['"]cong-nghe['"]/);
+    assert.match(gvSource, /features\.lab === false/);
+    assert.match(gvSource, /String\(item\.code \|\| ''\)\.toLowerCase\(\)\.includes\(q\)/);
+    assert.match(gvSource, /syncModeUiForSubject/);
+
+    const window = loadCatalog();
+    const list = window.LessonCatalog.listBySubject('cong-nghe');
+    const q = 'cn301';
+    const found = list.filter(item =>
+        String(item.title || '').toLowerCase().includes(q) ||
+        String(item.code || '').toLowerCase().includes(q) ||
+        String(item.key || '').toLowerCase().includes(q)
+    );
+    assert.equal(found.length, 1);
+    assert.equal(found[0].key, 'CN_K3_T01');
+});
+
+test('/vao/ nhận diện môn theo room.subjectId, fallback fromPath và không cho môn TV bắt đầu học', () => {
     const subjectsIndex = vaoSource.indexOf('shared/js/subjects.js');
     const catalogIndex = vaoSource.indexOf('shared/js/lesson-catalog.js');
     assert.ok(subjectsIndex >= 0);
@@ -76,6 +94,9 @@ test('/vao/ nhận diện môn theo room.subjectId và không cho môn TV bắt 
     assert.ok(subjectsIndex < catalogIndex);
     assert.match(vaoSource, /renderOpenRoom\(room\)/);
     assert.match(vaoSource, /room\.subjectId/);
+    assert.match(vaoSource, /resolveRoomSubject/);
+    assert.match(vaoSource, /isRoomTvOnly/);
+    assert.match(vaoSource, /room\.lessonKey \|\| room\.lessonPath/);
     assert.match(vaoSource, /features\.lab === false/);
     assert.match(vaoSource, /Chỉ dạy TV/);
     assert.match(vaoSource, /con không cần vào máy/);

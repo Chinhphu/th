@@ -2,24 +2,38 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '..');
 
-export const SUBJECTS = Object.freeze({
-    cn: Object.freeze({ id: 'cong-nghe', name: 'Công nghệ', folder: 'cn', keyPrefix: 'CN', csvPrefix: 'CongNghe', lab: false }),
-    'cong-nghe': Object.freeze({ id: 'cong-nghe', name: 'Công nghệ', folder: 'cn', keyPrefix: 'CN', csvPrefix: 'CongNghe', lab: false }),
-    th: Object.freeze({ id: 'tin-hoc', name: 'Tin học', folder: '', keyPrefix: '', csvPrefix: 'TinHoc', lab: true }),
-    'tin-hoc': Object.freeze({ id: 'tin-hoc', name: 'Tin học', folder: '', keyPrefix: '', csvPrefix: 'TinHoc', lab: true })
-});
+export const SHELL_CSS = 'shared/css/lesson-shell.css';
+
+export function loadSubjectRegistry(root = DEFAULT_ROOT) {
+    const candidates = [
+        path.join(path.resolve(root), 'shared', 'js', 'subjects.js'),
+        path.join(DEFAULT_ROOT, 'shared', 'js', 'subjects.js')
+    ];
+    const subjectsFile = candidates.find(p => fs.existsSync(p));
+    if (!subjectsFile) {
+        throw new Error('Không thấy shared/js/subjects.js để đọc danh mục môn học.');
+    }
+    const source = fs.readFileSync(subjectsFile, 'utf8');
+    const window = { location: { pathname: '/' } };
+    vm.runInNewContext(source, { window });
+    return {
+        SubjectRegistry: window.SubjectRegistry,
+        GradeIdentity: window.GradeIdentity
+    };
+}
 
 export const GRADE_CSS = Object.freeze({
-    1: 'khoi-1/shared/style.css',
-    2: 'khoi-2/theme/style.css',
-    3: 'khoi-3/shared/style.css',
-    4: 'khoi-4/theme/style.css',
-    5: 'khoi-5/shared/style.css'
+    1: SHELL_CSS,
+    2: SHELL_CSS,
+    3: SHELL_CSS,
+    4: SHELL_CSS,
+    5: SHELL_CSS
 });
 
 export function parseArgs(argv) {
@@ -40,11 +54,6 @@ export function parseArgs(argv) {
     return args;
 }
 
-function normalizeSubject(raw) {
-    const key = String(raw || 'cn').trim().toLowerCase();
-    return SUBJECTS[key] || null;
-}
-
 function pad2(value) {
     return String(value).replace(/\D/g, '').padStart(2, '0');
 }
@@ -57,51 +66,65 @@ function escCatalogValue(value) {
     return JSON.stringify(String(value));
 }
 
+function escapeAttr(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function escapeHtml(value) {
+    return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function escapeRegex(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function transformTemplate(template, config) {
     let html = template;
+    const up = config.upPrefix;
 
-    html = html.replace(/href="\.\.\/shared\//g, 'href="../../../shared/');
-    html = html.replace(/src="\.\.\/shared\//g, 'src="../../../shared/');
-    html = html.replace(/src="\.\.\/assets\//g, 'src="../../../assets/');
-    html = html.replace(/href="\.\.\/assets\//g, 'href="../../../assets/');
+    html = html.replace(/<html\b[^>]*>/i, `<html lang="vi" data-grade="${config.grade}">`);
+    html = html.replace(/href="\.\.\/shared\//g, `href="${up}shared/`);
+    html = html.replace(/src="\.\.\/shared\//g, `src="${up}shared/`);
+    html = html.replace(/src="\.\.\/assets\//g, `src="${up}assets/`);
+    html = html.replace(/href="\.\.\/assets\//g, `href="${up}assets/`);
 
-    const gradeCss = GRADE_CSS[config.grade];
-    const coreCssLine = '  <link rel="stylesheet" href="../../../shared/css/core.css">';
-    if (html.includes(coreCssLine)) {
-        html = html.replace(coreCssLine, `${coreCssLine}\n  <link rel=\"stylesheet\" href=\"../../../${gradeCss}\">`);
-    } else if (!html.includes('../../../khoi-')) {
+    if (!html.includes('shared/css/lesson-shell.css')) {
         html = html.replace(
-            '</head>',
-            `  <link rel=\"stylesheet\" href=\"../../../${gradeCss}\">\n</head>`
+            new RegExp(`href="${escapeRegex(up)}shared/css/core\\.css"`),
+            `href="${up}${SHELL_CSS}"`
         );
     }
 
     html = html.replace(
         /<title[^>]*>[\s\S]*?<\/title>/i,
-        `<title>${config.subject.name} - Tiết ${config.lesson}: ${config.title}</title>`
+        `<title>${escapeHtml(config.subject.name)} - Tiết ${config.lesson}: ${escapeHtml(config.title)}</title>`
     );
 
     html = html.replace(
         /<lesson-setup\s*\n?\s*heading="[^"]*"[^]*?>/i,
-        match => {
-            const attrs = [
-                '  <lesson-setup',
-                `    heading="${config.subject.name.toUpperCase()} · BÀI ..."`,
-                '    description="TÊN BÀI HỌC (TIẾT ...)"',
-                `    default-class="${config.defaultClass}"`,
-                '    default-teams="4">'
-            ].join('\n');
-            return attrs;
-        }
+        [
+            '  <lesson-setup',
+            `    heading="${escapeAttr(`${config.subject.name.toUpperCase()} ${config.grade} · TIẾT ${config.lesson}`)}"`,
+            `    description="${escapeAttr(config.title)}"`,
+            `    default-class="${config.defaultClass}"`,
+            '    default-teams="4">'
+        ].join('\n')
     );
 
     html = html.replace(
         /<div class="nb-subject"[^>]*>[\s\S]*?<\/div>/i,
-        `<div class="nb-subject" data-subject-name>${config.subject.name}</div>`
+        `<div class="nb-subject" data-subject-name>${escapeHtml(config.subject.name)}</div>`
     );
     html = html.replace(
         /<h1 class="nb-title">[\s\S]*?<\/h1>/i,
-        `<h1 class="nb-title">BÀI ${config.lesson}: ${config.title.toUpperCase()} (TIẾT 1)</h1>`
+        `<h1 class="nb-title">${escapeHtml(`TIẾT ${config.lesson}: ${config.title.toUpperCase()}`)}</h1>`
     );
 
     const lessonMetaBlock = `    const LESSON_META = {
@@ -110,11 +133,10 @@ function transformTemplate(template, config) {
       grade: ${config.grade},
       lesson: ${JSON.stringify(config.lesson)},
       key: ${JSON.stringify(config.key)}
-    };
-`;
+    };`;
     html = html.replace(
         /    const LESSON_META = \{[\s\S]*?\n    \};/,
-        lessonMetaBlock.trimEnd()
+        lessonMetaBlock
     );
 
     html = html.replace(
@@ -131,40 +153,25 @@ function transformTemplate(template, config) {
     );
 
     html = html.replace(
-        /const LESSON_STORAGE_PREFIX = LESSON_META\.subjectId === 'tin-hoc'\r?\n\s*\? `[^`]*`\r?\n\s*: `[^`]*`;/,
+        /const LESSON_STORAGE_PREFIX = [\s\S]*?;/,
         `const LESSON_STORAGE_PREFIX = ${JSON.stringify(config.storagePrefix)};`
     );
 
-    html = html.replace(
-        /storagePrefix: LESSON_META\.subjectId === 'tin-hoc'[\s\S]*?\n\s*\}\);/,
-        `storagePrefix: LESSON_STORAGE_PREFIX\n        });`
-    );
-
-    html = html.replace(
-        /storagePrefix: `bgtieu_hoc_k\$\{LESSON_META\.grade\}_tiet_\$\{LESSON_META\.lesson\}_`,/,
-        'storagePrefix: LESSON_STORAGE_PREFIX,'
-    );
-    html = html.replace(
-        /const storagePrefix = `bgtieu_hoc_k\$\{LESSON_META\.grade\}_tiet_\$\{LESSON_META\.lesson\}_`;/,
-        'const storagePrefix = LESSON_STORAGE_PREFIX;'
-    );
-
-    html = html.replace(
-        /<script src="\.\.\/\.\.\/\.\.\/shared\/js\/ui-components\.js"><\/script>/,
-        '<script src="../../../shared/js/ui-components.js"></script>\n  <script src="quests.js"></script>'
-    );
+    const uiScriptTag = `<script src="${up}shared/js/ui-components.js"></script>`;
     if (!html.includes('<script src="quests.js"></script>')) {
-        html = html.replace(
-            /<\/head>/i,
-            '  <script src="quests.js"></script>\n</head>'
-        );
+        if (html.includes(uiScriptTag)) {
+            html = html.replace(uiScriptTag, `${uiScriptTag}\n  <script src="quests.js"></script>`);
+        } else {
+            html = html.replace(/<\/head>/i, '  <script src="quests.js"></script>\n</head>');
+        }
     }
 
     return html;
 }
 
 function catalogEntryLine(config) {
-    return `        { key: ${escCatalogValue(config.key)}, code: ${escCatalogValue(config.code)}, subjectId: ${escCatalogValue(config.subject.id)}, subjectName: ${escCatalogValue(config.subject.name)}, grade: ${config.grade}, tiet: ${escCatalogValue(config.lesson)}, path: ${escCatalogValue(config.path)}, title: ${escCatalogValue(config.title)}, type: ${escCatalogValue(config.type)}, hasStudentPage: false, tvOnly: ${!config.subject.lab} },`;
+    const isTvOnly = !(config.subject.features && config.subject.features.lab);
+    return `        { key: ${escCatalogValue(config.key)}, code: ${escCatalogValue(config.code)}, subjectId: ${escCatalogValue(config.subject.id)}, subjectName: ${escCatalogValue(config.subject.name)}, grade: ${config.grade}, tiet: ${escCatalogValue(config.lesson)}, path: ${escCatalogValue(config.path)}, title: ${escCatalogValue(config.title)}, type: ${escCatalogValue(config.type)}, hasStudentPage: false, tvOnly: ${isTvOnly} },`;
 }
 
 function updateCatalog(catalogSource, config, force) {
@@ -184,12 +191,12 @@ function updateCatalog(catalogSource, config, force) {
             throw new Error(`Catalog đã có tiết ${config.key} hoặc đường dẫn ${config.path}. Dùng --force để cập nhật.`);
         }
         const lines = catalogSource.split(/\r?\n/);
-        const entry = catalogEntryLine(config).trim();
+        const entry = catalogEntryLine(config);
         let replaced = false;
         const nextLines = lines.map(line => {
             if (!replaced && (keyPattern.test(line) || pathPattern.test(line))) {
                 replaced = true;
-                return '        ' + entry.replace(/^\s*/, '').replace(/,$/, '');
+                return entry;
             }
             return line;
         });
@@ -204,14 +211,15 @@ function updateCatalog(catalogSource, config, force) {
     return `${prefix.trimEnd()}${separator}${catalogEntryLine(config)}\n    ${suffix}`;
 }
 
-function escapeRegex(value) {
-    return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 export function createLesson(options = {}) {
     const root = path.resolve(options.root || DEFAULT_ROOT);
-    const subject = normalizeSubject(options.subject);
-    if (!subject) throw new Error('Subject không hợp lệ. Dùng cn (Công nghệ) hoặc th (Tin học).');
+    const { SubjectRegistry } = loadSubjectRegistry(root);
+    const rawSubject = options.subject == null ? 'cn' : options.subject;
+    const subject = SubjectRegistry.resolve(rawSubject);
+    if (!subject) {
+        const supported = SubjectRegistry.all().map(s => s.folder ? `${s.folder}/${s.id}` : `th/${s.id}`).join(', ');
+        throw new Error(`Subject không hợp lệ: "${rawSubject}". Hỗ trợ: ${supported}.`);
+    }
 
     const grade = Number(options.grade);
     if (!Number.isInteger(grade) || grade < 1 || grade > 5) {
@@ -223,21 +231,22 @@ export function createLesson(options = {}) {
         throw new Error('Tiết phải là số từ 1 đến 35.');
     }
 
-    const title = String(options.title || (subject.id === 'cong-nghe'
-        ? `Tiết ${lesson}: Công nghệ`
-        : `Tiết ${lesson}: Tin học`)).trim();
-    const key = subject.id === 'tin-hoc'
-        ? `K${grade}_T${lesson}`
-        : `${subject.keyPrefix}_K${grade}_T${lesson}`;
-    const code = subject.id === 'tin-hoc'
-        ? `${grade}${lesson}`
-        : `${subject.keyPrefix}${grade}${lesson}`;
-    const pathInRepo = subject.folder
-        ? `${subject.folder}/khoi-${grade}/tiet-${lesson}`
-        : `khoi-${grade}/tiet-${lesson}`;
+    const title = String(options.title || `Tiết ${lesson}: ${subject.name}`).trim();
+    const key = SubjectRegistry.buildLessonKey(subject, grade, lesson);
+    const code = SubjectRegistry.buildLessonCode(subject, grade, lesson);
+    const pathInRepo = SubjectRegistry.buildLessonPath(subject, grade, lesson);
+    const storagePrefix = SubjectRegistry.buildStoragePrefix(subject, grade, lesson);
+    const depth = (subject.folder ? subject.folder.split('/').filter(Boolean).length : 0) + 2;
+    const upPrefix = '../'.repeat(depth);
+
     const dir = path.join(root, ...pathInRepo.split('/'));
     const catalogPath = path.join(root, 'shared', 'js', 'lesson-catalog.js');
-    const templatePath = path.join(root, 'shared', 'template.html');
+    const preferTvTemplate = !(subject.features && subject.features.lab);
+    const tvTemplatePath = path.join(root, 'shared', 'template-tv.html');
+    const labTemplatePath = path.join(root, 'shared', 'template.html');
+    const templatePath = (preferTvTemplate && fs.existsSync(tvTemplatePath))
+        ? tvTemplatePath
+        : labTemplatePath;
 
     const config = {
         subject,
@@ -247,11 +256,11 @@ export function createLesson(options = {}) {
         key,
         code,
         path: pathInRepo,
+        upPrefix,
         type: String(options.type || 'quiz'),
         defaultClass: normalizeClassDefault(grade),
-        storagePrefix: subject.id === 'tin-hoc'
-            ? `bgtieu_hoc_k${grade}_tiet_${lesson}_`
-            : `bgtieu_hoc_${subject.id}_k${grade}_tiet_${lesson}_`
+        storagePrefix,
+        templateUsed: path.basename(templatePath)
     };
 
     if (!fs.existsSync(templatePath)) throw new Error(`Không thấy template: ${templatePath}`);
@@ -303,13 +312,15 @@ export function createLesson(options = {}) {
 }
 
 function printHelp() {
+    const { SubjectRegistry } = loadSubjectRegistry(DEFAULT_ROOT);
+    const subjectList = SubjectRegistry.all().map(s => `${s.folder || 'th'}/${s.id} (${s.name})`).join(', ');
     console.log(`Tạo tiết học mới\n
 Cú pháp:
   node tools/new-lesson.mjs --subject cn --grade 4 --lesson 01 --title "Tên bài"
-  node tools/new-lesson.mjs --subject th --grade 4 --lesson 01 --title "Tên bài" --force
+  node tools/new-lesson.mjs --subject th --grade 4 --lesson 16 --title "Tên bài" --force
 
 Tuỳ chọn:
-  --subject   cn/cong-nghe hoặc th/tin-hoc (mặc định cn)
+  --subject   ${subjectList} (mặc định cn)
   --grade     1-5
   --lesson    01-35
   --title     Tiêu đề bài học
@@ -347,6 +358,7 @@ async function main() {
             dryRun: !!args['dry-run']
         });
         console.log(args['dry-run'] ? 'DRY-RUN — chưa ghi file.' : 'Đã tạo tiết học.');
+        console.log(`- Môn: ${plan.config.subject.name} (${plan.config.templateUsed})`);
         console.log(`- Thư mục: ${plan.path}`);
         console.log(`- Khóa: ${plan.config.key}`);
         console.log(`- Mã: ${plan.config.code}`);
