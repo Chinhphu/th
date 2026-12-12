@@ -265,7 +265,11 @@
         const targetPath = (item && item.path) ? cleanPath(item.path) : rawPath;
         if (!targetPath) return '';
         const normalized = item ? normalizedLesson(item) : null;
-        if (normalized && isTvOnly(normalized)) return '';
+        if (
+            normalized &&
+            normalized.subjectId !== 'tin-hoc' &&
+            getSubject(normalized.subjectId).features?.lab === false
+        ) return '';
 
         const basePrefix = opts.basePrefix !== undefined ? opts.basePrefix : '../';
         const useDedicatedStudentPage = Boolean(

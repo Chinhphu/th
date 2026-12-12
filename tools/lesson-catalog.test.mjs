@@ -39,6 +39,11 @@ test('Tin học giữ nguyên 58 tiết, khóa, lớp và mã cũ', () => {
     assert.equal(catalog.findByKey('K4_T14').path, 'khoi-4/tiet-14');
     assert.equal(catalog.findByPath('khoi-4/tiet-14/index.html').key, 'K4_T14');
     assert.equal(catalog.findByCode('414').key, 'K4_T14');
+    assert.equal(catalog.isTvOnly('K3_T14'), true);
+    assert.match(
+        catalog.buildStudentUrl('khoi-3/tiet-14', { classId: '3_2', basePrefix: '../' }),
+        /^\.\.\/khoi-3\/tiet-14\/\?role=team/
+    );
 
     for (const input of ['414', '4-14', '4_14', 'K4_T14', 'K4T14']) {
         const parsed = catalog.parseCodeInput(input);
