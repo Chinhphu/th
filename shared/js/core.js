@@ -14,9 +14,72 @@
     if (typeof window === 'undefined') return;
 
     const _coreScriptEl = (typeof document !== 'undefined') ? document.currentScript : null;
-    const _studentsAllUrl = (_coreScriptEl && _coreScriptEl.src)
-        ? new URL('../../assets/data/students_all_2026_2027.js', _coreScriptEl.src).href
-        : '../../assets/data/students_all_2026_2027.js';
+    const _repoRootUrl = (_coreScriptEl && _coreScriptEl.src)
+        ? new URL('../../', _coreScriptEl.src).href
+        : (typeof window.location !== 'undefined'
+            ? new URL('./', window.location.href || window.location.pathname).href
+            : './');
+    const _studentsAllUrl = new URL('assets/data/students_all_2026_2027.js', _repoRootUrl).href;
+
+    function _pageUrlForRelative() {
+        try {
+            if (typeof window.location !== 'undefined' && window.location.href) {
+                return new URL(window.location.href);
+            }
+            if (typeof window.location !== 'undefined' && window.location.pathname) {
+                return new URL(window.location.pathname, _repoRootUrl);
+            }
+        } catch (_) {}
+        return new URL(_repoRootUrl);
+    }
+
+    window.getRepoRootUrl = function () {
+        return _repoRootUrl;
+    };
+
+    window.resolveRepoUrl = function (relativeFromRoot) {
+        const clean = String(relativeFromRoot || '').replace(/^\/+/, '');
+        try {
+            return new URL(clean, _repoRootUrl).href;
+        } catch (_) {
+            return clean;
+        }
+    };
+
+    window.resolveRepoRelativeUrl = function (relativeFromRoot) {
+        const clean = String(relativeFromRoot || '').replace(/^\/+/, '');
+        let target;
+        try {
+            target = new URL(clean, _repoRootUrl);
+        } catch (_) {
+            return clean;
+        }
+
+        const page = _pageUrlForRelative();
+        const rawPagePath = page.pathname || '/';
+        const pagePath = rawPagePath.replace(/\/+$/, '');
+        const pageSegments = pagePath.split('/').filter(Boolean);
+        const currentDirSegments = rawPagePath.endsWith('/')
+            ? pageSegments
+            : pageSegments.slice(0, -1);
+        const targetSegments = target.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+
+        let common = 0;
+        while (
+            common < currentDirSegments.length &&
+            common < targetSegments.length &&
+            currentDirSegments[common] === targetSegments[common]
+        ) {
+            common++;
+        }
+
+        const ups = currentDirSegments.length - common;
+        const downs = targetSegments.slice(common);
+        let relative = ups ? '../'.repeat(ups) : '';
+        relative += downs.join('/');
+        if (!relative) relative = './';
+        return relative + (target.search || '') + (target.hash || '');
+    };
 
     // HẰNG SỐ ĐIỂM SÀN MẶC ĐỊNH TOÀN HỆ THỐNG (QUY CHUẨN 12)
     window.STARTING_SCORE = 1000;
@@ -1151,7 +1214,7 @@
     };
 
     // Nạp danh sách học sinh theo mã lớp (tên trùng đã đánh số sẵn (1), (2) trong dữ liệu)
-    window.loadLessonStudents = async function (classKey, basePath = '../../assets/data/') {
+    window.loadLessonStudents = async function (classKey, basePath = 'assets/data/') {
         const rawKey = String(classKey || '1_6').trim();
         const norm = s => String(s || '').replace(/[^a-z0-9]/gi, '_').toLowerCase();
         const normKey = norm(rawKey);

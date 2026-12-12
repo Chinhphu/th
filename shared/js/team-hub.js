@@ -31,6 +31,41 @@
 
     window.TEAM_HUB_CONFIG = Object.assign({}, DEFAULT_CONFIG, window.TEAM_HUB_CONFIG || {});
 
+    function resolveRepoRelativeUrl(relativeFromRoot) {
+        if (typeof window.resolveRepoRelativeUrl === 'function') {
+            return window.resolveRepoRelativeUrl(relativeFromRoot);
+        }
+        const clean = String(relativeFromRoot || '').replace(/^\/+/, '');
+        try {
+            const scriptEl = document.currentScript;
+            const root = scriptEl && scriptEl.src
+                ? new URL('../../', scriptEl.src).href
+                : new URL('./', window.location.href || window.location.pathname).href;
+            const target = new URL(clean, root);
+            const page = new URL(window.location.href || window.location.pathname, root);
+            const rawPagePath = page.pathname || '/';
+            const pageSegments = rawPagePath.replace(/\/+$/, '').split('/').filter(Boolean);
+            const currentDirSegments = rawPagePath.endsWith('/')
+                ? pageSegments
+                : pageSegments.slice(0, -1);
+            const targetSegments = target.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+            let common = 0;
+            while (
+                common < currentDirSegments.length &&
+                common < targetSegments.length &&
+                currentDirSegments[common] === targetSegments[common]
+            ) common++;
+            const ups = currentDirSegments.length - common;
+            const downs = targetSegments.slice(common);
+            let relative = ups ? '../'.repeat(ups) : '';
+            relative += downs.join('/');
+            if (!relative) relative = './';
+            return relative + (target.search || '') + (target.hash || '');
+        } catch (_) {
+            return clean;
+        }
+    }
+
     /* ================= TIỆN ÍCH CƠ BẢN & SHA-256 THUẦN JS ================= */
     function esc(str) {
         return String(str == null ? '' : str)
@@ -1074,7 +1109,7 @@
         let list = [];
         try {
             if (typeof window.loadLessonStudents === 'function') {
-                const loaded = await window.loadLessonStudents(classId, '../../assets/data/');
+                const loaded = await window.loadLessonStudents(classId);
                 if (Array.isArray(loaded)) list = loaded.map(s => s.displayName || s.name);
             }
         } catch (_) {}
@@ -1201,7 +1236,7 @@
             if (cls) q.set('class', cls);
             return `${window.location.pathname}?${q.toString()}`;
         } catch (_) {
-            return '../../vao/index.html';
+            return resolveRepoRelativeUrl('vao/index.html');
         }
     }
 
@@ -1362,6 +1397,7 @@
         }
 
         const startBtn = setupCard.querySelector('.btn-start-lesson, .btn-setup, button[onclick*="start"]');
+        const gvHref = esc(resolveRepoRelativeUrl('gv/index.html'));
         const box = document.createElement('div');
         box.className = 'th-setup-box';
         box.id = 'th-setup-box';
@@ -1369,7 +1405,7 @@
             <div class="th-setup-head">
                 <span class="th-setup-title">🎛️ Chế độ giảng dạy (Giáo viên)</span>
                 <div style="display:flex;gap:6px;align-items:center;">
-                    <a href="../../gv/index.html" class="th-gas-btn" style="text-decoration:none;" title="Về Cổng Điều Hành Giáo Viên (/gv/)">🏠 Cổng GV</a>
+                    <a href="${gvHref}" class="th-gas-btn" style="text-decoration:none;" title="Về Cổng Điều Hành Giáo Viên (/gv/)">🏠 Cổng GV</a>
                     <button type="button" class="th-gas-btn" id="th-gas-badge" title="Cấu hình link Google Apps Script (TeamHub.gs)">⚙️ Cài Link Thu Bài</button>
                 </div>
             </div>
@@ -1473,13 +1509,14 @@
         if (!setupCard || document.getElementById('th-setup-box')) return;
         injectStyles();
         const startBtn = setupCard.querySelector('.btn-start-lesson, .btn-setup, button[onclick*="start"]');
+        const gvHref = esc(resolveRepoRelativeUrl('gv/index.html'));
         const box = document.createElement('div');
         box.className = 'th-setup-box';
         box.id = 'th-setup-box';
         box.innerHTML = `
             <div class="th-setup-head">
                 <span class="th-setup-title">📺 Tiết lý thuyết: dạy 1 Laptop + 1 TV</span>
-                <a href="../../gv/index.html" class="th-gas-btn" style="text-decoration:none;" title="Về Cổng Điều Hành Giáo Viên (/gv/)">🏠 Cổng GV</a>
+                <a href="${gvHref}" class="th-gas-btn" style="text-decoration:none;" title="Về Cổng Điều Hành Giáo Viên (/gv/)">🏠 Cổng GV</a>
             </div>
         `;
         if (startBtn && startBtn.parentNode === setupCard) {
