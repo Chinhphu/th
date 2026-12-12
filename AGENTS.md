@@ -1,9 +1,39 @@
 # BỘ QUY CHUẨN & CHỈ THỊ BẮT BUỘC DÀNH CHO AI AGENT (AGENTS.md)
-> **Dự án:** Slide bài giảng tương tác Tin học Tiểu học (Khối 1 - Khối 5) & Mini-games  
+> **Dự án:** Slide bài giảng tương tác Tin học Tiểu học (Khối 1 - Khối 5), Công nghệ Tiểu học (TV-only) & Mini-games
 > **Áp dụng cho:** Tất cả các AI Agent (Antigravity, Claude Code, Cursor, Copilot...) khi thao tác, sửa đổi hoặc sinh mới bất kỳ bài giảng nào trong kho mã nguồn này.
 > **Tính chất:** Tài liệu sống (Living Document) — Sẵn sàng tiếp nhận cập nhật, bổ sung quy tắc mới từ Giáo viên bất cứ lúc nào.
 
 ---
+
+## 0. QUY CHUẨN RIÊNG MÔN CÔNG NGHỆ
+
+### 0.1 Phạm vi và cổng dạy
+* Môn Công nghệ nằm tại `cn/khoi-N/tiet-NN/` và **không dùng thư mục `subjects/`**.
+* Mỗi trang Công nghệ khai báo `subjectId: "cong-nghe"` và `tvOnly: true`; mặc định chỉ dạy bằng **1 Laptop + 1 TV**.
+* Tuyệt đối không mở `/vao/`, không tạo `hoc-sinh.html`, không dùng `TeamHub` phòng máy và không nộp bài qua Google Sheets trong môn Công nghệ.
+
+### 0.2 Ghi bài và chốt kiến thức
+* Ghi đúng tên môn **Công nghệ**; không ghi “Tin học”, không ghi cụm `Tin học · Khối N`.
+* Tiết 1: chỉ ghi `Thứ, ngày ... tháng ... năm ...` + `Công nghệ` + tên bài (Tiết 1) + tối đa 1–2 câu cốt lõi.
+* Tiết 2 trở đi: chỉ ghi Thứ ngày + `Công nghệ` + tên bài (Tiết 2), tuyệt đối không bắt chép lại lý thuyết.
+* Giữ layout `.notebook.clean`, nền trắng, chữ to, nút `⛶`/`✖`, không timer khi chép bài.
+* Ngay trước bảng vàng phải có màn chốt kiến thức 2–4 card; dành 5 phút cuối cho học sinh tự nhớ rồi giáo viên chốt.
+
+### 0.3 Tương tác và thi đua
+* Vẫn dùng danh sách học sinh toàn trường, Gacha emoji `🎲`, ô chọn tên và quy tắc `Picked ≠ Done`.
+* Phát biểu tự do chỉ ghi nhật ký TT27 cá nhân, không cộng điểm tổ.
+* Chỉ bài/game chính thức mới cộng/trừ điểm tổ; điểm khởi đầu 1000 Xu, hỗ trợ 2–6 tổ, sửa điểm inline và phạt `-10%`.
+* Không gán tổ cố định cho học sinh; gacha đến khi trúng tổ đang có lượt thì dừng.
+* Không dùng Phe Quỷ, Slime, Demon Mode, Office `.docx/.pptx`, Bàn phím ảo Tin học hoặc Dropzone Office.
+
+### 0.4 Bản sắc Khối và CSV
+* Công nghệ tái sử dụng đúng theme của Khối:
+  K1 `khoi-1/shared/style.css`, K2 `khoi-2/theme/style.css`, K3 `khoi-3/shared/style.css`,
+  K4 `khoi-4/theme/style.css`, K5 `khoi-5/shared/style.css`.
+* Không nhân bản hoặc tạo CSS mới trong `cn/khoi-N/tiet-NN/` nếu theme Khối đã đáp ứng.
+* LocalStorage dùng prefix `bgtieu_hoc_cong-nghe_k{Khoi}_tiet_{Tiet}_{Lop}_state`.
+* CSV dùng tên `KetQua_CongNghe{Khoi}_Lop_{Lop}_Tiet_{Tiet}_Ngay_{YYYY}-{MM}-{DD}_{HH}h{MM}p{SS}s.csv`.
+* Khóa bài dùng `CN_K{Khoi}_T{Tiet}`; mã thủ công ngắn là `CN{Khoi}{Tiet}`.
 
 ## 🎯 1. NGUYÊN TẮC TỐI THƯỢNG (THE PRIME DIRECTIVES)
 

@@ -1,5 +1,5 @@
 # CẨM NANG QUY CHUẨN KỸ THUẬT & SƯ PHẠM TOÀN HỆ THỐNG (STANDARDS.md)
-> **Dự án:** Slide bài giảng tương tác Tin học Tiểu học (Khối 1 - Khối 5)  
+> **Dự án:** Slide bài giảng tương tác Tin học & Công nghệ Tiểu học (Khối 1 - Khối 5)
 > **Phiên bản:** 2.0 (Chuẩn hóa toàn diện 2026-2027)  
 > **Trạng thái:** Tài liệu sống (Living Document) — Sẵn sàng mở rộng và cập nhật theo yêu cầu của Giáo viên.
 
@@ -28,6 +28,7 @@
 14. [Hệ thống Chọn Lớp Đa Khối Linh Hoạt & Nạp Dữ Liệu Học Sinh Toàn Repo](#14-hệ-thống-chọn-lớp-đa-khối-linh-hoạt--nạp-dữ-liệu-học-sinh-toàn-repo)
 15. [Giao thức Cập nhật Quy chuẩn (Living Document Protocol)](#15-giao-thức-cập-nhật-quy-chuẩn-living-document-protocol)
 16. [Quy Chuẩn Phòng Máy (`TeamHub`), Chấm Local Mọi Dạng Bài (`Local Grade → Auto-Sync`), Cổng Vào (`/vao/`) & Rà Soát Slide 6–7 (`review-export.js`)](#16-quy-chuẩn-phòng-máy-teamhub-chấm-local-mọi-dạng-bài-local-grade--auto-sync-cổng-vào-vao--rà-soát-slide-67-review-exportjs)
+17. [Quy Chuẩn Riêng Môn Công Nghệ (TV-only, Không Phòng Máy)](#17-quy-chuẩn-riêng-môn-công-nghệ-tv-only-không-phòng-máy)
 
 ---
 
@@ -1365,3 +1366,67 @@ Mẫu CSS chuẩn:
   * **Khối 3:** Chế độ đọc truyện/tình huống Full-focus độc lập (khung minh họa + thoại ngắn `>= 16px` + 3 nút chọn lớn chuẩn Tactile); bỏ bảng Tâm trạng 4 tổ, bỏ chọn HS từng lượt, bỏ thanh giải cứu & xếp hạng ở sidebar.
   * **Khối 4:** Lưới 2 cột vừa 1 màn hình `1366×768` khi làm cùng PowerPoint toàn màn hình (không khóa `100vh`): **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp 1 trang có sẵn chữ, hình mẫu Slide thu gọn + 2–3 ý đánh số tròn tĩnh (`1, 2, 3`, cỡ `16–17px`, máy chấm tự bật ✅/❌ trực tiếp) + hướng dẫn tệp tách đôi + 1 khung thả `.pptx` chấm cục bộ & Auto-Sync (mẫu chuẩn `khoi-4/tiet-14`). Mục AI bắt lỗi: bỏ `<textarea readonly>`, bấm thẻ lệnh là chạy và hiện luôn 4 slide để bấm tìm lỗi.
   * **Khối 5:** Lưới 2 cột vừa 1 màn hình `1366×768` khi làm cùng Word toàn màn hình: **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp có sẵn văn bản (không Stepper nhiều mốc, không bắt gõ thêm, không bắt tải thêm tệp ảnh), 2–3 ý đánh số tròn tĩnh (`1, 2, 3`, cỡ `16–17px`, tách dòng ngắn, nổi bật phím tắt; máy chấm tự bật ✅/❌ trực tiếp lên từng ý) + hướng dẫn tệp tách đôi + khóa nút tải + tự chấm cục bộ & Auto-Sync ngay (mẫu chuẩn `khoi-5/tiet-14`).
+
+---
+
+## 17. QUY CHUẨN RIÊNG MÔN CÔNG NGHỆ (TV-only, Không Phòng Máy)
+
+### 17.1 Phạm Vi & Định Danh
+* Môn Công nghệ nằm tại `cn/khoi-N/tiet-NN/`, **không dùng thư mục `subjects/`**.
+* Mỗi tiết Công nghệ khai báo `subjectId: "cong-nghe"` và `tvOnly: true` trong `LESSON_META` / catalog.
+* Mã bài chuẩn: `CN_K{Khối}_T{Tiết}`; mã thủ công ngắn: `CN{Khối}{Tiết}`.
+* Mẫu tạo bài: `node tools/new-lesson.mjs --subject cn --grade N --lesson NN --title "Tên bài"`.
+* Tên môn hiển thị bắt buộc là **Công nghệ** trên slide, `.nb-subject`, tiêu đề setup và báo cáo.
+
+### 17.2 Chế Độ Dạy Mặc Định
+* Công nghệ mặc định chỉ dạy bằng **1 Laptop + 1 TV**.
+* **CẤM** mở `/vao/`, tạo `hoc-sinh.html`, dùng phòng máy, chọn số máy, `Student Shell`, `TeamHub Auto-Sync` hoặc thu bài Live trong tiết Công nghệ.
+* Không nạp `team-hub.js` theo luồng HS; nếu dùng thanh công cụ thi đua chung thì xử lý hoàn toàn tại TV của giáo viên.
+* Không sử dụng Phe Quỷ/Demon Mode; không sử dụng Office `.docx/.pptx`, `ooxml-core.js`, Dropzone Office hoặc chấm XML Word/PowerPoint.
+* Không dùng bàn phím ảo/gõ phím như môn Tin học trừ khi chủ đề Công nghệ thật sự có yêu cầu thao tác bàn phím cụ thể được giáo viên ghi rõ trong tiết.
+
+### 17.3 Ghi Bài Vào Vở
+* Tiết 1: ghi `Thứ, ngày ... tháng ... năm ...` + `Công nghệ` + tên bài (Tiết 1) + tối đa 1–2 câu cốt lõi.
+* Tiết 2 trở đi: ghi Thứ ngày + `Công nghệ` + tên bài (Tiết 2), **không bắt chép lại lý thuyết**.
+* Không ghi cụm `Tin học`, `Tin học · Khối N`, `Môn:`, số Khối hoặc số lớp vào dòng ghi bài.
+* Dùng `.notebook.clean`, nền trắng, không timer, có duy nhất nút Zoom `⛶` / nút thu `✖`.
+
+### 17.4 Tương Tác, Gacha & Thi Đua
+* Ở Khởi động, Khám phá, Vấn đáp, Chốt bài và Game đều có ô chọn học sinh + nút Gacha `🎲`.
+* Phát biểu tự do chỉ ghi nhật ký TT27 cá nhân, không cộng/trừ điểm tổ.
+* Điểm thi đua chính thức bắt đầu 1000 Xu/tổ, hỗ trợ 2–6 tổ.
+* Dùng sửa điểm inline `<input type="number">` và nút phạt ồn duy nhất `🤫 -10%`; tuyệt đối không nhồi nút `+50/-50` rác UI.
+* Không gán tổ cố định cho học sinh; Gacha nhiều lần cho tới khi trúng tổ đang có lượt thì dừng.
+
+### 17.5 Luồng Sư Phạm Bắt Buộc
+* Bắt đầu bằng Hook/tình huống có vấn đề, không đọc tiêu đề bài rồi áp đặt.
+* Giữa các hoạt động phải có câu chuyển tiếp mang nhân quả hoặc logic sư phạm.
+* Mỗi khái niệm trừu tượng phải cụ thể hóa bằng vật thật, mô hình, hình ảnh hoặc ví dụ đời sống.
+* Ngay trước bảng vàng, dành 5 phút cuối cho học sinh tự nhớ/chốt kiến thức bằng 2–4 card.
+* Nếu khâu chốt kiến thức có câu hỏi lấy điểm, phải đủ lượt cho tất cả tổ đang thi.
+* Bảng vàng dùng rank đồng hạng chuẩn, xếp dọc, không xếp grid ngang.
+
+### 17.6 Nạp Dữ Liệu & Bản Sắc Khối
+* Danh sách học sinh dùng `assets/data/students_all_2026_2027.js` và bộ chọn 48 lớp toàn trường.
+* Reuse đúng theme theo Khối; không copy CSS sang `cn/khoi-N/tiet-NN/`:
+  * K1: `khoi-1/shared/style.css`
+  * K2: `khoi-2/theme/style.css`
+  * K3: `khoi-3/shared/style.css`
+  * K4: `khoi-4/theme/style.css`
+  * K5: `khoi-5/shared/style.css`
+* Dùng `GradeIdentity.apply(grade)` / thẻ `<link id="grade-identity-css">` để nạp CSS gốc.
+
+### 17.7 LocalStorage & CSV
+* Key phiên chuẩn:
+  `bgtieu_hoc_cong-nghe_k{Khoi}_tiet_{Tiet}_{Lop}_state`.
+* Không dùng key chung như `state`, `game_data` hay `tv_data`.
+* File CSV:
+  `KetQua_CongNghe{Khoi}_Lop_{Lop}_Tiet_{Tiet}_Ngay_{YYYY}-{MM}-{DD}_{HH}h{MM}p{SS}s.csv`.
+* CSV UTF-8 có BOM `\uFEFF`, export qua `window.buildExportFileName`/`window.uploadCsvToDrive`, không tải `.xlsx`.
+* CSV riêng Công nghệ không dùng tiền tố `KetQua_TinHoc`.
+
+### 17.8 Sinh Tiết Mới
+* Mặc định chạy công cụ với `--dry-run` trước khi tạo file.
+* Không ghi đè thư mục hoặc mục catalog có sẵn; dùng `--force` chỉ khi chủ động xác nhận thay thế.
+* Công cụ bắt buộc tạo `index.html` và `quests.js` cạnh nhau trong `cn/khoi-N/tiet-NN/`.
+* Tiết mới vẫn phải có `prevent-reload.js`, `core.js`, `subjects.js`, `ui-components.js`, `review-export.js` theo đúng độ sâu tương đối.
