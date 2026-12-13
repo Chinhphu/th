@@ -32,10 +32,10 @@ function loadLocation(location = 'http://127.0.0.1:8765/th/gv/index.html') {
 test('Tin học giữ nguyên 58 tiết, khóa, lớp và mã cũ', () => {
     const window = loadLocation();
     const catalog = window.LessonCatalog;
-    assert.equal(catalog.all().length, 59);
-    assert.equal(catalog.listBySubject('tin-hoc').length, 58);
+    assert.equal(catalog.all().length, 60);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 59);
     assert.equal(catalog.listBySubject('cong-nghe').length, 1);
-    assert.equal(catalog.listBySubject('all').length, 59);
+    assert.equal(catalog.listBySubject('all').length, 60);
     assert.equal(catalog.listByGrade(4).length, 13);
     assert.equal(catalog.findByKey('K4_T14').path, 'khoi-4/tiet-14');
     assert.equal(catalog.findByPath('khoi-4/tiet-14/index.html').key, 'K4_T14');
@@ -93,7 +93,7 @@ test('Đăng ký tiết Công nghệ và tvOnly không phòng máy', () => {
     assert.equal(catalog.findByPath('cn/khoi-4/tiet-01/index.html').key, 'CN_K4_T01');
     assert.equal(catalog.parseCodeInput('CN401').lesson.key, 'CN_K4_T01');
     assert.equal(catalog.listBySubject('cong-nghe').length, 2);
-    assert.equal(catalog.listBySubject('all').length, 60);
+    assert.equal(catalog.listBySubject('all').length, 61);
     assert.equal(catalog.listByGrade(4).length, 13);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
     assert.equal(catalog.isTvOnly(lesson), true);

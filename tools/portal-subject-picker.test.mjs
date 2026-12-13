@@ -44,10 +44,10 @@ test('/gv/ nạp subjects trước lesson-catalog và có bộ chọn môn', () 
     assert.match(gvSource, /updateSubjectHeading/);
 });
 
-test('/gv/ lọc Tin học giữ 58; Công nghệ thực tế là 1', () => {
+test('/gv/ lọc Tin học giữ 59; Công nghệ thực tế là 1', () => {
     const window = loadCatalog();
     const catalog = window.LessonCatalog;
-    assert.equal(catalog.listBySubject('tin-hoc').length, 58);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 59);
     assert.equal(catalog.listBySubject('cong-nghe').length, 1);
     assert.equal(catalog.listByGrade(4, 'tin-hoc').length, 13);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 0);
@@ -63,7 +63,7 @@ test('/gv/ lọc Tin học giữ 58; Công nghệ thực tế là 1', () => {
         type: 'quiz',
         hasStudentPage: false
     });
-    assert.equal(catalog.listBySubject('tin-hoc').length, 58);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 59);
     assert.equal(catalog.listBySubject('cong-nghe').length, 2);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
 });
