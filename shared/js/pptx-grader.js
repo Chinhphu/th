@@ -1050,6 +1050,52 @@ ${slideRelsEntries}
                 };
             }
 
+            if (rule.type === 'slide_transition_exists') {
+                const idx = Number(rule.slideIndex) || 0;
+                const pageNo = idx + 1;
+                const slide = doc.slides[idx];
+                if (!slide) {
+                    return {
+                        ...base,
+                        passed: false,
+                        message: `${rule.name}: Chưa thấy Trang ${pageNo} trong tệp PowerPoint!`
+                    };
+                }
+                if (slide.hasTransition) {
+                    return {
+                        ...base,
+                        passed: true,
+                        message: `${rule.name}: Trang ${pageNo} đã có hiệu ứng chuyển trang!`
+                    };
+                }
+                return {
+                    ...base,
+                    passed: false,
+                    message: `${rule.name}: Trang ${pageNo} chưa gắn hiệu ứng. Vào thẻ Transitions, chọn kiểu hiệu ứng trong nhóm Transition to This Slide.`
+                };
+            }
+
+            if (rule.type === 'slide_transition_count') {
+                const minSlides = Number(rule.minSlides) || 1;
+                const selectedIndices = Array.isArray(rule.slideIndices)
+                    ? rule.slideIndices.map(v => Number(v)).filter(v => Number.isInteger(v) && v >= 0)
+                    : doc.slides.map((_, idx) => idx);
+                const indices = selectedIndices.length > 0 ? selectedIndices : doc.slides.map((_, idx) => idx);
+                const passedIndices = indices.filter(idx => doc.slides[idx] && doc.slides[idx].hasTransition);
+                if (passedIndices.length >= minSlides) {
+                    return {
+                        ...base,
+                        passed: true,
+                        message: `${rule.name}: Đã gắn hiệu ứng cho ${passedIndices.length}/${indices.length} trang được yêu cầu.`
+                    };
+                }
+                return {
+                    ...base,
+                    passed: false,
+                    message: `${rule.name}: Mới gắn hiệu ứng cho ${passedIndices.length}/${minSlides} trang cần đạt (chọn Trang chiếu rồi mở Transitions → Transition to This Slide).`
+                };
+            }
+
             if (rule.type === 'slide_text_check') {
                 const idx = Number(rule.slideIndex) || 0;
                 const pageNo = idx + 1;

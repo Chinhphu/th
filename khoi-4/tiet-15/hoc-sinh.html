@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi" data-grade="4">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực hành Hiệu ứng chuyển trang - Tin học 4</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/subjects.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/sfx.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/ooxml-core.js"></script>
+    <script src="../../shared/js/pptx-grader.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/student-shell.js"></script>
+    <script src="quests.js"></script>
+
+    <style>
+        body { background: #f4efe6 !important; }
+        .k4-head-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .k4-head-title {
+            margin: 0;
+            color: #14213d;
+            font-size: 1.28rem;
+            font-weight: 900;
+        }
+        .k4-reward {
+            border: 2px solid #f59e0b;
+            border-radius: 999px;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 12px;
+            font-weight: 900;
+        }
+        .k4-work-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 14px;
+            align-items: start;
+            margin-top: 8px;
+        }
+        .k4-col-label {
+            margin-bottom: 6px;
+            color: #c2410c;
+            font-size: .92rem;
+            font-weight: 900;
+        }
+        .k4-slide-stack { display: grid; gap: 8px; }
+        .k4-slide-card {
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            background: #fff;
+            padding: 10px;
+            text-align: center;
+            font-weight: 900;
+            color: #14213d;
+        }
+        .k4-slide-card span {
+            display: block;
+            margin-top: 4px;
+            color: #64748b;
+            font-size: .86rem;
+        }
+        .k4-checklist { display: grid; gap: 9px; }
+        .k4-check-item {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 9px;
+            align-items: start;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 13px;
+            background: #fff;
+            padding: 10px 12px;
+        }
+        .k4-check-item.pass { border-color: #22c55e; background: #dcfce7; }
+        .k4-check-item.fail { border-color: #ef4444; background: #fee2e2; }
+        .k4-check-no {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ea580c;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+        .k4-check-item.pass .k4-check-no { background: #16a34a; }
+        .k4-check-item.fail .k4-check-no { background: #dc2626; }
+        .k4-check-line {
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 850;
+        }
+        .k4-check-sub {
+            margin-top: 5px;
+            border-left: 4px solid #ea580c;
+            border-radius: 8px;
+            background: #f8fafc;
+            padding: 7px 9px;
+            color: #475569;
+            font-size: .94rem;
+            line-height: 1.45;
+            font-weight: 800;
+        }
+        .k4-check-item.pass .k4-check-sub { border-left-color: #22c55e; }
+        .k4-check-item.fail .k4-check-sub { border-left-color: #ef4444; }
+        .k4-dropzone {
+            border: 3px dashed #2563eb;
+            border-radius: 16px;
+            background: #eff6ff;
+            margin-top: 10px;
+            padding: 12px 14px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .k4-dropzone.dragover { background: #dbeafe; border-color: #1d4ed8; }
+        .k4-dropzone-title {
+            color: #1e3a8a;
+            font-size: 1.08rem;
+            font-weight: 900;
+        }
+        .k4-verdict {
+            margin-top: 12px;
+            border: 3px solid #cbd5e1;
+            border-radius: 14px;
+            background: #f8fafc;
+            padding: 12px 14px;
+            font-weight: 850;
+            line-height: 1.5;
+        }
+        .k4-verdict.pass { border-color: #22c55e; background: #dcfce7; color: #166534; }
+        .k4-verdict.fail { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+        .k4-verdict.warn { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+        .k4-roster-cta {
+            width: 100%;
+            min-height: 52px;
+            margin-top: 10px;
+            border: 0;
+            border-radius: 14px;
+            background: #f59e0b;
+            color: #fff;
+            font-size: 1.02rem;
+            font-weight: 900;
+        }
+        @media (max-width: 860px) {
+            .k4-work-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="studentAppRoot"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const QDATA = window.QUESTS_DATA || {};
+            const GRADER = window.Bai9T1Grader;
+            const STEPS = QDATA.pptxMilestones || [];
+            const STARTER_NAME = QDATA.starterFileName || 'GiaDinhEm_HieuUngChuyenTrang.pptx';
+
+            let progress = {
+                downloadedStarter: false,
+                results: {},
+                lastFileName: ''
+            };
+
+            function loadSaved() {
+                const saved = window.StudentShell.loadProgress();
+                if (saved && typeof saved === 'object') {
+                    progress = Object.assign(progress, saved);
+                }
+                if (!progress.results || typeof progress.results !== 'object') progress.results = {};
+            }
+
+            function persist(syncNetwork) {
+                window.StudentShell.saveProgress(progress);
+                if (syncNetwork) window.StudentShell.notifySync(400);
+                else window.StudentShell.updateStatus();
+            }
+
+            function getStageItems() {
+                const profile = window.StudentShell.getProfile();
+                const performer = profile.activeStudent || profile.primaryStudent || '';
+                const milestone = STEPS[0];
+                if (!milestone) return [];
+                const result = progress.results[milestone.id];
+                const ruleMap = result && result.ruleMap ? result.ruleMap : {};
+                return (milestone.rules || []).map(rule => {
+                    const passed = !!(ruleMap[rule.id] && ruleMap[rule.id].passed);
+                    return {
+                        id: rule.id,
+                        label: `${rule.shortLabel || rule.name}: ${rule.name}`,
+                        shortLabel: rule.shortLabel || rule.name,
+                        performer,
+                        done: !!result,
+                        pass: passed,
+                        passed,
+                        score: passed ? (Number(rule.reward) || 100) : 0,
+                        fileName: result ? (result.fileName || '') : '',
+                        details: result ? (result.messages || []) : []
+                    };
+                });
+            }
+
+            function getTotalScore() {
+                return getStageItems().reduce((sum, item) => sum + (Number(item.score) || 0), 0);
+            }
+
+            function getSummaryMetric() {
+                const items = getStageItems();
+                const passed = items.filter(item => item.pass).length;
+                return `${passed}/${items.length} ý hiệu ứng ✅ (${getTotalScore()} Xu)`;
+            }
+
+            function render() {
+                const root = document.getElementById('ss-stage-wrap');
+                if (!root || !STEPS.length) return;
+                const milestone = STEPS[0];
+                const result = progress.results[milestone.id];
+                const ruleMap = result && result.ruleMap ? result.ruleMap : {};
+
+                const downloadHtml = progress.downloadedStarter
+                    ? `<div style="border:2px solid #cbd5e1;border-radius:12px;background:#f8fafc;padding:8px 10px;margin-bottom:8px;font-weight:850;">
+                        ✅ Đã tải <b>${STARTER_NAME}</b> — làm tiếp ngay trên tệp đang mở trong PowerPoint nha!
+                        <button type="button" id="redownloadStarter" style="border:0;background:transparent;color:#2563eb;text-decoration:underline;font-weight:900;margin-left:6px;">Tải lại tệp gốc</button>
+                       </div>`
+                    : `<div style="margin-bottom:8px;">
+                        <button type="button" class="ss-dl-btn" id="downloadStarter">📊 Tải bài về máy (${STARTER_NAME})</button>
+                        ${window.StudentShell.renderDownloadGuideHtml('PowerPoint')}
+                       </div>`;
+
+                const checklistHtml = (milestone.rules || []).map((rule, idx) => {
+                    const ruleResult = ruleMap[rule.id];
+                    const status = ruleResult
+                        ? (ruleResult.passed ? 'pass' : 'fail')
+                        : '';
+                    const badge = ruleResult
+                        ? (ruleResult.passed ? '✓' : '✕')
+                        : String(idx + 1);
+                    const hint = ruleResult && ruleResult.message
+                        ? ruleResult.message
+                        : rule.name;
+                    return `
+                        <div class="k4-check-item ${status}">
+                            <div class="k4-check-no">${badge}</div>
+                            <div>
+                                <div class="k4-check-line">${rule.shortLabel || rule.name}</div>
+                                <div class="k4-check-sub">${hint}</div>
+                            </div>
+                        </div>`;
+                }).join('');
+
+                let verdictHtml = '';
+                if (result) {
+                    if (result.pass) {
+                        const needRoster = !!(window.StudentShell.needsRoster && window.StudentShell.needsRoster());
+                        verdictHtml = `
+                            <div class="k4-verdict pass" id="k4Verdict">
+                                🎉 Đạt chuẩn! Em đã gắn hiệu ứng chuyển trang cho đủ 2 ý (+${milestone.reward} Xu).
+                                ${needRoster ? `<button type="button" class="k4-roster-cta" id="pickNames">👥 BƯỚC CUỐI: Chạm chọn tên các bạn trong nhóm để thầy ghi điểm!</button>` : ''}
+                            </div>`;
+                    } else if (result.looksUneditedStarter) {
+                        verdictHtml = `
+                            <div class="k4-verdict warn" id="k4Verdict">
+                                ⚠️ Tệp chưa có hiệu ứng nào. Hãy gắn hiệu ứng, bấm <b>💾 / Ctrl + S</b> để lưu, rồi chọn lại tệp ở dòng trên cùng của <b>Downloads (Tải xuống)</b>.
+                            </div>`;
+                    } else {
+                        verdictHtml = `
+                            <div class="k4-verdict fail" id="k4Verdict">
+                                🔧 Em còn ý chưa đạt. Xem mục <b>❌</b> ở trên, sửa trong PowerPoint, bấm <b>💾 / Ctrl + S</b>, rồi nộp lại tệp nha!
+                            </div>`;
+                    }
+                }
+
+                root.innerHTML = `
+                    <div class="ss-card">
+                        <div class="k4-head-row">
+                            <h2 class="k4-head-title">✨ ${milestone.title}</h2>
+                            <span class="k4-reward">+${milestone.reward} Xu</span>
+                        </div>
+                        ${downloadHtml}
+                        <div class="k4-work-grid">
+                            <div>
+                                <div class="k4-col-label">📌 3 TRANG CẦN TRÌNH CHIẾU:</div>
+                                <div class="k4-slide-stack">
+                                    <div class="k4-slide-card">1 · Gia đình em<span>Tình thương ở mỗi thành viên</span></div>
+                                    <div class="k4-slide-card">2 · Thành viên gia đình<span>Bố - Mẹ - Em</span></div>
+                                    <div class="k4-slide-card">3 · Em yêu gia đình<span>Giúp đỡ nhau - Chia sẻ niềm vui</span></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="k4-col-label">Làm 2 ý trong PowerPoint:</div>
+                                <div class="k4-checklist">${checklistHtml}</div>
+                            </div>
+                        </div>
+                        <div class="k4-dropzone" id="k4Dropzone">
+                            <div class="k4-dropzone-title">📥 Làm xong: Lưu bài rồi bấm vào đây chọn tệp .pptx để kiểm tra</div>
+                            <div style="margin-top:5px;font-size:.92rem;font-weight:800;color:#475569;">
+                                ${window.StudentShell.renderSubmitGuideHtml('PowerPoint')}
+                            </div>
+                        </div>
+                        ${verdictHtml}
+                    </div>`;
+
+                const downloadButton = document.getElementById('downloadStarter');
+                if (downloadButton) {
+                    window.StudentShell.bindSafeDownloadButton(downloadButton, async () => {
+                        await GRADER.downloadStarterPptx();
+                        progress.downloadedStarter = true;
+                        persist(false);
+                    }, {
+                        doneLabel: `✅ Đã tải ${STARTER_NAME} vào [Downloads] (Tải xuống)`,
+                        redownloadText: 'Tải lại nếu lỡ xóa'
+                    });
+                }
+
+                const redownload = document.getElementById('redownloadStarter');
+                if (redownload) {
+                    redownload.addEventListener('click', async () => {
+                        await GRADER.downloadStarterPptx();
+                    });
+                }
+
+                const pickNames = document.getElementById('pickNames');
+                if (pickNames) {
+                    pickNames.addEventListener('click', () => {
+                        if (window.StudentShell.openRosterPicker) window.StudentShell.openRosterPicker();
+                    });
+                }
+
+                bindDropzone();
+
+                if (result) {
+                    const verdict = document.getElementById('k4Verdict');
+                    if (verdict) verdict.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                }
+            }
+
+            function bindDropzone() {
+                const dropzone = document.getElementById('k4Dropzone');
+                if (!dropzone || dropzone.dataset.officeBound === 'true') return;
+                if (!window.OoxmlCore || typeof window.OoxmlCore.setupOfficeDropzone !== 'function') return;
+                dropzone.dataset.officeBound = 'true';
+                window.OoxmlCore.setupOfficeDropzone(dropzone, {
+                    extension: '.pptx',
+                    invalidMsg: '⚠️ Em hãy chọn tệp PowerPoint (.pptx)!',
+                    gradeFile: async file => await GRADER.gradeAllMilestones(file),
+                    options: {
+                        onResult: out => gradeUploaded(out)
+                    }
+                });
+            }
+
+            function gradeUploaded(out) {
+                if (!out || !out.ok) {
+                    if (typeof window.showToast === 'function') window.showToast(out && out.error ? out.error : '⚠️ Không đọc được tệp .pptx!', 'warn');
+                    return;
+                }
+
+                const milestone = STEPS[0];
+                const result = out.results[milestone.id];
+                const ruleMap = {};
+                (result.details || []).forEach(detail => {
+                    ruleMap[detail.id] = {
+                        passed: !!detail.passed,
+                        message: detail.message || detail.name
+                    };
+                });
+                const messages = (result.details || []).map(detail =>
+                    `${detail.passed ? '✅' : '❌'} ${detail.message || detail.name}`
+                );
+
+                progress.results[milestone.id] = {
+                    pass: !!result.pass,
+                    looksUneditedStarter: !!out.looksUneditedStarter,
+                    fileName: out.fileName,
+                    ruleMap,
+                    messages,
+                    slidesPreview: out.slidesPreview || []
+                };
+                progress.downloadedStarter = true;
+                progress.lastFileName = out.fileName;
+
+                if (result.pass) {
+                    if (window.SFX) window.SFX.win();
+                    if (window.confetti) window.confetti({ particleCount: 55, spread: 75 });
+                    window.showToast('🎉 Đạt chuẩn hiệu ứng chuyển trang!', 'ok');
+                } else if (window.SFX) {
+                    window.SFX.wrong();
+                }
+
+                persist(true);
+                render();
+            }
+
+            window.StudentShell.mount({
+                lessonKey: 'K4_T15',
+                lessonPath: 'khoi-4/tiet-15',
+                lessonTitle: 'Bài 9: Hiệu ứng chuyển trang',
+                defaultClass: '4_1',
+                layout: 'split-screen',
+                activityType: 'office_file',
+                getStageItems,
+                getTotalScore,
+                getSummaryMetric,
+                onStart: () => {
+                    loadSaved();
+                    render();
+                },
+                onProfileUpdated: () => {
+                    progress = {
+                        downloadedStarter: false,
+                        results: {},
+                        lastFileName: ''
+                    };
+                    loadSaved();
+                    render();
+                },
+                onCloudResume: cloud => {
+                    const details = Array.isArray(cloud && cloud.details) ? cloud.details : [];
+                    if (!STEPS.length) return false;
+                    const milestone = STEPS[0];
+                    const ruleDetails = details.filter(detail =>
+                        detail && detail.done && (milestone.rules || []).some(rule => rule.id === detail.id)
+                    );
+                    if (!ruleDetails.length) return false;
+                    const ruleMap = {};
+                    (milestone.rules || []).forEach(rule => {
+                        const detail = ruleDetails.find(item => item.id === rule.id);
+                        ruleMap[rule.id] = {
+                            passed: !!(detail && detail.pass),
+                            message: detail && detail.label ? detail.label : rule.name
+                        };
+                    });
+                    const allPassed = (milestone.rules || []).length > 0 &&
+                        (milestone.rules || []).every(rule => ruleMap[rule.id] && ruleMap[rule.id].passed);
+                    progress.results[milestone.id] = {
+                        pass: allPassed,
+                        fileName: ruleDetails[0].fileName || STARTER_NAME,
+                        ruleMap,
+                        messages: ruleDetails.map(detail => `${detail.pass ? '✅' : '❌'} ${detail.label || detail.id}`)
+                    };
+                    progress.downloadedStarter = true;
+                    window.StudentShell.saveProgress(progress);
+                    render();
+                    return true;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
