@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 7: Sắp xếp để dễ tìm | Tin học 3 – Tiết 15</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234361ee'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%97%82%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../shared/style.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/sfx.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/review-export.js"></script>
+    <script src="quests.js"></script>
+
+    <style>
+        :root {
+            --k3-bg: #eef4fb;
+            --k3-primary: #4361ee;
+            --k3-primary-dark: #2541b2;
+            --k3-accent: #ffb703;
+            --k3-green: #16a34a;
+            --k3-red: #dc2626;
+            --k3-navy: #0f172a;
+            --k3-muted: #475569;
+            --k3-border: #cbd5e1;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            user-select: none;
+        }
+        input, textarea, select { user-select: text; }
+
+        body {
+            margin: 0;
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: block;
+            font-family: 'Quicksand', 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(circle at 12% 8%, #dbeafe 0%, transparent 32%), var(--k3-bg);
+            color: var(--k3-navy);
+            font-size: 18px;
+        }
+
+        button, input, select, textarea { font-family: inherit; }
+        button { cursor: pointer; border: 0; touch-action: manipulation; }
+        button:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+        /* ================= NÚT VUÔNG HAMBURGER DUY NHẤT ================= */
+        .btn-hamburger-toggle {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #facc15;
+            border: 2px solid #334155;
+            font-size: 22px;
+            font-weight: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .btn-hamburger-toggle:hover { background: #1e293b; transform: scale(1.06); }
+        .btn-hamburger-toggle:active { transform: scale(0.95); }
+
+        /* ================= SETUP SCREEN ================= */
+        #setup-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, #dbeafe 0%, #eff6ff 45%, #eef2ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 5000;
+            overflow-y: auto;
+        }
+        .setup-card {
+            background: #ffffff;
+            border: 4px solid var(--k3-primary);
+            border-radius: 28px;
+            padding: 24px 32px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.18);
+            text-align: center;
+        }
+        .setup-badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--k3-primary);
+            border: 2px solid #bfdbfe;
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .setup-card h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            color: var(--k3-navy);
+            font-weight: 900;
+            line-height: 1.25;
+        }
+        .setup-sub {
+            color: var(--k3-muted);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin: 0 0 16px;
+        }
+        .setup-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .setup-row label { font-weight: 800; font-size: 1.08rem; color: var(--k3-navy); }
+        .setup-row select,
+        .setup-row input {
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 2px solid #94a3b8;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--k3-navy);
+            background: #ffffff;
+            min-width: 190px;
+        }
+        .btn-start-lesson {
+            margin-top: 14px;
+            width: 100%;
+            padding: 15px 24px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--k3-primary), #2563eb);
+            color: #ffffff;
+            font-size: 1.35rem;
+            font-weight: 900;
+            box-shadow: 0 6px 0 var(--k3-primary-dark);
+            transition: transform 0.15s ease;
+        }
+        .btn-start-lesson:hover { transform: translateY(-2px); }
+        .btn-start-lesson:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--k3-primary-dark); }
+
+        /* ================= BỐ CỤC CHÍNH 2 CỘT KHỐI 3 ================= */
+        #app-shell {
+            display: none;
+            width: 100%;
+            max-width: 1920px;
+            margin: 0 auto;
+            padding: 12px 16px 120px;
+            grid-template-columns: minmax(0, 1fr) 345px;
+            gap: 16px;
+            align-items: start;
+        }
+        #app-shell.active { display: grid; }
+        #app-shell.sidebar-hidden { grid-template-columns: minmax(0, 1fr); }
+        #app-shell.sidebar-hidden .side-panel { display: none; }
+
+        /* ================= TOPBAR & TABS ================= */
+        .top-nav {
+            background: #0f172a;
+            border-radius: 18px;
+            padding: 10px 14px 10px 56px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+            overflow: visible;
+        }
+        .top-lesson-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .class-pill {
+            background: #1e293b;
+            color: #facc15;
+            border: 1.5px solid #475569;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            overflow: visible;
+        }
+        .nav-tab {
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            transition: all 0.15s ease;
+        }
+        .nav-tab:hover { background: #334155; color: #ffffff; }
+        .nav-tab.active {
+            background: var(--k3-primary);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(67, 97, 238, 0.55);
+        }
+
+        /* ================= SLIDE STAGE ================= */
+        .slide-view { display: none; animation: slideFade 0.22s ease; }
+        .slide-view.active { display: block; }
+        @keyframes slideFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake-it { animation: shakeAnim 0.4s ease; }
+
+        .stage-card {
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            border-radius: 22px;
+            padding: 20px 24px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+        }
+        .slide-title {
+            margin: 0 0 10px;
+            font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+            font-weight: 900;
+            color: var(--k3-primary-dark);
+            line-height: 1.25;
+        }
+        .sgk-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff7ed;
+            color: #c2410c;
+            border: 2px solid #fdba74;
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-weight: 900;
+            font-size: 0.96rem;
+            margin-bottom: 10px;
+        }
+        .lead-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.55;
+            color: #1e293b;
+            margin: 0 0 14px;
+        }
+
+        /* ================= SUB-TABS TRONG SLIDE (ZERO SCROLLBAR CLIPPING) ================= */
+        .subtab-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            overflow: visible;
+        }
+        .subtab-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            overflow: visible;
+        }
+        .subtab-btn {
+            padding: 10px 18px;
+            border-radius: 14px;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 900;
+            font-size: 1.05rem;
+            border: 2px solid #cbd5e1;
+            transition: all 0.15s ease;
+        }
+        .subtab-btn:hover { background: #dbeafe; border-color: #93c5fd; color: var(--k3-primary-dark); }
+        .subtab-btn.active {
+            background: var(--k3-primary);
+            color: #ffffff;
+            border-color: var(--k3-primary-dark);
+            box-shadow: 0 4px 0 var(--k3-primary-dark);
+        }
+
+        /* ================= STUDENT PICKER BAR ================= */
+        .student-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            overflow: visible;
+        }
+        .student-bar-label {
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: var(--k3-navy);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .turn-pill {
+            background: #eff6ff;
+            color: var(--k3-primary-dark);
+            border: 2px solid var(--k3-primary);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-weight: 900;
+            font-size: 0.98rem;
+        }
+        .student-select {
+            flex: 1;
+            min-width: 220px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 2px solid #94a3b8;
+            font-weight: 800;
+            font-size: 1.06rem;
+            color: var(--k3-navy);
+            background: #ffffff;
+        }
+        .btn-gacha {
+            width: 48px;
+            height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #ffffff;
+            font-size: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 0 #b45309;
+            transition: transform 0.14s ease;
+        }
+        .btn-gacha:hover { transform: scale(1.07) rotate(-6deg); }
+        .btn-gacha:active { transform: scale(0.95); }
+
+        .btn-eval {
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1rem;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-eval.ok { background: var(--k3-green); box-shadow: 0 3px 0 #15803d; }
+        .btn-eval.warn { background: #f59e0b; color: #451a03; box-shadow: 0 3px 0 #b45309; }
+
+        /* ================= SLIDE 1: KHỞI ĐỘNG — 2 KHUNG ĐỐI LẬP ================= */
+        .warmup-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #eff6ff;
+            border: 2px solid #93c5fd;
+            border-radius: 16px;
+            padding: 10px 16px;
+            margin-bottom: 14px;
+            overflow: visible;
+        }
+        .warmup-target-banner {
+            font-size: 1.32rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .warmup-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+        .warmup-pill {
+            padding: 7px 13px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            color: #334155;
+            font-weight: 800;
+            font-size: 0.94rem;
+        }
+        .warmup-pill.active {
+            background: var(--k3-primary);
+            border-color: var(--k3-primary-dark);
+            color: #ffffff;
+        }
+        .compare-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .compare-box {
+            border-radius: 20px;
+            border: 3px solid #cbd5e1;
+            background: #f8fafc;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .compare-box.messy { border-color: #f87171; background: #fff5f5; }
+        .compare-box.neat { border-color: #4ade80; background: #f0fdf4; }
+        .compare-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .compare-title {
+            font-size: 1.18rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .timer-chip {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            color: #0f172a;
+        }
+        .timer-chip.done { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .messy-board {
+            position: relative;
+            min-height: 310px;
+            background: #ffffff;
+            border: 2px dashed #fca5a5;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .messy-item {
+            position: absolute;
+            transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 6px 10px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            min-width: 68px;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+            transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+        }
+        .messy-item:hover { z-index: 5; border-color: var(--k3-primary); transform: translate(-50%, -50%) scale(1.12); }
+        .messy-item.found, .neat-item.found {
+            background: #dcfce7 !important;
+            border-color: #16a34a !important;
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.28) !important;
+            z-index: 10;
+        }
+        .messy-item.wrong-flash, .neat-item.wrong-flash {
+            background: #fee2e2 !important;
+            border-color: #dc2626 !important;
+        }
+        .item-ico { font-size: 1.65rem; line-height: 1.05; font-weight: 900; }
+        .item-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #92400e;
+            font-size: 1.15rem;
+            font-weight: 900;
+        }
+        .item-lbl { font-size: 0.78rem; font-weight: 800; color: #334155; white-space: nowrap; }
+        .neat-shelves {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            min-height: 310px;
+        }
+        .neat-shelf {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .neat-shelf-title {
+            font-size: 0.92rem;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .neat-shelf-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            flex: 1;
+        }
+        .neat-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 5px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+        .neat-item:hover { transform: scale(1.06); border-color: var(--k3-primary); }
+
+        /* ================= REVEAL CARD ================= */
+        .rev {
+            background: #f1f5f9;
+            border: 2.5px dashed #94a3b8;
+            border-radius: 16px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+        .rev .rev-placeholder { font-size: 1.15rem; font-weight: 800; color: var(--k3-primary); }
+        .rev .rev-answer {
+            display: none;
+            font-size: 1.24rem;
+            font-weight: 800;
+            color: #14532d;
+            line-height: 1.55;
+        }
+        .rev.show { background: #ecfdf5; border-style: solid; border-color: #22c55e; }
+        .rev.show .rev-placeholder { display: none; }
+        .rev.show .rev-answer { display: block; }
+
+        /* ================= SLIDE 2: GHI BÀI ================= */
+        .notebook.clean { padding: 40px 44px !important; }
+        .notebook.clean .nb-content strong {
+            color: #1d4ed8;
+            background: #dbeafe;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        /* ================= SLIDE 3A: PHÂN LOẠI 8 CON VẬT (SGK HÌNH 44, 45) ================= */
+        .step-tracker {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .step-pill {
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            color: #475569;
+            font-weight: 900;
+            font-size: 0.95rem;
+        }
+        .step-pill.active { background: #eff6ff; border-color: var(--k3-primary); color: var(--k3-primary-dark); }
+        .step-pill.done { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+
+        .tray-panel {
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
+        .tray-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-weight: 900;
+            font-size: 1.08rem;
+            color: #1e293b;
+        }
+        .card-tray {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .sort-card {
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 10px 14px;
+            min-width: 122px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 4px 0 #cbd5e1;
+            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+        .sort-card:hover { transform: translateY(-2px); border-color: var(--k3-primary); }
+        .sort-card.selected {
+            background: #eff6ff;
+            border-color: var(--k3-primary);
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.25), 0 4px 0 var(--k3-primary-dark);
+            transform: translateY(-3px);
+        }
+        .sort-card-ico { font-size: 2.4rem; line-height: 1.05; }
+        .sort-card-svg { width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
+        .sort-card-name { font-size: 1.12rem; font-weight: 900; color: var(--k3-navy); }
+
+        .buckets-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+        .buckets-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .sort-bucket {
+            border-radius: 20px;
+            border: 3.5px solid #cbd5e1;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 205px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+        }
+        .sort-bucket:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1); }
+        .bucket-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .bucket-title {
+            font-size: 1.32rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .bucket-count {
+            background: #ffffff;
+            border: 2px solid currentColor;
+            border-radius: 999px;
+            padding: 2px 11px;
+            font-size: 0.96rem;
+            font-weight: 900;
+        }
+        .bucket-action-hint {
+            font-size: 0.96rem;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            border: 2px dashed currentColor;
+        }
+        .bucket-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .placed-chip {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 6px 11px;
+            font-weight: 900;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--k3-navy);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+        .placed-chip.spotlight {
+            background: #fef08a;
+            border-color: #d97706;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35);
+            transform: scale(1.08);
+        }
+
+        .find-challenge-box {
+            background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+            border: 3px solid #f59e0b;
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-top: 12px;
+        }
+        .find-challenge-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        .find-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .find-choice-btn {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px 18px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 3px solid #f59e0b;
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 0 #d97706;
+            transition: transform 0.14s ease;
+        }
+        .find-choice-btn:hover { transform: translateY(-2px); background: #fffbeb; }
+        .find-choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 4px 0 #15803d; }
+
+        .compare-funnel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 14px 0;
+        }
+        .funnel-card {
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+        }
+        .funnel-num { font-size: 2rem; font-weight: 900; color: var(--k3-primary-dark); }
+        .funnel-lbl { font-size: 1.05rem; font-weight: 800; color: #334155; margin-top: 4px; }
+
+        /* ================= SLIDE 3B: TÍCH HỢP AI (3.D1.1.a) ================= */
+        .ai-pipeline {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .ai-step-box {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-weight: 800;
+            font-size: 1.02rem;
+            color: #1e293b;
+            text-align: center;
+        }
+        .ai-step-box strong { color: var(--k3-primary-dark); display: block; font-size: 1.08rem; margin-bottom: 2px; }
+        .ai-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+        .ai-mode-btn {
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1rem;
+            background: #f1f5f9;
+            border: 2.5px solid #cbd5e1;
+            color: #334155;
+        }
+        .ai-mode-btn.active-clean {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .ai-mode-btn.active-dirty {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+        }
+        .ai-run-btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4361ee, #2563eb);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 0 #1d4ed8;
+            margin-left: auto;
+        }
+        .ai-arena {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .ai-groups-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .ai-group-box {
+            border-radius: 16px;
+            border: 3px solid #cbd5e1;
+            padding: 12px;
+            background: #ffffff;
+        }
+        .ai-group-box.mask { border-color: #38bdf8; background: #f0f9ff; }
+        .ai-group-box.nomask { border-color: #fbbf24; background: #fffbeb; }
+        .ai-group-title {
+            font-size: 1.06rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .ai-faces-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .ai-face-card {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 6px 8px;
+            width: 96px;
+            text-align: center;
+            position: relative;
+        }
+        .ai-face-card.misplaced {
+            border: 3px solid #dc2626;
+            background: #fef2f2;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
+        .ai-misplaced-tag {
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 900;
+            border-radius: 999px;
+            padding: 1px 6px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+        .ai-test-panel {
+            background: #0f172a;
+            color: #f8fafc;
+            border: 3px solid #334155;
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+        }
+        .ai-result-badge {
+            width: 100%;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-weight: 900;
+            font-size: 1.02rem;
+            line-height: 1.4;
+        }
+        .ai-result-badge.idle { background: #1e293b; color: #cbd5e1; border: 1.5px dashed #64748b; }
+        .ai-result-badge.ok { background: #14532d; color: #bbf7d0; border: 2px solid #22c55e; }
+        .ai-result-badge.bad { background: #7f1d1d; color: #fecaca; border: 2px solid #ef4444; }
+
+        /* ================= SLIDE 4B: CHIA SỐ 1 ĐẾN 20 ================= */
+        .num-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .num-tile {
+            width: 58px;
+            height: 54px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 3px solid #94a3b8;
+            color: var(--k3-navy);
+            font-size: 1.4rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 0 #94a3b8;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+        }
+        .num-tile:hover { transform: translateY(-2px); border-color: var(--k3-primary); }
+        .num-tile.selected {
+            background: #eff6ff;
+            border-color: var(--k3-primary);
+            color: var(--k3-primary-dark);
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.28), 0 3px 0 var(--k3-primary-dark);
+            transform: scale(1.08);
+        }
+        .num-chip {
+            min-width: 46px;
+            height: 44px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            font-size: 1.28rem;
+            font-weight: 900;
+            color: var(--k3-navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 8px;
+        }
+        .num-chip.spotlight {
+            background: #fde047;
+            border-color: #d97706;
+            color: #78350f;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.4);
+            transform: scale(1.16);
+        }
+
+        /* ================= SLIDE 5: CHỐT KIẾN THỨC & VẬN DỤNG ================= */
+        .summary-card-grid { align-items: start; }
+        .summary-card .sc-desc { font-size: 1.2rem; text-align: left; }
+        .summary-card .sc-title { font-size: 1.45rem; }
+        .summary-card.locked-recall { cursor: pointer; background: #f8fafc; }
+        .summary-card.locked-recall .sc-title,
+        .summary-card.locked-recall .sc-desc { display: none; }
+        .summary-card.locked-recall::after {
+            content: '🔒 HS nêu lại ý rồi bấm mở';
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--k3-primary);
+            background: #eff6ff;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+        .quiz-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 12px 0;
+        }
+        .quiz-choice-btn {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 15px 18px;
+            text-align: left;
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--k3-navy);
+            transition: all 0.15s ease;
+        }
+        .quiz-choice-btn:hover { border-color: var(--k3-primary); background: #eff6ff; transform: translateY(-2px); }
+        .quiz-choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .quiz-choice-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .quiz-choice-btn:disabled { opacity: 0.55; }
+        .quiz-choice-btn.correct:disabled, .quiz-choice-btn.wrong:disabled { opacity: 1; }
+        .homework-banner {
+            margin-top: 16px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 3px solid #3b82f6;
+            border-radius: 18px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1e3a8a;
+        }
+
+        /* ================= SLIDE 6: BẢNG VÀNG VINH DANH XẾP DỌC ================= */
+        .rankings-box {
+            width: 100%;
+            max-width: 920px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 12px auto 22px;
+        }
+        .rank-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 20px;
+            padding: 16px 26px;
+            border: 3px solid #cbd5e1;
+            background: #ffffff;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+        .rank-card.rank-1 { border-color: #facc15; background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%); }
+        .rank-card.rank-2 { border-color: #94a3b8; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .rank-card.rank-3 { border-color: #fb923c; background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); }
+        .rank-left { display: flex; align-items: center; gap: 14px; }
+        .rank-medal { font-size: 44px; line-height: 1; }
+        .rank-badge {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.98rem;
+        }
+        .rank-mid { text-align: center; }
+        .rank-team-name { font-size: 30px; font-weight: 900; color: var(--k3-navy); }
+        .rank-title { font-size: 1rem; font-weight: 900; color: #b45309; letter-spacing: 0.5px; }
+        .rank-right { text-align: right; font-size: 36px; font-weight: 900; color: var(--k3-primary-dark); }
+        .rank-unit { font-size: 1rem; font-weight: 800; color: var(--k3-muted); margin-left: 4px; }
+
+        /* ================= SIDEBAR PHẢI (TỐI GIẢN CHUẨN KHỐI 3) ================= */
+        .side-panel {
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            border-radius: 22px;
+            padding: 16px;
+            position: sticky;
+            top: 12px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+        }
+        .side-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--k3-navy);
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+        }
+        .team-count-ctrl { display: flex; gap: 6px; margin-bottom: 12px; }
+        .btn-mini-ctrl {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 10px;
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            color: var(--k3-primary-dark);
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+        .btn-mini-ctrl:hover { background: #dbeafe; }
+
+        .tcard {
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .tcard:hover { border-color: #93c5fd; transform: translateY(-1px); }
+        .tcard.active {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-color: var(--k3-primary);
+            border-left: 6px solid var(--k3-primary);
+            box-shadow: 0 4px 14px rgba(67, 97, 238, 0.18);
+        }
+        .tcard-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .tcard-name {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--k3-navy);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .tcard-score {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--k3-primary-dark);
+            padding: 2px 8px;
+            border-radius: 10px;
+            cursor: text;
+        }
+        .tcard-score:hover { background: #dbeafe; }
+        .tcard-score-input {
+            width: 96px;
+            font-size: 22px;
+            font-weight: 900;
+            text-align: right;
+            border: 2px solid var(--k3-primary);
+            border-radius: 10px;
+            padding: 2px 6px;
+            color: var(--k3-navy);
+        }
+        .tcard-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+        .turn-tag {
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: var(--k3-primary);
+        }
+        .btn-noise {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1.5px solid #fca5a5;
+            border-radius: 9px;
+            padding: 4px 10px;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+        .btn-noise:hover { background: #fecaca; }
+
+        .side-tools {
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 12px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .btn-side-tool {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.96rem;
+            text-align: center;
+        }
+
+        /* ================= MODALS ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 99999;
+        }
+        .modal-backdrop.open { display: flex; }
+        .gacha-box {
+            background: #ffffff;
+            border: 5px solid var(--k3-accent);
+            border-radius: 30px;
+            padding: 36px 40px;
+            max-width: 680px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+        }
+        .gacha-name {
+            font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+            font-weight: 900;
+            color: var(--k3-primary-dark);
+            margin: 18px 0;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            border-radius: 20px;
+            padding: 14px 20px;
+            border: 3px dashed #93c5fd;
+        }
+
+        /* ================= FOOTER NAV ================= */
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-nav-step {
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 1.08rem;
+            background: var(--k3-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 0 var(--k3-primary-dark);
+        }
+        .btn-nav-step.secondary {
+            background: #e2e8f0;
+            color: var(--k3-navy);
+            box-shadow: 0 4px 0 #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NÚT VUÔNG HAMBURGER DUY NHẤT (KHÔNG CHỮ) -->
+    <button id="btn-hamburger" class="btn-hamburger-toggle" type="button" onclick="toggleSidebar()" title="Ẩn / Hiện bảng điểm tổ">◀</button>
+
+    <!-- MÀN HÌNH THIẾT LẬP ĐẦU GIỜ -->
+    <div id="setup-screen">
+        <div class="setup-card">
+            <div class="setup-badge">TIN HỌC KHỐI 3 • TUẦN 15 (GỌN 1 TIẾT)</div>
+            <h1>🗂️ BÀI 7: SẮP XẾP ĐỂ DỄ TÌM</h1>
+            <p class="setup-sub">Phân loại theo đặc điểm chung • Tích hợp AI (3.D1.1.a) &amp; PTNLS (1.3.CB1b)</p>
+
+            <div class="setup-row">
+                <label for="classSel">Lớp giảng dạy:</label>
+                <select id="classSel"></select>
+            </div>
+            <div class="setup-row">
+                <label for="teamCountSel">Số tổ thi đua (2 - 6 tổ):</label>
+                <select id="teamCountSel">
+                    <option value="2">2 Tổ</option>
+                    <option value="3">3 Tổ</option>
+                    <option value="4" selected>4 Tổ</option>
+                    <option value="5">5 Tổ</option>
+                    <option value="6">6 Tổ</option>
+                </select>
+            </div>
+            <div class="setup-row">
+                <label for="startScoreInput">Điểm khởi đầu mỗi tổ:</label>
+                <input id="startScoreInput" type="number" min="0" step="50" value="1000">
+            </div>
+
+            <button class="btn-start-lesson" type="button" onclick="startLesson()">VÀO TIẾT HỌC 🚀</button>
+        </div>
+    </div>
+
+    <!-- GIAO DIỆN CHÍNH 2 CỘT KHỐI 3 -->
+    <div id="app-shell">
+        <div class="main-stage">
+            <!-- TOP NAVBAR -->
+            <div class="top-nav">
+                <div class="top-lesson-meta">
+                    <span class="class-pill" id="activeClassBadge">Lớp 3/2</span>
+                    <span style="color:#ffffff;font-weight:900;font-size:1.06rem;">Bài 7: Sắp xếp để dễ tìm</span>
+                </div>
+                <div class="nav-tabs">
+                    <button class="nav-tab active" data-slide="1" onclick="goSlide(1)">1. Khởi động</button>
+                    <button class="nav-tab" data-slide="2" onclick="goSlide(2)">2. Ghi bài</button>
+                    <button class="nav-tab" data-slide="3" onclick="goSlide(3)">3. Khám phá &amp; AI</button>
+                    <button class="nav-tab" data-slide="4" onclick="goSlide(4)">4. Luyện tập</button>
+                    <button class="nav-tab" data-slide="5" onclick="goSlide(5)">5. Vận dụng &amp; Chốt</button>
+                    <button class="nav-tab" data-slide="6" onclick="goSlide(6)">6. Bảng vàng</button>
+                    <button class="nav-tab" data-slide="7" onclick="goSlide(7)">7. Chốt sổ &amp; CSV</button>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 1: KHỞI ĐỘNG (5 PHÚT) ================= -->
+            <section class="slide-view active" id="slide-1">
+                <div class="stage-card">
+                    <div class="sgk-badge">⚡ KHỞI ĐỘNG (5 PHÚT) • THI MẮT TINH TÌM NHANH</div>
+                    <h2 class="slide-title">👀 Khung Nào Tìm Nhanh Hơn?</h2>
+                    <p class="lead-text">Cùng 16 món đồ và con số, nhưng một bên để <strong>lộn xộn</strong>, một bên <strong>xếp gọn theo nhóm</strong>. Em hãy thử bấm tìm đúng món đồ ở cả 2 khung rồi so sánh tốc độ nha!</p>
+
+                    <div class="warmup-toolbar">
+                        <div class="warmup-target-banner" id="warmupTargetText">🎯 Tìm nhanh: Cây kéo ✂️</div>
+                        <div class="warmup-pills" id="warmupChallengePills"></div>
+                        <button type="button" class="btn-nav-step secondary" style="padding:7px 14px;font-size:0.95rem;" onclick="resetWarmupRound()">↺ Chơi lại lượt này</button>
+                    </div>
+
+                    <div class="compare-2col">
+                        <!-- KHUNG A: LỘN XỘN -->
+                        <div class="compare-box messy">
+                            <div class="compare-head">
+                                <span class="compare-title" style="color:#b91c1c;">🌀 Khung A — Để lộn xộn</span>
+                                <span class="timer-chip" id="timerMessyBadge">⏱️ Chưa tìm</span>
+                            </div>
+                            <div class="messy-board" id="warmupMessyBoard"></div>
+                        </div>
+
+                        <!-- KHUNG B: XẾP GỌN THEO NHÓM -->
+                        <div class="compare-box neat">
+                            <div class="compare-head">
+                                <span class="compare-title" style="color:#15803d;">🗂️ Khung B — Xếp gọn theo nhóm</span>
+                                <span class="timer-chip" id="timerNeatBadge">⏱️ Chưa tìm</span>
+                            </div>
+                            <div class="neat-shelves" id="warmupNeatBoard"></div>
+                        </div>
+                    </div>
+
+                    <div class="student-bar">
+                        <span class="student-bar-label">🙋 Phát biểu tự do:</span>
+                        <select class="student-select" id="sel-warmup-1"></select>
+                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-warmup-1', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-warmup-1', 'Khởi động: Lợi ích của sắp xếp hợp lí', 'T')">✔ ĐÚNG (Mức T)</button>
+                        <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-warmup-1', 'Khởi động: Lợi ích của sắp xếp hợp lí', 'H')">📝 Cần gợi ý (Mức H)</button>
+                    </div>
+
+                    <div class="rev" id="rev-warmup" onclick="window.toggleRev(this, 'sel-warmup-1')">
+                        <div class="rev-placeholder">🔒 Chọn tên học sinh phát biểu rồi bấm vào đây để chốt lợi ích của việc sắp xếp!</div>
+                        <div class="rev-answer">💡 <strong>Kết luận:</strong> Khi sắp xếp đồ vật, dữ liệu một cách <strong>hợp lí theo nhóm</strong>, chúng ta sẽ <strong>tìm kiếm nhanh hơn</strong> và dễ dàng hơn nhiều! Cả lớp mở vở ghi bài thật gọn rồi bước vào thử thách sắp xếp nha!</div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <span></span>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(2)">Sang trang Ghi bài ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SLIDE 2: GHI BÀI ĐÚNG 1 LẦN DUY NHẤT ================= -->
+            <section class="slide-view" id="slide-2">
+                <div class="stage-card" style="text-align:center;">
+                    <div class="notebook clean" id="notebook-slide-2">
+                        <button type="button" class="btn-fs-toggle" onclick="window.toggleNotebookFullscreen('#notebook-slide-2')" title="Chế độ toàn màn hình chép bài">⛶</button>
+                        <button type="button" class="btn-fs-close" onclick="window.toggleNotebookFullscreen('#notebook-slide-2')" title="Thu nhỏ (Esc)">✖</button>
+
+                        <div class="nb-date currentDateDisplay">Thứ ..., ngày ... tháng ... năm 2026</div>
+                        <div class="nb-subject">Tin học</div>
+                        <div class="nb-title">BÀI 7: SẮP XẾP ĐỂ DỄ TÌM</div>
+                        <div class="nb-content">
+                            <strong>Sắp xếp</strong> là phân loại đồ vật, dữ liệu vào các nhóm có <strong>đặc điểm chung</strong> → giúp <strong>tìm kiếm nhanh hơn</strong>.
+                        </div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(1)">◀ Quay lại Khởi động</button>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(3)">Cất vở &amp; Vào Khám phá ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SLIDE 3: KHÁM PHÁ (8 CON VẬT SGK) + TÍCH HỢP AI ================= -->
+            <section class="slide-view" id="slide-3">
+                <div class="stage-card">
+                    <div class="subtab-bar">
+                        <div class="subtab-group">
+                            <button type="button" class="subtab-btn active" id="tab-explore-animals" onclick="switchExploreTab('animals')">🐾 1. Phân loại 8 con vật (SGK tr.36)</button>
+                            <button type="button" class="subtab-btn" id="tab-explore-ai" onclick="switchExploreTab('ai')">🤖 2. Tích hợp AI: Khẩu trang (3.D1.1.a)</button>
+                        </div>
+                        <span class="sgk-badge" style="margin:0;">⏱️ KHÁM PHÁ + AI • 12 PHÚT</span>
+                    </div>
+
+                    <!-- PHẦN 3A: 8 CON VẬT HÌNH 44, 45 SGK -->
+                    <div id="explore-panel-animals">
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+                            <div class="step-tracker" id="animalStepTracker" style="margin:0;"></div>
+                            <button type="button" class="btn-nav-step secondary" style="padding:7px 14px;font-size:0.92rem;" onclick="resetAnimalSort()">↺ Xếp lại từ Bước 1</button>
+                        </div>
+
+                        <div class="student-bar">
+                            <span class="student-bar-label">🙋 Đại diện lên xếp thẻ: <span class="turn-pill" id="animalTurnPill">Tổ 1</span></span>
+                            <select class="student-select" id="sel-animal"></select>
+                            <button class="btn-gacha" type="button" onclick="openGachaModal('sel-animal', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                        </div>
+
+                        <div id="animalWorkspace"></div>
+                    </div>
+
+                    <!-- PHẦN 3B: TÍCH HỢP AI (3.D1.1.a) -->
+                    <div id="explore-panel-ai" style="display:none;">
+                        <div class="sgk-badge">🤖 TÍCH HỢP TRÍ TUỆ NHÂN TẠO AI (3.D1.1.a) • 2–3 PHÚT</div>
+                        <h2 class="slide-title" style="margin-bottom:8px;">😷 Huấn Luyện AI Nhận Biết Khẩu Trang</h2>
+
+                        <div class="ai-pipeline">
+                            <div class="ai-step-box"><strong>Bước 1: Thu thập ví dụ</strong>Gom nhiều ảnh mẫu rõ nét.</div>
+                            <div class="ai-step-box"><strong>Bước 2: Phân loại đúng nhóm</strong>Tách rõ Đeo khẩu trang &amp; Không đeo.</div>
+                            <div class="ai-step-box"><strong>Bước 3: Cho AI học</strong>Dữ liệu chuẩn → AI nhận diện đúng!</div>
+                        </div>
+
+                        <div class="ai-controls">
+                            <button type="button" class="ai-mode-btn active-clean" id="btnAiClean" onclick="setAiDatasetMode(false)">✅ Xếp đúng 2 nhóm</button>
+                            <button type="button" class="ai-mode-btn" id="btnAiDirty" onclick="setAiDatasetMode(true)">⚠️ Thử xếp nhầm 1 ảnh sang sai nhóm</button>
+                            <button type="button" class="ai-run-btn" onclick="runAiTrainingTest()">🤖 Cho AI học &amp; Kiểm tra</button>
+                        </div>
+
+                        <div class="ai-arena" id="aiArenaBox"></div>
+
+                        <div class="student-bar">
+                            <span class="student-bar-label">🙋 Phát biểu AI (Vì sao phải chia đúng nhóm? Xếp nhầm thì sao?):</span>
+                            <select class="student-select" id="sel-ai-talk"></select>
+                            <button class="btn-gacha" type="button" onclick="openGachaModal('sel-ai-talk', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                            <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-ai-talk', 'Tích hợp AI: Phân loại dữ liệu huấn luyện AI', 'T')">✔ ĐÚNG (Mức T)</button>
+                            <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-ai-talk', 'Tích hợp AI: Phân loại dữ liệu huấn luyện AI', 'H')">📝 Cần gợi ý (Mức H)</button>
+                        </div>
+
+                        <div class="rev" id="rev-ai" onclick="window.toggleRev(this, 'sel-ai-talk')">
+                            <div class="rev-placeholder">🔒 Chọn tên học sinh trả lời rồi bấm để chốt kiến thức Tích hợp AI!</div>
+                            <div class="rev-answer">🤖 <strong>Chốt kiến thức AI:</strong> Quá trình đơn giản để huấn luyện AI gồm <strong>thu thập ví dụ, phân loại rõ ràng theo từng nhóm rồi cho AI học</strong>. Nếu xếp nhầm nhóm, AI sẽ học sai và nhận diện nhầm!</div>
+                        </div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(2)">◀ Xem lại Ghi bài</button>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(4)">Vận dụng vào Luyện tập (SGK tr.37) ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SLIDE 4: LUYỆN TẬP (2 BÀI TẬP SGK TRANG 37 — 13 PHÚT) ================= -->
+            <section class="slide-view" id="slide-4">
+                <div class="stage-card">
+                    <div class="subtab-bar">
+                        <div class="subtab-group">
+                            <button type="button" class="subtab-btn active" id="tab-prac-produce" onclick="switchPracticeTab('produce')">🧺 Nhiệm vụ 1 (Bài 1): 3 Giỏ Rau Quả</button>
+                            <button type="button" class="subtab-btn" id="tab-prac-numbers" onclick="switchPracticeTab('numbers')">🔢 Nhiệm vụ 2 (Bài 2): Chia 20 Số</button>
+                        </div>
+                        <span class="sgk-badge" style="margin:0;">📖 LUYỆN TẬP SGK TRANG 37 • 13 PHÚT</span>
+                    </div>
+
+                    <!-- NHIỆM VỤ 1: BÀI 1 SGK TRANG 37 (10 RAU QUẢ -> 3 GIỎ CỦ - QUẢ - RAU) -->
+                    <div id="prac-panel-produce">
+                        <div class="student-bar">
+                            <span class="student-bar-label">🙋 Đại diện lên xếp giỏ: <span class="turn-pill" id="produceTurnPill">Tổ 1</span></span>
+                            <select class="student-select" id="sel-produce"></select>
+                            <button class="btn-gacha" type="button" onclick="openGachaModal('sel-produce', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                            <button type="button" class="btn-nav-step secondary" style="padding:7px 14px;font-size:0.92rem;" onclick="resetProduceTask()">↺ Làm lại</button>
+                        </div>
+
+                        <div id="produceWorkspace"></div>
+                    </div>
+
+                    <!-- NHIỆM VỤ 2: BÀI 2 SGK TRANG 37 (CHIA SỐ 1-20 THÀNH 2 NHÓM 10 SỐ) -->
+                    <div id="prac-panel-numbers" style="display:none;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                            <div class="warmup-pills">
+                                <button type="button" class="warmup-pill active" id="btnNumModeEvenOdd" onclick="switchNumberMode('evenodd')">Cách 1: Số chẵn – Số lẻ</button>
+                                <button type="button" class="warmup-pill" id="btnNumModeRange10" onclick="switchNumberMode('range10')">Cách 2: Từ 1–10 &amp; Từ 11–20</button>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="button" class="btn-nav-step" style="padding:7px 14px;font-size:0.92rem;background:#059669;box-shadow:0 3px 0 #047857;" onclick="autoFillNumberPreview()">✨ Xem nhanh mẫu đủ 20 số</button>
+                                <button type="button" class="btn-nav-step secondary" style="padding:7px 14px;font-size:0.92rem;" onclick="resetNumberTask()">↺ Trộn lại</button>
+                            </div>
+                        </div>
+
+                        <div class="student-bar">
+                            <span class="student-bar-label">🙋 Đại diện chia số: <span class="turn-pill" id="numberTurnPill">Tổ 1</span></span>
+                            <select class="student-select" id="sel-number"></select>
+                            <button class="btn-gacha" type="button" onclick="openGachaModal('sel-number', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                        </div>
+
+                        <div id="numberWorkspace"></div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(3)">◀ Quay lại Khám phá &amp; AI</button>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(5)">Vận dụng &amp; Chốt bài 5 phút cuối ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SLIDE 5: VẬN DỤNG (PTNLS 1.3.CB1b) & CHỐT KIẾN THỨC (5 PHÚT CUỐI) ================= -->
+            <section class="slide-view" id="slide-5">
+                <div class="stage-card">
+                    <div class="sgk-badge">⏱️ 5 PHÚT CUỐI • CHỐT KIẾN THỨC, VẬN DỤNG (PTNLS 1.3.CB1b) &amp; DẶN DÒ</div>
+                    <h2 class="slide-title">🧠 Em Ghi Nhớ &amp; Vận Dụng Thực Tế</h2>
+                    <p class="lead-text">Các em tự nhớ và nêu lại 3 ý chính hôm nay trước khi Thầy mở thẻ đối chiếu. Sau đó mỗi tổ trả lời nhanh 1 câu vận dụng để chốt điểm Bảng vàng nha!</p>
+
+                    <div class="student-bar">
+                        <span class="student-bar-label">🙋 Nêu lại ý ghi nhớ (không tính điểm tổ):</span>
+                        <select class="student-select" id="sel-recall"></select>
+                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-recall', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                    </div>
+
+                    <div class="summary-card-grid grid-3" id="summaryCardsBox"></div>
+
+                    <div style="background:#f8fafc;border:3px solid #cbd5e1;border-radius:20px;padding:16px 20px;margin-top:16px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                            <span style="font-size:1.25rem;font-weight:900;color:#1e3a8a;">⚡ Vận dụng &amp; Củng cố (Mỗi tổ 1 câu • +100 Xu)</span>
+                            <div id="consolidationTabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+                        </div>
+
+                        <div class="student-bar">
+                            <span class="student-bar-label">🙋 Học sinh trả lời: <span class="turn-pill" id="summaryTurnPill">Tổ 1</span></span>
+                            <select class="student-select" id="sel-summary"></select>
+                            <button class="btn-gacha" type="button" onclick="openGachaModal('sel-summary', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                        </div>
+
+                        <div id="consolidationQuizBox"></div>
+                    </div>
+
+                    <div class="homework-banner">
+                        <span style="font-size:2.1rem;line-height:1;">📌</span>
+                        <div>
+                            <strong>Dặn dò cho Tuần 16:</strong> Về nhà sắp xếp gọn gàng sách vở theo môn học và tập xếp tệp tin vào thư mục (Folder) trên máy tính. Xem trước <strong>Bài 8: Sơ đồ hình cây</strong> (SGK trang 38) để Tuần 16 học tiếp nha!
+                        </div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(4)">◀ Quay lại Luyện tập</button>
+                        <button class="btn-nav-step" type="button" style="background:#f59e0b;color:#451a03;box-shadow:0 4px 0 #b45309;" onclick="goSlide(6)">🏆 Xem Bảng Vàng Vinh Danh ▶</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SLIDE 6: BẢNG VÀNG VINH DANH (VERTICAL STACK + ĐỒNG HẠNG) ================= -->
+            <section class="slide-view" id="slide-6">
+                <div class="stage-card" style="text-align:center;">
+                    <div class="sgk-badge">🏆 VINH DANH CÔNG BẰNG • ĐỒNG HẠNG CHUẨN</div>
+                    <h2 class="slide-title">🎉 Bảng Vàng Thi Đua Các Tổ 🎉</h2>
+                    <div id="winnerBanner" style="font-size:1.35rem;font-weight:900;color:#b45309;background:#fef3c7;border:2.5px solid #f59e0b;border-radius:16px;padding:12px 20px;max-width:920px;margin:0 auto 16px;"></div>
+
+                    <div class="rankings-box" id="leaderboardList"></div>
+
+                    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:20px;">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(5)">◀ Quay lại Vận dụng</button>
+                        <button class="btn-nav-step" id="btn-slide6-review" type="button" onclick="goSlide(7)">📋 Rà soát TT27 &amp; Chốt sổ ▶</button>
+                        <button class="btn-nav-step" id="btn-slide6-export" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="exportLessonCsv()">📥 Xuất CSV Báo Cáo &amp; Lưu Drive</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SLIDE 7: RÀ SOÁT TT27, SMAS & CHỐT SỔ CSV ================= -->
+            <section class="slide-view" id="slide-7">
+                <div class="stage-card">
+                    <div class="sgk-badge">📋 BƯỚC CUỐI DÀNH CHO GIÁO VIÊN • CHỐT ĐIỂM &amp; ĐÁNH GIÁ THÔNG TƯ 27 / SMAS</div>
+                    <h2 class="slide-title">✅ Rà Soát Điểm Các Tổ &amp; Đánh Giá Học Sinh</h2>
+
+                    <div class="review-panel">
+                        <div class="review-panel-head">
+                            <h3>🏁 1. Rà soát điểm các tổ (Sửa trực tiếp trước khi xuất CSV)</h3>
+                        </div>
+                        <div class="review-teams-grid" id="reviewTeamsGrid"></div>
+                    </div>
+
+                    <div class="review-panel">
+                        <div class="review-panel-head">
+                            <h3>👩‍🎓 2. Bảng đánh giá Thông tư 27 &amp; Nhận xét SMAS</h3>
+                            <span class="review-stats-pill" id="reviewStudentStats">0/0 em</span>
+                        </div>
+                        <div class="review-toolbar">
+                            <input type="text" id="reviewSearchInput" class="review-search" placeholder="🔍 Tìm tên học sinh hoặc tên tổ..." oninput="renderReviewSlide()">
+                            <button type="button" class="review-filter-btn active" data-rfilter="all" onclick="setReviewFilter('all')">Tất cả</button>
+                            <button type="button" class="review-filter-btn" data-rfilter="active" onclick="setReviewFilter('active')">Đã tham gia</button>
+                            <button type="button" class="review-filter-btn" data-rfilter="idle" onclick="setReviewFilter('idle')">Chưa phát biểu</button>
+                            <button type="button" class="review-filter-btn" onclick="resetAllStudentOverrides()">↺ Đặt lại đánh giá</button>
+                        </div>
+                        <div class="review-table-wrap">
+                            <table class="review-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:46px;">STT</th>
+                                        <th>Họ và Tên · Tổ / Nhiệm vụ</th>
+                                        <th style="width:74px;text-align:center;">Lượt</th>
+                                        <th style="width:170px;">Xếp loại TT27</th>
+                                        <th>Nhận xét SMAS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reviewStudentsTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="footer-nav">
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(6)">◀ Quay lại Bảng vàng</button>
+                        <button class="btn-nav-step" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="exportLessonCsv()">📥 Xuất CSV Chuẩn SMAS &amp; Lưu Drive</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= SIDEBAR PHẢI: BẢNG ĐIỂM CÁC TỔ & CÔNG CỤ GIÁO VIÊN ================= -->
+        <aside class="side-panel" id="sidebarPanel">
+            <div class="side-title">
+                <span>🏆 Bảng Điểm Tổ</span>
+                <span style="font-size:0.84rem;color:#64748b;font-weight:800;">Bấm tổ đổi lượt</span>
+            </div>
+
+            <div class="team-count-ctrl">
+                <button class="btn-mini-ctrl" type="button" onclick="changeTeamCount(-1)">[- Bớt Tổ]</button>
+                <button class="btn-mini-ctrl" type="button" onclick="changeTeamCount(1)">[+ Thêm Tổ]</button>
+            </div>
+
+            <div id="teamCardsContainer"></div>
+
+            <div class="side-tools">
+                <button class="btn-side-tool" type="button" style="background:#eff6ff;color:#1e3a8a;border:2px solid #bfdbfe;" onclick="openAddStudentModal()">➕ Thêm Học Sinh Vãng Lai</button>
+                <button class="btn-side-tool" type="button" style="background:#fef3c7;color:#92400e;border:2px solid #fcd34d;" onclick="goSlide(6)">🏆 Tổng Kết &amp; Xuất CSV</button>
+                <button class="btn-side-tool" type="button" style="background:#fee2e2;color:#b91c1c;border:2px solid #fca5a5;" onclick="resetLessonSession()">🔄 Dạy Lớp Mới</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- GIANT GACHA MODAL (PICKED != DONE) -->
+    <div class="modal-backdrop" id="gachaModal" onclick="if(event.target===this)closeGachaModal()">
+        <div class="gacha-box">
+            <div style="font-size:1.25rem;font-weight:900;color:#b45309;">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
+            <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
+            <div style="font-size:1.05rem;font-weight:700;color:#475569;margin-bottom:20px;" id="gachaHintText">
+                Nếu bạn này vắng hoặc thuộc tổ khác, Thầy bấm 🎲 quay tiếp nha (không mất lượt)!
+            </div>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                <button class="btn-gacha" style="width:68px;height:56px;font-size:2rem;" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                <button class="btn-nav-step" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="confirmGachaStudent()">✅ Chốt bạn này lên bảng</button>
+                <button class="btn-nav-step secondary" type="button" onclick="closeGachaModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM HỌC SINH -->
+    <div class="modal-backdrop" id="addStudentModal" onclick="if(event.target===this)closeAddStudentModal()">
+        <div class="gacha-box" style="max-width:520px;border-color:var(--k3-primary);">
+            <h3 style="margin:0 0 10px;font-size:1.5rem;font-weight:900;">➕ Thêm Học Sinh Vào Danh Sách</h3>
+            <textarea id="addStudentInput" rows="5" placeholder="Nhập tên học sinh (mỗi em 1 dòng)..." style="width:100%;padding:12px;border-radius:14px;border:2px solid #94a3b8;font-size:1.08rem;font-weight:700;margin-bottom:16px;"></textarea>
+            <div style="display:flex;justify-content:center;gap:10px;">
+                <button class="btn-nav-step" type="button" onclick="saveNewStudents()">Lưu danh sách</button>
+                <button class="btn-nav-step secondary" type="button" onclick="closeAddStudentModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const GRADE = '3';
+            const LESSON_NO = '15';
+            const LESSON_KEY = 'K3_T15';
+            const STORAGE_PREFIX = 'bgtieu_hoc_k3_tiet_15_';
+            const QDATA = window.QUESTS_DATA;
+
+            let state = {
+                started: false,
+                classId: '3_2',
+                startingScore: 1000,
+                currentSlide: 1,
+                sidebarHidden: false,
+                teams: [],
+                activeTeamIdx: 0,
+                students: [],
+                doneStudents: [],
+                /* Slide 1 */
+                warmupChallengeIdx: 0,
+                /* Slide 3 */
+                exploreTab: 'animals',
+                animalStep: 1,            // 1 | 2 | 3 (done)
+                animalStep1Placed: {},    // { id: 'water' | 'land' }
+                animalStep2Placed: {},    // { id: 'forest' | 'home' }
+                animalSelectedId: null,
+                animalFind1Solved: false,
+                animalFind2Solved: false,
+                aiDirtyMode: false,
+                aiTested: false,
+                /* Slide 4 */
+                practiceTab: 'produce',
+                producePlaced: {},        // { id: 'cu' | 'qua' | 'rau' }
+                produceSelectedId: null,
+                numberMode: 'evenodd',    // 'evenodd' | 'range10'
+                numberPlaced: {},         // { 'evenodd': { 7: 'B', ... }, 'range10': {} }
+                numberSelected: null,
+                numberTurnCount: 0,
+                numberFindSolved: { evenodd: false, range10: false },
+                /* Slide 5 */
+                summaryRevealed: [false, false, false],
+                activeSummaryQuizIdx: 0,
+                summaryQuizResults: {},
+                /* Telemetry & ReviewExport */
+                logs: [],
+                studentTeamMap: {},
+                studentOverrides: {},
+                manualOffsetByStation: {},
+                appliedLiveByClient: {}
+            };
+
+            let sessionManager = null;
+            let editingTeamIdx = null;
+            let gachaTargetSelectId = null;
+            let gachaIsTeamTurn = false;
+            let gachaPickedName = '';
+            let gachaTimer = null;
+
+            /* Bộ bấm giờ mềm cho Slide 1 (chỉ dùng tại chỗ, không lưu vào storage) */
+            const warmupRuntime = {
+                startedAt: 0,
+                messyTime: null,
+                neatTime: null
+            };
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function buildStorageKey(classId) {
+                if (window.TeamHub && typeof window.TeamHub.buildStorageKey === 'function') {
+                    return window.TeamHub.buildStorageKey(STORAGE_PREFIX, classId);
+                }
+                const safeCls = String(classId || '3_2').replace(/[^a-zA-Z0-9_-]/g, '-');
+                return `${STORAGE_PREFIX}${safeCls}_state`;
+            }
+
+            function initTeams(count, startingScore) {
+                const n = Math.max(2, Math.min(6, Number(count) || 4));
+                const score = Math.max(0, Number(startingScore) || window.STARTING_SCORE || 1000);
+                return Array.from({ length: n }, (_, i) => ({
+                    id: i + 1,
+                    name: `Tổ ${i + 1}`,
+                    score
+                }));
+            }
+
+            function getActiveTeam() {
+                return state.teams[state.activeTeamIdx] || state.teams[0];
+            }
+
+            function formatClassDisplay(classId) {
+                return `Lớp ${String(classId || '3_2').replace('_', '/')}`;
+            }
+
+            function saveState() {
+                if (sessionManager) sessionManager.save(state);
+            }
+
+            async function loadStudentsForClass(classId) {
+                try {
+                    const list = await window.loadLessonStudents(classId, '../../assets/data/');
+                    if (Array.isArray(list) && list.length > 0) {
+                        return list.map(s => s.displayName || s.name);
+                    }
+                } catch (_) {}
+                const fallback = window.getClassStudents ? window.getClassStudents(classId, '3_2') : [];
+                if (fallback.length > 0) return fallback;
+                return Array.from({ length: 10 }, (_, i) => `Học sinh ${i + 1}`);
+            }
+
+            function initSetupClassPicker() {
+                const sel = document.getElementById('classSel');
+                if (sel && typeof window.renderAllClassOptions === 'function') {
+                    sel.innerHTML = window.renderAllClassOptions('3_2');
+                    sel.value = '3_2';
+                    sel.dataset.allClassesEnhanced = 'true';
+                }
+                if (window.TeamHub && typeof window.TeamHub.mountSetup === 'function') {
+                    window.TeamHub.mountSetup({
+                        lessonKey: LESSON_KEY,
+                        lessonTitle: 'Tin học 3 · Bài 7: Sắp xếp để dễ tìm',
+                        storagePrefix: STORAGE_PREFIX,
+                        tvOnly: true
+                    });
+                }
+            }
+
+            function sanitizeRestoredState(teamCount, startingScore) {
+                if (!Array.isArray(state.teams) || state.teams.length < 2) {
+                    state.teams = initTeams(teamCount, startingScore);
+                }
+                state.activeTeamIdx = Math.max(0, Math.min(state.teams.length - 1, Number(state.activeTeamIdx) || 0));
+                state.currentSlide = Math.max(1, Math.min(7, Number(state.currentSlide) || 1));
+                if (!Array.isArray(state.doneStudents)) state.doneStudents = [];
+                if (!Array.isArray(state.logs)) state.logs = [];
+                if (!state.animalStep1Placed || typeof state.animalStep1Placed !== 'object') state.animalStep1Placed = {};
+                if (!state.animalStep2Placed || typeof state.animalStep2Placed !== 'object') state.animalStep2Placed = {};
+                if (!state.producePlaced || typeof state.producePlaced !== 'object') state.producePlaced = {};
+                if (!state.numberPlaced || typeof state.numberPlaced !== 'object') state.numberPlaced = { evenodd: {}, range10: {} };
+                if (!state.numberPlaced.evenodd) state.numberPlaced.evenodd = {};
+                if (!state.numberPlaced.range10) state.numberPlaced.range10 = {};
+                if (!state.numberFindSolved || typeof state.numberFindSolved !== 'object') {
+                    state.numberFindSolved = { evenodd: false, range10: false };
+                }
+                if (!Array.isArray(state.summaryRevealed) || state.summaryRevealed.length !== 3) {
+                    state.summaryRevealed = [false, false, false];
+                }
+                if (!state.summaryQuizResults || typeof state.summaryQuizResults !== 'object') state.summaryQuizResults = {};
+                if (!state.studentTeamMap) state.studentTeamMap = {};
+                if (!state.studentOverrides) state.studentOverrides = {};
+                if (!state.manualOffsetByStation) state.manualOffsetByStation = {};
+                if (!state.appliedLiveByClient) state.appliedLiveByClient = {};
+            }
+
+            window.startLesson = async function () {
+                if (window.TeamHub && typeof window.TeamHub.readSetupProfile === 'function') {
+                    window.TeamHub.readSetupProfile();
+                }
+
+                const classId = document.getElementById('classSel').value || '3_2';
+                const teamCount = Number(document.getElementById('teamCountSel').value) || 4;
+                const startingScore = Math.max(0, Number(document.getElementById('startScoreInput').value) || 1000);
+
+                state.classId = classId;
+                state.startingScore = startingScore;
+                state.teams = initTeams(teamCount, startingScore);
+                state.activeTeamIdx = 0;
+
+                sessionManager = window.createSessionStateManager({
+                    storageKey: buildStorageKey(classId),
+                    defaultState: state,
+                    autoRestoreMsg: `⚡ Đã tự động khôi phục dữ liệu phiên trước của ${formatClassDisplay(classId)}!`
+                });
+
+                const restored = sessionManager ? sessionManager.restore() : null;
+                if (restored && restored.started) {
+                    state = Object.assign({}, state, restored);
+                    state.classId = classId;
+                    sanitizeRestoredState(teamCount, startingScore);
+                    if (!Array.isArray(state.students) || state.students.length === 0) {
+                        state.students = await loadStudentsForClass(classId);
+                    }
+                    saveState();
+                } else {
+                    state.students = await loadStudentsForClass(classId);
+                    state.started = true;
+                    sanitizeRestoredState(teamCount, startingScore);
+                    saveState();
+                }
+
+                document.getElementById('setup-screen').style.display = 'none';
+                document.getElementById('app-shell').classList.add('active');
+                document.getElementById('btn-hamburger').style.display = 'inline-flex';
+                document.getElementById('activeClassBadge').textContent = formatClassDisplay(state.classId);
+
+                window.updateVietnameseDate();
+                renderAll();
+                goSlide(state.currentSlide || 1, true);
+                if (window.SFX) window.SFX.click();
+            };
+
+            /* ================= SIDEBAR & NAVIGATION ================= */
+            window.toggleSidebar = function () {
+                state.sidebarHidden = !state.sidebarHidden;
+                applySidebarState();
+                saveState();
+            };
+
+            function applySidebarState() {
+                const shell = document.getElementById('app-shell');
+                const btn = document.getElementById('btn-hamburger');
+                if (state.sidebarHidden) {
+                    shell.classList.add('sidebar-hidden');
+                    btn.textContent = '☰';
+                    btn.title = 'Hiện bảng điểm tổ';
+                } else {
+                    shell.classList.remove('sidebar-hidden');
+                    btn.textContent = '◀';
+                    btn.title = 'Thu gọn bảng điểm tổ';
+                }
+            }
+
+            window.goSlide = function (n, skipSave) {
+                const slideNum = Math.max(1, Math.min(7, Number(n) || 1));
+                state.currentSlide = slideNum;
+
+                document.querySelectorAll('.slide-view').forEach(el => el.classList.remove('active'));
+                const target = document.getElementById(`slide-${slideNum}`);
+                if (target) target.classList.add('active');
+
+                document.querySelectorAll('.nav-tab').forEach(btn => {
+                    btn.classList.toggle('active', Number(btn.dataset.slide) === slideNum);
+                });
+
+                if (slideNum === 1) renderWarmupSlide();
+                if (slideNum === 3) renderExploreSlide();
+                if (slideNum === 4) renderPracticeSlide();
+                if (slideNum === 5) renderSummaryScreen();
+                if (slideNum === 6) renderLeaderboard(true);
+                if (slideNum === 7) renderReviewSlide();
+
+                if (!skipSave) saveState();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            /* ================= QUẢN LÝ TỔ & ĐIỂM ================= */
+            function syncTurnPills() {
+                const team = getActiveTeam();
+                if (!team) return;
+                ['animalTurnPill', 'produceTurnPill', 'numberTurnPill', 'summaryTurnPill'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = team.name;
+                });
+            }
+
+            window.switchTeamTurn = function (idx) {
+                if (idx < 0 || idx >= state.teams.length) return;
+                state.activeTeamIdx = idx;
+                state.numberTurnCount = 0;
+                editingTeamIdx = null;
+                renderTeamsSidebar();
+                syncTurnPills();
+                if (state.currentSlide === 5) renderSummaryScreen();
+                window.showToast(`🎯 Đã chuyển lượt sang ${state.teams[idx].name}!`, 'info');
+                if (window.SFX) window.SFX.click();
+                saveState();
+            };
+
+            window.changeTeamCount = function (delta) {
+                const nextCount = state.teams.length + delta;
+                if (nextCount < 2 || nextCount > 6) {
+                    window.showToast('⚠️ Lớp học hỗ trợ linh hoạt từ 2 đến 6 tổ!', 'warn');
+                    return;
+                }
+                if (delta > 0) {
+                    state.teams.push({
+                        id: nextCount,
+                        name: `Tổ ${nextCount}`,
+                        score: state.startingScore || 1000
+                    });
+                } else {
+                    state.teams.pop();
+                    if (state.activeTeamIdx >= state.teams.length) {
+                        state.activeTeamIdx = state.teams.length - 1;
+                    }
+                }
+                renderTeamsSidebar();
+                syncTurnPills();
+                if (state.currentSlide === 5) renderSummaryScreen();
+                if (state.currentSlide === 6) renderLeaderboard();
+                saveState();
+            };
+
+            window.startInlineScoreEdit = function (e, idx) {
+                e.stopPropagation();
+                editingTeamIdx = idx;
+                renderTeamsSidebar();
+                const input = document.getElementById(`score-input-${idx}`);
+                if (input) {
+                    input.focus();
+                    input.select();
+                }
+            };
+
+            window.commitInlineScoreEdit = function (idx, rawValue) {
+                const parsed = Number(rawValue);
+                if (!Number.isNaN(parsed) && parsed >= 0) {
+                    const oldScore = state.teams[idx].score;
+                    state.teams[idx].score = Math.round(parsed);
+                    const delta = state.teams[idx].score - oldScore;
+                    if (delta !== 0) {
+                        logEvent('Sửa điểm', state.teams[idx].name, 'Thầy', 'Điều chỉnh trực tiếp', 'Hợp lệ', delta);
+                    }
+                }
+                editingTeamIdx = null;
+                renderTeamsSidebar();
+                if (state.currentSlide === 6) renderLeaderboard();
+                if (state.currentSlide === 7) renderReviewSlide();
+                saveState();
+            };
+
+            window.handleScoreKey = function (e, idx) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    commitInlineScoreEdit(idx, e.target.value);
+                } else if (e.key === 'Escape') {
+                    editingTeamIdx = null;
+                    renderTeamsSidebar();
+                }
+            };
+
+            window.applyNoisePenalty = function (e, idx) {
+                e.stopPropagation();
+                const team = state.teams[idx];
+                const penalty = Math.round(team.score * 0.1);
+                team.score = Math.max(0, team.score - penalty);
+                if (typeof window.announcePointDeduction === 'function') {
+                    window.announcePointDeduction(team.name, penalty, 'Xu');
+                } else if (window.SFX) {
+                    window.SFX.penalty();
+                }
+                window.showToast(`📢 [${team.name}] Mất trật tự / ồn ào: Đã bị trừ 10% (-${penalty} Xu), còn ${team.score} Xu! 🤫`, 'bad');
+                logEvent('Phạt ồn (-10%)', team.name, 'Cả tổ', 'Giữ trật tự lớp học', 'Phạt 10%', -penalty);
+                renderTeamsSidebar();
+                if (state.currentSlide === 6) renderLeaderboard();
+                if (state.currentSlide === 7) renderReviewSlide();
+                saveState();
+            };
+
+            function renderTeamsSidebar() {
+                const container = document.getElementById('teamCardsContainer');
+                container.innerHTML = state.teams.map((t, idx) => {
+                    const isTurn = idx === state.activeTeamIdx;
+                    const scoreMarkup = (editingTeamIdx === idx)
+                        ? `<input id="score-input-${idx}" class="tcard-score-input" type="number" min="0" value="${t.score}" onclick="event.stopPropagation()" onkeydown="handleScoreKey(event, ${idx})" onblur="commitInlineScoreEdit(${idx}, this.value)">`
+                        : `<div class="tcard-score" onclick="startInlineScoreEdit(event, ${idx})" title="Nhấp để sửa điểm">${t.score}</div>`;
+                    return `
+                        <div class="tcard ${isTurn ? 'active' : ''}" onclick="switchTeamTurn(${idx})">
+                            <div class="tcard-top">
+                                <div class="tcard-name">${isTurn ? '🎯' : '🚩'} ${escapeHtml(t.name)}</div>
+                                ${scoreMarkup}
+                            </div>
+                            <div class="tcard-bottom">
+                                <span class="turn-tag">${isTurn ? '👉 ĐANG TỚI LƯỢT' : 'Xu thi đua'}</span>
+                                <button class="btn-noise" type="button" onclick="applyNoisePenalty(event, ${idx})">🤫 -10%</button>
+                            </div>
+                        </div>`;
+                }).join('');
+                syncTurnPills();
+            }
+
+            /* ================= HỌC SINH & GACHA (PICKED != DONE) ================= */
+            function getStudentOptionsMarkup(selectedVal = '') {
+                const doneSet = new Set(state.doneStudents);
+                const opts = state.students.map(name => {
+                    const mark = doneSet.has(name) ? ' ✅' : '';
+                    const safe = escapeHtml(name);
+                    const sel = selectedVal === name ? ' selected' : '';
+                    return `<option value="${safe}"${sel}>${safe}${mark}</option>`;
+                }).join('');
+                return `<option value="">-- Chọn tên học sinh --</option>${opts}`;
+            }
+
+            function populateAllStudentSelects() {
+                ['sel-warmup-1', 'sel-animal', 'sel-ai-talk', 'sel-produce', 'sel-number', 'sel-recall', 'sel-summary'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    const prev = el.value;
+                    el.innerHTML = getStudentOptionsMarkup(prev);
+                });
+            }
+
+            function markStudentDone(name) {
+                if (name && !state.doneStudents.includes(name)) {
+                    state.doneStudents.push(name);
+                    populateAllStudentSelects();
+                }
+            }
+
+            window.openGachaModal = function (selectId, isTeamTurn) {
+                gachaTargetSelectId = selectId;
+                gachaIsTeamTurn = Boolean(isTeamTurn);
+                document.getElementById('gachaModal').classList.add('open');
+                spinGachaAgain();
+            };
+
+            window.spinGachaAgain = function () {
+                if (gachaTimer) clearInterval(gachaTimer);
+                const doneSet = new Set(state.doneStudents);
+                const pool = state.students.filter(s => !doneSet.has(s));
+                const list = pool.length > 0 ? pool : state.students;
+
+                const box = document.getElementById('gachaDisplayName');
+                const hint = document.getElementById('gachaHintText');
+                hint.textContent = gachaIsTeamTurn
+                    ? `Đang tìm đại diện cho ${getActiveTeam().name} — Nếu ra bạn tổ khác, bấm 🎲 quay tiếp nha!`
+                    : 'Nếu bạn này vắng hoặc chưa sẵn sàng, bấm 🎲 quay tiếp nha (không mất lượt)!';
+
+                if (window.SFX) window.SFX.gacha();
+                let ticks = 0;
+                gachaTimer = setInterval(() => {
+                    box.textContent = list[Math.floor(Math.random() * list.length)];
+                    ticks++;
+                    if (ticks >= 12) {
+                        clearInterval(gachaTimer);
+                        gachaTimer = null;
+                        gachaPickedName = list[Math.floor(Math.random() * list.length)];
+                        box.textContent = gachaPickedName;
+                    }
+                }, 60);
+            };
+
+            window.confirmGachaStudent = function () {
+                if (gachaTimer) {
+                    clearInterval(gachaTimer);
+                    gachaTimer = null;
+                    gachaPickedName = document.getElementById('gachaDisplayName').textContent;
+                }
+                const sel = document.getElementById(gachaTargetSelectId);
+                if (sel && gachaPickedName) sel.value = gachaPickedName;
+                closeGachaModal();
+                window.showToast(`🎤 Mời bạn ${gachaPickedName}!`, 'ok');
+            };
+
+            window.closeGachaModal = function () {
+                if (gachaTimer) {
+                    clearInterval(gachaTimer);
+                    gachaTimer = null;
+                }
+                document.getElementById('gachaModal').classList.remove('open');
+            };
+
+            function logEvent(stage, teamName, studentName, content, result, deltaScore, tt27 = '') {
+                state.logs.push({
+                    time: new Date().toLocaleTimeString('vi-VN'),
+                    stage,
+                    teamName,
+                    studentName,
+                    content,
+                    result,
+                    deltaScore,
+                    tt27
+                });
+            }
+
+            window.recordFreeTalk = function (selectId, topic, level) {
+                if (!window.requireStudent(selectId, 'ghi nhận phát biểu')) return;
+                const studentName = document.getElementById(selectId).value;
+                const isGood = level === 'T';
+                logEvent('Phát biểu tự do', 'Cá nhân (Không tính điểm tổ)', studentName, topic, isGood ? 'Đúng' : 'Cần gợi ý', 0, level);
+                markStudentDone(studentName);
+                if (window.SFX) isGood ? window.SFX.correct() : window.SFX.click();
+                window.showToast(`📝 Đã ghi nhận ${studentName} (Mức ${level})`, isGood ? 'ok' : 'info');
+                saveState();
+            };
+
+            /* ================= ĐỒ HỌA SVG TRỰC QUAN (RAU QUẢ & KHẨU TRANG AI) ================= */
+            function renderProduceSvg(artKey) {
+                const svgs = {
+                    carot: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M36 16c6-8 14-6 14-6s-2 8-10 11" fill="#16a34a"/><path d="M32 14c-2-8 4-11 4-11s5 5 2 12" fill="#22c55e"/><path d="M44 20c4 4 2 10-16 28-6 6-13 10-15 8s2-9 8-15c18-18 19-25 23-21z" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/><path d="M30 30l5 5M23 39l4 4" stroke="#fed7aa" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+                    nhan: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M32 10v14M32 16l-12 10M32 16l12 10" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><path d="M34 10c8-4 14 2 10 8-5 2-10-2-10-8z" fill="#22c55e"/><circle cx="20" cy="34" r="10" fill="#d97706" stroke="#92400e" stroke-width="2.2"/><circle cx="44" cy="34" r="10" fill="#d97706" stroke="#92400e" stroke-width="2.2"/><circle cx="32" cy="46" r="11" fill="#f59e0b" stroke="#92400e" stroke-width="2.2"/><circle cx="29" cy="42" r="3" fill="#fde68a" opacity="0.7"/></svg>`,
+                    mongtoi: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M32 54V16" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/><path d="M32 22c-12-10-20 0-16 10 4 8 16 4 16-10z" fill="#22c55e" stroke="#15803d" stroke-width="2"/><path d="M32 26c12-10 20 0 16 10-4 8-16 4-16-10z" fill="#16a34a" stroke="#15803d" stroke-width="2"/><path d="M32 38c-11-7-18 2-14 10 4 7 14 2 14-10z" fill="#4ade80" stroke="#15803d" stroke-width="2"/><path d="M32 16c-6-8 0-12 6-6 3 4 0 8-6 6z" fill="#4ade80" stroke="#15803d" stroke-width="2"/></svg>`,
+                    duahau: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M8 38a24 24 0 0 0 48 0H8z" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/><path d="M13 38a19 19 0 0 0 38 0H13z" fill="#ef4444"/><circle cx="24" cy="44" r="2" fill="#0f172a"/><circle cx="32" cy="47" r="2" fill="#0f172a"/><circle cx="40" cy="44" r="2" fill="#0f172a"/><circle cx="28" cy="41" r="1.8" fill="#0f172a"/><circle cx="36" cy="41" r="1.8" fill="#0f172a"/></svg>`,
+                    khoaitay: `<svg viewBox="0 0 64 64" width="54" height="54"><ellipse cx="32" cy="36" rx="22" ry="16" transform="rotate(-14 32 36)" fill="#d4a373" stroke="#92400e" stroke-width="2.5"/><circle cx="22" cy="32" r="2" fill="#92400e"/><circle cx="36" cy="28" r="1.8" fill="#92400e"/><circle cx="42" cy="38" r="2.2" fill="#92400e"/><circle cx="28" cy="42" r="1.7" fill="#92400e"/></svg>`,
+                    mit: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M32 8v8" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="37" rx="18" ry="21" fill="#84cc16" stroke="#3f6212" stroke-width="2.5"/><path d="M22 26l3 3M32 22l3 3M40 28l3 3M20 38l3 3M30 35l3 3M41 40l3 3M25 48l3 3M35 47l3 3" stroke="#365314" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+                    bapcai: `<svg viewBox="0 0 64 64" width="54" height="54"><circle cx="32" cy="34" r="21" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/><path d="M16 32c4-12 20-16 28-4M20 46c8 4 22 0 26-14M28 18c-8 8-8 22 4 30" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="34" r="9" fill="#bbf7d0" opacity="0.65"/></svg>`,
+                    nho: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M32 10v8M32 14c8-6 14-2 10 4" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="26" r="7" fill="#9333ea" stroke="#581c87" stroke-width="2"/><circle cx="38" cy="26" r="7" fill="#9333ea" stroke="#581c87" stroke-width="2"/><circle cx="31" cy="30" r="7" fill="#a855f7" stroke="#581c87" stroke-width="2"/><circle cx="25" cy="38" r="7" fill="#9333ea" stroke="#581c87" stroke-width="2"/><circle cx="37" cy="38" r="7" fill="#9333ea" stroke="#581c87" stroke-width="2"/><circle cx="31" cy="48" r="7" fill="#a855f7" stroke="#581c87" stroke-width="2"/></svg>`,
+                    suhao: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M26 24L16 10M32 22V8M38 24l10-14" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="15" cy="11" rx="6" ry="4" fill="#22c55e"/><ellipse cx="32" cy="9" rx="6" ry="4" fill="#16a34a"/><ellipse cx="49" cy="11" rx="6" ry="4" fill="#22c55e"/><circle cx="32" cy="40" r="17" fill="#bef264" stroke="#4d7c0f" stroke-width="2.5"/><path d="M23 36c4-3 14-3 18 0" stroke="#65a30d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+                    catim: `<svg viewBox="0 0 64 64" width="54" height="54"><path d="M38 14c4-6 10-4 10-4" stroke="#15803d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M30 16l8-4 8 6-6 6-10-2z" fill="#16a34a"/><path d="M36 18c8 4 10 18 2 30-6 9-18 10-24 3-6-6-2-16 8-22 6-4 10-13 14-11z" fill="#7e22ce" stroke="#4c1d95" stroke-width="2.5"/><path d="M22 40c2-5 6-9 10-12" stroke="#d8b4fe" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/></svg>`
+                };
+                return svgs[artKey] || `<span style="font-size:2.3rem;">🥗</span>`;
+            }
+
+            function renderAiStudentSvg(sample, size = 66) {
+                const maskMarkup = sample.hasMask
+                    ? `<path d="M17 34h30v12c0 5-7 8-15 8s-15-3-15-8V34z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                       <path d="M17 37l-5-3M47 37l5-3M22 40h20M22 45h20" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>`
+                    : `<path d="M24 41c4 5 12 5 16 0" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/>
+                       <circle cx="21" cy="38" r="2.5" fill="#fda4af" opacity="0.75"/>
+                       <circle cx="43" cy="38" r="2.5" fill="#fda4af" opacity="0.75"/>`;
+                return `
+                    <svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-label="${escapeHtml(sample.name)}">
+                        <rect width="64" height="64" rx="14" fill="#f1f5f9"/>
+                        <path d="M12 64c2-11 10-16 20-16s18 5 20 16z" fill="${sample.shirt}"/>
+                        <circle cx="32" cy="31" r="18" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+                        <path d="M14 28c1-13 9-19 18-19s17 6 18 19c-4-5-11-7-18-7s-14 2-18 7z" fill="${sample.hair}"/>
+                        <circle cx="25" cy="30" r="2.4" fill="#0f172a"/>
+                        <circle cx="39" cy="30" r="2.4" fill="#0f172a"/>
+                        ${maskMarkup}
+                    </svg>`;
+            }
+
+            /* ================= SLIDE 1: KHỞI ĐỘNG (2 KHUNG ĐỐI LẬP) ================= */
+            function renderWarmupSlide() {
+                const w = QDATA.warmup;
+                const ch = w.challenges[state.warmupChallengeIdx] || w.challenges[0];
+                document.getElementById('warmupTargetText').textContent = `🎯 ${ch.prompt}`;
+
+                document.getElementById('warmupChallengePills').innerHTML = w.challenges.map((c, idx) => `
+                    <button type="button" class="warmup-pill ${idx === state.warmupChallengeIdx ? 'active' : ''}" onclick="selectWarmupChallenge(${idx})">
+                        Lượt ${idx + 1}
+                    </button>
+                `).join('');
+
+                if (!warmupRuntime.startedAt) warmupRuntime.startedAt = Date.now();
+
+                const messyBadge = document.getElementById('timerMessyBadge');
+                messyBadge.textContent = warmupRuntime.messyTime != null ? `✅ Tìm ra: ${warmupRuntime.messyTime}s` : '👆 Bấm vào món đồ';
+                messyBadge.className = `timer-chip ${warmupRuntime.messyTime != null ? 'done' : ''}`;
+
+                const neatBadge = document.getElementById('timerNeatBadge');
+                neatBadge.textContent = warmupRuntime.neatTime != null ? `⚡ Tìm ra: ${warmupRuntime.neatTime}s` : '👆 Bấm vào món đồ';
+                neatBadge.className = `timer-chip ${warmupRuntime.neatTime != null ? 'done' : ''}`;
+
+                /* Render Khung A: Lộn xộn */
+                document.getElementById('warmupMessyBoard').innerHTML = w.items.map(it => {
+                    const isFound = warmupRuntime.messyTime != null && it.id === ch.targetId;
+                    const iconHtml = it.isNum
+                        ? `<span class="item-num">${escapeHtml(it.icon)}</span>`
+                        : `<span class="item-ico">${it.icon}</span>`;
+                    return `
+                        <button type="button" class="messy-item ${isFound ? 'found' : ''}"
+                            style="left:${it.messyPos.x}%;top:${it.messyPos.y}%;--rot:${it.messyPos.rot}deg;"
+                            onclick="clickWarmupItem('messy', '${it.id}', this)">
+                            ${iconHtml}
+                            <span class="item-lbl">${escapeHtml(it.label)}</span>
+                        </button>`;
+                }).join('');
+
+                /* Render Khung B: Xếp gọn 4 nhóm */
+                document.getElementById('warmupNeatBoard').innerHTML = w.groups.map(grp => {
+                    const grpItems = w.items.filter(it => it.group === grp.id);
+                    return `
+                        <div class="neat-shelf" style="border-color:${grp.border};background:${grp.bg};">
+                            <div class="neat-shelf-title" style="background:#ffffff;color:${grp.color};">${grp.icon} ${escapeHtml(grp.label)}</div>
+                            <div class="neat-shelf-grid">
+                                ${grpItems.map(it => {
+                                    const isFound = warmupRuntime.neatTime != null && it.id === ch.targetId;
+                                    const iconHtml = it.isNum
+                                        ? `<span class="item-num">${escapeHtml(it.icon)}</span>`
+                                        : `<span class="item-ico">${it.icon}</span>`;
+                                    return `
+                                        <button type="button" class="neat-item ${isFound ? 'found' : ''}" onclick="clickWarmupItem('neat', '${it.id}', this)">
+                                            ${iconHtml}
+                                            <span class="item-lbl">${escapeHtml(it.label)}</span>
+                                        </button>`;
+                                }).join('')}
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            window.selectWarmupChallenge = function (idx) {
+                state.warmupChallengeIdx = idx;
+                warmupRuntime.startedAt = Date.now();
+                warmupRuntime.messyTime = null;
+                warmupRuntime.neatTime = null;
+                if (window.SFX) window.SFX.click();
+                renderWarmupSlide();
+                saveState();
+            };
+
+            window.resetWarmupRound = function () {
+                warmupRuntime.startedAt = Date.now();
+                warmupRuntime.messyTime = null;
+                warmupRuntime.neatTime = null;
+                if (window.SFX) window.SFX.click();
+                renderWarmupSlide();
+            };
+
+            window.clickWarmupItem = function (board, itemId, btnEl) {
+                const ch = QDATA.warmup.challenges[state.warmupChallengeIdx] || QDATA.warmup.challenges[0];
+                if (itemId === ch.targetId) {
+                    const sec = Math.max(0.3, Math.round(((Date.now() - warmupRuntime.startedAt) / 1000) * 10) / 10);
+                    if (board === 'messy' && warmupRuntime.messyTime == null) {
+                        warmupRuntime.messyTime = sec;
+                        warmupRuntime.startedAt = Date.now();
+                        window.showToast(`✅ Tìm thấy ở Khung A (lộn xộn) trong ${sec} giây! Giờ thử Khung B nha!`, 'ok');
+                    } else if (board === 'neat' && warmupRuntime.neatTime == null) {
+                        warmupRuntime.neatTime = sec;
+                        window.showToast(`⚡ Tìm thấy ở Khung B (xếp gọn) chỉ mất ${sec} giây!`, 'ok');
+                    }
+                    if (window.SFX) window.SFX.correct();
+                    renderWarmupSlide();
+                } else {
+                    if (window.SFX) window.SFX.wrong();
+                    if (btnEl) {
+                        btnEl.classList.add('wrong-flash');
+                        setTimeout(() => btnEl.classList.remove('wrong-flash'), 420);
+                    }
+                }
+            };
+
+            /* ================= SLIDE 3: KHÁM PHÁ (8 CON VẬT SGK) & TÍCH HỢP AI ================= */
+            window.switchExploreTab = function (tab) {
+                state.exploreTab = tab === 'ai' ? 'ai' : 'animals';
+                if (window.SFX) window.SFX.click();
+                renderExploreSlide();
+                saveState();
+            };
+
+            function renderExploreSlide() {
+                const isAi = state.exploreTab === 'ai';
+                document.getElementById('tab-explore-animals').classList.toggle('active', !isAi);
+                document.getElementById('tab-explore-ai').classList.toggle('active', isAi);
+                document.getElementById('explore-panel-animals').style.display = isAi ? 'none' : 'block';
+                document.getElementById('explore-panel-ai').style.display = isAi ? 'block' : 'none';
+                syncTurnPills();
+                if (isAi) renderAiPanel();
+                else renderAnimalSortPanel();
+            }
+
+            function renderAnimalSortPanel() {
+                const data = QDATA.animals;
+                const step = state.animalStep;
+
+                document.getElementById('animalStepTracker').innerHTML = `
+                    <span class="step-pill ${step === 1 ? 'active' : 'done'}">${step > 1 ? '✅' : '1️⃣'} Bước 1: Dưới nước / Trên cạn (8 thẻ)</span>
+                    <span class="step-pill ${step === 2 ? 'active' : (step > 2 ? 'done' : '')}">${step > 2 ? '✅' : '2️⃣'} Bước 2: Trong rừng / Nuôi trong nhà (5 thẻ)</span>
+                    <span class="step-pill ${step === 3 ? 'active' : ''}">3️⃣ So sánh &amp; Chốt định nghĩa</span>
+                `;
+
+                const ws = document.getElementById('animalWorkspace');
+                if (step === 1) {
+                    const remaining = data.cards.filter(c => !state.animalStep1Placed[c.id]);
+                    if (remaining.length > 0 && (!state.animalSelectedId || !remaining.some(r => r.id === state.animalSelectedId))) {
+                        state.animalSelectedId = remaining[0].id;
+                    }
+                    const selCard = remaining.find(c => c.id === state.animalSelectedId) || null;
+
+                    const trayHtml = remaining.length > 0 ? `
+                        <div class="tray-panel">
+                            <div class="tray-head">
+                                <span>📖 Hình 44 SGK (Trang 36) — Còn ${remaining.length}/8 thẻ con vật chưa xếp</span>
+                                <span style="color:var(--k3-primary);">Đang chọn: ${selCard ? `${selCard.icon} ${selCard.name}` : '—'}</span>
+                            </div>
+                            <div class="card-tray">
+                                ${remaining.map(c => `
+                                    <button type="button" class="sort-card ${selCard && selCard.id === c.id ? 'selected' : ''}" onclick="selectAnimalCard('${c.id}')">
+                                        <span class="sort-card-ico">${c.icon}</span>
+                                        <span class="sort-card-name">${escapeHtml(c.name)}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>` : '';
+
+                    const bucketsHtml = `
+                        <div class="buckets-2">
+                            ${data.step1Buckets.map(b => {
+                                const placed = data.cards.filter(c => state.animalStep1Placed[c.id] === b.id);
+                                return `
+                                    <div class="sort-bucket" id="animal-bucket-${b.id}" style="border-color:${b.border};background:${b.bg};color:${b.color};" onclick="placeAnimalCard(1, '${b.id}')">
+                                        <div class="bucket-hdr">
+                                            <span class="bucket-title">${b.icon} ${escapeHtml(b.title)}</span>
+                                            <span class="bucket-count">${placed.length} thẻ</span>
+                                        </div>
+                                        ${remaining.length > 0 && selCard ? `<div class="bucket-action-hint">👆 Bấm vào đây để xếp <strong>${selCard.icon} ${escapeHtml(selCard.name)}</strong></div>` : ''}
+                                        <div class="bucket-items">
+                                            ${placed.map(c => `<span class="placed-chip ${state.animalFind1Solved && c.isTarget ? 'spotlight' : ''}">${c.icon} ${escapeHtml(c.name)}</span>`).join('')}
+                                        </div>
+                                    </div>`;
+                            }).join('')}
+                        </div>`;
+
+                    const find1Html = remaining.length === 0 ? `
+                        <div class="find-challenge-box">
+                            <div class="find-challenge-title">🔍 Câu hỏi tìm nhanh Bước 1: Muốn tìm thẻ <strong>Con voi 🐘</strong>, ta mở hộp nào?</div>
+                            <div class="find-btn-row">
+                                <button type="button" class="find-choice-btn" onclick="answerAnimalFind(1, 'water')">🌊 Hộp Sống dưới nước (3 thẻ)</button>
+                                <button type="button" class="find-choice-btn ${state.animalFind1Solved ? 'correct' : ''}" onclick="answerAnimalFind(1, 'land')">🌿 Hộp Sống trên cạn (5 thẻ)</button>
+                            </div>
+                            ${state.animalFind1Solved ? `
+                                <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                                    <span style="font-weight:900;color:#14532d;font-size:1.1rem;">✅ Đúng rồi! Tìm trong hộp Trên cạn chỉ cần dò <strong>5 thẻ</strong> (ít hơn 8 thẻ ban đầu).</span>
+                                    <button type="button" class="btn-nav-step" onclick="goAnimalStep(2)">▶ Sang Bước 2: Chia nhỏ hộp Trên cạn</button>
+                                </div>` : ''}
+                        </div>` : '';
+
+                    ws.innerHTML = trayHtml + bucketsHtml + find1Html;
+                } else if (step === 2) {
+                    const landCards = data.cards.filter(c => c.step1 === 'land');
+                    const remaining = landCards.filter(c => !state.animalStep2Placed[c.id]);
+                    if (remaining.length > 0 && (!state.animalSelectedId || !remaining.some(r => r.id === state.animalSelectedId))) {
+                        state.animalSelectedId = remaining[0].id;
+                    }
+                    const selCard = remaining.find(c => c.id === state.animalSelectedId) || null;
+
+                    const trayHtml = remaining.length > 0 ? `
+                        <div class="tray-panel">
+                            <div class="tray-head">
+                                <span>📖 Hình 45 SGK — Phân loại tiếp 5 con vật sống trên cạn (còn ${remaining.length}/5 thẻ)</span>
+                                <span style="color:var(--k3-primary);">Đang chọn: ${selCard ? `${selCard.icon} ${selCard.name}` : '—'}</span>
+                            </div>
+                            <div class="card-tray">
+                                ${remaining.map(c => `
+                                    <button type="button" class="sort-card ${selCard && selCard.id === c.id ? 'selected' : ''}" onclick="selectAnimalCard('${c.id}')">
+                                        <span class="sort-card-ico">${c.icon}</span>
+                                        <span class="sort-card-name">${escapeHtml(c.name)}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>` : '';
+
+                    const bucketsHtml = `
+                        <div class="buckets-2">
+                            ${data.step2Buckets.map(b => {
+                                const placed = landCards.filter(c => state.animalStep2Placed[c.id] === b.id);
+                                return `
+                                    <div class="sort-bucket" id="animal-bucket-${b.id}" style="border-color:${b.border};background:${b.bg};color:${b.color};" onclick="placeAnimalCard(2, '${b.id}')">
+                                        <div class="bucket-hdr">
+                                            <span class="bucket-title">${b.icon} ${escapeHtml(b.title)}</span>
+                                            <span class="bucket-count">${placed.length} thẻ</span>
+                                        </div>
+                                        ${remaining.length > 0 && selCard ? `<div class="bucket-action-hint">👆 Bấm vào đây để xếp <strong>${selCard.icon} ${escapeHtml(selCard.name)}</strong></div>` : ''}
+                                        <div class="bucket-items">
+                                            ${placed.map(c => `<span class="placed-chip ${state.animalFind2Solved && c.isTarget ? 'spotlight' : ''}">${c.icon} ${escapeHtml(c.name)}</span>`).join('')}
+                                        </div>
+                                    </div>`;
+                            }).join('')}
+                        </div>`;
+
+                    const find2Html = remaining.length === 0 ? `
+                        <div class="find-challenge-box">
+                            <div class="find-challenge-title">🔍 Câu hỏi tìm nhanh Bước 2: Giờ tìm lại thẻ <strong>Con voi 🐘</strong> ở hộp nào?</div>
+                            <div class="find-btn-row">
+                                <button type="button" class="find-choice-btn ${state.animalFind2Solved ? 'correct' : ''}" onclick="answerAnimalFind(2, 'forest')">🌲 Hộp Sống trong rừng (3 thẻ)</button>
+                                <button type="button" class="find-choice-btn" onclick="answerAnimalFind(2, 'home')">🏠 Hộp Nuôi trong nhà (2 thẻ)</button>
+                            </div>
+                            ${state.animalFind2Solved ? `
+                                <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                                    <span style="font-weight:900;color:#14532d;font-size:1.1rem;">✅ Chính xác! Chỉ còn đúng <strong>3 thẻ</strong> trong hộp Sống trong rừng — tìm thấy Con voi ngay lập tức!</span>
+                                    <button type="button" class="btn-nav-step" onclick="goAnimalStep(3)">▶ Xem So sánh &amp; Chốt định nghĩa</button>
+                                </div>` : ''}
+                        </div>` : '';
+
+                    ws.innerHTML = trayHtml + bucketsHtml + find2Html;
+                } else {
+                    ws.innerHTML = `
+                        <div class="compare-funnel">
+                            <div class="funnel-card" style="border-color:#f87171;background:#fef2f2;">
+                                <div class="funnel-num" style="color:#b91c1c;">8 thẻ</div>
+                                <div class="funnel-lbl">Để chung 1 đống lộn xộn → tìm lâu nhất</div>
+                            </div>
+                            <div class="funnel-card" style="border-color:#60a5fa;background:#eff6ff;">
+                                <div class="funnel-num" style="color:#1d4ed8;">5 thẻ</div>
+                                <div class="funnel-lbl">Chia Dưới nước / Trên cạn → nhanh hơn</div>
+                            </div>
+                            <div class="funnel-card" style="border-color:#22c55e;background:#f0fdf4;">
+                                <div class="funnel-num" style="color:#15803d;">3 thẻ 🐘</div>
+                                <div class="funnel-lbl">Chia tiếp Trong rừng / Trong nhà → <strong>nhanh nhất!</strong></div>
+                            </div>
+                        </div>
+                        <div style="background:#ecfdf5;border:3px solid #16a34a;border-radius:18px;padding:18px 22px;font-size:1.25rem;font-weight:800;color:#14532d;line-height:1.55;">
+                            💡 <strong>CHỐT ĐỊNH NGHĨA:</strong> <strong>Sắp xếp</strong> là phân loại đồ vật, dữ liệu vào các nhóm có <strong>đặc điểm chung</strong>. Phân loại theo nhóm càng hợp lí, tìm kiếm càng nhanh!
+                        </div>
+                        <div style="margin-top:14px;text-align:right;">
+                            <button type="button" class="btn-nav-step" style="background:#7c3aed;box-shadow:0 4px 0 #5b21b6;" onclick="switchExploreTab('ai')">🤖 Chuyển sang Tích hợp AI (3.D1.1.a) ▶</button>
+                        </div>`;
+                }
+            }
+
+            window.selectAnimalCard = function (cardId) {
+                state.animalSelectedId = cardId;
+                if (window.SFX) window.SFX.click();
+                renderAnimalSortPanel();
+            };
+
+            window.placeAnimalCard = function (step, bucketId) {
+                const data = QDATA.animals;
+                const pool = step === 1
+                    ? data.cards.filter(c => !state.animalStep1Placed[c.id])
+                    : data.cards.filter(c => c.step1 === 'land' && !state.animalStep2Placed[c.id]);
+                if (pool.length === 0) return;
+
+                if (!window.requireStudent('sel-animal', 'phân loại thẻ con vật')) return;
+                const studentName = document.getElementById('sel-animal').value;
+                const card = pool.find(c => c.id === state.animalSelectedId) || pool[0];
+                const expected = step === 1 ? card.step1 : card.step2;
+                const team = getActiveTeam();
+
+                if (bucketId === expected) {
+                    if (step === 1) state.animalStep1Placed[card.id] = bucketId;
+                    else state.animalStep2Placed[card.id] = bucketId;
+                    team.score += 50;
+                    markStudentDone(studentName);
+                    logEvent(`Khám phá 8 con vật (Bước ${step})`, team.name, studentName, `Xếp ${card.name}`, 'Đúng (+50 Xu)', 50, 'T');
+                    if (window.SFX) window.SFX.correct();
+                    window.showToast(`✅ Chính xác! ${team.name} (${studentName}) nhận +50 Xu!`, 'ok');
+
+                    state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
+                    document.getElementById('sel-animal').value = '';
+                    renderTeamsSidebar();
+                    renderAnimalSortPanel();
+                    saveState();
+                } else {
+                    logEvent(`Khám phá 8 con vật (Bước ${step})`, team.name, studentName, `Xếp ${card.name}`, 'Chưa đúng', 0, 'H');
+                    if (window.SFX) window.SFX.wrong();
+                    window.showToast(`💡 Chưa đúng! ${card.hint}`, 'warn');
+                    const bEl = document.getElementById(`animal-bucket-${bucketId}`);
+                    if (bEl) {
+                        bEl.classList.remove('shake-it');
+                        void bEl.offsetWidth;
+                        bEl.classList.add('shake-it');
+                    }
+                    saveState();
+                }
+            };
+
+            window.answerAnimalFind = function (step, choice) {
+                const isCorrect = (step === 1 && choice === 'land') || (step === 2 && choice === 'forest');
+                const studentSel = document.getElementById('sel-animal');
+                const studentName = studentSel ? studentSel.value : '';
+                if (isCorrect) {
+                    if (step === 1) state.animalFind1Solved = true;
+                    else state.animalFind2Solved = true;
+                    if (studentName) {
+                        const team = getActiveTeam();
+                        team.score += 50;
+                        markStudentDone(studentName);
+                        logEvent(`Tìm thẻ Con voi (Bước ${step})`, team.name, studentName, 'Tìm nhanh Con voi', 'Đúng (+50 Xu)', 50, 'T');
+                        studentSel.value = '';
+                        renderTeamsSidebar();
+                        window.showToast(`🐘 Chính xác! ${team.name} (${studentName}) nhận +50 Xu!`, 'ok');
+                    } else {
+                        window.showToast('🐘 Chính xác! Con voi nằm ngay trong hộp này!', 'ok');
+                    }
+                    if (window.SFX) window.SFX.correct();
+                    renderAnimalSortPanel();
+                    saveState();
+                } else {
+                    if (window.SFX) window.SFX.wrong();
+                    window.showToast('💡 Chưa đúng, xem lại đặc điểm sống của con voi nha!', 'warn');
+                }
+            };
+
+            window.goAnimalStep = function (nextStep) {
+                state.animalStep = nextStep;
+                state.animalSelectedId = null;
+                if (window.SFX) window.SFX.click();
+                renderAnimalSortPanel();
+                saveState();
+            };
+
+            window.resetAnimalSort = function () {
+                state.animalStep = 1;
+                state.animalStep1Placed = {};
+                state.animalStep2Placed = {};
+                state.animalSelectedId = null;
+                state.animalFind1Solved = false;
+                state.animalFind2Solved = false;
+                if (window.SFX) window.SFX.click();
+                renderAnimalSortPanel();
+                saveState();
+            };
+
+            /* ================= SLIDE 3B: TÍCH HỢP AI ================= */
+            function renderAiPanel() {
+                document.getElementById('btnAiClean').className = `ai-mode-btn ${!state.aiDirtyMode ? 'active-clean' : ''}`;
+                document.getElementById('btnAiDirty').className = `ai-mode-btn ${state.aiDirtyMode ? 'active-dirty' : ''}`;
+
+                const samples = QDATA.aiTraining.samples;
+                const maskGroup = samples.filter(s => s.hasMask && !(state.aiDirtyMode && s.id === 'ai-1'));
+                const nomaskGroup = samples.filter(s => !s.hasMask || (state.aiDirtyMode && s.id === 'ai-1'));
+
+                let resultHtml = `<div class="ai-result-badge idle">👆 Bấm nút <strong>"Cho AI học &amp; Kiểm tra"</strong> để xem AI nhận diện ảnh mới!</div>`;
+                if (state.aiTested) {
+                    if (!state.aiDirtyMode) {
+                        resultHtml = `<div class="ai-result-badge ok">✅ AI NHẬN DIỆN ĐÚNG:<br>Bạn Minh đang ĐEO KHẨU TRANG!</div>`;
+                    } else {
+                        resultHtml = `<div class="ai-result-badge bad">❌ AI HỌC SAI!<br>Nhận nhầm thành "Không đeo khẩu trang" vì ảnh Bạn An bị xếp sai nhóm!</div>`;
+                    }
+                }
+
+                document.getElementById('aiArenaBox').innerHTML = `
+                    <div class="ai-groups-col">
+                        <div class="ai-group-box mask">
+                            <div class="ai-group-title" style="color:#0369a1;">😷 Nhóm 1: Đeo khẩu trang (${maskGroup.length} ảnh)</div>
+                            <div class="ai-faces-grid">
+                                ${maskGroup.map(s => `
+                                    <div class="ai-face-card">
+                                        ${renderAiStudentSvg(s, 62)}
+                                        <div style="font-weight:800;font-size:0.86rem;margin-top:2px;">${escapeHtml(s.name)}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="ai-group-box nomask">
+                            <div class="ai-group-title" style="color:#b45309;">😊 Nhóm 2: Không đeo khẩu trang (${nomaskGroup.length} ảnh)</div>
+                            <div class="ai-faces-grid">
+                                ${nomaskGroup.map(s => {
+                                    const wrong = state.aiDirtyMode && s.id === 'ai-1';
+                                    return `
+                                        <div class="ai-face-card ${wrong ? 'misplaced' : ''}">
+                                            ${renderAiStudentSvg(s, 62)}
+                                            <div style="font-weight:800;font-size:0.86rem;margin-top:2px;">${escapeHtml(s.name)}</div>
+                                            ${wrong ? '<span class="ai-misplaced-tag">❌ Xếp nhầm!</span>' : ''}
+                                        </div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ai-test-panel">
+                        <div style="font-weight:900;font-size:0.95rem;color:#fde047;">🤖 KIỂM TRA AI VỚI ẢNH MỚI</div>
+                        ${renderAiStudentSvg(QDATA.aiTraining.testSample, 86)}
+                        <div style="font-weight:800;font-size:1rem;">${escapeHtml(QDATA.aiTraining.testSample.name)}</div>
+                        ${resultHtml}
+                    </div>`;
+            }
+
+            window.setAiDatasetMode = function (dirty) {
+                state.aiDirtyMode = Boolean(dirty);
+                state.aiTested = false;
+                if (window.SFX) window.SFX.click();
+                renderAiPanel();
+                saveState();
+            };
+
+            window.runAiTrainingTest = function () {
+                state.aiTested = true;
+                if (!state.aiDirtyMode) {
+                    if (window.SFX) window.SFX.correct();
+                    window.showToast('✅ Dữ liệu xếp đúng nhóm → AI học chuẩn và nhận diện chính xác!', 'ok');
+                } else {
+                    if (window.SFX) window.SFX.wrong();
+                    window.showToast('⚠️ Có ảnh bị xếp nhầm nhóm → AI học sai và đoán nhầm!', 'bad');
+                }
+                renderAiPanel();
+                saveState();
+            };
+
+            /* ================= SLIDE 4: LUYỆN TẬP (2 BÀI TẬP SGK TRANG 37) ================= */
+            window.switchPracticeTab = function (tab) {
+                state.practiceTab = tab === 'numbers' ? 'numbers' : 'produce';
+                if (window.SFX) window.SFX.click();
+                renderPracticeSlide();
+                saveState();
+            };
+
+            function renderPracticeSlide() {
+                const isNum = state.practiceTab === 'numbers';
+                document.getElementById('tab-prac-produce').classList.toggle('active', !isNum);
+                document.getElementById('tab-prac-numbers').classList.toggle('active', isNum);
+                document.getElementById('prac-panel-produce').style.display = isNum ? 'none' : 'block';
+                document.getElementById('prac-panel-numbers').style.display = isNum ? 'block' : 'none';
+                syncTurnPills();
+                if (isNum) renderNumberTaskPanel();
+                else renderProduceTaskPanel();
+            }
+
+            /* --- NHIỆM VỤ 1: 10 RAU QUẢ VÀO 3 GIỎ CỦ - QUẢ - RAU --- */
+            function renderProduceTaskPanel() {
+                const data = QDATA.produceTask;
+                const remaining = data.items.filter(it => !state.producePlaced[it.id]);
+                if (remaining.length > 0 && (!state.produceSelectedId || !remaining.some(r => r.id === state.produceSelectedId))) {
+                    state.produceSelectedId = remaining[0].id;
+                }
+                const selItem = remaining.find(it => it.id === state.produceSelectedId) || null;
+
+                const trayHtml = remaining.length > 0 ? `
+                    <div class="tray-panel">
+                        <div class="tray-head">
+                            <span>🧺 Chọn thẻ rau quả rồi bấm vào đúng giỏ (còn ${remaining.length}/10 thẻ)</span>
+                            <span style="color:var(--k3-primary);">Đang chọn: ${selItem ? escapeHtml(selItem.name) : '—'}</span>
+                        </div>
+                        <div class="card-tray">
+                            ${remaining.map(it => `
+                                <button type="button" class="sort-card ${selItem && selItem.id === it.id ? 'selected' : ''}" onclick="selectProduceItem('${it.id}')">
+                                    <span class="sort-card-svg">${renderProduceSvg(it.art)}</span>
+                                    <span class="sort-card-name">${escapeHtml(it.name)}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>` : `
+                    <div style="background:#ecfdf5;border:3px solid #16a34a;border-radius:18px;padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                        <div style="font-size:1.2rem;font-weight:900;color:#14532d;">🎉 Hoàn thành 10/10 loại rau quả! Củ (3) • Quả (5) • Rau (2)</div>
+                        <button type="button" class="btn-nav-step" onclick="switchPracticeTab('numbers')">▶ Sang Nhiệm vụ 2 (Bài 2: Chia 20 số)</button>
+                    </div>`;
+
+                const basketsHtml = `
+                    <div class="buckets-3">
+                        ${data.baskets.map(b => {
+                            const placed = data.items.filter(it => state.producePlaced[it.id] === b.id);
+                            return `
+                                <div class="sort-bucket" id="produce-bucket-${b.id}" style="border-color:${b.border};background:${b.bg};color:${b.color};" onclick="placeProduceItem('${b.id}')">
+                                    <div class="bucket-hdr">
+                                        <span class="bucket-title">${b.icon} ${escapeHtml(b.title)}</span>
+                                        <span class="bucket-count">${placed.length}/${b.expectedCount}</span>
+                                    </div>
+                                    ${remaining.length > 0 && selItem ? `<div class="bucket-action-hint">👆 Cho <strong>${escapeHtml(selItem.name)}</strong> vào đây</div>` : ''}
+                                    <div class="bucket-items">
+                                        ${placed.map(it => `<span class="placed-chip">✅ ${escapeHtml(it.name)}</span>`).join('')}
+                                    </div>
+                                </div>`;
+                        }).join('')}
+                    </div>`;
+
+                document.getElementById('produceWorkspace').innerHTML = trayHtml + basketsHtml;
+            }
+
+            window.selectProduceItem = function (id) {
+                state.produceSelectedId = id;
+                if (window.SFX) window.SFX.click();
+                renderProduceTaskPanel();
+            };
+
+            window.placeProduceItem = function (basketId) {
+                const data = QDATA.produceTask;
+                const remaining = data.items.filter(it => !state.producePlaced[it.id]);
+                if (remaining.length === 0) return;
+
+                if (!window.requireStudent('sel-produce', 'xếp thẻ vào giỏ')) return;
+                const studentName = document.getElementById('sel-produce').value;
+                const item = remaining.find(it => it.id === state.produceSelectedId) || remaining[0];
+                const team = getActiveTeam();
+
+                if (item.basket === basketId) {
+                    state.producePlaced[item.id] = basketId;
+                    team.score += 50;
+                    markStudentDone(studentName);
+                    logEvent('Luyện tập Bài 1: Rau Quả', team.name, studentName, `Xếp ${item.name}`, 'Đúng (+50 Xu)', 50, 'T');
+                    if (window.SFX) window.SFX.correct();
+                    window.showToast(`✅ Chính xác! ${item.name} vào đúng giỏ — ${team.name} +50 Xu!`, 'ok');
+
+                    state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
+                    document.getElementById('sel-produce').value = '';
+                    renderTeamsSidebar();
+                    renderProduceTaskPanel();
+                    saveState();
+                } else {
+                    logEvent('Luyện tập Bài 1: Rau Quả', team.name, studentName, `Xếp ${item.name}`, 'Chưa đúng', 0, 'H');
+                    if (window.SFX) window.SFX.wrong();
+                    window.showToast(`💡 Chưa đúng! ${item.hint}`, 'warn');
+                    const bEl = document.getElementById(`produce-bucket-${basketId}`);
+                    if (bEl) {
+                        bEl.classList.remove('shake-it');
+                        void bEl.offsetWidth;
+                        bEl.classList.add('shake-it');
+                    }
+                    saveState();
+                }
+            };
+
+            window.resetProduceTask = function () {
+                state.producePlaced = {};
+                state.produceSelectedId = null;
+                if (window.SFX) window.SFX.click();
+                renderProduceTaskPanel();
+                saveState();
+            };
+
+            /* --- NHIỆM VỤ 2: BÀI 2 SGK TRANG 37 (CHIA 1..20 THÀNH 2 NHÓM 10 SỐ) --- */
+            function expectedNumberGroup(mode, num) {
+                if (mode === 'evenodd') return num % 2 === 0 ? 'A' : 'B';
+                return num <= 10 ? 'A' : 'B';
+            }
+
+            window.switchNumberMode = function (mode) {
+                state.numberMode = mode === 'range10' ? 'range10' : 'evenodd';
+                state.numberSelected = null;
+                state.numberTurnCount = 0;
+                if (window.SFX) window.SFX.click();
+                renderNumberTaskPanel();
+                saveState();
+            };
+
+            function renderNumberTaskPanel() {
+                const modeKey = state.numberMode;
+                const cfg = QDATA.numberTask.modes[modeKey];
+                const placedMap = state.numberPlaced[modeKey] || {};
+                const allNums = QDATA.numberTask.scrambledNumbers;
+                const remaining = allNums.filter(n => !placedMap[n]);
+
+                document.getElementById('btnNumModeEvenOdd').classList.toggle('active', modeKey === 'evenodd');
+                document.getElementById('btnNumModeRange10').classList.toggle('active', modeKey === 'range10');
+
+                if (remaining.length > 0 && (state.numberSelected == null || !remaining.includes(state.numberSelected))) {
+                    state.numberSelected = remaining[0];
+                }
+                const selNum = remaining.includes(state.numberSelected) ? state.numberSelected : null;
+                const batchSize = Math.max(2, Math.floor(20 / Math.max(2, state.teams.length)));
+
+                const poolHtml = remaining.length > 0 ? `
+                    <div class="tray-panel">
+                        <div class="tray-head">
+                            <span>🔢 Còn ${remaining.length}/20 số chưa chia (Mỗi lượt tổ xếp ${batchSize} số • Đã xếp: ${state.numberTurnCount}/${batchSize})</span>
+                            <span style="color:var(--k3-primary);">Đang chọn: Số ${selNum}</span>
+                        </div>
+                        <div class="num-pool">
+                            ${remaining.map(n => `
+                                <button type="button" class="num-tile ${selNum === n ? 'selected' : ''}" onclick="selectNumberTile(${n})">${n}</button>
+                            `).join('')}
+                        </div>
+                    </div>` : '';
+
+                const groupANums = Object.keys(placedMap).filter(k => placedMap[k] === 'A').map(Number).sort((a, b) => a - b);
+                const groupBNums = Object.keys(placedMap).filter(k => placedMap[k] === 'B').map(Number).sort((a, b) => a - b);
+                const findSolved = Boolean(state.numberFindSolved[modeKey]);
+
+                const bucketsHtml = `
+                    <div class="buckets-2">
+                        <div class="sort-bucket" id="num-bucket-A" style="border-color:${cfg.groupA.border};background:${cfg.groupA.bg};color:${cfg.groupA.color};" onclick="placeNumberTile('A')">
+                            <div class="bucket-hdr">
+                                <div>
+                                    <div class="bucket-title">🟦 ${escapeHtml(cfg.groupA.title)}</div>
+                                    <div style="font-size:0.9rem;font-weight:800;opacity:0.85;">${escapeHtml(cfg.groupA.sub)}</div>
+                                </div>
+                                <span class="bucket-count">${groupANums.length}/10</span>
+                            </div>
+                            ${selNum != null ? `<div class="bucket-action-hint">👆 Đưa <strong>Số ${selNum}</strong> vào nhóm này</div>` : ''}
+                            <div class="bucket-items">
+                                ${groupANums.map(n => `<span class="num-chip ${findSolved && n === cfg.findTarget ? 'spotlight' : ''}">${n}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="sort-bucket" id="num-bucket-B" style="border-color:${cfg.groupB.border};background:${cfg.groupB.bg};color:${cfg.groupB.color};" onclick="placeNumberTile('B')">
+                            <div class="bucket-hdr">
+                                <div>
+                                    <div class="bucket-title">🟧 ${escapeHtml(cfg.groupB.title)}</div>
+                                    <div style="font-size:0.9rem;font-weight:800;opacity:0.85;">${escapeHtml(cfg.groupB.sub)}</div>
+                                </div>
+                                <span class="bucket-count">${groupBNums.length}/10</span>
+                            </div>
+                            ${selNum != null ? `<div class="bucket-action-hint">👆 Đưa <strong>Số ${selNum}</strong> vào nhóm này</div>` : ''}
+                            <div class="bucket-items">
+                                ${groupBNums.map(n => `<span class="num-chip ${findSolved && n === cfg.findTarget ? 'spotlight' : ''}">${n}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>`;
+
+                const findHtml = remaining.length === 0 ? `
+                    <div class="find-challenge-box">
+                        <div class="find-challenge-title">🔍 Đố tìm nhanh: Muốn tìm số <strong>${cfg.findTarget}</strong>, ta mở ngay nhóm nào?</div>
+                        <div class="find-btn-row">
+                            <button type="button" class="find-choice-btn ${findSolved && cfg.findGroup === 'A' ? 'correct' : ''}" onclick="answerNumberFind('A')">🟦 ${escapeHtml(cfg.groupA.title)}</button>
+                            <button type="button" class="find-choice-btn ${findSolved && cfg.findGroup === 'B' ? 'correct' : ''}" onclick="answerNumberFind('B')">🟧 ${escapeHtml(cfg.groupB.title)}</button>
+                        </div>
+                        ${findSolved ? `<div style="margin-top:10px;font-weight:900;color:#14532d;font-size:1.12rem;">✅ ${escapeHtml(cfg.findAnswer)}</div>` : ''}
+                    </div>` : '';
+
+                document.getElementById('numberWorkspace').innerHTML = poolHtml + bucketsHtml + findHtml;
+            }
+
+            window.selectNumberTile = function (num) {
+                state.numberSelected = num;
+                if (window.SFX) window.SFX.click();
+                renderNumberTaskPanel();
+            };
+
+            window.placeNumberTile = function (groupId) {
+                const modeKey = state.numberMode;
+                const placedMap = state.numberPlaced[modeKey];
+                const remaining = QDATA.numberTask.scrambledNumbers.filter(n => !placedMap[n]);
+                if (remaining.length === 0) return;
+
+                if (!window.requireStudent('sel-number', 'chia số vào nhóm')) return;
+                const studentName = document.getElementById('sel-number').value;
+                const num = remaining.includes(state.numberSelected) ? state.numberSelected : remaining[0];
+                const expected = expectedNumberGroup(modeKey, num);
+                const team = getActiveTeam();
+
+                if (groupId === expected) {
+                    placedMap[num] = groupId;
+                    team.score += 25;
+                    state.numberTurnCount += 1;
+                    markStudentDone(studentName);
+                    logEvent('Luyện tập Bài 2: Chia 20 số', team.name, studentName, `Xếp số ${num} (${modeKey === 'evenodd' ? 'Chẵn-Lẻ' : '1-10 / 11-20'})`, 'Đúng (+25 Xu)', 25, 'T');
+                    if (window.SFX) window.SFX.correct();
+
+                    const batchSize = Math.max(2, Math.floor(20 / Math.max(2, state.teams.length)));
+                    const stillLeft = QDATA.numberTask.scrambledNumbers.filter(n => !placedMap[n]).length;
+                    if (state.numberTurnCount >= batchSize && stillLeft > 0) {
+                        state.numberTurnCount = 0;
+                        state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
+                        document.getElementById('sel-number').value = '';
+                        window.showToast(`✅ Xong lượt! Chuyển sang ${getActiveTeam().name} nha!`, 'ok');
+                    } else if (stillLeft === 0) {
+                        window.showToast('🎉 Đã chia xong đủ 20 số thành 2 nhóm 10 số!', 'ok');
+                    }
+                    renderTeamsSidebar();
+                    renderNumberTaskPanel();
+                    saveState();
+                } else {
+                    logEvent('Luyện tập Bài 2: Chia 20 số', team.name, studentName, `Xếp số ${num}`, 'Chưa đúng', 0, 'H');
+                    if (window.SFX) window.SFX.wrong();
+                    const hint = modeKey === 'evenodd'
+                        ? (num % 2 === 0 ? `Số ${num} chia hết cho 2 là số chẵn nha.` : `Số ${num} không chia hết cho 2 là số lẻ nha.`)
+                        : (num <= 10 ? `Số ${num} nằm trong nhóm Từ 1 đến 10 nha.` : `Số ${num} lớn hơn 10 nên thuộc nhóm Từ 11 đến 20 nha.`);
+                    window.showToast(`💡 Chưa đúng! ${hint}`, 'warn');
+                    const bEl = document.getElementById(`num-bucket-${groupId}`);
+                    if (bEl) {
+                        bEl.classList.remove('shake-it');
+                        void bEl.offsetWidth;
+                        bEl.classList.add('shake-it');
+                    }
+                    saveState();
+                }
+            };
+
+            window.answerNumberFind = function (choice) {
+                const modeKey = state.numberMode;
+                const cfg = QDATA.numberTask.modes[modeKey];
+                if (choice === cfg.findGroup) {
+                    state.numberFindSolved[modeKey] = true;
+                    if (window.SFX) window.SFX.correct();
+                    window.showToast(`✅ ${cfg.findAnswer}`, 'ok');
+                    renderNumberTaskPanel();
+                    saveState();
+                } else {
+                    if (window.SFX) window.SFX.wrong();
+                    window.showToast(`💡 Chưa đúng, nhìn lại số ${cfg.findTarget} xem thuộc nhóm nào nha!`, 'warn');
+                }
+            };
+
+            window.autoFillNumberPreview = function () {
+                const modeKey = state.numberMode;
+                QDATA.numberTask.scrambledNumbers.forEach(n => {
+                    state.numberPlaced[modeKey][n] = expectedNumberGroup(modeKey, n);
+                });
+                state.numberSelected = null;
+                if (window.SFX) window.SFX.click();
+                window.showToast('✨ Đã xếp mẫu đủ 2 nhóm 10 số để cả lớp đối chiếu nhanh!', 'info');
+                renderNumberTaskPanel();
+                saveState();
+            };
+
+            window.resetNumberTask = function () {
+                const modeKey = state.numberMode;
+                state.numberPlaced[modeKey] = {};
+                state.numberSelected = null;
+                state.numberTurnCount = 0;
+                state.numberFindSolved[modeKey] = false;
+                if (window.SFX) window.SFX.click();
+                renderNumberTaskPanel();
+                saveState();
+            };
+
+            /* ================= SLIDE 5: CHỐT KIẾN THỨC & VẬN DỤNG CÔNG BẰNG ================= */
+            function renderSummaryScreen() {
+                document.getElementById('summaryCardsBox').innerHTML = QDATA.summaryCards.map((c, idx) => {
+                    const revealed = state.summaryRevealed[idx];
+                    return `
+                        <div class="summary-card ${revealed ? '' : 'locked-recall'}" style="border-top-color:${c.color};" onclick="revealSummaryCard(${idx})">
+                            <span class="sc-badge" style="background:${c.bg};color:${c.color};">${c.badge}</span>
+                            <div class="sc-title" style="color:${c.color};">${c.title}</div>
+                            <div class="sc-desc">${c.desc}</div>
+                        </div>`;
+                }).join('');
+
+                const activeQuizzes = (QDATA.consolidationQuiz || []).slice(0, Math.max(4, state.teams.length));
+                if (state.activeSummaryQuizIdx >= activeQuizzes.length) {
+                    state.activeSummaryQuizIdx = Math.max(0, activeQuizzes.length - 1);
+                }
+
+                document.getElementById('consolidationTabs').innerHTML = activeQuizzes.map((q, idx) => {
+                    const done = state.summaryQuizResults[q.id];
+                    const bg = idx === state.activeSummaryQuizIdx ? '#4361ee' : (done ? (done.correct ? '#16a34a' : '#dc2626') : '#e2e8f0');
+                    const color = (idx === state.activeSummaryQuizIdx || done) ? '#ffffff' : '#0f172a';
+                    return `<button type="button" style="padding:7px 14px;border-radius:10px;font-weight:900;background:${bg};color:${color};" onclick="selectConsolidationQuiz(${idx})">Câu ${idx + 1}</button>`;
+                }).join('');
+
+                const curQ = activeQuizzes[state.activeSummaryQuizIdx] || activeQuizzes[0];
+                const res = state.summaryQuizResults[curQ.id];
+                const team = getActiveTeam();
+                syncTurnPills();
+
+                document.getElementById('consolidationQuizBox').innerHTML = `
+                    <div style="margin-bottom:6px;"><span class="sgk-badge" style="margin:0;font-size:0.88rem;">${escapeHtml(curQ.tag)}</span></div>
+                    <div style="font-size:1.25rem;font-weight:900;color:#0f172a;margin-bottom:10px;">
+                        <span style="color:#4361ee;">[${res ? escapeHtml(res.teamName) : escapeHtml(team.name)}]</span> ${escapeHtml(curQ.question)}
+                    </div>
+                    <div class="quiz-grid-2">
+                        ${curQ.options.map((opt, oIdx) => {
+                            let cls = 'quiz-choice-btn';
+                            if (res) {
+                                if (oIdx === curQ.correctIdx) cls += ' correct';
+                                else if (oIdx === res.selectedIdx) cls += ' wrong';
+                            }
+                            return `<button class="${cls}" type="button" ${res ? 'disabled' : ''} onclick="answerConsolidation('${curQ.id}', ${oIdx})">${escapeHtml(opt)}</button>`;
+                        }).join('')}
+                    </div>
+                    ${res ? `<div style="margin-top:8px;padding:10px 14px;border-radius:12px;background:#ecfdf5;border:2px solid #22c55e;font-weight:800;color:#14532d;font-size:1.08rem;">💡 ${escapeHtml(curQ.explain)}</div>` : ''}
+                `;
+            }
+
+            window.revealSummaryCard = function (idx) {
+                if (state.summaryRevealed[idx]) return;
+                if (!window.requireStudent('sel-recall', 'mở thẻ ghi nhớ')) return;
+                const studentName = document.getElementById('sel-recall').value;
+                const card = QDATA.summaryCards[idx] || {};
+                logEvent('Chốt bài: nêu lại ý', 'Cá nhân (Không tính điểm tổ)', studentName, card.title || `Ý ${idx + 1}`, 'Nêu ý', 0, 'T');
+                markStudentDone(studentName);
+                state.summaryRevealed[idx] = true;
+                document.getElementById('sel-recall').value = '';
+                if (window.SFX) window.SFX.click();
+                renderSummaryScreen();
+                saveState();
+            };
+
+            window.selectConsolidationQuiz = function (idx) {
+                state.activeSummaryQuizIdx = idx;
+                renderSummaryScreen();
+                saveState();
+            };
+
+            window.answerConsolidation = function (quizId, selectedIdx) {
+                if (!window.requireStudent('sel-summary', 'trả lời câu vận dụng')) return;
+                const q = QDATA.consolidationQuiz.find(item => item.id === quizId);
+                if (!q || state.summaryQuizResults[quizId]) return;
+
+                const studentName = document.getElementById('sel-summary').value;
+                const team = getActiveTeam();
+                const isCorrect = selectedIdx === q.correctIdx;
+                const delta = isCorrect ? (q.points || 100) : 0;
+
+                team.score += delta;
+                state.summaryQuizResults[quizId] = { selectedIdx, correct: isCorrect, teamName: team.name, studentName };
+                markStudentDone(studentName);
+                logEvent('Vận dụng & Củng cố 5p cuối', team.name, studentName, q.question, isCorrect ? 'Đúng' : 'Chưa đúng', delta, isCorrect ? 'T' : 'H');
+
+                if (isCorrect) {
+                    if (window.SFX) window.SFX.correct();
+                    window.showToast(`✅ Chính xác! ${team.name} (${studentName}) ghi thêm +${delta} Xu!`, 'ok');
+                } else {
+                    if (window.SFX) window.SFX.wrong();
+                    window.showToast('💡 Chưa chính xác! Xem đáp án đúng bên dưới nha!', 'warn');
+                }
+
+                state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
+                document.getElementById('sel-summary').value = '';
+                renderTeamsSidebar();
+                renderSummaryScreen();
+                saveState();
+            };
+
+            /* ================= SLIDE 6–7: BẢNG VÀNG, RÀ SOÁT TT27 & XUẤT CSV ================= */
+            const reviewCtrl = window.ReviewExport.createController({
+                grade: GRADE,
+                lessonNo: LESSON_NO,
+                getState: () => state,
+                saveState: saveState,
+                renderTeamsSidebar: renderTeamsSidebar,
+                onNotify: (msg, type) => window.showToast(msg, type),
+                isTeamStationMode: () => false,
+                getDefaultSmasForTt27: (tt27) => {
+                    if (tt27 === 'T') return 'Hiểu lợi ích của việc sắp xếp hợp lí, biết phân loại đồ vật, dữ liệu theo đặc điểm chung và nêu được cách phân loại ảnh mẫu khi huấn luyện AI.';
+                    if (tt27 === 'H') return 'Có tham gia hoạt động phân loại đồ vật, dữ liệu, cần rèn thêm cách giải thích tiêu chí sắp xếp để tìm kiếm nhanh hơn.';
+                    if (tt27 === 'C') return 'Cần ôn tập thêm cách phân loại đồ vật, dữ liệu theo đặc điểm chung.';
+                    return 'Tham gia nghe giảng và thảo luận cùng lớp.';
+                },
+                csvSections: {
+                    rankTitle: 'BẢNG XẾP HẠNG CÁC TỔ',
+                    logTitle: 'NHẬT KÝ HOẠT ĐỘNG BÀI 7: SẮP XẾP ĐỂ DỄ TÌM',
+                    studentTitle: 'ĐÁNH GIÁ HỌC SINH THEO THÔNG TƯ 27 & SMAS'
+                }
+            });
+            function renderReviewSlide() { reviewCtrl.renderReviewSlide(); }
+
+            function renderLeaderboard(celebrate) {
+                const ranked = window.calculateRankings(state.teams);
+                const topOnes = ranked.filter(r => r.rank === 1);
+                const bannerEl = document.getElementById('winnerBanner');
+                if (topOnes.length > 1) {
+                    const names = topOnes.map(t => t.name).join(' & ');
+                    bannerEl.textContent = `🏆 ĐỒNG QUÁN QUÂN: ${names} (CÙNG ĐẠT ${topOnes[0].score} XU)! 🏆`;
+                } else if (topOnes.length === 1) {
+                    bannerEl.textContent = `🏆 QUÁN QUÂN: ${topOnes[0].name} (${topOnes[0].score} XU)! 🏆`;
+                }
+
+                document.getElementById('leaderboardList').innerHTML = ranked.map(r => `
+                    <div class="rank-card ${r.themeClass}">
+                        <div class="rank-left">
+                            <span class="rank-medal">${r.medal}</span>
+                            <span class="rank-badge">${r.badgeText}</span>
+                        </div>
+                        <div class="rank-mid">
+                            <div class="rank-team-name">${escapeHtml(r.name)}</div>
+                            <div class="rank-title">${escapeHtml(r.title)}</div>
+                        </div>
+                        <div class="rank-right">${r.score}<span class="rank-unit">XU</span></div>
+                    </div>
+                `).join('');
+
+                if (celebrate) {
+                    if (window.SFX) window.SFX.win();
+                    if (window.confetti) window.confetti({ particleCount: 90, spread: 100 });
+                }
+            }
+            window.renderLeaderboard = renderLeaderboard;
+
+            /* ================= THÊM HỌC SINH & LÀM MỚI PHIÊN ================= */
+            window.openAddStudentModal = function () {
+                document.getElementById('addStudentModal').classList.add('open');
+                document.getElementById('addStudentInput').focus();
+            };
+            window.closeAddStudentModal = function () {
+                document.getElementById('addStudentModal').classList.remove('open');
+            };
+            window.saveNewStudents = function () {
+                const raw = document.getElementById('addStudentInput').value || '';
+                const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                if (!lines.length) {
+                    closeAddStudentModal();
+                    return;
+                }
+                lines.forEach(name => {
+                    const unique = window.formatUniqueStudentName ? window.formatUniqueStudentName(name, state.students) : name;
+                    state.students.push(unique);
+                });
+                document.getElementById('addStudentInput').value = '';
+                populateAllStudentSelects();
+                saveState();
+                closeAddStudentModal();
+                window.showToast(`✅ Đã thêm ${lines.length} học sinh vào danh sách!`, 'ok');
+            };
+
+            window.resetLessonSession = function () {
+                if (sessionManager) {
+                    sessionManager.clear('Bắt đầu tiết dạy mới cho lớp tiếp theo?');
+                }
+            };
+
+            function renderAll() {
+                applySidebarState();
+                renderTeamsSidebar();
+                populateAllStudentSelects();
+                renderWarmupSlide();
+                renderExploreSlide();
+                renderPracticeSlide();
+                renderSummaryScreen();
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                initSetupClassPicker();
+            });
+        })();
+    </script>
+</body>
+
+</html>
