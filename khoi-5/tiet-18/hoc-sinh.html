@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Triển Lãm Paint Lớp 5: Hoàn Thiện &amp; Bình Chọn – Tin Học 5 (Tiết 16)</title>
+    <title>Triển Lãm Paint Lớp 5: Hoàn Thiện &amp; Bình Chọn – Tin Học 5 (Tiết 18)</title>
     <link rel="stylesheet" href="../../shared/css/core.css">
     <script src="../../shared/js/prevent-reload.js"></script>
     <script src="../../assets/data/students_all_2026_2027.js"></script>
@@ -408,7 +408,7 @@
             'use strict';
 
             const QDATA = window.QUESTS_DATA || {};
-            const PROJECT_KEY = QDATA.projectKey || 'K5_PAINT_1516';
+            const PROJECT_KEY = QDATA.projectKey || 'K5_PAINT_1718';
             const PTS = QDATA.points || { submitFinal: 100, castVote: 50 };
 
             let progress = {
@@ -490,8 +490,8 @@
                 const holder = progress.performer || prof.activeStudent || prof.primaryStudent;
                 return [
                     {
-                        id: 'paint_final_t16',
-                        label: 'Hoàn thiện & Nộp tranh Paint (Tiết 16)',
+                        id: 'paint_final_t18',
+                        label: 'Hoàn thiện & Nộp tranh Paint (Tiết 18)',
                         shortLabel: 'Nộp tranh',
                         performer: holder,
                         done: !!progress.submittedFinal,
@@ -502,7 +502,7 @@
                         note: progress.artTitle ? `Tên tranh: ${progress.artTitle}` : 'Đã nộp tranh chính thức'
                     },
                     {
-                        id: 'paint_vote_t16',
+                        id: 'paint_vote_t18',
                         label: 'Tham gia Triển lãm & Bình chọn ẩn danh',
                         shortLabel: 'Bình chọn',
                         performer: prof.activeStudent || holder,
@@ -605,7 +605,7 @@
                         stationName: prof.stationName,
                         members: prof.members,
                         performer: prof.activeStudent || prof.primaryStudent,
-                        lessonKey: 'K5_T16',
+                        lessonKey: 'K5_T18',
                         title: artTitle,
                         stage: 'final',
                         processedImage: processed,
@@ -868,7 +868,7 @@
                                         <div style="font-size:0.78rem;font-weight:700;color:#64748b;">${esc(d.teamName)} · ${esc(d.stationName)}</div>
                                         <button type="button" class="p16-picker-btn" data-pick-idx="${i}">📥 Tải tranh này</button>
                                     </div>`).join('')}
-                            </div>` : '<div style="font-size:0.88rem;color:#64748b;margin-top:6px;">Lớp chưa có bản nháp nào từ Tiết 15.</div>'}
+                            </div>` : '<div style="font-size:0.88rem;color:#64748b;margin-top:6px;">Lớp chưa có bản nháp nào từ Tiết 17.</div>'}
                     </div>` : '';
 
                 return `
@@ -1183,8 +1183,8 @@
             }
 
             window.StudentShell.mount({
-                lessonKey: 'K5_T16',
-                lessonPath: 'khoi-5/tiet-16',
+                lessonKey: 'K5_T18',
+                lessonPath: 'khoi-5/tiet-18',
                 lessonTitle: 'Bài 8A: Làm quen với phần mềm đồ họa (Tiết 2) – Hoàn thiện & Triển lãm',
                 defaultClass: '5_1',
                 layout: 'split-screen',
@@ -1226,11 +1226,11 @@
                     const details = Array.isArray(cloud && cloud.details) ? cloud.details : [];
                     let changed = false;
                     details.forEach(d => {
-                        if (d && d.id === 'paint_final_t16' && d.pass && !progress.submittedFinal) {
+                        if (d && d.id === 'paint_final_t18' && d.pass && !progress.submittedFinal) {
                             progress.submittedFinal = true;
                             changed = true;
                         }
-                        if (d && d.id === 'paint_vote_t16' && d.pass && !progress.voted) {
+                        if (d && d.id === 'paint_vote_t18' && d.pass && !progress.voted) {
                             progress.voted = true;
                             changed = true;
                         }

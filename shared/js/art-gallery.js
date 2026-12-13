@@ -2,7 +2,7 @@
  * =========================================================================
  * ART-GALLERY.JS - BỘ LÕI XỬ LÝ TRANH PAINT, NÉN 2 TẦNG & TRIỂN LÃM LIVE
  * =========================================================================
- * Dùng chung cho các tiết thực hành Paint (Khối 5 Tiết 15-16 và mở rộng).
+ * Dùng chung cho các tiết thực hành Paint (Khối 5 Tiết 17-18 và mở rộng).
  *  - 100% Offline/Zero-CDN: thuần HTML5 Canvas + Web Crypto / SHA-256 pure JS.
  *  - Tạo khung tranh trắng chuẩn 800x500 PNG tải thẳng vào Downloads.
  *  - Kiểm tra tự động: phát hiện giấy trắng & nghi ảnh mạng (cảnh báo mềm có bypass).

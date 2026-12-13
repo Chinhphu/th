@@ -793,7 +793,7 @@ function handleSubmitArtwork(data) {
     return createJsonResponse({ status: 'error', message: 'Chữ ký nộp tranh không hợp lệ!' });
   }
 
-  // Nếu ở Tiết 16 GV đã khóa nộp bài -> từ chối nộp đè mới
+  // Nếu ở tiết Triển lãm (Tiết 18) GV đã khóa nộp bài -> từ chối nộp đè mới
   var cfg = readArtPhaseConfig(projectKey, classId);
   if (stage === 'final' && cfg.phase !== 'drawing') {
     return createJsonResponse({

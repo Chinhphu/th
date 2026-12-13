@@ -1,14 +1,14 @@
 /**
  * =========================================================================
- * QUESTS.JS - NGÂN HÀNG DỮ LIỆU TIẾT 15 KHỐI 5 (SINGLE SOURCE OF TRUTH)
+ * QUESTS.JS - NGÂN HÀNG DỮ LIỆU TIẾT 17 KHỐI 5 (SINGLE SOURCE OF TRUTH)
  * =========================================================================
  * Bài 8A: Làm quen với phần mềm đồ họa (Tiết 1)
- * Dùng chung projectKey 'K5_PAINT_1516' để Tiết 16 tự động mở lại bản nháp!
+ * Dùng chung projectKey 'K5_PAINT_1718' để Tiết 18 tự động mở lại bản nháp!
  * =========================================================================
  */
 window.QUESTS_DATA = {
-    projectKey: 'K5_PAINT_1516',
-    lessonKey: 'K5_T15',
+    projectKey: 'K5_PAINT_1718',
+    lessonKey: 'K5_T17',
     points: {
         quickQuiz: 50,
         draftLab: 100,
@@ -191,7 +191,7 @@ window.QUESTS_DATA = {
         {
             badge: 'GHI NHỚ 3',
             title: '☁️ Quy trình lưu & vẽ tiếp tuần sau',
-            desc: 'Mở Paint → <b>Ctrl + O</b> mở tệp ở <i>Downloads</i> → vẽ bản nháp → <b>Ctrl + S</b> lưu lại → nộp lên Mây để <b>Tiết 16 mở vẽ tiếp & bình chọn cả lớp</b>!',
+            desc: 'Mở Paint → <b>Ctrl + O</b> mở tệp ở <i>Downloads</i> → vẽ bản nháp → <b>Ctrl + S</b> lưu lại → nộp lên Mây để <b>Tiết 18 mở vẽ tiếp & bình chọn cả lớp</b>!',
             color: '#d97706',
             bg: '#fef3c7'
         }

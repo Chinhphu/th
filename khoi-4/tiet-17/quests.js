@@ -1,5 +1,5 @@
 /**
- * Ngân hàng dữ liệu Tiết 15 Khối 4: Bài 8 - Định dạng văn bản trên trang chiếu (Tiết 2)
+ * Ngân hàng dữ liệu Tiết 17 Khối 4: Bài 8 - Định dạng văn bản trên trang chiếu (Tiết 2)
  * Nguồn dữ liệu duy nhất (Single Source of Truth) cho toàn bộ tiết học.
  * Chạy 100% Offline-first.
  */

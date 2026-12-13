@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xưởng Vẽ Paint: Bản Nháp Triển Lãm – Tin Học 5 (Tiết 15)</title>
+    <title>Xưởng Vẽ Paint: Bản Nháp Triển Lãm – Tin Học 5 (Tiết 17)</title>
     <link rel="stylesheet" href="../../shared/css/core.css">
     <script src="../../shared/js/prevent-reload.js"></script>
     <script src="../../assets/data/students_all_2026_2027.js"></script>
@@ -279,7 +279,7 @@
             'use strict';
 
             const QDATA = window.QUESTS_DATA || {};
-            const PROJECT_KEY = QDATA.projectKey || 'K5_PAINT_1516';
+            const PROJECT_KEY = QDATA.projectKey || 'K5_PAINT_1718';
             const REWARD = (QDATA.points && QDATA.points.draftLab) || 100;
 
             let progress = {
@@ -331,8 +331,8 @@
             function buildStageItemsForHub() {
                 const prof = window.StudentShell.getProfile();
                 return [{
-                    id: 'paint_draft_t15',
-                    label: 'Bản nháp tranh Paint (Tiết 15)',
+                    id: 'paint_draft_t17',
+                    label: 'Bản nháp tranh Paint (Tiết 17)',
                     shortLabel: 'Bản nháp Paint',
                     performer: progress.performer || prof.activeStudent || prof.primaryStudent,
                     done: !!progress.submitted,
@@ -380,7 +380,7 @@
                         stationName: prof.stationName,
                         members: prof.members,
                         performer: prof.activeStudent || prof.primaryStudent,
-                        lessonKey: 'K5_T15',
+                        lessonKey: 'K5_T17',
                         title: artTitle,
                         stage: 'draft',
                         processedImage: processed,
@@ -497,7 +497,7 @@
                         <div class="p15-feedback ok">
                             <div>🎉 <b>Đã lưu bản nháp lên Mây thành công (+${REWARD} Xu)!</b>${progress.displayTime ? ` (${esc(progress.displayTime)})` : ''}</div>
                             <div style="font-size:0.9rem;font-weight:700;margin-top:3px;">
-                                ${progress.suspectPhoto ? '⚠️ Đã gửi kèm ghi chú nhờ Thầy xem trực tiếp. ' : ''}Tuần sau (Tiết 16) nhóm em chỉ việc tải đúng bức tranh này về vẽ tiếp! <i>(Còn giờ vẫn có thể vẽ thêm trong Paint → Ctrl + S → thả lại để cập nhật bản mới hơn.)</i>
+                                ${progress.suspectPhoto ? '⚠️ Đã gửi kèm ghi chú nhờ Thầy xem trực tiếp. ' : ''}Tuần sau (Tiết 18) nhóm em chỉ việc tải đúng bức tranh này về vẽ tiếp! <i>(Còn giờ vẫn có thể vẽ thêm trong Paint → Ctrl + S → thả lại để cập nhật bản mới hơn.)</i>
                             </div>
                         </div>
                         ${progress.previewDataUrl ? `
@@ -546,7 +546,7 @@
                             <div class="p15-ideas">${ideasHtml}</div>
                             <div class="p15-tools-strip">${toolsHtml}</div>
                             <div class="p15-tip-small">
-                                🖱️ <b>Thay phiên nhau cầm chuột</b> (chọn tên bạn đang vẽ ở thanh vàng trên cùng). Hôm nay vẽ phác thảo khung hình &amp; màu chính — <b>Tiết 16 sẽ vẽ hoàn thiện và bình chọn cả lớp!</b>
+                                🖱️ <b>Thay phiên nhau cầm chuột</b> (chọn tên bạn đang vẽ ở thanh vàng trên cùng). Hôm nay vẽ phác thảo khung hình &amp; màu chính — <b>Tiết 18 sẽ vẽ hoàn thiện và bình chọn cả lớp!</b>
                             </div>
                         </section>
 
@@ -621,7 +621,7 @@
                 });
 
                 document.getElementById('p15SubmittedImg')?.addEventListener('click', () => {
-                    window.ArtGallery.openLightbox(progress.previewDataUrl, progress.artTitle || 'Bản nháp của nhóm', 'Đã lưu trên Mây — sẵn sàng vẽ tiếp ở Tiết 16');
+                    window.ArtGallery.openLightbox(progress.previewDataUrl, progress.artTitle || 'Bản nháp của nhóm', 'Đã lưu trên Mây — sẵn sàng vẽ tiếp ở Tiết 18');
                 });
                 document.getElementById('p15SuspectImg')?.addEventListener('click', () => {
                     if (pendingSuspect) window.ArtGallery.openLightbox(pendingSuspect.previewDataUrl, 'Xem trước ảnh vừa chọn', pendingSuspect.suspectReason);
@@ -629,8 +629,8 @@
             }
 
             window.StudentShell.mount({
-                lessonKey: 'K5_T15',
-                lessonPath: 'khoi-5/tiet-15',
+                lessonKey: 'K5_T17',
+                lessonPath: 'khoi-5/tiet-17',
                 lessonTitle: 'Bài 8A: Làm quen với phần mềm đồ họa (Tiết 1) – Vẽ nháp Paint',
                 defaultClass: '5_1',
                 layout: 'split-screen',

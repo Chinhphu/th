@@ -1,14 +1,14 @@
 /**
  * =========================================================================
- * QUESTS.JS - NGÂN HÀNG DỮ LIỆU TIẾT 16 KHỐI 5 (SINGLE SOURCE OF TRUTH)
+ * QUESTS.JS - NGÂN HÀNG DỮ LIỆU TIẾT 18 KHỐI 5 (SINGLE SOURCE OF TRUTH)
  * =========================================================================
  * Bài 8A: Làm quen với phần mềm đồ họa (Tiết 2)
- * Dùng chung projectKey 'K5_PAINT_1516' để tải trực tiếp tranh dang dở từ Tiết 15!
+ * Dùng chung projectKey 'K5_PAINT_1718' để tải trực tiếp tranh dang dở từ Tiết 17!
  * =========================================================================
  */
 window.QUESTS_DATA = {
-    projectKey: 'K5_PAINT_1516',
-    lessonKey: 'K5_T16',
+    projectKey: 'K5_PAINT_1718',
+    lessonKey: 'K5_T18',
     points: {
         submitFinal: 100,
         castVote: 50,
@@ -168,10 +168,10 @@ window.QUESTS_DATA = {
 
     // 4 thử thách cho Mode 1 Laptop + 1 TV (fallback khi không mở phòng máy)
     tvMissions: [
-        { id: 'tv16_1', icon: '🎈', title: 'Thử thách 1: Chùm bóng bay nhiều màu (Hình 45–53)', desc: 'Vẽ 1 trái bóng (Oval + Line + Fill), sau đó dùng Select → Copy/Paste → Resize → Flip horizontal tạo thành chùm 3 trái 3 màu.' },
-        { id: 'tv16_2', icon: '🚦', title: 'Thử thách 2: Cột đèn giao thông sáng tạo (Hình 54)', desc: 'Dùng Rectangle, Oval và Fill vẽ cột đèn giao thông 3 màu Đỏ – Vàng – Xanh và trang trí sáng tạo theo ý thích.' },
-        { id: 'tv16_3', icon: '🎂', title: 'Thử thách 3: Nâng cấp thiệp chúc mừng', desc: 'Vẽ khung thiệp sinh nhật có bánh kem, bóng bay nhân bản bằng Copy/Paste và viết lời chúc bằng công cụ chữ A.' },
-        { id: 'tv16_4', icon: '🏡', title: 'Thử thách 4: Hoàn thiện tranh tự do & Ký tên', desc: 'Vẽ cảnh thiên nhiên/ngôi nhà hài hòa có tô màu nền và ký tên tác giả ở góc tranh bằng công cụ chữ A.' }
+        { id: 'tv18_1', icon: '🎈', title: 'Thử thách 1: Chùm bóng bay nhiều màu (Hình 45–53)', desc: 'Vẽ 1 trái bóng (Oval + Line + Fill), sau đó dùng Select → Copy/Paste → Resize → Flip horizontal tạo thành chùm 3 trái 3 màu.' },
+        { id: 'tv18_2', icon: '🚦', title: 'Thử thách 2: Cột đèn giao thông sáng tạo (Hình 54)', desc: 'Dùng Rectangle, Oval và Fill vẽ cột đèn giao thông 3 màu Đỏ – Vàng – Xanh và trang trí sáng tạo theo ý thích.' },
+        { id: 'tv18_3', icon: '🎂', title: 'Thử thách 3: Nâng cấp thiệp chúc mừng', desc: 'Vẽ khung thiệp sinh nhật có bánh kem, bóng bay nhân bản bằng Copy/Paste và viết lời chúc bằng công cụ chữ A.' },
+        { id: 'tv18_4', icon: '🏡', title: 'Thử thách 4: Hoàn thiện tranh tự do & Ký tên', desc: 'Vẽ cảnh thiên nhiên/ngôi nhà hài hòa có tô màu nền và ký tên tác giả ở góc tranh bằng công cụ chữ A.' }
     ],
 
     summaryCards: [
