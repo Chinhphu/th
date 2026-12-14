@@ -60,7 +60,7 @@ window.QUESTS_DATA = {
     badge: "Thực hành - 15 phút",
     title: "Gia đình em",
     reward: 200,
-    studentTask: "Gắn hiệu ứng chuyển trang cho ít nhất 2 trong 3 trang rồi bấm F5 kiểm tra.",
+    studentTask: "Gắn hiệu ứng chuyển trang cho 2 trang bất kỳ.",
     teacherRelay: [
       "Tổ 1: mở tệp và kiểm tra 3 trang.",
       "Tổ 2: gắn hiệu ứng cho Trang 2.",
@@ -109,18 +109,10 @@ window.QUESTS_DATA = {
       reward: 200,
       rules: [
         {
-          id: "m1_slide_count",
-          shortLabel: "Ý 1: Đủ trang",
-          reward: 100,
-          name: "Bài trình chiếu có ít nhất 3 trang",
-          type: "slide_count",
-          minSlides: 3
-        },
-        {
           id: "m1_transition_count",
-          shortLabel: "Ý 2: Hiệu ứng",
-          reward: 100,
-          name: "Gắn hiệu ứng cho ít nhất 2 trang",
+          shortLabel: "Yêu cầu",
+          reward: 200,
+          name: "Gắn hiệu ứng chuyển trang cho 2 trang bất kỳ.",
           type: "slide_transition_count",
           minSlides: 2,
           slideIndices: [0, 1, 2]

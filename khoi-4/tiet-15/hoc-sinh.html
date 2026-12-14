@@ -221,7 +221,7 @@
             function getSummaryMetric() {
                 const items = getStageItems();
                 const passed = items.filter(item => item.pass).length;
-                return `${passed}/${items.length} ý hiệu ứng ✅ (${getTotalScore()} Xu)`;
+                return passed > 0 ? `Đã gắn hiệu ứng ✅ (${getTotalScore()} Xu)` : `Chưa đạt (0 Xu)`;
             }
 
             function render() {
@@ -241,14 +241,14 @@
                         ${window.StudentShell.renderDownloadGuideHtml('PowerPoint')}
                        </div>`;
 
-                const checklistHtml = (milestone.rules || []).map((rule, idx) => {
+                const checklistHtml = (milestone.rules || []).map((rule) => {
                     const ruleResult = ruleMap[rule.id];
                     const status = ruleResult
                         ? (ruleResult.passed ? 'pass' : 'fail')
                         : '';
                     const badge = ruleResult
                         ? (ruleResult.passed ? '✓' : '✕')
-                        : String(idx + 1);
+                        : '★';
                     const hint = ruleResult && ruleResult.message
                         ? ruleResult.message
                         : rule.name;
@@ -256,8 +256,8 @@
                         <div class="k4-check-item ${status}">
                             <div class="k4-check-no">${badge}</div>
                             <div>
-                                <div class="k4-check-line">${rule.shortLabel || rule.name}</div>
-                                <div class="k4-check-sub">${hint}</div>
+                                <div class="k4-check-line">${rule.name}</div>
+                                ${ruleResult && ruleResult.message ? `<div class="k4-check-sub">${hint}</div>` : ''}
                             </div>
                         </div>`;
                 }).join('');
@@ -268,18 +268,18 @@
                         const needRoster = !!(window.StudentShell.needsRoster && window.StudentShell.needsRoster());
                         verdictHtml = `
                             <div class="k4-verdict pass" id="k4Verdict">
-                                🎉 Đạt chuẩn! Em đã gắn hiệu ứng chuyển trang cho đủ 2 ý (+${milestone.reward} Xu).
+                                🎉 Đạt chuẩn! Em đã gắn hiệu ứng chuyển trang cho đủ 2 trang (+${milestone.reward} Xu).
                                 ${needRoster ? `<button type="button" class="k4-roster-cta" id="pickNames">👥 BƯỚC CUỐI: Chạm chọn tên các bạn trong nhóm để thầy ghi điểm!</button>` : ''}
                             </div>`;
                     } else if (result.looksUneditedStarter) {
                         verdictHtml = `
                             <div class="k4-verdict warn" id="k4Verdict">
-                                ⚠️ Tệp chưa có hiệu ứng nào. Hãy gắn hiệu ứng, bấm <b>💾 / Ctrl + S</b> để lưu, rồi chọn lại tệp ở dòng trên cùng của <b>Downloads (Tải xuống)</b>.
+                                ⚠️ Tệp chưa có hiệu ứng nào. Hãy gắn hiệu ứng cho 2 trang bất kỳ, bấm <b>💾 / Ctrl + S</b> để lưu, rồi chọn lại tệp ở dòng trên cùng của <b>Downloads (Tải xuống)</b>.
                             </div>`;
                     } else {
                         verdictHtml = `
                             <div class="k4-verdict fail" id="k4Verdict">
-                                🔧 Em còn ý chưa đạt. Xem mục <b>❌</b> ở trên, sửa trong PowerPoint, bấm <b>💾 / Ctrl + S</b>, rồi nộp lại tệp nha!
+                                🔧 Chưa đạt! Em hãy gắn hiệu ứng chuyển trang cho 2 trang bất kỳ, bấm <b>💾 / Ctrl + S</b> lưu lại, rồi nộp tệp nha!
                             </div>`;
                     }
                 }
@@ -291,20 +291,7 @@
                             <span class="k4-reward">+${milestone.reward} Xu</span>
                         </div>
                         ${downloadHtml}
-                        <div class="k4-work-grid">
-                            <div>
-                                <div class="k4-col-label">📌 3 TRANG CẦN TRÌNH CHIẾU:</div>
-                                <div class="k4-slide-stack">
-                                    <div class="k4-slide-card">1 · Gia đình em<span>Tình thương ở mỗi thành viên</span></div>
-                                    <div class="k4-slide-card">2 · Thành viên gia đình<span>Bố - Mẹ - Em</span></div>
-                                    <div class="k4-slide-card">3 · Em yêu gia đình<span>Giúp đỡ nhau - Chia sẻ niềm vui</span></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="k4-col-label">Làm 2 ý trong PowerPoint:</div>
-                                <div class="k4-checklist">${checklistHtml}</div>
-                            </div>
-                        </div>
+                        <div class="k4-checklist" style="margin:10px 0 12px;">${checklistHtml}</div>
                         <div class="k4-dropzone" id="k4Dropzone">
                             <div class="k4-dropzone-title">📥 Làm xong: Lưu bài rồi bấm vào đây chọn tệp .pptx để kiểm tra</div>
                             <div style="margin-top:5px;font-size:.92rem;font-weight:800;color:#475569;">

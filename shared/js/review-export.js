@@ -114,6 +114,27 @@
     }
 
     function injectReviewStyles() {
+        if (!document.getElementById('re-leaderboard-base-styles')) {
+            const lbSt = document.createElement('style');
+            lbSt.id = 're-leaderboard-base-styles';
+            lbSt.textContent = `
+                .rankings-box { width:100%; max-width:920px; display:flex; flex-direction:column; gap:14px; margin:12px auto 22px; }
+                .rank-card { display:flex; align-items:center; justify-content:space-between; gap:16px; border-radius:20px; padding:15px 24px; border:3px solid #cbd5e1; background:#ffffff; box-shadow:0 6px 18px rgba(15,23,42,.06); }
+                .rank-card.rank-1 { border-color:#eab308; background:linear-gradient(135deg, #fefce8 0%, #fef08a 100%); }
+                .rank-card.rank-2 { border-color:#94a3b8; background:linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+                .rank-card.rank-3 { border-color:#fb923c; background:linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%); }
+                .rank-left { display:flex; align-items:center; gap:12px; min-width:175px; flex-shrink:0; }
+                .rank-medal { font-size:2.5rem; line-height:1; }
+                .rank-badge { display:inline-flex; align-items:center; padding:5px 14px; border-radius:999px; background:#14213d; color:#ffffff; font-weight:900; font-size:.92rem; white-space:nowrap; }
+                .rank-mid { flex:1; text-align:left; min-width:0; }
+                .rank-team-name { font-size:1.75rem; font-weight:900; color:#0f172a; line-height:1.2; }
+                .rank-title { font-size:.92rem; font-weight:800; color:#475569; letter-spacing:.4px; margin-top:2px; }
+                .rank-right { display:flex; align-items:baseline; gap:5px; font-size:2rem; font-weight:900; color:#b45309; line-height:1; white-space:nowrap; flex-shrink:0; }
+                .rank-unit { font-size:.92rem; font-weight:900; color:#64748b; }
+            `;
+            if (document.head.firstChild) document.head.insertBefore(lbSt, document.head.firstChild);
+            else document.head.appendChild(lbSt);
+        }
         if (document.getElementById('re-shared-styles')) return;
         const st = document.createElement('style');
         st.id = 're-shared-styles';
@@ -125,7 +146,7 @@
             .review-toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
             .review-search { flex:1; min-width:210px; padding:8px 12px; border:2px solid #cbd5e1; border-radius:10px; font-size:.94rem; font-weight:700; color:#0f172a; }
             .review-table-wrap { width:100%; overflow-x:auto; max-height:52vh; overflow-y:auto; border:1.5px solid #e2e8f0; border-radius:12px; }
-            #reviewTeamsGrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-top:10px; }
+            #reviewTeamsGrid, .review-teams-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-top:10px; }
             .review-team-box { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f8fafc; border:2px solid #cbd5e1; border-radius:12px; padding:8px 10px; font-weight:800; }
             .review-team-box label { font-size:.92rem; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
             .review-team-box input { width:92px; min-width:86px; padding:4px 6px; border:2px solid #0284c7; border-radius:8px; font-weight:900; font-size:.98rem; text-align:center; color:#0f172a; flex-shrink:0; }
