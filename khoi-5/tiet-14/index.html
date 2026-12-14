@@ -7,7 +7,8 @@
     <title>Tin học 5 – Bài 7: Thực hành soạn thảo văn bản (Tiết 2)</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%F0%9F%93%B0%3C/text%3E%3C/svg%3E">
 
-    <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="../../shared/css/fonts.css">
+    <link rel="stylesheet" href="../../shared/css/core.css">
     <script src="../../shared/js/prevent-reload.js"></script>
     <script src="../../assets/data/students_all_2026_2027.js"></script>
     <script src="../../shared/js/core.js"></script>
@@ -35,7 +36,7 @@
 
         *, *::before, *::after {
             box-sizing: border-box;
-            font-family: 'Be Vietnam Pro', sans-serif;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
             user-select: none;
         }
         input, textarea, select { user-select: text; }
@@ -447,7 +448,7 @@
         .paper.draft { font-family: 'Times New Roman', Times, serif !important; color: #111827; }
         .paper.draft * { font-family: 'Times New Roman', Times, serif !important; }
         .paper.draft .pl { font-size: 1.02rem; }
-        .paper.target * { font-family: Tahoma, 'Be Vietnam Pro', sans-serif !important; }
+        .paper.target * { font-family: Tahoma, 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif !important; }
         .paper.target .pl { font-size: 1.04rem; color: #00a14b; }
         .paper.target .pl.t { font-size: 1.32rem; font-weight: 700; }
         .paper.target .pl.au { font-style: italic; }
@@ -457,7 +458,7 @@
         .paper.target img { width: 100%; max-width: 330px; display: block; margin: 10px 0 4px; border-radius: 6px; }
         .hot { position: relative; border: 3px dashed transparent; border-radius: 14px; padding: 4px 8px; margin: 0 -8px 6px; cursor: pointer; transition: background 0.15s ease; }
         .hot:hover { background: #fef9c3; border-color: #facc15; }
-        .hot .hot-badge { display: none; position: absolute; top: -14px; right: -10px; background: #dc2626; color: #fff; font-weight: 900; font-size: 0.8rem; padding: 3px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 8px rgba(220, 38, 38, 0.4); font-family: 'Be Vietnam Pro', sans-serif !important; z-index: 2; }
+        .hot .hot-badge { display: none; position: absolute; top: -14px; right: -10px; background: #dc2626; color: #fff; font-weight: 900; font-size: 0.8rem; padding: 3px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 8px rgba(220, 38, 38, 0.4); font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif !important; z-index: 2; }
         .hot.found { border: 4px solid #dc2626; border-radius: 40% / 30%; background: rgba(254, 226, 226, 0.45); }
         .hot.found .hot-badge { display: inline-block; }
         .img-slot { height: 120px; border: 2px dashed #cbd5e1; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: 700; margin-top: 10px; }
@@ -536,11 +537,11 @@
         /* Phòng máy: 1 bài duy nhất — Mẫu Hình 40 thu gọn (trái) + 3 ý chữ to đọc từ cuối lớp (phải) */
         .lab-hero { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 4px; }
         .lab-col-label { font-size: 0.98rem; font-weight: 900; color: #0f766e; margin-bottom: 6px; }
-        .lab-page { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 8px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); padding: 14px 18px; font-family: Tahoma, 'Be Vietnam Pro', sans-serif; font-size: 1.02rem; line-height: 1.55; color: #111827; }
+        .lab-page { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 8px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); padding: 14px 18px; font-family: Tahoma, 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif; font-size: 1.02rem; line-height: 1.55; color: #111827; }
         .lab-page .pg-title { font-size: 1.3rem; font-weight: 900; margin-bottom: 4px; }
         .lab-page .pg-dots { color: #94a3b8; font-style: italic; font-size: 0.9rem; }
         .lab-page .pg-red { color: #dc2626; font-weight: 700; }
-        .lab-mark { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 6px; border-radius: 50%; background: #ea580c; color: #ffffff; font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 900; vertical-align: middle; }
+        .lab-mark { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 6px; border-radius: 50%; background: #ea580c; color: #ffffff; font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; font-size: 0.82rem; font-weight: 900; vertical-align: middle; }
         .lab-req { display: flex; gap: 10px; align-items: flex-start; background: #fffbeb; border: 2.5px solid #f59e0b; border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; font-size: 1.12rem; font-weight: 800; color: #1e293b; line-height: 1.5; }
         .lab-req-num { width: 34px; height: 34px; border-radius: 50%; background: #ea580c; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
         @media (max-width: 900px) { .lab-hero { grid-template-columns: 1fr; } }
