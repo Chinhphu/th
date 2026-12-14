@@ -726,7 +726,7 @@
     <!-- MAIN APP SHELL -->
     <div id="app-shell">
         <main class="main-stage">
-            <header class="top-bar">
+            <header class="top-bar top-nav">
                 <div class="top-left">
                     <button type="button" class="btn-hamburger" id="btn-hamburger" onclick="toggleSidebar()" title="Thu gọn / Hiện bảng điểm tổ">◀</button>
                     <span class="class-pill" id="activeClassBadge">Lớp 4/1</span>
@@ -1005,8 +1005,8 @@
             }
 
             function getStorageKey(clsId) {
-                if (window.TeamHub && typeof window.TeamHub.buildScopedStorageKey === 'function') {
-                    return window.TeamHub.buildScopedStorageKey(STORAGE_PREFIX, clsId || state.classId);
+                if (window.TeamHub && typeof window.TeamHub.buildStorageKey === 'function') {
+                    return window.TeamHub.buildStorageKey(STORAGE_PREFIX, clsId || state.classId);
                 }
                 return `${STORAGE_PREFIX}${clsId || state.classId}_state`;
             }
@@ -1111,11 +1111,31 @@
                 const classSel = document.getElementById('classSel');
                 const classes = getClassList();
                 const params = new URLSearchParams(window.location.search);
-                const preCls = params.get('class') || classes[0];
-                classSel.innerHTML = classes.map(c => `<option value="${esc(c)}" ${c === preCls ? 'selected' : ''}>${esc(formatClassDisplay(c))}</option>`).join('');
+                const preCls = params.get('class') || classes[0] || '4_1';
+                if (typeof window.renderAllClassOptions === 'function') {
+                    classSel.innerHTML = window.renderAllClassOptions(preCls);
+                    classSel.value = preCls;
+                    classSel.dataset.allClassesEnhanced = 'true';
+                } else {
+                    classSel.innerHTML = classes.map(c => `<option value="${esc(c)}" ${c === preCls ? 'selected' : ''}>${esc(formatClassDisplay(c))}</option>`).join('');
+                }
+                if (window.TeamHub && typeof window.TeamHub.mountSetup === 'function') {
+                    window.TeamHub.mountSetup({
+                        lessonKey: LESSON_KEY,
+                        subjectId: 'tin-hoc',
+                        lessonTitle: 'Tin học 4 · Tiết 16: Ôn tập kiểm tra cuối Học kì I',
+                        storagePrefix: STORAGE_PREFIX,
+                        hasStudentPage: true
+                    });
+                }
             }
 
             window.startLesson = function () {
+                if (window.TeamHub && typeof window.TeamHub.readSetupProfile === 'function') {
+                    const profileCheck = window.TeamHub.readSetupProfile();
+                    if (profileCheck && !profileCheck.valid) return;
+                }
+
                 const clsId = document.getElementById('classSel').value || '4_1';
                 const teamCount = Number(document.getElementById('teamCountSel').value) || 4;
                 const startScore = Math.max(0, Number(document.getElementById('startScoreInput').value) || 1000);
@@ -1543,11 +1563,25 @@
                     </div>`).join('');
             }
 
-            window.openLabRoom = function () {
-                if (window.TeamHub && typeof window.TeamHub.openRoomForClass === 'function') {
-                    window.TeamHub.openRoomForClass(state.classId);
-                } else if (window.TeamHub && typeof window.TeamHub.openLiveModal === 'function') {
-                    window.TeamHub.openLiveModal();
+            window.openLabRoom = async function () {
+                if (window.TeamHub && typeof window.TeamHub.publishActiveRoom === 'function') {
+                    const btn = document.getElementById('btnOpenLabPortal');
+                    const oldHtml = btn ? btn.innerHTML : '';
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.textContent = '⏳ Đang mở cổng HS (/vao/)...';
+                    }
+                    try {
+                        const ok = await window.TeamHub.publishActiveRoom({ silent: false });
+                        if (ok && btn) {
+                            btn.textContent = '✅ Cổng HS (/vao/) đang mở';
+                            setTimeout(() => { if (btn) btn.innerHTML = oldHtml; }, 3500);
+                        } else if (btn) {
+                            btn.innerHTML = oldHtml;
+                        }
+                    } finally {
+                        if (btn) btn.disabled = false;
+                    }
                 } else {
                     window.showToast('⚠️ Chưa nạp được TeamHub phòng máy!', 'warn');
                 }
@@ -1556,6 +1590,8 @@
             window.openLiveBoard = function () {
                 if (window.TeamHub && typeof window.TeamHub.openLiveModal === 'function') {
                     window.TeamHub.openLiveModal();
+                } else {
+                    window.showToast('⚠️ Chưa nạp được Bảng Đua Live!', 'warn');
                 }
             };
 
