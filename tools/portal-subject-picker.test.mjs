@@ -47,10 +47,10 @@ test('/gv/ nạp subjects trước lesson-catalog và có bộ chọn môn', () 
 test('/gv/ lọc Tin học đã bổ sung T15; Công nghệ thực tế là 1', () => {
     const window = loadCatalog();
     const catalog = window.LessonCatalog;
-    assert.equal(catalog.listBySubject('tin-hoc').length, 61);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 62);
     assert.equal(catalog.listBySubject('cong-nghe').length, 1);
     assert.equal(catalog.listByGrade(3, 'tin-hoc').length, 14);
-    assert.equal(catalog.listByGrade(4, 'tin-hoc').length, 14);
+    assert.equal(catalog.listByGrade(4, 'tin-hoc').length, 15);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 0);
 
     catalog.registerLesson({
@@ -64,7 +64,7 @@ test('/gv/ lọc Tin học đã bổ sung T15; Công nghệ thực tế là 1', 
         type: 'quiz',
         hasStudentPage: false
     });
-    assert.equal(catalog.listBySubject('tin-hoc').length, 61);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 62);
     assert.equal(catalog.listBySubject('cong-nghe').length, 2);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
 });

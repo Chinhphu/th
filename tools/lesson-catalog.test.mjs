@@ -32,16 +32,17 @@ function loadLocation(location = 'http://127.0.0.1:8765/th/gv/index.html') {
 test('Tin học giữ các khóa, lớp và mã cũ; bổ sung K3_T15 và K4_T15', () => {
     const window = loadLocation();
     const catalog = window.LessonCatalog;
-    assert.equal(catalog.all().length, 62);
-    assert.equal(catalog.listBySubject('tin-hoc').length, 61);
+    assert.equal(catalog.all().length, 63);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 62);
     assert.equal(catalog.listBySubject('cong-nghe').length, 1);
-    assert.equal(catalog.listBySubject('all').length, 62);
+    assert.equal(catalog.listBySubject('all').length, 63);
     assert.equal(catalog.listByGrade(3).length, 14);
-    assert.equal(catalog.listByGrade(4).length, 14);
+    assert.equal(catalog.listByGrade(4).length, 15);
     assert.equal(catalog.findByKey('K3_T15').path, 'khoi-3/tiet-15');
     assert.equal(catalog.isTvOnly('K3_T15'), true);
     assert.equal(catalog.findByKey('K4_T14').path, 'khoi-4/tiet-14');
     assert.equal(catalog.findByKey('K4_T15').path, 'khoi-4/tiet-15');
+    assert.equal(catalog.findByKey('K4_T16').path, 'khoi-4/tiet-16');
     assert.equal(catalog.findByPath('khoi-4/tiet-14/index.html').key, 'K4_T14');
     assert.equal(catalog.findByCode('414').key, 'K4_T14');
     assert.equal(catalog.isTvOnly('K3_T14'), true);
@@ -97,8 +98,8 @@ test('Đăng ký tiết Công nghệ và tvOnly không phòng máy', () => {
     assert.equal(catalog.findByPath('cn/khoi-4/tiet-01/index.html').key, 'CN_K4_T01');
     assert.equal(catalog.parseCodeInput('CN401').lesson.key, 'CN_K4_T01');
     assert.equal(catalog.listBySubject('cong-nghe').length, 2);
-    assert.equal(catalog.listBySubject('all').length, 63);
-    assert.equal(catalog.listByGrade(4).length, 14);
+    assert.equal(catalog.listBySubject('all').length, 64);
+    assert.equal(catalog.listByGrade(4).length, 15);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
     assert.equal(catalog.isTvOnly(lesson), true);
     assert.equal(catalog.isTvOnly('CN_K4_T01'), true);

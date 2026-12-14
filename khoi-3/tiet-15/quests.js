@@ -43,11 +43,6 @@ window.QUESTS_DATA = {
       { id: 'w-n12', label: 'Số 12', icon: '12', isNum: true, group: 'number', messyPos: { x: 88, y: 54, rot: 16 } },
       { id: 'w-n15', label: 'Số 15', icon: '15', isNum: true, group: 'number', messyPos: { x: 68, y: 84, rot: -22 } },
       { id: 'w-n20', label: 'Số 20', icon: '20', isNum: true, group: 'number', messyPos: { x: 32, y: 14, rot: 14 } }
-    ],
-    challenges: [
-      { id: 'c1', targetId: 'w-keo', prompt: 'Tìm nhanh: Cây kéo ✂️' },
-      { id: 'c2', targetId: 'w-n15', prompt: 'Tìm nhanh: Số 15' },
-      { id: 'c3', targetId: 'w-duahau', prompt: 'Tìm nhanh: Dưa hấu 🍉' }
     ]
   },
 

@@ -381,27 +381,6 @@
         .btn-eval.warn { background: #f59e0b; color: #451a03; box-shadow: 0 3px 0 #b45309; }
 
         /* ================= SLIDE 1: KHỞI ĐỘNG — 2 KHUNG ĐỐI LẬP ================= */
-        .warmup-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            background: #eff6ff;
-            border: 2px solid #93c5fd;
-            border-radius: 16px;
-            padding: 10px 16px;
-            margin-bottom: 14px;
-            overflow: visible;
-        }
-        .warmup-target-banner {
-            font-size: 1.32rem;
-            font-weight: 900;
-            color: #1e3a8a;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
         .warmup-pills { display: flex; gap: 6px; flex-wrap: wrap; }
         .warmup-pill {
             padding: 7px 13px;
@@ -448,16 +427,6 @@
             align-items: center;
             gap: 6px;
         }
-        .timer-chip {
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-weight: 900;
-            font-size: 0.95rem;
-            background: #ffffff;
-            border: 2px solid #cbd5e1;
-            color: #0f172a;
-        }
-        .timer-chip.done { background: #dcfce7; border-color: #16a34a; color: #14532d; }
         .messy-board {
             position: relative;
             min-height: 310px;
@@ -479,18 +448,6 @@
             gap: 2px;
             min-width: 68px;
             box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
-            transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-        }
-        .messy-item:hover { z-index: 5; border-color: var(--k3-primary); transform: translate(-50%, -50%) scale(1.12); }
-        .messy-item.found, .neat-item.found {
-            background: #dcfce7 !important;
-            border-color: #16a34a !important;
-            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.28) !important;
-            z-index: 10;
-        }
-        .messy-item.wrong-flash, .neat-item.wrong-flash {
-            background: #fee2e2 !important;
-            border-color: #dc2626 !important;
         }
         .item-ico { font-size: 1.65rem; line-height: 1.05; font-weight: 900; }
         .item-num {
@@ -545,9 +502,7 @@
             align-items: center;
             justify-content: center;
             gap: 2px;
-            transition: transform 0.14s ease, border-color 0.14s ease;
         }
-        .neat-item:hover { transform: scale(1.06); border-color: var(--k3-primary); }
 
         /* ================= REVEAL CARD ================= */
         .rev {
@@ -1297,47 +1252,32 @@
             <!-- ================= SLIDE 1: KHỞI ĐỘNG (5 PHÚT) ================= -->
             <section class="slide-view active" id="slide-1">
                 <div class="stage-card">
-                    <div class="sgk-badge">⚡ KHỞI ĐỘNG (5 PHÚT) • THI MẮT TINH TÌM NHANH</div>
-                    <h2 class="slide-title">👀 Khung Nào Tìm Nhanh Hơn?</h2>
-                    <p class="lead-text">Cùng 16 món đồ và con số, nhưng một bên để <strong>lộn xộn</strong>, một bên <strong>xếp gọn theo nhóm</strong>. Em hãy thử bấm tìm đúng món đồ ở cả 2 khung rồi so sánh tốc độ nha!</p>
-
-                    <div class="warmup-toolbar">
-                        <div class="warmup-target-banner" id="warmupTargetText">🎯 Tìm nhanh: Cây kéo ✂️</div>
-                        <div class="warmup-pills" id="warmupChallengePills"></div>
-                        <button type="button" class="btn-nav-step secondary" style="padding:7px 14px;font-size:0.95rem;" onclick="resetWarmupRound()">↺ Chơi lại lượt này</button>
-                    </div>
+                    <div class="sgk-badge">⚡ KHỞI ĐỘNG</div>
+                    <h2 class="slide-title">👀 Khung Nào Dễ Nhìn Hơn?</h2>
+                    <p class="lead-text">Cả lớp quan sát hai khung. Thầy gọi một em lên chỉ khung nào dễ nhìn hơn.</p>
 
                     <div class="compare-2col">
-                        <!-- KHUNG A: LỘN XỘN -->
+                        <!-- KHUNG A: SẮP XẾP LỘN XỘN -->
                         <div class="compare-box messy">
                             <div class="compare-head">
-                                <span class="compare-title" style="color:#b91c1c;">🌀 Khung A — Để lộn xộn</span>
-                                <span class="timer-chip" id="timerMessyBadge">⏱️ Chưa tìm</span>
+                                <span class="compare-title" style="color:#b91c1c;">🌀 Khung A — Lộn xộn</span>
                             </div>
-                            <div class="messy-board" id="warmupMessyBoard"></div>
+                            <div class="messy-board" id="warmupMessyBoard" aria-label="Minh họa các đồ vật và số được sắp xếp lộn xộn"></div>
                         </div>
 
-                        <!-- KHUNG B: XẾP GỌN THEO NHÓM -->
+                        <!-- KHUNG B: SẮP XẾP THEO NHÓM -->
                         <div class="compare-box neat">
                             <div class="compare-head">
-                                <span class="compare-title" style="color:#15803d;">🗂️ Khung B — Xếp gọn theo nhóm</span>
-                                <span class="timer-chip" id="timerNeatBadge">⏱️ Chưa tìm</span>
+                                <span class="compare-title" style="color:#15803d;">🗂️ Khung B — Xếp theo nhóm</span>
                             </div>
-                            <div class="neat-shelves" id="warmupNeatBoard"></div>
+                            <div class="neat-shelves" id="warmupNeatBoard" aria-label="Minh họa các đồ vật và số được sắp xếp theo nhóm"></div>
                         </div>
                     </div>
 
                     <div class="student-bar">
-                        <span class="student-bar-label">🙋 Phát biểu tự do:</span>
+                        <span class="student-bar-label">🙋 Mời một em lên chỉ khung dễ nhìn hơn:</span>
                         <select class="student-select" id="sel-warmup-1"></select>
                         <button class="btn-gacha" type="button" onclick="openGachaModal('sel-warmup-1', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-warmup-1', 'Khởi động: Lợi ích của sắp xếp hợp lí', 'T')">✔ ĐÚNG (Mức T)</button>
-                        <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-warmup-1', 'Khởi động: Lợi ích của sắp xếp hợp lí', 'H')">📝 Cần gợi ý (Mức H)</button>
-                    </div>
-
-                    <div class="rev" id="rev-warmup" onclick="window.toggleRev(this, 'sel-warmup-1')">
-                        <div class="rev-placeholder">🔒 Chọn tên học sinh phát biểu rồi bấm vào đây để chốt lợi ích của việc sắp xếp!</div>
-                        <div class="rev-answer">💡 <strong>Kết luận:</strong> Khi sắp xếp đồ vật, dữ liệu một cách <strong>hợp lí theo nhóm</strong>, chúng ta sẽ <strong>tìm kiếm nhanh hơn</strong> và dễ dàng hơn nhiều! Cả lớp mở vở ghi bài thật gọn rồi bước vào thử thách sắp xếp nha!</div>
                     </div>
 
                     <div class="footer-nav">
@@ -1357,9 +1297,6 @@
                         <div class="nb-date currentDateDisplay">Thứ ..., ngày ... tháng ... năm 2026</div>
                         <div class="nb-subject">Tin học</div>
                         <div class="nb-title">BÀI 7: SẮP XẾP ĐỂ DỄ TÌM</div>
-                        <div class="nb-content">
-                            <strong>Sắp xếp</strong> là phân loại đồ vật, dữ liệu vào các nhóm có <strong>đặc điểm chung</strong> → giúp <strong>tìm kiếm nhanh hơn</strong>.
-                        </div>
                     </div>
 
                     <div class="footer-nav">
@@ -1668,8 +1605,6 @@
                 activeTeamIdx: 0,
                 students: [],
                 doneStudents: [],
-                /* Slide 1 */
-                warmupChallengeIdx: 0,
                 /* Slide 3 */
                 exploreTab: 'animals',
                 animalStep: 1,            // 1 | 2 | 3 (done)
@@ -1707,13 +1642,6 @@
             let gachaIsTeamTurn = false;
             let gachaPickedName = '';
             let gachaTimer = null;
-
-            /* Bộ bấm giờ mềm cho Slide 1 (chỉ dùng tại chỗ, không lưu vào storage) */
-            const warmupRuntime = {
-                startedAt: 0,
-                messyTime: null,
-                neatTime: null
-            };
 
             function escapeHtml(str) {
                 return String(str == null ? '' : str)
@@ -2171,41 +2099,18 @@
             /* ================= SLIDE 1: KHỞI ĐỘNG (2 KHUNG ĐỐI LẬP) ================= */
             function renderWarmupSlide() {
                 const w = QDATA.warmup;
-                const ch = w.challenges[state.warmupChallengeIdx] || w.challenges[0];
-                document.getElementById('warmupTargetText').textContent = `🎯 ${ch.prompt}`;
-
-                document.getElementById('warmupChallengePills').innerHTML = w.challenges.map((c, idx) => `
-                    <button type="button" class="warmup-pill ${idx === state.warmupChallengeIdx ? 'active' : ''}" onclick="selectWarmupChallenge(${idx})">
-                        Lượt ${idx + 1}
-                    </button>
-                `).join('');
-
-                if (!warmupRuntime.startedAt) warmupRuntime.startedAt = Date.now();
-
-                const messyBadge = document.getElementById('timerMessyBadge');
-                messyBadge.textContent = warmupRuntime.messyTime != null ? `✅ Tìm ra: ${warmupRuntime.messyTime}s` : '👆 Bấm vào món đồ';
-                messyBadge.className = `timer-chip ${warmupRuntime.messyTime != null ? 'done' : ''}`;
-
-                const neatBadge = document.getElementById('timerNeatBadge');
-                neatBadge.textContent = warmupRuntime.neatTime != null ? `⚡ Tìm ra: ${warmupRuntime.neatTime}s` : '👆 Bấm vào món đồ';
-                neatBadge.className = `timer-chip ${warmupRuntime.neatTime != null ? 'done' : ''}`;
-
-                /* Render Khung A: Lộn xộn */
                 document.getElementById('warmupMessyBoard').innerHTML = w.items.map(it => {
-                    const isFound = warmupRuntime.messyTime != null && it.id === ch.targetId;
                     const iconHtml = it.isNum
                         ? `<span class="item-num">${escapeHtml(it.icon)}</span>`
                         : `<span class="item-ico">${it.icon}</span>`;
                     return `
-                        <button type="button" class="messy-item ${isFound ? 'found' : ''}"
-                            style="left:${it.messyPos.x}%;top:${it.messyPos.y}%;--rot:${it.messyPos.rot}deg;"
-                            onclick="clickWarmupItem('messy', '${it.id}', this)">
+                        <div class="messy-item"
+                            style="left:${it.messyPos.x}%;top:${it.messyPos.y}%;--rot:${it.messyPos.rot}deg;">
                             ${iconHtml}
                             <span class="item-lbl">${escapeHtml(it.label)}</span>
-                        </button>`;
+                        </div>`;
                 }).join('');
 
-                /* Render Khung B: Xếp gọn 4 nhóm */
                 document.getElementById('warmupNeatBoard').innerHTML = w.groups.map(grp => {
                     const grpItems = w.items.filter(it => it.group === grp.id);
                     return `
@@ -2213,61 +2118,19 @@
                             <div class="neat-shelf-title" style="background:#ffffff;color:${grp.color};">${grp.icon} ${escapeHtml(grp.label)}</div>
                             <div class="neat-shelf-grid">
                                 ${grpItems.map(it => {
-                                    const isFound = warmupRuntime.neatTime != null && it.id === ch.targetId;
                                     const iconHtml = it.isNum
                                         ? `<span class="item-num">${escapeHtml(it.icon)}</span>`
                                         : `<span class="item-ico">${it.icon}</span>`;
                                     return `
-                                        <button type="button" class="neat-item ${isFound ? 'found' : ''}" onclick="clickWarmupItem('neat', '${it.id}', this)">
+                                        <div class="neat-item">
                                             ${iconHtml}
                                             <span class="item-lbl">${escapeHtml(it.label)}</span>
-                                        </button>`;
+                                        </div>`;
                                 }).join('')}
                             </div>
                         </div>`;
                 }).join('');
             }
-
-            window.selectWarmupChallenge = function (idx) {
-                state.warmupChallengeIdx = idx;
-                warmupRuntime.startedAt = Date.now();
-                warmupRuntime.messyTime = null;
-                warmupRuntime.neatTime = null;
-                if (window.SFX) window.SFX.click();
-                renderWarmupSlide();
-                saveState();
-            };
-
-            window.resetWarmupRound = function () {
-                warmupRuntime.startedAt = Date.now();
-                warmupRuntime.messyTime = null;
-                warmupRuntime.neatTime = null;
-                if (window.SFX) window.SFX.click();
-                renderWarmupSlide();
-            };
-
-            window.clickWarmupItem = function (board, itemId, btnEl) {
-                const ch = QDATA.warmup.challenges[state.warmupChallengeIdx] || QDATA.warmup.challenges[0];
-                if (itemId === ch.targetId) {
-                    const sec = Math.max(0.3, Math.round(((Date.now() - warmupRuntime.startedAt) / 1000) * 10) / 10);
-                    if (board === 'messy' && warmupRuntime.messyTime == null) {
-                        warmupRuntime.messyTime = sec;
-                        warmupRuntime.startedAt = Date.now();
-                        window.showToast(`✅ Tìm thấy ở Khung A (lộn xộn) trong ${sec} giây! Giờ thử Khung B nha!`, 'ok');
-                    } else if (board === 'neat' && warmupRuntime.neatTime == null) {
-                        warmupRuntime.neatTime = sec;
-                        window.showToast(`⚡ Tìm thấy ở Khung B (xếp gọn) chỉ mất ${sec} giây!`, 'ok');
-                    }
-                    if (window.SFX) window.SFX.correct();
-                    renderWarmupSlide();
-                } else {
-                    if (window.SFX) window.SFX.wrong();
-                    if (btnEl) {
-                        btnEl.classList.add('wrong-flash');
-                        setTimeout(() => btnEl.classList.remove('wrong-flash'), 420);
-                    }
-                }
-            };
 
             /* ================= SLIDE 3: KHÁM PHÁ (8 CON VẬT SGK) & TÍCH HỢP AI ================= */
             window.switchExploreTab = function (tab) {
