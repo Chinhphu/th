@@ -213,9 +213,8 @@
         .tcard-score { font-size: 26px; font-weight: 900; color: #facc15; padding: 2px 8px; border-radius: 8px; cursor: text; }
         .tcard-score:hover { background: rgba(250, 204, 21, 0.14); }
         .tcard-score-input { width: 92px; font-size: 20px; font-weight: 900; text-align: right; border: 2px solid #38bdf8; border-radius: 8px; padding: 2px 6px; color: #0f172a; }
-        .tcard-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; }
-        .tcard-stat { font-size: 0.82rem; font-weight: 800; color: #94a3b8; }
-        .btn-noise { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1.5px solid #ef4444; border-radius: 8px; padding: 3px 9px; font-weight: 800; font-size: 0.82rem; }
+        .tcard-bottom { display: flex; align-items: center; justify-content: flex-end; margin-top: 6px; }
+        .btn-noise { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1.5px solid #ef4444; border-radius: 8px; padding: 3px 10px; font-weight: 800; font-size: 0.82rem; }
 
         /* ================= PHE QUỶ SIDEBAR ================= */
         .demon-sidebar-box { background: #1e1b4b; border: 2px solid #9333ea; border-radius: 15px; padding: 10px 12px; }
@@ -265,13 +264,13 @@
         }
         .nav-tab.active { background: var(--k5-mint); color: #ffffff; border-color: var(--k5-mint-dark); }
 
-        .slide-view { display: none; padding: 20px 24px 130px; max-width: 1260px; width: 100%; margin: 0 auto; }
+        .slide-view { display: none; padding: 18px 22px 120px; max-width: 1380px; width: 100%; margin: 0 auto; }
         .slide-view.active { display: block; }
         .stage-card {
             background: #ffffff;
             border: 3px solid #cbd5e1;
             border-radius: 24px;
-            padding: 24px 28px;
+            padding: 22px 26px;
             box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
         }
         .sgk-badge {
@@ -422,21 +421,9 @@
             line-height: 1.5;
         }
 
-        /* ================= SLIDE 3: ĐẤU TRÍ SONG SONG 12 CÂU ================= */
+        /* ================= SLIDE 3: 12 CÂU SONG SONG ================= */
         .topbar-flex { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-        .pill-info { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-weight: 900; font-size: 0.94rem; }
-        .q-timer {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #0f172a;
-            color: #facc15;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-weight: 900;
-            font-size: 1.05rem;
-        }
-        .q-timer button { background: #334155; color: #fff; border-radius: 8px; padding: 3px 9px; font-weight: 900; font-size: 0.86rem; }
+        .pill-info { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-weight: 900; font-size: 0.96rem; }
 
         .q-strip {
             display: grid;
@@ -459,31 +446,20 @@
         .q-pill.done { background: #dcfce7; border-color: #16a34a; color: #14532d; }
         .q-pill.active.done { background: #15803d; color: #ffffff; border-color: #14532d; }
 
-        .demo-banner {
-            background: #e0f2fe;
-            border: 2.5px solid #38bdf8;
-            color: #075985;
-            border-radius: 14px;
-            padding: 10px 14px;
-            margin-bottom: 12px;
-            font-weight: 800;
-            font-size: 0.96rem;
-        }
-
         .q-stage-box {
             background: #ffffff;
-            border: 3px solid #94a3b8;
-            border-radius: 20px;
-            padding: 20px 22px;
+            border: 0;
+            border-radius: 16px;
+            padding: 8px 4px 4px;
         }
-        .q-stage-box.lvl2 { border-color: #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 30%); }
+        .q-stage-box.lvl2 { background: transparent; }
         .q-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
         .q-question-text {
-            font-size: clamp(1.32rem, 2.2vw, 1.7rem);
+            font-size: clamp(1.45rem, 2.35vw, 1.85rem);
             font-weight: 900;
             color: var(--k5-dark);
-            line-height: 1.45;
-            margin: 6px 0 16px;
+            line-height: 1.42;
+            margin: 6px 0 18px;
         }
 
         /* BẢNG CHỐT ĐÁP ÁN SONG SONG CÁC TỔ */
@@ -552,11 +528,11 @@
         }
 
         /* ================= SLIDE 4: BOSS THỰC HÀNH & BAN GIÁM KHẢO ================= */
-        .boss-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .boss-tabs { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
         .boss-tab-btn {
             flex: 1;
             min-width: 240px;
-            padding: 14px 18px;
+            padding: 13px 18px;
             border-radius: 16px;
             background: #f1f5f9;
             border: 3px solid #cbd5e1;
@@ -577,7 +553,60 @@
         }
         .boss-panel { display: none; }
         .boss-panel.active { display: block; }
-        .boss-grid-2 { display: grid; grid-template-columns: 1fr 1.18fr; gap: 18px; align-items: start; }
+        .boss-grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: start; }
+
+        .step-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .step-pill {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 2.5px solid #cbd5e1;
+            color: #334155;
+            font-weight: 900;
+            font-size: 0.96rem;
+            text-align: center;
+        }
+        .step-pill.active { background: var(--k5-blue); border-color: var(--k5-blue-dark); color: #ffffff; }
+        .step-pill.done-ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .step-pill.done-fail { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .step-pill.active.done-ok { background: #15803d; border-color: #14532d; color: #ffffff; }
+        .step-pill.active.done-fail { background: #b91c1c; border-color: #7f1d1d; color: #ffffff; }
+
+        .task-focus-card {
+            background: #f8fafc;
+            border: 3px solid var(--k5-mint);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+        .task-focus-title { font-size: 1.24rem; font-weight: 900; color: var(--k5-dark); margin: 6px 0; }
+        .task-focus-detail { font-size: 1.04rem; font-weight: 600; color: #334155; line-height: 1.55; }
+        .folder-conn-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #eff6ff;
+            border: 2px solid #93c5fd;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+        .scanned-tree-box {
+            margin-top: 10px;
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 2px solid #475569;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+        }
 
         .tree-box {
             background: #0f172a;
@@ -846,9 +875,9 @@
     <!-- SETUP SCREEN -->
     <div id="setup-screen">
         <div class="setup-card">
-            <div class="setup-badge">🏆 TIN HỌC LỚP 5 • TIẾT 15 • THI ĐUA SONG SONG 100% CÔNG BẰNG</div>
+            <div class="setup-badge">🏆 TIN HỌC LỚP 5 • TIẾT 15</div>
             <h1>Ôn Tập Kiểm Tra Cuối Học Kì I</h1>
-            <p class="setup-sub">Chặng 1: 12 câu TNKQ song song (Bài 1 → Bài 7) · Chặng 2: Ban Giám Khảo Soi Lỗi Cây Thư Mục &amp; Word</p>
+            <p class="setup-sub">12 câu Trắc nghiệm song song · Thực hành Cây Thư Mục &amp; Word</p>
 
             <div class="setup-row">
                 <label for="classSel">Chọn lớp đang dạy:</label>
@@ -917,8 +946,8 @@
                 <div class="nav-tabs">
                     <button class="nav-tab active" data-slide="1" onclick="goSlide(1)">1. Khởi động</button>
                     <button class="nav-tab" data-slide="2" onclick="goSlide(2)">2. Ghi bài</button>
-                    <button class="nav-tab" data-slide="3" onclick="goSlide(3)">3. 12 Câu Song Song</button>
-                    <button class="nav-tab" data-slide="4" onclick="goSlide(4)">4. Boss Thực Hành</button>
+                    <button class="nav-tab" data-slide="3" onclick="goSlide(3)">3. Trắc nghiệm</button>
+                    <button class="nav-tab" data-slide="4" onclick="goSlide(4)">4. Thực hành</button>
                     <button class="nav-tab" data-slide="5" onclick="goSlide(5)">5. Ghi nhớ</button>
                     <button class="nav-tab" data-slide="6" onclick="goSlide(6)">6. Bảng vàng</button>
                     <button class="nav-tab" data-slide="7" onclick="goSlide(7)">7. Chốt sổ &amp; CSV</button>
@@ -935,18 +964,18 @@
                         <div id="warmupStory"></div>
                         <div class="hook-roadmap">
                             <div class="hook-phase">
-                                <strong>⚡ Chặng 1 · 12 Câu Song Song (~16 phút)</strong>
-                                <span>Đi tuần tự Bài 1 → Bài 7. Mỗi câu, tất cả các tổ cùng giơ 1–2–3–4 ngón chốt đáp án song song (Mức 1: +100 Xu, Mức 2: +200 Xu).</span>
+                                <strong>⚡ Phần 1 · 12 Câu Trắc Nghiệm</strong>
+                                <span>Mọi tổ cùng giơ 1–2–3–4 ngón chốt đáp án song song (+100 Xu, câu sao +200 Xu).</span>
                             </div>
                             <div class="hook-phase">
-                                <strong>🕵️ Chặng 2 · Ban Giám Khảo Thực Hành (~11 phút)</strong>
-                                <span>Thực hành trực tiếp Cây thư mục (Bài 4) &amp; Word Ngày Tết (Bài 7) + Cả lớp cùng soi lỗi song song công bằng 100%!</span>
+                                <strong>🕵️ Phần 2 · Thực Hành Cây Thư Mục &amp; Word</strong>
+                                <span>Thực hành trực tiếp trên máy và cùng soi lỗi song song công bằng 100%.</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="student-bar">
-                        <span class="student-bar-label">🙋 Bạn phát biểu (ghi nhận TT27, không cộng Xu tổ):</span>
+                        <span class="student-bar-label">🙋 Bạn phát biểu:</span>
                         <select class="student-select" id="sel-warmup"></select>
                         <button class="btn-gacha" type="button" onclick="openGachaModal('sel-warmup', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                     </div>
@@ -974,34 +1003,14 @@
 
                     <div class="footer-nav">
                         <button class="btn-nav-step secondary" type="button" onclick="goSlide(1)">◀ Quay lại Khởi động</button>
-                        <button class="btn-nav-step" type="button" onclick="goSlide(3)">Cất vở &amp; Vào Chặng 1: 12 Câu Song Song ▶</button>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(3)">Cất vở &amp; Vào Trắc Nghiệm ▶</button>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 3: CHẶNG 1 — 12 CÂU SONG SONG (BÀI 1 → BÀI 7) -->
+            <!-- SLIDE 3: 12 CÂU TRẮC NGHIỆM SONG SONG -->
             <section class="slide-view" id="slide-3">
                 <div class="stage-card">
-                    <div class="topbar-flex">
-                        <div>
-                            <div class="sgk-badge" style="margin-bottom:4px;">⚡ CHẶNG 1 · THI ĐUA SONG SONG • 10 CÂU MỨC 1 (+100 XU) &amp; 2 CÂU MỨC 2 (+200 XU)</div>
-                            <h2 class="slide-title" style="margin:0;">📋 Ôn Tập Trắc Nghiệm (Bài 1 → Bài 7)</h2>
-                        </div>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                            <button type="button" class="pill-info" id="tvDemoToggle" onclick="toggleTvDemo()" style="background:#e0f2fe;border:2px solid #38bdf8;color:#075985;">🎬 GV làm mẫu: TẮT</button>
-                            <div class="q-timer">
-                                <span>⏱️ <span id="qTimerVal">15</span>s</span>
-                                <button type="button" id="qTimerBtn" onclick="toggleQuizTimer()">▶</button>
-                                <button type="button" onclick="resetQuizTimer()" title="Đặt lại 15 giây">↺</button>
-                            </div>
-                            <span class="pill-info" id="quizProgressPill" style="background:#ecfdf5;border:2px solid #16b89a;color:#0f8a73;">✅ 0/12 câu</span>
-                        </div>
-                    </div>
-
-                    <div class="demo-banner" id="tvDemoBanner" style="display:none;">
-                        🎬 Chế độ Thầy làm mẫu đang BẬT: bấm xem nhanh đáp án không cần chọn học sinh và không cộng Xu tổ.
-                    </div>
-
                     <!-- THANH 12 CÂU -->
                     <div class="q-strip" id="quizStrip"></div>
 
@@ -1010,27 +1019,22 @@
                         <div class="q-meta-row">
                             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                                 <span class="pill-info" id="qNoBadge" style="background:#0f172a;color:#5eead4;">Câu 1/12</span>
-                                <span class="pill-info" id="qLessonBadge" style="background:#dbeafe;color:#1d4ed8;">Bài 1 · Mức 1</span>
-                                <span class="pill-info" id="qPointsBadge" style="background:#fef3c7;color:#b45309;">+100 Xu / tổ đúng</span>
+                                <span class="pill-info" id="qPointsBadge" style="background:#fef3c7;color:#b45309;">+100 Xu</span>
                             </div>
-                            <span style="font-size:0.92rem;font-weight:800;color:#475569;">✋ Giơ 1–2–3–4 ngón tay tương ứng A–B–C–D</span>
+                            <span style="font-size:0.94rem;font-weight:800;color:#64748b;">✋ Giơ 1–2–3–4 ngón tay tương ứng A–B–C–D</span>
                         </div>
 
                         <div class="q-question-text" id="qQuestionText"></div>
                         <div class="quiz-grid-2" id="qOptionsGrid"></div>
 
-                        <!-- BẢNG CHỐT ĐÁP ÁN SONG SONG CỦA TẤT CẢ CÁC TỔ -->
+                        <!-- BẢNG CHỐT ĐÁP ÁN SONG SONG -->
                         <div class="parallel-panel" id="quizParallelPanel">
-                            <div class="parallel-head">
-                                <span>🎯 Chốt đáp án song song cho TẤT CẢ các tổ:</span>
-                                <span style="font-size:0.88rem;color:#64748b;" id="quizPickedCounter">0/4 tổ đã chốt</span>
-                            </div>
                             <div class="parallel-grid" id="quizTeamChoicesGrid"></div>
                         </div>
 
-                        <!-- Ô CHỌN HS GIẢI THÍCH (GHI NHẬN TT27 CÁ NHÂN) -->
+                        <!-- Ô CHỌN HS GIẢI THÍCH -->
                         <div class="student-bar" id="quizStudentBar" style="margin-top:14px;margin-bottom:0;">
-                            <span class="student-bar-label">🙋 Bạn giải thích đáp án (ghi nhận TT27):</span>
+                            <span class="student-bar-label">🙋 Bạn giải thích:</span>
                             <select class="student-select" id="sel-quiz"></select>
                             <button class="btn-gacha" type="button" onclick="openGachaModal('sel-quiz', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                         </div>
@@ -1040,7 +1044,7 @@
                         <div class="grade-action-row">
                             <button type="button" class="btn-nav-step secondary" id="btnPrevQ" onclick="stepQuiz(-1)">◀ Câu trước</button>
                             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                                <button type="button" class="btn-nav-step blue" id="btnGradeQuiz" onclick="gradeCurrentQuiz()">✅ Mở Đáp Án &amp; Chấm Cả Lớp</button>
+                                <button type="button" class="btn-nav-step blue" id="btnGradeQuiz" onclick="gradeCurrentQuiz()">✅ Mở Đáp Án &amp; Chấm</button>
                                 <button type="button" class="btn-nav-step" id="btnNextQ" onclick="stepQuiz(1)">Câu tiếp theo ▶</button>
                             </div>
                         </div>
@@ -1048,134 +1052,121 @@
 
                     <div class="footer-nav">
                         <button class="btn-nav-step secondary" type="button" onclick="goSlide(2)">◀ Xem lại Ghi bài</button>
-                        <button class="btn-nav-step" type="button" onclick="goSlide(4)">Sang Chặng 2: Boss Thực Hành ▶</button>
+                        <button class="btn-nav-step" type="button" onclick="goSlide(4)">Sang Thực Hành ▶</button>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 4: CHẶNG 2 — BOSS THỰC HÀNH & BAN GIÁM KHẢO SOI LỖI SONG SONG -->
+            <!-- SLIDE 4: THỰC HÀNH TỪNG PHẦN (CÂY THƯ MỤC & WORD) -->
             <section class="slide-view" id="slide-4">
                 <div class="stage-card">
-                    <div class="topbar-flex">
-                        <div>
-                            <div class="sgk-badge" style="margin-bottom:4px;">🕵️ CHẶNG 2 · CÂU 13 &amp; CÂU 14 MA TRẬN • BAN GIÁM KHẢO SOI LỖI SONG SONG</div>
-                            <h2 class="slide-title" style="margin:0;">⚔️ Vòng Boss Thực Hành (Cây Thư Mục &amp; Word)</h2>
-                        </div>
-                    </div>
-
                     <div class="boss-tabs">
                         <button type="button" class="boss-tab-btn active" id="tabBoss1" onclick="switchBossTab(1)">
-                            <span>📁 Boss 1: Cây Thư Mục (Bài 4 · Câu 13)</span>
-                            <span id="boss1Badge" style="font-size:0.88rem;opacity:0.85;">0/2 vòng soi</span>
+                            <span>📁 1. Cây Thư Mục</span>
+                            <span id="boss1Badge" style="font-size:0.88rem;opacity:0.85;">0/4 bước</span>
                         </button>
                         <button type="button" class="boss-tab-btn" id="tabBoss2" onclick="switchBossTab(2)">
-                            <span>📝 Boss 2: Word "Ngày Tết" (Bài 7 · Câu 14)</span>
-                            <span id="boss2Badge" style="font-size:0.88rem;opacity:0.85;">Chưa chấm</span>
+                            <span>📝 2. Word "Ngày Tết"</span>
+                            <span id="boss2Badge" style="font-size:0.88rem;opacity:0.85;">0/4 bước</span>
                         </button>
                     </div>
 
-                    <!-- BOSS 1 PANEL: CÂY THƯ MỤC -->
+                    <!-- TAB 1: THỰC HÀNH CÂY THƯ MỤC (CHỌN DESKTOP 1 LẦN, CÁC BƯỚC SAU TỰ QUÉT) -->
                     <div class="boss-panel active" id="bossPanel1">
+                        <input type="file" id="folderFallbackInput" webkitdirectory directory multiple style="display:none;">
+                        <div class="folder-conn-bar">
+                            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                                <button type="button" class="btn-dl" onclick="pickPracticeFolder()">📂 Chọn OnTap_Lop5 (trên Desktop)</button>
+                                <span id="folderConnStatus" style="font-weight:800;color:#1e3a8a;font-size:0.94rem;">Tạo xong OnTap_Lop5 ở Bước 1 → chọn 1 lần, các bước sau máy tự quét</span>
+                            </div>
+                            <span class="pill-info" id="folderTurnBadge" style="background:#ecfdf5;border:2px solid #16b89a;color:#0f8a73;">🎯 Tổ 1 thực hành</span>
+                        </div>
+
+                        <div class="step-strip" id="folderStepStrip"></div>
+
                         <div class="boss-grid-2">
-                            <!-- CỘT TRÁI: THAO TÁC THẬT TRÊN FILE EXPLORER + SOI LỖI SONG SONG -->
                             <div>
-                                <div class="section-subcard">
-                                    <div style="font-weight:900;font-size:1.1rem;color:var(--k5-dark);margin-bottom:8px;">🌳 1. Thực hành trên File Explorer (Máy GV chiếu TV)</div>
-                                    <div class="tree-box" id="boss1TreeBox"></div>
-                                    <div class="check-box">
-                                        <strong>👀 3 tiêu chí cả lớp cùng soi:</strong>
-                                        <ul id="boss1Checklist"></ul>
-                                    </div>
-                                    <div class="student-bar" style="margin-top:12px;margin-bottom:0;">
-                                        <span class="student-bar-label">🧑‍💻 Bạn lên dựng cây (ghi TT27):</span>
-                                        <select class="student-select" id="sel-boss1"></select>
-                                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-boss1', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-boss1', 'Boss 1: Dựng cây thư mục', 'T')">✔ Tốt (T)</button>
-                                        <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-boss1', 'Boss 1: Dựng cây thư mục', 'H')">📝 Cần sửa (H)</button>
-                                    </div>
+                                <div class="task-focus-card" id="folderTaskCard"></div>
+
+                                <div class="student-bar" id="folderStudentBar">
+                                    <span class="student-bar-label" id="folderStudentLabel">🧑‍💻 Đại diện Tổ 1:</span>
+                                    <select class="student-select" id="sel-boss1"></select>
+                                    <button class="btn-gacha" type="button" onclick="openGachaModal('sel-boss1', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                                 </div>
 
-                                <div class="parallel-panel" style="margin-top:0;">
-                                    <div class="parallel-head">
-                                        <span>🕵️ Vòng soi 1 (+100 Xu/tổ soi đúng): Bài vừa tạo trên TV Đạt hay Có lỗi?</span>
-                                    </div>
-                                    <div class="parallel-grid" id="boss1VoteGrid"></div>
-                                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;" id="boss1JudgeBtns">
-                                        <button type="button" class="btn-eval ok" style="flex:1;padding:11px;" onclick="settleBoss1Judge(true)">✅ Chốt thực tế: ĐẠT CHUẨN</button>
-                                        <button type="button" class="btn-eval warn" style="flex:1;padding:11px;background:#dc2626;box-shadow:0 3px 0 #991b1b;" onclick="settleBoss1Judge(false)">🐛 Chốt thực tế: CÓ LỖI</button>
-                                    </div>
-                                    <div id="boss1JudgeBanner" style="display:none;margin-top:10px;" class="explain-box"></div>
-                                </div>
+                                <div style="font-weight:900;font-size:1rem;color:var(--k5-dark);margin-bottom:6px;">🌳 Cây thư mục mục tiêu (tại Desktop):</div>
+                                <div class="tree-box" id="boss1TreeBox"></div>
+                                <div class="scanned-tree-box" id="folderScannedBox" style="display:none;"></div>
                             </div>
 
-                            <!-- CỘT PHẢI: TÌNH HUỐNG BẪY CẤP THƯ MỤC (SOI SONG SONG A/B/C/D) -->
-                            <div class="section-subcard" style="margin-bottom:0;">
-                                <div style="font-weight:900;font-size:1.1rem;color:#b91c1c;margin-bottom:8px;" id="boss1TrapTitle"></div>
-                                <div class="tree-box wrong-tree" id="boss1WrongTree"></div>
-                                <div style="font-size:1.14rem;font-weight:900;color:var(--k5-dark);margin:12px 0;" id="boss1TrapQ"></div>
-                                <div class="quiz-grid-2" style="grid-template-columns:1fr;" id="boss1TrapOpts"></div>
+                            <div>
+                                <div class="parallel-panel" style="margin-top:0;margin-bottom:12px;">
+                                    <div class="parallel-head">
+                                        <span>🕵️ Các tổ còn lại nhận xét (+100 Xu nếu đúng):</span>
+                                    </div>
+                                    <div class="parallel-grid" id="folderPeerVoteGrid"></div>
+                                </div>
 
-                                <div class="parallel-panel">
-                                    <div class="parallel-head"><span>🎯 Các tổ cùng chốt đáp án sửa lỗi (+100 Xu/tổ đúng):</span></div>
-                                    <div class="parallel-grid" id="boss1TrapTeamGrid"></div>
-                                    <div style="margin-top:12px;text-align:right;" id="boss1TrapBtnRow">
-                                        <button type="button" class="btn-nav-step blue" onclick="gradeBoss1Trap()">✅ Mở Đáp Án &amp; Chấm Vòng Soi 2</button>
+                                <div id="folderGradeActions" style="display:flex;flex-direction:column;gap:10px;">
+                                    <button type="button" class="btn-nav-step blue" style="width:100%;padding:14px;font-size:1.1rem;" onclick="autoGradeFolderStep()">🔍 Quét Thư Mục &amp; Chấm (+100 Xu)</button>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                        <button type="button" class="btn-eval ok" style="flex:1;padding:10px;" onclick="settleFolderStep(true, null)">✅ Chốt Đạt (+100 Xu)</button>
+                                        <button type="button" class="btn-eval warn" style="flex:1;padding:10px;background:#dc2626;box-shadow:0 3px 0 #991b1b;" onclick="settleFolderStep(false, null)">🐛 Chốt Chưa đạt</button>
                                     </div>
                                 </div>
-                                <div class="explain-box" id="boss1TrapExplain" style="display:none;"></div>
+
+                                <div class="grader-report" id="folderStepReport" style="display:none;"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- BOSS 2 PANEL: WORD NGÀY TẾT -->
+                    <!-- TAB 2: THỰC HÀNH WORD "NGÀY TẾT" (TỪNG PHẦN + TỰ CHẤM XML + ĐÁNH GIÁ CHÉO) -->
                     <div class="boss-panel" id="bossPanel2">
-                        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-                            <button type="button" class="btn-dl" id="btnDlTetDocx" onclick="downloadBoss2Docx()">📥 Tải tệp đề Word (OnTap_NgayTet.docx)</button>
-                            <button type="button" class="btn-dl img" id="btnDlTetImg" onclick="downloadBoss2Img()">🖼️ Tải ảnh Ngày Tết (Anh_NgayTet.png)</button>
-                            <span style="font-size:0.92rem;font-weight:800;color:#475569;">💡 Mở Word → bấm <b>[Enable Editing]</b> → gọi HS luân phiên thực hiện 4 thao tác trên TV!</span>
+                        <div class="folder-conn-bar" style="background:#fffbeb;border-color:#fcd34d;">
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                                <button type="button" class="btn-dl" id="btnDlTetDocx" onclick="downloadBoss2Docx()">📥 Tải OnTap_NgayTet.docx</button>
+                                <button type="button" class="btn-dl img" id="btnDlTetImg" onclick="downloadBoss2Img()">🖼️ Tải Anh_NgayTet.png</button>
+                            </div>
+                            <span class="pill-info" id="wordTurnBadge" style="background:#ecfdf5;border:2px solid #16b89a;color:#0f8a73;">🎯 Tổ 1 thực hành</span>
                         </div>
 
+                        <div class="step-strip" id="wordStepStrip"></div>
+
                         <div class="boss-grid-2">
-                            <!-- CỘT TRÁI: 4 THAO TÁC ĂN ĐIỂM + GHI NHẬN HS THỰC HÀNH -->
                             <div>
-                                <div class="section-subcard">
-                                    <div style="font-weight:900;font-size:1.1rem;color:var(--k5-dark);margin-bottom:10px;">📝 4 Thao Tác Ăn Điểm Trên Tệp Word "Ngày Tết":</div>
-                                    <div id="boss2FourSteps"></div>
-                                    <div class="tet-preview" style="margin-top:10px;margin-bottom:0;">
-                                        <div style="font-weight:900;color:#b45309;margin-bottom:4px;">📄 3 dòng thô có sẵn trong tệp OnTap_NgayTet.docx:</div>
-                                        <div id="tetPreviewLines"></div>
-                                    </div>
+                                <div class="task-focus-card" id="wordTaskCard"></div>
+
+                                <div class="student-bar" id="wordStudentBar">
+                                    <span class="student-bar-label" id="wordStudentLabel">🧑‍💻 Đại diện Tổ 1:</span>
+                                    <select class="student-select" id="sel-boss2"></select>
+                                    <button class="btn-gacha" type="button" onclick="openGachaModal('sel-boss2', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                                 </div>
 
-                                <div class="student-bar" style="margin-bottom:0;">
-                                    <span class="student-bar-label">🧑‍💻 Bạn lên máy thao tác (ghi TT27):</span>
-                                    <select class="student-select" id="sel-boss2"></select>
-                                    <button class="btn-gacha" type="button" onclick="openGachaModal('sel-boss2', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                                    <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-boss2', 'Boss 2: Thao tác Word Ngày Tết', 'T')">✔ Tốt (T)</button>
-                                    <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-boss2', 'Boss 2: Thao tác Word Ngày Tết', 'H')">📝 Cần sửa (H)</button>
+                                <div class="tet-preview" style="margin-bottom:0;">
+                                    <div style="font-weight:900;color:#b45309;margin-bottom:4px;">📄 3 dòng thô có sẵn trong OnTap_NgayTet.docx:</div>
+                                    <div id="tetPreviewLines"></div>
                                 </div>
                             </div>
 
-                            <!-- CỘT PHẢI: SÀN BAN GIÁM KHẢO SONG SONG + DROPZONE AUTO-GRADER -->
                             <div>
-                                <div class="parallel-panel" style="margin-top:0;margin-bottom:14px;">
+                                <div class="parallel-panel" style="margin-top:0;margin-bottom:12px;">
                                     <div class="parallel-head">
-                                        <span>🕵️ Ban Giám Khảo các tổ soi bài Word (+150 Xu/tổ soi đúng):</span>
+                                        <span>🕵️ Các tổ còn lại nhận xét (+100 Xu nếu đúng):</span>
                                     </div>
-                                    <div style="font-size:0.9rem;font-weight:700;color:#475569;margin-bottom:10px;">Trước khi thả tệp vào máy chấm, tất cả các tổ cùng biểu quyết xem bài vừa làm có <b>Đạt trọn 4/4 tiêu chí</b> hay còn lỗi!</div>
-                                    <div class="parallel-grid" id="boss2VoteGrid"></div>
+                                    <div class="parallel-grid" id="wordPeerVoteGrid"></div>
                                 </div>
 
-                                <div class="dropzone-card" id="boss2Dropzone">
-                                    <input type="file" accept=".docx" style="display:none;">
-                                    <div style="font-size:2.1rem;">📄</div>
-                                    <div style="font-size:1.08rem;font-weight:900;color:#1d4ed8;margin-top:4px;">Thả hoặc chọn tệp .docx để Máy Tự Chấm &amp; Cộng Xu</div>
-                                    <div style="font-size:0.9rem;font-weight:700;color:#475569;margin-top:4px;">Mở đúng thư mục <b>OnTap_Lop5 → VanBan</b> chọn tệp vừa lưu (<b>Ctrl + S</b>)!</div>
-                                </div>
-
-                                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;" id="boss2ManualRow">
-                                    <button type="button" class="btn-eval ok" style="flex:1;padding:10px;" onclick="settleBoss2Judge(true, null)">✅ GV chốt nhanh: ĐẠT 4/4</button>
-                                    <button type="button" class="btn-eval warn" style="flex:1;padding:10px;background:#dc2626;box-shadow:0 3px 0 #991b1b;" onclick="settleBoss2Judge(false, null)">🐛 GV chốt nhanh: CÒN LỖI</button>
+                                <div id="wordGradeActions">
+                                    <button type="button" class="btn-nav-step" id="btnScanWordInVanBan" style="display:none;width:100%;margin-bottom:10px;padding:13px;" onclick="autoGradeWordFromVanBan()">📂 Tự quét &amp; chấm tệp trong OnTap_Lop5 → VanBan</button>
+                                    <div class="dropzone-card" id="boss2Dropzone">
+                                        <input type="file" accept=".docx" style="display:none;">
+                                        <div style="font-size:1.9rem;">📄</div>
+                                        <div style="font-size:1.05rem;font-weight:900;color:#1d4ed8;margin-top:4px;">Thả hoặc chọn tệp .docx vừa Ctrl + S để Máy Chấm</div>
+                                    </div>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                                        <button type="button" class="btn-eval ok" style="flex:1;padding:10px;" onclick="settleWordStep(true, null)">✅ Chốt Đạt (+100 Xu)</button>
+                                        <button type="button" class="btn-eval warn" style="flex:1;padding:10px;background:#dc2626;box-shadow:0 3px 0 #991b1b;" onclick="settleWordStep(false, null)">🐛 Chốt Chưa đạt</button>
+                                    </div>
                                 </div>
 
                                 <div class="grader-report" id="boss2Report" style="display:none;"></div>
@@ -1184,7 +1175,7 @@
                     </div>
 
                     <div class="footer-nav">
-                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(3)">◀ Quay lại 12 Câu Song Song</button>
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(3)">◀ Quay lại Trắc Nghiệm</button>
                         <button class="btn-nav-step" type="button" onclick="goSlide(5)">Chốt 3 lỗi mất điểm oan ▶</button>
                     </div>
                 </div>
@@ -1193,21 +1184,20 @@
             <!-- SLIDE 5: CHỐT KIẾN THỨC (5 PHÚT CUỐI · ACTIVE RECALL) -->
             <section class="slide-view" id="slide-5">
                 <div class="stage-card">
-                    <div class="sgk-badge">🧠 CHỐT KIẾN THỨC · 5 PHÚT CUỐI · HỌC SINH TỰ NHẮC LẠI TRƯỚC KHI MỞ THẺ</div>
                     <h2 class="slide-title">⚠️ 3 Lỗi Mất Điểm Oan Cần Tránh Khi Kiểm Tra Tuần Sau</h2>
 
                     <div class="student-bar">
-                        <span class="student-bar-label">🙋 Bạn nhắc lại kinh nghiệm (ghi nhận TT27):</span>
+                        <span class="student-bar-label">🙋 Bạn nhắc lại:</span>
                         <select class="student-select" id="sel-summary"></select>
                         <button class="btn-gacha" type="button" onclick="openGachaModal('sel-summary', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-summary', 'Chốt bài: Nhắc lại 3 lỗi hay gặp', 'T')">✔ ĐÚNG (Mức T)</button>
-                        <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-summary', 'Chốt bài: Nhắc lại 3 lỗi hay gặp', 'H')">📝 Cần gợi ý (Mức H)</button>
+                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-summary', 'Chốt bài: Nhắc lại 3 lỗi hay gặp', 'T')">✔ Đúng</button>
+                        <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-summary', 'Chốt bài: Nhắc lại 3 lỗi hay gặp', 'H')">📝 Cần gợi ý</button>
                     </div>
 
                     <div class="summary-card-grid" id="summaryCardsBox"></div>
 
                     <div class="footer-nav">
-                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(4)">◀ Quay lại Boss Thực Hành</button>
+                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(4)">◀ Quay lại Thực Hành</button>
                         <button class="btn-nav-step" type="button" style="background:#f59e0b;color:#0f172a;box-shadow:0 4px 0 #b45309;" onclick="goSlide(6)">🏆 Xem Bảng Vàng Vinh Danh ▶</button>
                     </div>
                 </div>
@@ -1216,22 +1206,20 @@
             <!-- SLIDE 6: BẢNG VÀNG VINH DANH -->
             <section class="slide-view" id="slide-6">
                 <div class="stage-card" style="text-align:center;">
-                    <div class="sgk-badge">🏆 VINH DANH CÁC TỔ LOÀI NGƯỜI • ĐỒNG HẠNG CHUẨN</div>
                     <h2 class="slide-title">🎉 Bảng Vàng Ôn Tập Học Kì I 🎉</h2>
                     <div id="winnerBanner" style="font-size:1.3rem;font-weight:900;color:#b45309;background:#fef3c7;border:2.5px solid #f59e0b;border-radius:16px;padding:12px 20px;max-width:920px;margin:0 auto 16px;"></div>
                     <div class="rankings-box" id="leaderboardList"></div>
                     <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:20px;">
                         <button class="btn-nav-step secondary" type="button" onclick="goSlide(5)">◀ Quay lại Ghi nhớ</button>
-                        <button class="btn-nav-step" id="btn-slide6-review" type="button" onclick="goSlide(7)">📋 Rà soát TT27 &amp; Chốt sổ ▶</button>
+                        <button class="btn-nav-step" id="btn-slide6-review" type="button" onclick="goSlide(7)">📋 Chốt sổ &amp; Nhận xét ▶</button>
                         <button class="btn-nav-step" id="btn-slide6-export" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="exportLessonCsv()">📥 Xuất CSV Báo Cáo &amp; Lưu Drive</button>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 7: RÀ SOÁT TT27 / SMAS & CHỐT SỔ CSV -->
+            <!-- SLIDE 7: RÀ SOÁT & CHỐT SỔ CSV -->
             <section class="slide-view" id="slide-7">
                 <div class="stage-card">
-                    <div class="sgk-badge">📋 BƯỚC CUỐI DÀNH CHO GIÁO VIÊN • CHỐT ĐIỂM &amp; ĐÁNH GIÁ THÔNG TƯ 27 / SMAS</div>
                     <h2 class="slide-title">✅ Rà Soát Điểm Các Tổ &amp; Đánh Giá Học Sinh</h2>
                     <div class="review-panel">
                         <div class="review-panel-head"><h3>🛡️ 1. Rà soát điểm các tổ (Sửa trực tiếp trước khi xuất CSV)</h3></div>
@@ -1239,7 +1227,7 @@
                     </div>
                     <div class="review-panel">
                         <div class="review-panel-head">
-                            <h3>👩‍🎓 2. Bảng đánh giá Thông tư 27 &amp; Nhận xét SMAS</h3>
+                            <h3>👩‍🎓 2. Bảng đánh giá &amp; Nhận xét SMAS</h3>
                             <span class="review-stats-pill" id="reviewStudentStats">0/0 em</span>
                         </div>
                         <div class="review-toolbar">
@@ -1256,7 +1244,7 @@
                                         <th style="width:46px;">STT</th>
                                         <th>Họ và Tên · Tổ / Nhiệm vụ</th>
                                         <th style="width:74px;text-align:center;">Lượt</th>
-                                        <th style="width:170px;">Xếp loại TT27</th>
+                                        <th style="width:170px;">Xếp loại</th>
                                         <th>Nhận xét SMAS</th>
                                     </tr>
                                 </thead>
@@ -1325,7 +1313,7 @@
 
             const GRADE = '5';
             const LESSON_NO = '15';
-            const STORAGE_PREFIX = 'bgtieu_hoc_k5_tiet_15_v2_';
+            const STORAGE_PREFIX = 'bgtieu_hoc_k5_tiet_15_v3_';
             const QDATA = window.QUESTS_DATA;
             const GRADER = window.OnTapHk1Grader;
             const PTS = QDATA.points;
@@ -1350,13 +1338,12 @@
                 quizChoices: {},      // { qId: { teamId: optIdx } }
                 quizGraded: {},       // { qId: { studentName, choices, correctTeamIds, demo } }
                 activeBossTab: 1,
-                boss1Votes: {},       // { teamId: 'ok' | 'bug' }
-                boss1Judged: null,    // { actualOk, winners }
-                boss1TrapChoices: {}, // { teamId: optIdx }
-                boss1TrapGraded: null,// { winners }
-                boss2Votes: {},       // { teamId: 'ok' | 'bug' }
-                boss2Judged: null,    // { actualOk, winners }
-                boss2AutoReport: null,
+                activeFolderStep: 0,
+                folderPeerVotes: {},   // { stepNo: { teamId: 'ok' | 'bug' } }
+                folderResults: {},     // { stepNo: { pass, studentName, teamName, teamId, winners, report } }
+                activeWordStep: 0,
+                wordPeerVotes: {},     // { stepNo: { teamId: 'ok' | 'bug' } }
+                wordResults: {},       // { stepNo: { pass, studentName, teamName, teamId, winners, report } }
                 summaryRevealed: [false, false, false],
                 logs: [],
                 studentTeamMap: {},
@@ -1370,8 +1357,9 @@
             let gachaTimer = null;
             let punishTargetDemonName = null;
             let secretClicks = 0;
-            let qTimerId = null;
-            let qTimerSec = 15;
+            let practiceDirHandle = null;
+            let practiceFallbackEntries = null;
+            let practiceRootName = '';
             const downloadLocks = {};
 
             const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1433,7 +1421,7 @@
                 const restored = sessionManager.restore();
                 if (restored && restored.started) {
                     state = Object.assign({}, state, restored);
-                    ['quizChoices', 'quizGraded', 'boss1Votes', 'boss1TrapChoices', 'boss2Votes', 'studentTeamMap', 'studentOverrides'].forEach(k => {
+                    ['quizChoices', 'quizGraded', 'folderPeerVotes', 'folderResults', 'wordPeerVotes', 'wordResults', 'studentTeamMap', 'studentOverrides'].forEach(k => {
                         if (!state[k] || typeof state[k] !== 'object') state[k] = {};
                     });
                     if (!Array.isArray(state.summaryRevealed) || state.summaryRevealed.length !== 3) {
@@ -1456,6 +1444,7 @@
                 document.getElementById('sidebarClassLabel').textContent = formatClassDisplay(state.classId);
 
                 bindBoss2Dropzone();
+                bindFolderFallbackInput();
                 renderAll();
                 goSlide(state.currentSlide || 1, true);
             };
@@ -1475,7 +1464,6 @@
             window.goSlide = function (n, silent) {
                 const idx = Math.max(1, Math.min(7, Number(n) || 1));
                 state.currentSlide = idx;
-                stopQuizTimer();
                 document.querySelectorAll('.slide-view').forEach(el => el.classList.remove('active'));
                 const target = document.getElementById(`slide-${idx}`);
                 if (target) target.classList.add('active');
@@ -1521,8 +1509,9 @@
                 state.activeTeamIdx = idx;
                 renderTeamsSidebar();
                 renderDemonSidebar();
+                if (state.currentSlide === 4) renderBossArena();
                 saveState();
-                window.showToast(`🎯 Đã chọn nổi bật ${state.teams[idx].name}!`, 'info', 1800);
+                window.showToast(`🎯 Đã chuyển lượt sang ${state.teams[idx].name}!`, 'info', 1800);
             };
 
             window.switchToDemonTurn = function () {
@@ -1535,13 +1524,10 @@
                 state.activeTeamIdx = 99;
                 renderTeamsSidebar();
                 renderDemonSidebar();
+                if (state.currentSlide === 4) renderBossArena();
                 saveState();
-                window.showToast('😈 Đã chọn chế độ gọi Phe Quỷ!', 'warn', 2200);
+                window.showToast('😈 Đã chuyển sang Lượt Phe Quỷ!', 'warn', 2200);
             };
-
-            function countTeamCorrectQuiz(teamId) {
-                return Object.values(state.quizGraded).filter(g => g && Array.isArray(g.correctTeamIds) && g.correctTeamIds.includes(teamId)).length;
-            }
 
             function renderTeamsSidebar() {
                 const box = document.getElementById('teamCardsContainer');
@@ -1549,7 +1535,6 @@
                 box.innerHTML = state.teams.map((t, idx) => {
                     const active = !isDemonTurn() && state.activeTeamIdx === idx;
                     const dot = getTeamDot(t.id);
-                    const okCount = countTeamCorrectQuiz(t.id);
                     const scoreHtml = (editingTeamIdx === idx)
                         ? `<input type="number" class="tcard-score-input" id="inlineScoreInput-${idx}" value="${t.score}" onclick="event.stopPropagation()" onkeydown="handleInlineScoreKey(event, ${idx})" onblur="commitInlineScore(${idx})">`
                         : `<div class="tcard-score" onclick="event.stopPropagation();startInlineScoreEdit(${idx})" title="Nhấp để sửa điểm trực tiếp">${t.score}</div>`;
@@ -1560,7 +1545,6 @@
                                 ${scoreHtml}
                             </div>
                             <div class="tcard-bottom">
-                                <span class="tcard-stat">✅ Đúng ${okCount}/${QDATA.questions.length} câu</span>
                                 <button type="button" class="btn-noise" onclick="event.stopPropagation();penalizeNoise(${idx})" title="Phạt ồn -10% Xu">🤫 -10%</button>
                             </div>
                         </div>`;
@@ -1669,9 +1653,9 @@
                 if (demon) {
                     handleDemonAttempt(demon, stageLabel, level === 'T');
                 } else {
-                    logEvent(stageLabel, 'Phát biểu', studentName, stageLabel, level === 'T' ? 'Đạt tốt (Mức T)' : 'Cần hỗ trợ (Mức H)', 0, level);
+                    logEvent(stageLabel, 'Phát biểu', studentName, stageLabel, level === 'T' ? 'Đạt tốt' : 'Cần hỗ trợ', 0, level);
                     if (window.SFX) level === 'T' ? window.SFX.correct() : window.SFX.click();
-                    window.showToast(`📝 Đã ghi nhận ${studentName} (${level === 'T' ? 'Mức T' : 'Mức H'}) — không làm lệch Xu tổ.`, 'ok');
+                    window.showToast(`📝 Đã ghi nhận ${studentName} (${level === 'T' ? 'Đạt' : 'Cần sửa'}).`, 'ok');
                 }
                 sel.value = '';
                 saveState();
@@ -1945,51 +1929,15 @@
                 markStudentDone(studentName);
                 logEvent('Khởi động', 'Phát biểu', studentName, 'Câu hỏi mồi cấu trúc đề HK1', isOk ? 'Trả lời đúng' : 'Chưa đúng', 0, isOk ? 'T' : 'H');
                 if (window.SFX) isOk ? window.SFX.correct() : window.SFX.wrong();
-                window.showToast(isOk ? `✅ Chính xác! Đã ghi nhận ${studentName} (Mức T) — không cộng điểm tổ.` : `📝 Chưa đúng, xem lại cấu trúc đề thi nha ${studentName}!`, isOk ? 'ok' : 'warn');
+                window.showToast(isOk ? `✅ Chính xác! Đã ghi nhận ${studentName}.` : `📝 Chưa đúng, xem lại cấu trúc đề thi nha ${studentName}!`, isOk ? 'ok' : 'warn');
                 sel.value = '';
                 renderWarmup();
                 saveState();
             };
 
             /* ================= SLIDE 3: 12 CÂU SONG SONG ================= */
-            window.toggleTvDemo = function () {
-                state.tvDemo = !state.tvDemo;
-                renderQuizStage();
-                saveState();
-                window.showToast(state.tvDemo ? '🎬 Đã BẬT chế độ Thầy làm mẫu (mở xem đáp án không tính Xu).' : '🎯 Đã TẮT làm mẫu — quay lại thi đua song song!', 'info');
-            };
-
-            function stopQuizTimer() {
-                if (qTimerId) { clearInterval(qTimerId); qTimerId = null; }
-                const btn = document.getElementById('qTimerBtn');
-                if (btn) btn.textContent = '▶';
-            }
-
-            window.toggleQuizTimer = function () {
-                if (qTimerId) { stopQuizTimer(); return; }
-                if (qTimerSec <= 0) qTimerSec = 15;
-                document.getElementById('qTimerBtn').textContent = '⏸';
-                qTimerId = setInterval(() => {
-                    qTimerSec -= 1;
-                    document.getElementById('qTimerVal').textContent = String(Math.max(0, qTimerSec));
-                    if (qTimerSec <= 0) {
-                        stopQuizTimer();
-                        if (window.SFX && typeof window.SFX.wrong === 'function') window.SFX.wrong();
-                        window.showToast('⏱️ Hết 15 giây! Cả lớp đồng loạt giơ ngón tay chốt đáp án nha!', 'warn', 2800);
-                    }
-                }, 1000);
-            };
-
-            window.resetQuizTimer = function () {
-                stopQuizTimer();
-                qTimerSec = 15;
-                const el = document.getElementById('qTimerVal');
-                if (el) el.textContent = '15';
-            };
-
             window.selectQuiz = function (idx) {
                 state.activeQuizIdx = Math.max(0, Math.min(QDATA.questions.length - 1, idx));
-                resetQuizTimer();
                 renderQuizStage();
                 saveState();
             };
@@ -2018,11 +1966,6 @@
                 const q = qs[state.activeQuizIdx] || qs[0];
                 const graded = state.quizGraded[q.id] || null;
                 const choices = state.quizChoices[q.id] || {};
-                const doneTotal = Object.keys(state.quizGraded).length;
-
-                document.getElementById('tvDemoToggle').textContent = `🎬 GV làm mẫu: ${state.tvDemo ? 'BẬT' : 'TẮT'}`;
-                document.getElementById('tvDemoBanner').style.display = state.tvDemo ? 'block' : 'none';
-                document.getElementById('quizProgressPill').textContent = `✅ ${doneTotal}/${qs.length} câu`;
 
                 // Thanh 12 câu
                 document.getElementById('quizStrip').innerHTML = qs.map((item, i) => {
@@ -2036,8 +1979,7 @@
                 const stageBox = document.getElementById('quizStageBox');
                 stageBox.classList.toggle('lvl2', q.level === 2);
                 document.getElementById('qNoBadge').textContent = `Câu ${q.no}/${qs.length}`;
-                document.getElementById('qLessonBadge').textContent = `${q.lesson} · Mức ${q.level}`;
-                document.getElementById('qPointsBadge').textContent = `+${q.points} Xu / tổ đúng`;
+                document.getElementById('qPointsBadge').textContent = `+${q.points} Xu`;
                 document.getElementById('qQuestionText').textContent = q.question;
 
                 document.getElementById('qOptionsGrid').innerHTML = q.options.map((opt, idx) => {
@@ -2046,8 +1988,6 @@
                 }).join('');
 
                 // Bảng chốt đáp án song song cho 2..6 tổ
-                const pickedCount = state.teams.filter(t => choices[t.id] !== undefined).length;
-                document.getElementById('quizPickedCounter').textContent = `${pickedCount}/${state.teams.length} tổ đã chốt`;
                 document.getElementById('quizTeamChoicesGrid').innerHTML = state.teams.map(t => {
                     const pick = choices[t.id];
                     const dot = getTeamDot(t.id);
@@ -2069,7 +2009,7 @@
                         </div>`;
                 }).join('');
 
-                document.getElementById('quizStudentBar').style.display = (graded || state.tvDemo) ? 'none' : 'flex';
+                document.getElementById('quizStudentBar').style.display = graded ? 'none' : 'flex';
                 const exp = document.getElementById('qExplainBox');
                 if (graded) {
                     exp.style.display = 'block';
@@ -2082,22 +2022,13 @@
                 const gradeBtn = document.getElementById('btnGradeQuiz');
                 gradeBtn.style.display = graded ? 'none' : 'inline-flex';
                 document.getElementById('btnNextQ').textContent = state.activeQuizIdx === qs.length - 1
-                    ? 'Sang Chặng 2: Boss Thực Hành ▶'
+                    ? 'Sang Thực Hành ▶'
                     : 'Câu tiếp theo ▶';
             }
 
             window.gradeCurrentQuiz = function () {
                 const q = QDATA.questions[state.activeQuizIdx];
                 if (!q || state.quizGraded[q.id]) return;
-                stopQuizTimer();
-
-                if (state.tvDemo) {
-                    state.quizGraded[q.id] = { studentName: 'Thầy làm mẫu', correctTeamIds: [], demo: true };
-                    if (window.SFX) window.SFX.correct();
-                    renderQuizStage();
-                    window.showToast('🎬 Làm mẫu: đã mở đáp án (không cộng Xu tổ).', 'info');
-                    return;
-                }
 
                 const choices = state.quizChoices[q.id] || {};
                 const missingTeams = state.teams.filter(t => choices[t.id] === undefined);
@@ -2122,18 +2053,17 @@
                     if (ok) {
                         t.score += q.points;
                         winners.push(t.id);
-                        logEvent(`Chặng 1 · Câu ${q.no}`, t.name, 'Cả tổ', `${q.lesson} (Mức ${q.level})`, `Chọn ${LETTERS[choices[t.id]]} ĐÚNG (+${q.points} Xu)`, q.points, '');
+                        logEvent(`Câu ${q.no}`, t.name, 'Cả tổ', `Trắc nghiệm Câu ${q.no}`, `Chọn ${LETTERS[choices[t.id]]} ĐÚNG (+${q.points} Xu)`, q.points, '');
                     } else {
-                        logEvent(`Chặng 1 · Câu ${q.no}`, t.name, 'Cả tổ', `${q.lesson} (Mức ${q.level})`, `Chọn ${LETTERS[choices[t.id]]} (0 Xu)`, 0, '');
+                        logEvent(`Câu ${q.no}`, t.name, 'Cả tổ', `Trắc nghiệm Câu ${q.no}`, `Chọn ${LETTERS[choices[t.id]]} (0 Xu)`, 0, '');
                     }
                 });
 
-                // Ghi nhận TT27 cho bạn giải thích (hoặc xử lý Phe Quỷ nếu bạn đó thuộc Phe Quỷ)
                 const demon = state.demons.find(d => d.name === studentName && d.status !== 'slime');
                 if (demon) {
                     handleDemonAttempt(demon, `Giải thích Câu ${q.no}`, true);
                 } else {
-                    logEvent(`Chặng 1 · Câu ${q.no}`, 'Phát biểu', studentName, `Giải thích đáp án Câu ${q.no} (${q.lesson})`, 'Giải thích rõ ràng (Mức T)', 0, 'T');
+                    logEvent(`Câu ${q.no}`, 'Phát biểu', studentName, `Giải thích đáp án Câu ${q.no}`, 'Giải thích rõ ràng', 0, 'T');
                 }
 
                 state.quizGraded[q.id] = { studentName, choices: Object.assign({}, choices), correctTeamIds: winners };
@@ -2155,7 +2085,16 @@
                 saveState();
             };
 
-            /* ================= SLIDE 4: BOSS THỰC HÀNH & BAN GIÁM KHẢO ================= */
+            /* ================= SLIDE 4: THỰC HÀNH TỪNG PHẦN + TỰ CHẤM FOLDER & WORD ================= */
+            function getActivePracticeTeam() {
+                if (isDemonTurn()) return { id: 99, name: '😈 Phe Quỷ', isDemon: true };
+                return state.teams[state.activeTeamIdx] || state.teams[0];
+            }
+
+            function getPeerTeams(actingTeamId) {
+                return state.teams.filter(t => t.id !== actingTeamId);
+            }
+
             window.switchBossTab = function (tabNo) {
                 state.activeBossTab = tabNo === 2 ? 2 : 1;
                 document.getElementById('tabBoss1').classList.toggle('active', state.activeBossTab === 1);
@@ -2166,244 +2105,650 @@
                 saveState();
             };
 
-            function renderBossArena() {
-                const b1 = QDATA.boss1;
-                const b1Done = (state.boss1Judged ? 1 : 0) + (state.boss1TrapGraded ? 1 : 0);
-                document.getElementById('boss1Badge').textContent = `${b1Done}/2 vòng soi`;
-                document.getElementById('boss2Badge').textContent = state.boss2Judged ? '✅ Đã chấm' : 'Chưa chấm';
+            window.selectFolderStep = function (idx) {
+                const plan = QDATA.getFolderPlan(state.teams.length);
+                state.activeFolderStep = Math.max(0, Math.min(plan.steps.length - 1, idx));
+                if (!isDemonTurn()) state.activeTeamIdx = state.activeFolderStep % state.teams.length;
+                const sel = document.getElementById('sel-boss1');
+                if (sel) sel.value = '';
+                renderTeamsSidebar();
+                renderBossArena();
+                saveState();
+            };
 
-                // Boss 1 - Cây mục tiêu & checklist
-                document.getElementById('boss1TreeBox').textContent = b1.treeText;
-                document.getElementById('boss1Checklist').innerHTML = b1.checklist.map(item => `<li>${item}</li>`).join('');
+            window.selectWordStep = function (idx) {
+                const plan = QDATA.getWordPlan(state.teams.length);
+                state.activeWordStep = Math.max(0, Math.min(plan.length - 1, idx));
+                if (!isDemonTurn()) state.activeTeamIdx = state.activeWordStep % state.teams.length;
+                const sel = document.getElementById('sel-boss2');
+                if (sel) sel.value = '';
+                renderTeamsSidebar();
+                renderBossArena();
+                saveState();
+            };
 
-                // Boss 1 - Vòng soi 1 (Đạt / Có lỗi song song)
-                document.getElementById('boss1VoteGrid').innerHTML = state.teams.map(t => {
-                    const v = state.boss1Votes[t.id];
-                    const dot = getTeamDot(t.id);
-                    if (state.boss1Judged) {
-                        const isWin = state.boss1Judged.winners.includes(t.id);
-                        return `
-                            <div class="p-team-box ${isWin ? 'res-ok' : 'res-fail'}">
-                                <span class="p-team-name"><span class="team-dot" style="background:${dot};"></span>${esc(t.name)}</span>
-                                <span class="p-result-badge ${isWin ? 'ok' : 'fail'}">${isWin ? `+${PTS.boss1Judge} Xu` : '0 Xu'}</span>
-                            </div>`;
+            /* ----- ĐỌC CÂY THƯ MỤC THẬT (CHỌN DESKTOP 1 LẦN, CÁC BƯỚC SAU TỰ QUÉT) ----- */
+            async function walkDirectoryHandle(dirHandle, prefix, outDirs, outFiles, maxDepth = 4, depth = 0) {
+                if (depth > maxDepth) return;
+                for await (const [name, handle] of dirHandle.entries()) {
+                    const rel = prefix ? `${prefix}/${name}` : name;
+                    if (handle.kind === 'directory') {
+                        outDirs.push(rel);
+                        // Nếu đang quét ở Desktop có nhiều thư mục khác, chỉ đi sâu vào OnTap_Lop5 (hoặc mọi nhánh khi đã ở trong OnTap_Lop5)
+                        if (depth === 0 && dirHandle.name.toLowerCase() !== 'ontap_lop5' && name.toLowerCase() !== 'ontap_lop5') {
+                            continue;
+                        }
+                        await walkDirectoryHandle(handle, rel, outDirs, outFiles, maxDepth, depth + 1);
+                    } else {
+                        if (prefix || dirHandle.name.toLowerCase() === 'ontap_lop5') {
+                            outFiles.push({ path: rel, name, handle });
+                        }
                     }
-                    return `
-                        <div class="p-team-box" id="b1-vote-row-${t.id}">
-                            <span class="p-team-name"><span class="team-dot" style="background:${dot};"></span>${esc(t.name)}</span>
-                            <div class="p-btn-group">
-                                <button type="button" class="p-choice-btn vote-ok ${v === 'ok' ? 'selected' : ''}" onclick="pickBoss1Vote(${t.id}, 'ok')">👍 Đạt</button>
-                                <button type="button" class="p-choice-btn vote-bug ${v === 'bug' ? 'selected' : ''}" onclick="pickBoss1Vote(${t.id}, 'bug')">🐛 Lỗi</button>
-                            </div>
-                        </div>`;
-                }).join('');
-                document.getElementById('boss1JudgeBtns').style.display = state.boss1Judged ? 'none' : 'flex';
-                const b1Banner = document.getElementById('boss1JudgeBanner');
-                if (state.boss1Judged) {
-                    b1Banner.style.display = 'block';
-                    b1Banner.textContent = state.boss1Judged.actualOk
-                        ? '✅ Kết quả thực tế: Cây thư mục ĐẠT CHUẨN! Các tổ soi đúng đã được cộng +100 Xu.'
-                        : '🐛 Kết quả thực tế: Cây thư mục CÓ LỖI! Các tổ tinh mắt soi ra lỗi đã được cộng +100 Xu.';
-                } else {
-                    b1Banner.style.display = 'none';
                 }
-
-                // Boss 1 - Vòng soi 2 (Tình huống bẫy cấp thư mục)
-                const trap = b1.trapQuestion;
-                document.getElementById('boss1TrapTitle').textContent = trap.title;
-                document.getElementById('boss1WrongTree').textContent = trap.wrongTree;
-                document.getElementById('boss1TrapQ').textContent = trap.question;
-                document.getElementById('boss1TrapOpts').innerHTML = trap.options.map((opt, idx) => {
-                    const isAns = state.boss1TrapGraded && idx === trap.correctIdx;
-                    return `<div class="opt-card-static ${isAns ? 'correct' : ''}" style="font-size:1.02rem;padding:12px 14px;">${isAns ? '✅ ' : ''}${esc(opt)}</div>`;
-                }).join('');
-
-                document.getElementById('boss1TrapTeamGrid').innerHTML = state.teams.map(t => {
-                    const pick = state.boss1TrapChoices[t.id];
-                    const dot = getTeamDot(t.id);
-                    if (state.boss1TrapGraded) {
-                        const isWin = state.boss1TrapGraded.winners.includes(t.id);
-                        return `
-                            <div class="p-team-box ${isWin ? 'res-ok' : 'res-fail'}">
-                                <span class="p-team-name"><span class="team-dot" style="background:${dot};"></span>${esc(t.name)} (${pick !== undefined ? LETTERS[pick] : '—'})</span>
-                                <span class="p-result-badge ${isWin ? 'ok' : 'fail'}">${isWin ? `+${PTS.boss1Trap} Xu` : '0 Xu'}</span>
-                            </div>`;
-                    }
-                    return `
-                        <div class="p-team-box" id="b1-trap-row-${t.id}">
-                            <span class="p-team-name"><span class="team-dot" style="background:${dot};"></span>${esc(t.name)}</span>
-                            <div class="p-btn-group">
-                                ${LETTERS.map((L, oIdx) => `<button type="button" class="p-choice-btn ${pick === oIdx ? 'selected' : ''}" onclick="pickBoss1Trap(${t.id}, ${oIdx})">${L}</button>`).join('')}
-                            </div>
-                        </div>`;
-                }).join('');
-                document.getElementById('boss1TrapBtnRow').style.display = state.boss1TrapGraded ? 'none' : 'block';
-                const b1TrapExp = document.getElementById('boss1TrapExplain');
-                if (state.boss1TrapGraded) {
-                    b1TrapExp.style.display = 'block';
-                    b1TrapExp.innerHTML = `💡 <b>Đáp án đúng: ${LETTERS[trap.correctIdx]}.</b> ${esc(trap.explain)}`;
-                } else {
-                    b1TrapExp.style.display = 'none';
-                }
-
-                // Boss 2 - Word Ngày Tết
-                document.getElementById('boss2FourSteps').innerHTML = QDATA.tetDoc.fourActions.map(a => `
-                    <div class="action-step-row">
-                        <span class="action-step-num">${a.no}</span>
-                        <div>
-                            <div style="font-weight:900;color:var(--k5-dark);font-size:1.02rem;">${a.icon} ${esc(a.title)}</div>
-                            <div style="font-size:0.93rem;color:#334155;font-weight:600;margin-top:2px;">${a.detail}</div>
-                        </div>
-                    </div>`).join('');
-                document.getElementById('tetPreviewLines').innerHTML = QDATA.tetDoc.rawLines.map(line => `<p>• ${esc(line)}</p>`).join('');
-
-                document.getElementById('boss2VoteGrid').innerHTML = state.teams.map(t => {
-                    const v = state.boss2Votes[t.id];
-                    const dot = getTeamDot(t.id);
-                    if (state.boss2Judged) {
-                        const isWin = state.boss2Judged.winners.includes(t.id);
-                        return `
-                            <div class="p-team-box ${isWin ? 'res-ok' : 'res-fail'}">
-                                <span class="p-team-name"><span class="team-dot" style="background:${dot};"></span>${esc(t.name)}</span>
-                                <span class="p-result-badge ${isWin ? 'ok' : 'fail'}">${isWin ? `+${PTS.boss2Judge} Xu` : '0 Xu'}</span>
-                            </div>`;
-                    }
-                    return `
-                        <div class="p-team-box" id="b2-vote-row-${t.id}">
-                            <span class="p-team-name"><span class="team-dot" style="background:${dot};"></span>${esc(t.name)}</span>
-                            <div class="p-btn-group">
-                                <button type="button" class="p-choice-btn vote-ok ${v === 'ok' ? 'selected' : ''}" onclick="pickBoss2Vote(${t.id}, 'ok')">👍 Đạt 4/4</button>
-                                <button type="button" class="p-choice-btn vote-bug ${v === 'bug' ? 'selected' : ''}" onclick="pickBoss2Vote(${t.id}, 'bug')">🐛 Còn lỗi</button>
-                            </div>
-                        </div>`;
-                }).join('');
-                document.getElementById('boss2ManualRow').style.display = state.boss2Judged ? 'none' : 'flex';
-                renderBoss2Report();
             }
 
-            window.pickBoss1Vote = function (teamId, val) {
-                if (state.boss1Judged) return;
-                state.boss1Votes[teamId] = val;
-                if (window.SFX) window.SFX.click();
-                renderBossArena();
-                saveState();
-            };
+            function updateFolderConnStatus(text) {
+                const el = document.getElementById('folderConnStatus');
+                if (el) el.textContent = text;
+            }
 
-            window.settleBoss1Judge = function (actualOk) {
-                if (state.boss1Judged) return;
-                const missing = state.teams.filter(t => !state.boss1Votes[t.id]);
-                if (missing.length > 0) {
-                    missing.forEach(t => {
-                        const r = document.getElementById(`b1-vote-row-${t.id}`);
-                        if (r) { r.classList.remove('need-pick'); void r.offsetWidth; r.classList.add('need-pick'); setTimeout(() => r.classList.remove('need-pick'), 900); }
-                    });
-                    window.showToast(`⚠️ Còn ${missing.map(t => t.name).join(', ')} chưa biểu quyết soi lỗi Boss 1!`, 'warn', 3400);
-                    return;
+            function renderScannedTree(rootName, dirs, files) {
+                const box = document.getElementById('folderScannedBox');
+                if (!box) return;
+                const rootLow = String(rootName || '').toLowerCase();
+                const relevantDirs = dirs.filter(d => rootLow === 'ontap_lop5' || String(d).toLowerCase().startsWith('ontap_lop5')).sort();
+                const relevantFiles = (files || []).filter(f => !String(f.name || '').startsWith('~$') && (rootLow === 'ontap_lop5' || String(f.path).toLowerCase().startsWith('ontap_lop5')));
+                const lines = [`🔍 Đang quét tại: 📁 ${rootName}`];
+                if (!relevantDirs.length && !relevantFiles.length) {
+                    lines.push(rootLow === 'ontap_lop5'
+                        ? '   ✅ Đã có thư mục OnTap_Lop5 (chưa có thư mục con)'
+                        : '   (Chưa thấy thư mục OnTap_Lop5)');
+                } else {
+                    relevantDirs.forEach(d => lines.push(`   📁 ${rootLow === 'ontap_lop5' ? 'OnTap_Lop5/' + d : d}`));
+                    relevantFiles.slice(0, 8).forEach(f => lines.push(`   📄 ${rootLow === 'ontap_lop5' ? 'OnTap_Lop5/' + f.path : f.path}`));
                 }
-                const target = actualOk ? 'ok' : 'bug';
-                const winners = [];
-                state.teams.forEach(t => {
-                    if (state.boss1Votes[t.id] === target) {
-                        t.score += PTS.boss1Judge;
-                        winners.push(t.id);
-                        logEvent('Boss 1 · Soi Cây Thư Mục', t.name, 'Cả tổ', 'Ban Giám Khảo soi lỗi File Explorer', `Soi đúng (+${PTS.boss1Judge} Xu)`, PTS.boss1Judge, '');
-                    }
-                });
-                state.boss1Judged = { actualOk: !!actualOk, winners };
-                if (window.SFX) winners.length ? window.SFX.correct() : window.SFX.click();
-                const names = state.teams.filter(t => winners.includes(t.id)).map(t => t.name);
-                window.showToast(names.length ? `✅ ${names.join(', ')} soi chuẩn xác (+${PTS.boss1Judge} Xu)!` : '📋 Đã chốt kết quả thực tế Boss 1!', names.length ? 'ok' : 'info', 3600);
-                renderTeamsSidebar();
-                renderBossArena();
-                saveState();
-            };
+                box.textContent = lines.join('\n');
+                box.style.display = 'block';
+            }
 
-            window.pickBoss1Trap = function (teamId, optIdx) {
-                if (state.boss1TrapGraded) return;
-                state.boss1TrapChoices[teamId] = optIdx;
-                if (window.SFX) window.SFX.click();
-                renderBossArena();
-                saveState();
-            };
-
-            window.gradeBoss1Trap = function () {
-                if (state.boss1TrapGraded) return;
-                const missing = state.teams.filter(t => state.boss1TrapChoices[t.id] === undefined);
-                if (missing.length > 0) {
-                    missing.forEach(t => {
-                        const r = document.getElementById(`b1-trap-row-${t.id}`);
-                        if (r) { r.classList.remove('need-pick'); void r.offsetWidth; r.classList.add('need-pick'); setTimeout(() => r.classList.remove('need-pick'), 900); }
-                    });
-                    window.showToast(`⚠️ Còn ${missing.map(t => t.name).join(', ')} chưa chốt đáp án sửa lỗi Cây thư mục!`, 'warn', 3400);
-                    return;
-                }
-                const correctIdx = QDATA.boss1.trapQuestion.correctIdx;
-                const winners = [];
-                state.teams.forEach(t => {
-                    if (state.boss1TrapChoices[t.id] === correctIdx) {
-                        t.score += PTS.boss1Trap;
-                        winners.push(t.id);
-                        logEvent('Boss 1 · Bẫy Cấp Thư Mục', t.name, 'Cả tổ', 'Sửa lỗi tạo nhầm cấp thư mục', `Chọn ${LETTERS[correctIdx]} ĐÚNG (+${PTS.boss1Trap} Xu)`, PTS.boss1Trap, '');
-                    }
-                });
-                state.boss1TrapGraded = { winners };
-                if (window.SFX) winners.length ? window.SFX.correct() : window.SFX.wrong();
-                const names = state.teams.filter(t => winners.includes(t.id)).map(t => t.name);
-                window.showToast(names.length ? `✅ Đáp án ${LETTERS[correctIdx]}! ${names.join(', ')} nhận +${PTS.boss1Trap} Xu!` : `💡 Đáp án là ${LETTERS[correctIdx]} — nhớ Ctrl + X → Ctrl + V để dời thư mục về đúng cấp nha!`, names.length ? 'ok' : 'warn', 3800);
-                renderTeamsSidebar();
-                renderBossArena();
-                saveState();
-            };
-
-            window.pickBoss2Vote = function (teamId, val) {
-                if (state.boss2Judged) return;
-                state.boss2Votes[teamId] = val;
-                if (window.SFX) window.SFX.click();
-                renderBossArena();
-                saveState();
-            };
-
-            window.settleBoss2Judge = function (actualOk, autoReport) {
-                if (autoReport) state.boss2AutoReport = autoReport;
-                if (!state.boss2Judged) {
-                    const missing = state.teams.filter(t => !state.boss2Votes[t.id]);
-                    if (missing.length > 0) {
-                        missing.forEach(t => {
-                            const r = document.getElementById(`b2-vote-row-${t.id}`);
-                            if (r) { r.classList.remove('need-pick'); void r.offsetWidth; r.classList.add('need-pick'); setTimeout(() => r.classList.remove('need-pick'), 900); }
-                        });
-                        window.showToast(`⚠️ Còn ${missing.map(t => t.name).join(', ')} chưa đánh giá chéo bài Word! Chọn hết rồi chấm nha Thầy.`, 'warn', 3600);
-                        renderBoss2Report();
-                        return;
-                    }
-                    const target = actualOk ? 'ok' : 'bug';
-                    const winners = [];
-                    state.teams.forEach(t => {
-                        if (state.boss2Votes[t.id] === target) {
-                            t.score += PTS.boss2Judge;
-                            winners.push(t.id);
-                            logEvent('Boss 2 · Soi Lỗi Word Ngày Tết', t.name, 'Cả tổ', 'Ban Giám Khảo soi 4 tiêu chí Word', `Soi đúng (+${PTS.boss2Judge} Xu)`, PTS.boss2Judge, '');
+            function bindFolderFallbackInput() {
+                const inp = document.getElementById('folderFallbackInput');
+                if (!inp || inp.dataset.bound) return;
+                inp.dataset.bound = 'true';
+                inp.addEventListener('change', (e) => {
+                    const files = e.target.files;
+                    if (!files || !files.length) return;
+                    practiceDirHandle = null;
+                    const dirs = new Set();
+                    const fileList = [];
+                    let rootName = '';
+                    for (let i = 0; i < files.length; i++) {
+                        const f = files[i];
+                        const rel = String(f.webkitRelativePath || f.name).replace(/\\/g, '/');
+                        const parts = rel.split('/').filter(Boolean);
+                        if (!rootName && parts.length > 0) rootName = parts[0];
+                        const sub = parts.slice(1);
+                        let cur = '';
+                        for (let j = 0; j < sub.length - 1; j++) {
+                            cur = cur ? `${cur}/${sub[j]}` : sub[j];
+                            dirs.add(cur);
                         }
-                    });
-                    state.boss2Judged = { actualOk: !!actualOk, winners };
-                    if (window.SFX) actualOk ? window.SFX.correct() : window.SFX.click();
-                    if (actualOk && window.confetti) window.confetti({ particleCount: 75, spread: 90 });
-                    const names = state.teams.filter(t => winners.includes(t.id)).map(t => t.name);
-                    window.showToast(
-                        names.length
-                            ? `🏆 ${actualOk ? 'Đạt 4/4 tiêu chí Word!' : 'Phát hiện còn lỗi Word!'} ${names.join(', ')} soi trúng (+${PTS.boss2Judge} Xu)!`
-                            : `📋 Kết quả Word: ${actualOk ? 'ĐẠT 4/4 tiêu chí' : 'CÒN LỖI cần sửa'}!`,
-                        names.length ? 'ok' : 'warn',
-                        4200
-                    );
-                } else if (autoReport) {
-                    if (window.SFX) actualOk ? window.SFX.correct() : window.SFX.wrong();
-                    window.showToast(`📄 Đã kiểm tra lại tệp: Đạt ${autoReport.passedCount}/${autoReport.totalCount} tiêu chí!`, actualOk ? 'ok' : 'warn');
+                        fileList.push({ path: sub.join('/'), name: f.name, file: f });
+                    }
+                    practiceRootName = rootName || 'Desktop';
+                    practiceFallbackEntries = { dirs: Array.from(dirs), files: fileList };
+                    updateFolderConnStatus(`🟢 Đã chọn: ${practiceRootName}`);
+                    renderScannedTree(practiceRootName, practiceFallbackEntries.dirs, practiceFallbackEntries.files);
+                    renderBossArena();
+                    window.showToast(`✅ Đã kết nối "${practiceRootName}"!`, 'ok');
+                });
+            }
+
+            window.pickPracticeFolder = async function () {
+                const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+                if (window.showDirectoryPicker && !inIframe && window.isSecureContext) {
+                    try {
+                        practiceDirHandle = await window.showDirectoryPicker({ mode: 'read', startIn: 'desktop' });
+                        practiceFallbackEntries = null;
+                        practiceRootName = practiceDirHandle.name;
+                        const dirs = [];
+                        const files = [];
+                        await walkDirectoryHandle(practiceDirHandle, '', dirs, files);
+                        updateFolderConnStatus(`🟢 Đã kết nối: ${practiceRootName} (tự quét các bước sau)`);
+                        renderScannedTree(practiceRootName, dirs, files);
+                        renderBossArena();
+                        window.showToast(`✅ Đã kết nối "${practiceRootName}" — từ giờ chỉ cần bấm Quét & Chấm!`, 'ok', 3400);
+                        return true;
+                    } catch (e) {
+                        if (e && e.name === 'AbortError') return false;
+                        // Chrome chặn chọn trực tiếp thư mục hệ thống Desktop/Documents → báo rõ thay vì rơi vào webkitdirectory làm mất thư mục rỗng
+                        window.showToast('⚠️ Chrome chặn chọn thẳng thư mục hệ thống Desktop — Thầy bấm vào thư mục "OnTap_Lop5" bên trong Desktop rồi chọn nha!', 'warn', 5200);
+                        return false;
+                    }
                 }
+                window.showToast('⚠️ Trình duyệt khi mở file:/// không hỗ trợ tự quét thư mục rỗng — Thầy chạy qua GitHub Pages (https) hoặc dùng nút "Chốt Đạt" nha!', 'warn', 5000);
+                return false;
+            };
+
+            async function scanPracticeTree() {
+                if (practiceDirHandle) {
+                    if (typeof practiceDirHandle.queryPermission === 'function') {
+                        const perm = await practiceDirHandle.queryPermission({ mode: 'read' });
+                        if (perm !== 'granted' && typeof practiceDirHandle.requestPermission === 'function') {
+                            const req = await practiceDirHandle.requestPermission({ mode: 'read' });
+                            if (req !== 'granted') return null;
+                        }
+                    }
+                    const dirs = [];
+                    const files = [];
+                    await walkDirectoryHandle(practiceDirHandle, '', dirs, files);
+                    renderScannedTree(practiceDirHandle.name, dirs, files);
+                    return { rootName: practiceDirHandle.name, dirs, files };
+                }
+                if (practiceFallbackEntries) {
+                    renderScannedTree(practiceRootName, practiceFallbackEntries.dirs, practiceFallbackEntries.files);
+                    return { rootName: practiceRootName, dirs: practiceFallbackEntries.dirs, files: practiceFallbackEntries.files };
+                }
+                return null;
+            }
+
+            function buildNormalizedDirSet(rootName, dirs) {
+                const set = new Set();
+                const normPath = p => String(p || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+                const rootLow = normPath(rootName);
+                if (rootLow) set.add(rootLow);
+                dirs.forEach(d => {
+                    const nd = normPath(d);
+                    if (!nd) return;
+                    set.add(nd);
+                    if (rootLow) set.add(`${rootLow}/${nd}`);
+                    // Nếu OnTap_Lop5 nằm sâu hơn 1 cấp, tách phần từ ontap_lop5 trở đi
+                    const idx = nd.indexOf('ontap_lop5');
+                    if (idx >= 0) set.add(nd.slice(idx));
+                });
+                return set;
+            }
+
+            window.pickFolderPeerVote = function (stepNo, teamId, val) {
+                if (state.folderResults[stepNo]) return;
+                if (!state.folderPeerVotes[stepNo]) state.folderPeerVotes[stepNo] = {};
+                state.folderPeerVotes[stepNo][teamId] = val;
+                if (window.SFX) window.SFX.click();
+                renderBossArena();
+                saveState();
+            };
+
+            window.autoGradeFolderStep = async function () {
+                const plan = QDATA.getFolderPlan(state.teams.length);
+                const step = plan.steps[state.activeFolderStep];
+                if (!step || state.folderResults[step.stepNo]) return;
+
+                const acting = getActivePracticeTeam();
+                if (!checkPracticePrereqs('sel-boss1', acting, state.folderPeerVotes[step.stepNo] || {}, 'f-peer')) return;
+
+                let scan = await scanPracticeTree();
+                if (!scan) {
+                    const picked = await window.pickPracticeFolder();
+                    if (!picked) return;
+                    scan = await scanPracticeTree();
+                    if (!scan) return;
+                }
+
+                const dirSet = buildNormalizedDirSet(scan.rootName, scan.dirs);
+                const norm = p => String(p || '').toLowerCase();
+                const details = [];
+                (step.expectDirs || []).forEach(p => {
+                    const ok = dirSet.has(norm(p));
+                    details.push({
+                        name: `Thư mục ${p}`,
+                        passed: ok,
+                        message: ok ? 'Đúng tên và đúng vị trí!' : `Chưa thấy thư mục "${p}" ở đúng vị trí.`
+                    });
+                });
+                (step.forbidDirs || []).forEach(p => {
+                    const wrongExist = dirSet.has(norm(p));
+                    if (wrongExist) {
+                        details.push({
+                            name: `Lỗi tạo nhầm cấp (${p})`,
+                            passed: false,
+                            message: `Phát hiện tạo nhầm "${p}" — cần tạo đúng cấp yêu cầu!`
+                        });
+                    }
+                });
+
+                const passedCount = details.filter(d => d.passed).length;
+                const isPass = details.length > 0 && passedCount === details.length;
+                settleFolderStep(isPass, { details, passedCount, totalCount: details.length, source: `Quét máy: ${scan.rootName}` });
+            };
+
+            function checkPracticePrereqs(selectId, actingTeam, voteMap, rowPrefix) {
+                if (!window.requireStudent(selectId, 'chấm phần thực hành')) return false;
+                const peers = getPeerTeams(actingTeam.id);
+                const missing = peers.filter(t => !voteMap[t.id]);
+                if (missing.length > 0) {
+                    missing.forEach(t => {
+                        const r = document.getElementById(`${rowPrefix}-${t.id}`);
+                        if (r) { r.classList.remove('need-pick'); void r.offsetWidth; r.classList.add('need-pick'); setTimeout(() => r.classList.remove('need-pick'), 900); }
+                    });
+                    window.showToast(`⚠️ Còn ${missing.map(t => t.name).join(', ')} chưa nhận xét Đạt / Chưa đạt!`, 'warn', 3400);
+                    return false;
+                }
+                return true;
+            }
+
+            window.settleFolderStep = function (isPass, autoReport) {
+                const plan = QDATA.getFolderPlan(state.teams.length);
+                const step = plan.steps[state.activeFolderStep];
+                if (!step || state.folderResults[step.stepNo]) return;
+
+                const acting = getActivePracticeTeam();
+                const votes = state.folderPeerVotes[step.stepNo] || {};
+                if (!checkPracticePrereqs('sel-boss1', acting, votes, 'f-peer')) return;
+
+                const sel = document.getElementById('sel-boss1');
+                const studentName = sel.value;
+                markStudentDone(studentName);
+                sel.value = '';
+
+                const equalPts = PTS.practiceEqual || 100;
+                const targetVote = isPass ? 'ok' : 'bug';
+                const peerWinners = [];
+
+                // 1. Điểm tổ thực hành (hoặc Phe Quỷ)
+                if (acting.isDemon) {
+                    const d = state.demons.find(x => x.name === studentName && x.status !== 'slime');
+                    if (d) handleDemonAttempt(d, `Cây thư mục · Bước ${step.stepNo}`, isPass);
+                } else {
+                    const tObj = state.teams.find(t => t.id === acting.id);
+                    if (tObj && isPass) tObj.score += equalPts;
+                    logEvent(`Cây thư mục · Bước ${step.stepNo}`, acting.name, studentName, step.title, isPass ? `Đạt (+${equalPts} Xu)` : 'Chưa đạt (0 Xu)', isPass ? equalPts : 0, isPass ? 'T' : 'H');
+                }
+
+                // 2. Điểm các tổ còn lại nhận xét đúng (bằng nhau +100 Xu)
+                getPeerTeams(acting.id).forEach(t => {
+                    if (votes[t.id] === targetVote) {
+                        t.score += equalPts;
+                        peerWinners.push(t.id);
+                        logEvent(`Nhận xét Cây thư mục · B${step.stepNo}`, t.name, 'Cả tổ', `Nhận xét ${acting.name}`, `Nhận xét đúng (+${equalPts} Xu)`, equalPts, '');
+                    }
+                });
+
+                state.folderResults[step.stepNo] = {
+                    pass: !!isPass,
+                    studentName,
+                    teamName: acting.name,
+                    teamId: acting.id,
+                    winners: peerWinners,
+                    report: autoReport || null
+                };
+
+                if (window.SFX) isPass ? window.SFX.correct() : window.SFX.wrong();
+                if (isPass && window.confetti) window.confetti({ particleCount: 55, spread: 75 });
+                const peerNames = state.teams.filter(t => peerWinners.includes(t.id)).map(t => t.name);
+                window.showToast(
+                    `${isPass ? `✅ ${acting.name} ĐẠT (+${equalPts} Xu)!` : `🐛 ${acting.name} chưa đạt.`}${peerNames.length ? ` Nhận xét đúng (+${equalPts} Xu): ${peerNames.join(', ')}` : ''}`,
+                    isPass ? 'ok' : 'warn',
+                    4000
+                );
+
+                renderTeamsSidebar();
+                renderDemonSidebar();
+                renderBossArena();
+                saveState();
+            };
+
+            /* ----- THỰC HÀNH 2: WORD "NGÀY TẾT" TỪNG PHẦN + TỰ CHẤM XML ----- */
+            window.pickWordPeerVote = function (stepNo, teamId, val) {
+                if (state.wordResults[stepNo]) return;
+                if (!state.wordPeerVotes[stepNo]) state.wordPeerVotes[stepNo] = {};
+                state.wordPeerVotes[stepNo][teamId] = val;
+                if (window.SFX) window.SFX.click();
+                renderBossArena();
+                saveState();
+            };
+
+            async function handleBoss2DropFile(file) {
+                const plan = QDATA.getWordPlan(state.teams.length);
+                const step = plan[state.activeWordStep];
+                if (!step) return;
+                if (state.wordResults[step.stepNo]) {
+                    window.showToast(`Bước ${step.stepNo} đã chấm rồi — Thầy chuyển sang bước tiếp theo nha!`, 'info');
+                    return;
+                }
+                const acting = getActivePracticeTeam();
+                const votes = state.wordPeerVotes[step.stepNo] || {};
+                if (!checkPracticePrereqs('sel-boss2', acting, votes, 'w-peer')) return;
+
+                const out = await GRADER.gradeWordStepFile(file, step.ruleIds);
+                if (!out.ok) {
+                    window.showToast(`⚠️ ${out.error}`, 'warn', 3800);
+                    return;
+                }
+                const rep = Object.assign({ fileName: out.fileName, looksUneditedStarter: out.looksUneditedStarter }, out.result);
+                settleWordStep(rep.pass, rep);
+            }
+
+            window.autoGradeWordFromVanBan = async function () {
+                const plan = QDATA.getWordPlan(state.teams.length);
+                const step = plan[state.activeWordStep];
+                if (!step || state.wordResults[step.stepNo]) return;
+                const acting = getActivePracticeTeam();
+                const votes = state.wordPeerVotes[step.stepNo] || {};
+                if (!checkPracticePrereqs('sel-boss2', acting, votes, 'w-peer')) return;
+
+                const scan = await scanPracticeTree();
+                if (!scan) {
+                    window.showToast('📂 Chưa kết nối thư mục gốc — Thầy chọn tệp trực tiếp ở ô thả tệp bên dưới nha!', 'warn', 3400);
+                    return;
+                }
+                const norm = p => String(p || '').replace(/\\/g, '/').toLowerCase();
+                const rootLow = norm(scan.rootName);
+                const found = (scan.files || []).find(f => {
+                    const full = rootLow ? `${rootLow}/${norm(f.path)}` : norm(f.path);
+                    return full.includes('ontap_lop5/vanban/') && full.endsWith('.docx') && !norm(f.name).startsWith('~$');
+                });
+                if (!found) {
+                    settleWordStep(false, {
+                        fileName: 'OnTap_Lop5/VanBan/*.docx',
+                        passedCount: 0,
+                        totalCount: 1,
+                        details: [{ name: 'Lưu tệp vào đúng thư mục OnTap_Lop5 → VanBan', passed: false, message: 'Chưa thấy tệp .docx nào bên trong OnTap_Lop5/VanBan!' }]
+                    });
+                    return;
+                }
+                const fileObj = found.file || (found.handle ? await found.handle.getFile() : null);
+                if (!fileObj) {
+                    window.showToast('⚠️ Không đọc được tệp, Thầy kéo thả vào ô bên dưới nha!', 'warn');
+                    return;
+                }
+                const out = await GRADER.gradeWordStepFile(fileObj, step.ruleIds);
+                if (!out.ok) { window.showToast(`⚠️ ${out.error}`, 'warn'); return; }
+                const details = out.result.details.concat([{ name: 'Lưu đúng thư mục OnTap_Lop5 → VanBan', passed: true, message: `Tìm thấy tệp “${found.name}” đúng trong VanBan!` }]);
+                const passedCount = details.filter(d => d.passed).length;
+                settleWordStep(passedCount === details.length, {
+                    fileName: found.name,
+                    looksUneditedStarter: out.looksUneditedStarter,
+                    passedCount,
+                    totalCount: details.length,
+                    details
+                });
+            };
+
+            window.settleWordStep = function (isPass, autoReport) {
+                const plan = QDATA.getWordPlan(state.teams.length);
+                const step = plan[state.activeWordStep];
+                if (!step || state.wordResults[step.stepNo]) return;
+
+                const acting = getActivePracticeTeam();
+                const votes = state.wordPeerVotes[step.stepNo] || {};
+                if (!checkPracticePrereqs('sel-boss2', acting, votes, 'w-peer')) return;
+
+                const sel = document.getElementById('sel-boss2');
+                const studentName = sel.value;
+                markStudentDone(studentName);
+                sel.value = '';
+
+                const equalPts = PTS.practiceEqual || 100;
+                const targetVote = isPass ? 'ok' : 'bug';
+                const peerWinners = [];
+
+                if (acting.isDemon) {
+                    const d = state.demons.find(x => x.name === studentName && x.status !== 'slime');
+                    if (d) handleDemonAttempt(d, `Word Ngày Tết · Bước ${step.stepNo}`, isPass);
+                } else {
+                    const tObj = state.teams.find(t => t.id === acting.id);
+                    if (tObj && isPass) tObj.score += equalPts;
+                    logEvent(`Word Ngày Tết · Bước ${step.stepNo}`, acting.name, studentName, step.title, isPass ? `Đạt (+${equalPts} Xu)` : 'Chưa đạt (0 Xu)', isPass ? equalPts : 0, isPass ? 'T' : 'H');
+                }
+
+                getPeerTeams(acting.id).forEach(t => {
+                    if (votes[t.id] === targetVote) {
+                        t.score += equalPts;
+                        peerWinners.push(t.id);
+                        logEvent(`Nhận xét Word · B${step.stepNo}`, t.name, 'Cả tổ', `Nhận xét ${acting.name}`, `Nhận xét đúng (+${equalPts} Xu)`, equalPts, '');
+                    }
+                });
+
+                state.wordResults[step.stepNo] = {
+                    pass: !!isPass,
+                    studentName,
+                    teamName: acting.name,
+                    teamId: acting.id,
+                    winners: peerWinners,
+                    report: autoReport || null
+                };
+
+                if (window.SFX) isPass ? window.SFX.correct() : window.SFX.wrong();
+                if (isPass && window.confetti) window.confetti({ particleCount: 55, spread: 75 });
+                const peerNames = state.teams.filter(t => peerWinners.includes(t.id)).map(t => t.name);
+                window.showToast(
+                    `${isPass ? `✅ ${acting.name} ĐẠT (+${equalPts} Xu)!` : `🐛 ${acting.name} chưa đạt.`}${peerNames.length ? ` Nhận xét đúng (+${equalPts} Xu): ${peerNames.join(', ')}` : ''}`,
+                    isPass ? 'ok' : 'warn',
+                    4000
+                );
+
+                renderTeamsSidebar();
+                renderDemonSidebar();
+                renderBossArena();
+                saveState();
+            };
+
+            function renderPeerVoteHtml(peers, voteMap, res, rowPrefix, clickFnName, stepNo) {
+                const equalPts = PTS.practiceEqual || 100;
+                return peers.map(t => {
+                    const dot = getTeamDot(t.id);
+                    const v = voteMap[t.id];
+                    if (res) {
+                        const isWin = Array.isArray(res.winners) && res.winners.includes(t.id);
+                        const vTxt = v === 'ok' ? 'Đạt' : (v === 'bug' ? 'Chưa đạt' : '—');
+                        return `
+                            <div class="p-team-box ${isWin ? 'res-ok' : 'res-fail'}">
+                                <span class="p-team-name"><span class="team-dot" style="background:${dot};"></span>${esc(t.name)} (${vTxt})</span>
+                                <span class="p-result-badge ${isWin ? 'ok' : 'fail'}">${isWin ? `+${equalPts} Xu` : '0 Xu'}</span>
+                            </div>`;
+                    }
+                    return `
+                        <div class="p-team-box" id="${rowPrefix}-${t.id}">
+                            <span class="p-team-name"><span class="team-dot" style="background:${dot};"></span>${esc(t.name)}</span>
+                            <div class="p-btn-group">
+                                <button type="button" class="p-choice-btn vote-ok ${v === 'ok' ? 'selected' : ''}" onclick="${clickFnName}(${stepNo}, ${t.id}, 'ok')">👍 Đạt</button>
+                                <button type="button" class="p-choice-btn vote-bug ${v === 'bug' ? 'selected' : ''}" onclick="${clickFnName}(${stepNo}, ${t.id}, 'bug')">🐛 Chưa đạt</button>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            function revertPracticeScore(res) {
+                const equalPts = PTS.practiceEqual || 100;
+                if (res.pass && res.teamId !== 99) {
+                    const t = state.teams.find(x => x.id === res.teamId);
+                    if (t) t.score = Math.max(0, t.score - equalPts);
+                }
+                (res.winners || []).forEach(tid => {
+                    const t = state.teams.find(x => x.id === tid);
+                    if (t) t.score = Math.max(0, t.score - equalPts);
+                });
+            }
+
+            window.overridePracticeStep = function (kind, stepNo, newPass) {
+                const resMap = kind === 'folder' ? state.folderResults : state.wordResults;
+                const voteMap = kind === 'folder' ? state.folderPeerVotes : state.wordPeerVotes;
+                const res = resMap[stepNo];
+                if (!res || res.pass === !!newPass) return;
+
+                const equalPts = PTS.practiceEqual || 100;
+                // 1. Hoàn điểm cũ của tổ thực hành và các tổ nhận xét
+                revertPracticeScore(res);
+
+                // 2. Tính lại điểm theo kết quả thủ công mới của GV
+                const pass = !!newPass;
+                if (pass && res.teamId !== 99) {
+                    const t = state.teams.find(x => x.id === res.teamId);
+                    if (t) t.score += equalPts;
+                }
+                const votes = voteMap[stepNo] || {};
+                const targetVote = pass ? 'ok' : 'bug';
+                const newWinners = [];
+                getPeerTeams(res.teamId).forEach(t => {
+                    if (votes[t.id] === targetVote) {
+                        t.score += equalPts;
+                        newWinners.push(t.id);
+                    }
+                });
+
+                res.pass = pass;
+                res.winners = newWinners;
+                res.manualOverride = true;
+                res.report = null;
+
+                const label = kind === 'folder' ? `Cây thư mục · Bước ${stepNo}` : `Word Ngày Tết · Bước ${stepNo}`;
+                logEvent(`GV chấm thủ công (${label})`, res.teamName, res.studentName, 'Điều chỉnh kết quả thủ công', pass ? `Chuyển thành ĐẠT (+${equalPts} Xu)` : 'Chuyển thành CHƯA ĐẠT (0 Xu)', pass ? equalPts : -equalPts, pass ? 'T' : 'H');
+
+                if (window.SFX) pass ? window.SFX.correct() : window.SFX.click();
+                const peerNames = state.teams.filter(t => newWinners.includes(t.id)).map(t => t.name);
+                window.showToast(
+                    `✅ Đã chấm thủ công ${res.teamName}: ${pass ? `ĐẠT (+${equalPts} Xu)` : 'CHƯA ĐẠT (0 Xu)'}. Đã tính lại điểm các tổ nhận xét${peerNames.length ? ` (+${equalPts} Xu: ${peerNames.join(', ')})` : ''}!`,
+                    pass ? 'ok' : 'info',
+                    4200
+                );
+
                 renderTeamsSidebar();
                 renderBossArena();
                 saveState();
             };
+
+            window.resetPracticeStep = function (kind, stepNo) {
+                const resMap = kind === 'folder' ? state.folderResults : state.wordResults;
+                const res = resMap[stepNo];
+                if (!res) return;
+                revertPracticeScore(res);
+                delete resMap[stepNo];
+                renderTeamsSidebar();
+                renderBossArena();
+                saveState();
+                window.showToast(`↺ Đã mở lại Bước ${stepNo} để chấm lại!`, 'info');
+            };
+
+            function renderStepReportBox(elId, kind, stepNo, res, nextBtnHtml) {
+                const box = document.getElementById(elId);
+                if (!box) return;
+                if (!res) { box.style.display = 'none'; return; }
+                box.style.display = 'block';
+                const r = res.report;
+                const equalPts = PTS.practiceEqual || 100;
+                const toggleBtn = res.pass
+                    ? `<button type="button" class="btn-eval warn" style="padding:6px 11px;font-size:0.84rem;background:#dc2626;box-shadow:0 2px 0 #991b1b;" onclick="overridePracticeStep('${kind}', ${stepNo}, false)">🐛 Chấm lại thủ công: Chưa đạt</button>`
+                    : `<button type="button" class="btn-eval ok" style="padding:6px 11px;font-size:0.84rem;" onclick="overridePracticeStep('${kind}', ${stepNo}, true)">✅ Chấm lại thủ công: Đạt (+${equalPts} Xu)</button>`;
+                box.innerHTML = `
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                        <div style="font-weight:900;font-size:1.06rem;color:${res.pass ? '#15803d' : '#b91c1c'};">
+                            ${res.pass ? `✅ ${esc(res.teamName)} (${esc(res.studentName)}) ĐẠT (+${equalPts} Xu)` : `🐛 ${esc(res.teamName)} (${esc(res.studentName)}) CHƯA ĐẠT (0 Xu)`}
+                        </div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            ${toggleBtn}
+                            <button type="button" class="btn-nav-step secondary" style="padding:5px 10px;font-size:0.84rem;" onclick="resetPracticeStep('${kind}', ${stepNo})">↺ Mở lại</button>
+                        </div>
+                    </div>
+                    ${res.manualOverride ? '<div style="background:#ecfdf5;border:2px solid #10b981;border-radius:10px;padding:7px 10px;margin-bottom:8px;font-weight:800;color:#065f46;font-size:0.88rem;">🧑‍🏫 Thầy đã chấm thủ công — điểm của tổ thực hành và các tổ nhận xét đã được tính lại tự động!</div>' : ''}
+                    ${r && r.looksUneditedStarter ? '<div style="background:#ffedd5;border:2px solid #f97316;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-weight:800;color:#9a3412;font-size:0.9rem;">⚠️ Tệp chưa có thay đổi so với bản gốc — nhớ nhấn <b>Ctrl + S</b> trước khi nộp!</div>' : ''}
+                    ${r && Array.isArray(r.details) ? r.details.map(d => `
+                        <div class="grader-check-row ${d.passed ? 'pass' : 'fail'}">
+                            <span>${d.passed ? '✅' : '❌'} ${esc(d.name)}</span>
+                            <span style="font-size:0.86rem;font-weight:700;">${esc(d.message)}</span>
+                        </div>`).join('') : ''}
+                    ${nextBtnHtml || ''}
+                `;
+            }
+
+            function renderBossArena() {
+                const n = state.teams.length;
+                const fPlan = QDATA.getFolderPlan(n);
+                const wPlan = QDATA.getWordPlan(n);
+                if (state.activeFolderStep >= fPlan.steps.length) state.activeFolderStep = 0;
+                if (state.activeWordStep >= wPlan.length) state.activeWordStep = 0;
+
+                const fDone = fPlan.steps.filter(s => !!state.folderResults[s.stepNo]).length;
+                const wDone = wPlan.filter(s => !!state.wordResults[s.stepNo]).length;
+                document.getElementById('boss1Badge').textContent = `${fDone}/${fPlan.steps.length} bước`;
+                document.getElementById('boss2Badge').textContent = `${wDone}/${wPlan.length} bước`;
+
+                const acting = getActivePracticeTeam();
+
+                // ===== TAB 1: CÂY THƯ MỤC =====
+                const fStep = fPlan.steps[state.activeFolderStep];
+                const fRes = state.folderResults[fStep.stepNo] || null;
+                document.getElementById('folderTurnBadge').textContent = `🎯 ${acting.name} thực hành`;
+                document.getElementById('folderStepStrip').innerHTML = fPlan.steps.map((s, i) => {
+                    const r = state.folderResults[s.stepNo];
+                    let cls = 'step-pill';
+                    if (i === state.activeFolderStep) cls += ' active';
+                    if (r) cls += r.pass ? ' done-ok' : ' done-fail';
+                    return `<button type="button" class="${cls}" onclick="selectFolderStep(${i})">${r ? (r.pass ? '✅ ' : '🐛 ') : ''}Bước ${s.stepNo} (${esc(state.teams[i % n].name)})</button>`;
+                }).join('');
+
+                document.getElementById('folderTaskCard').innerHTML = `
+                    <span class="pill-info" style="background:#dbeafe;color:#1d4ed8;padding:4px 12px;font-size:0.86rem;">Bước ${fStep.stepNo}/${fPlan.steps.length} · +100 Xu</span>
+                    <div class="task-focus-title">📁 ${esc(fStep.title)}</div>
+                    <div class="task-focus-detail">${fStep.detail}</div>
+                `;
+                document.getElementById('folderStudentLabel').textContent = `🧑‍💻 Đại diện ${acting.name}:`;
+                document.getElementById('folderStudentBar').style.display = fRes ? 'none' : 'flex';
+                document.getElementById('boss1TreeBox').textContent = fPlan.treeText;
+
+                const fPeers = getPeerTeams(fRes ? fRes.teamId : acting.id);
+                document.getElementById('folderPeerVoteGrid').innerHTML = renderPeerVoteHtml(
+                    fPeers,
+                    state.folderPeerVotes[fStep.stepNo] || {},
+                    fRes,
+                    'f-peer',
+                    'pickFolderPeerVote',
+                    fStep.stepNo
+                );
+                document.getElementById('folderGradeActions').style.display = fRes ? 'none' : 'flex';
+                const fNextBtn = (state.activeFolderStep < fPlan.steps.length - 1)
+                    ? `<div style="margin-top:10px;text-align:right;"><button type="button" class="btn-nav-step" onclick="selectFolderStep(${state.activeFolderStep + 1})">Sang Bước ${fStep.stepNo + 1} ▶</button></div>`
+                    : `<div style="margin-top:10px;text-align:right;"><button type="button" class="btn-nav-step" onclick="switchBossTab(2)">Sang Thực hành 2: Word ▶</button></div>`;
+                renderStepReportBox('folderStepReport', 'folder', fStep.stepNo, fRes, fNextBtn);
+
+                // ===== TAB 2: WORD NGÀY TẾT =====
+                const wStep = wPlan[state.activeWordStep];
+                const wRes = state.wordResults[wStep.stepNo] || null;
+                document.getElementById('wordTurnBadge').textContent = `🎯 ${acting.name} thực hành`;
+                document.getElementById('wordStepStrip').innerHTML = wPlan.map((s, i) => {
+                    const r = state.wordResults[s.stepNo];
+                    let cls = 'step-pill';
+                    if (i === state.activeWordStep) cls += ' active';
+                    if (r) cls += r.pass ? ' done-ok' : ' done-fail';
+                    return `<button type="button" class="${cls}" onclick="selectWordStep(${i})">${r ? (r.pass ? '✅ ' : '🐛 ') : ''}Bước ${s.stepNo} (${esc(state.teams[i % n].name)})</button>`;
+                }).join('');
+
+                document.getElementById('wordTaskCard').innerHTML = `
+                    <span class="pill-info" style="background:#fef3c7;color:#b45309;padding:4px 12px;font-size:0.86rem;">Bước ${wStep.stepNo}/${wPlan.length} · +100 Xu</span>
+                    <div class="task-focus-title">${wStep.icon} ${esc(wStep.title)}</div>
+                    <div class="task-focus-detail">${wStep.detail}</div>
+                `;
+                document.getElementById('wordStudentLabel').textContent = `🧑‍💻 Đại diện ${acting.name}:`;
+                document.getElementById('wordStudentBar').style.display = wRes ? 'none' : 'flex';
+                document.getElementById('tetPreviewLines').innerHTML = QDATA.tetDoc.rawLines.map(line => `<p>• ${esc(line)}</p>`).join('');
+
+                const wPeers = getPeerTeams(wRes ? wRes.teamId : acting.id);
+                document.getElementById('wordPeerVoteGrid').innerHTML = renderPeerVoteHtml(
+                    wPeers,
+                    state.wordPeerVotes[wStep.stepNo] || {},
+                    wRes,
+                    'w-peer',
+                    'pickWordPeerVote',
+                    wStep.stepNo
+                );
+                document.getElementById('wordGradeActions').style.display = wRes ? 'none' : 'block';
+                const scanBtn = document.getElementById('btnScanWordInVanBan');
+                if (scanBtn) scanBtn.style.display = (wStep.checkSavedInVanBan && (practiceDirHandle || practiceFallbackEntries)) ? 'block' : 'none';
+
+                const wNextBtn = (state.activeWordStep < wPlan.length - 1)
+                    ? `<div style="margin-top:10px;text-align:right;"><button type="button" class="btn-nav-step" onclick="selectWordStep(${state.activeWordStep + 1})">Sang Bước ${wStep.stepNo + 1} ▶</button></div>`
+                    : `<div style="margin-top:10px;text-align:right;"><button type="button" class="btn-nav-step" onclick="goSlide(5)">Chốt 3 lỗi mất điểm oan ▶</button></div>`;
+                renderStepReportBox('boss2Report', 'word', wStep.stepNo, wRes, wNextBtn);
+            }
 
             function lockDownloadBtn(btnId, doneLabel) {
                 const btn = document.getElementById(btnId);
@@ -2421,45 +2766,16 @@
             }
 
             window.downloadBoss2Docx = function () {
-                if (!lockDownloadBtn('btnDlTetDocx', '✅ Đã tải OnTap_NgayTet.docx (Bấm để tải lại)')) return;
+                if (!lockDownloadBtn('btnDlTetDocx', '✅ Đã tải OnTap_NgayTet.docx')) return;
                 GRADER.downloadTetDocx();
                 window.showToast('📥 Đã tải OnTap_NgayTet.docx vào Downloads!', 'ok');
             };
 
             window.downloadBoss2Img = function () {
-                if (!lockDownloadBtn('btnDlTetImg', '✅ Đã tải Anh_NgayTet.png (Bấm để tải lại)')) return;
+                if (!lockDownloadBtn('btnDlTetImg', '✅ Đã tải Anh_NgayTet.png')) return;
                 GRADER.downloadTetImagePng();
                 window.showToast('🖼️ Đã tải ảnh Anh_NgayTet.png vào Downloads!', 'ok');
             };
-
-            function renderBoss2Report() {
-                const box = document.getElementById('boss2Report');
-                if (!box) return;
-                const r = state.boss2AutoReport;
-                if (!r) { box.style.display = 'none'; return; }
-                box.style.display = 'block';
-                box.innerHTML = `
-                    <div style="font-weight:900;font-size:1.05rem;color:${r.pass ? '#15803d' : '#b45309'};margin-bottom:6px;">
-                        ${r.pass ? '🏆 ĐẠT 4/4 TIÊU CHÍ!' : '📋 KẾT QUẢ MÁY CHẤM'} ${esc(r.fileName)} · Đạt ${r.passedCount}/${r.totalCount}
-                    </div>
-                    ${r.looksUneditedStarter ? '<div style="background:#ffedd5;border:2px solid #f97316;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-weight:800;color:#9a3412;font-size:0.9rem;">⚠️ Tệp này chưa có thay đổi so với bản gốc! Nhớ nhấn <b>Ctrl + S</b> trong Word rồi chọn đúng tệp trong <b>OnTap_Lop5 → VanBan</b> nha!</div>' : ''}
-                    ${r.details.map(d => `
-                        <div class="grader-check-row ${d.passed ? 'pass' : 'fail'}">
-                            <span>${d.passed ? '✅' : '❌'} ${esc(d.name)}</span>
-                            <span style="font-size:0.86rem;font-weight:700;">${esc(d.message)}</span>
-                        </div>`).join('')}
-                `;
-            }
-
-            async function handleBoss2DropFile(file) {
-                const out = await GRADER.gradeBoss2File(file);
-                if (!out.ok) {
-                    window.showToast(`⚠️ ${out.error}`, 'warn', 3800);
-                    return;
-                }
-                const rep = Object.assign({ fileName: out.fileName, looksUneditedStarter: out.looksUneditedStarter }, out.result);
-                settleBoss2Judge(rep.pass, rep);
-            }
 
             let dropzoneBound = false;
             function bindBoss2Dropzone() {

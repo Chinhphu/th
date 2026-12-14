@@ -1,51 +1,39 @@
 /**
- * Tiết 15 Khối 5 – ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I (Bài 1 → Bài 7)
- * Cơ chế: THI ĐUA SONG SONG CÔNG BẰNG 100% (Mọi tổ cùng chốt đáp án MỌI câu — không bốc ô may rủi, không cướp lượt)
- *
- * Bám sát 100% Ma trận & Bản đặc tả Đề kiểm tra cuối Học kì I – Môn Tin học lớp 5 (2026–2027):
- *   - Chặng 1 (12 câu TNKQ · Bài 1 → Bài 7):
- *       + 10 câu Mức 1 (+100 Xu cho mỗi tổ đúng) + 2 câu Mức 2 tình huống Bài 3 & Bài 5 (+200 Xu cho mỗi tổ đúng).
- *       + Mọi tổ (2–6 tổ) đều làm đủ 12/12 câu trên cùng một đề → công bằng tuyệt đối.
- *   - Chặng 2 (Vòng Boss Thực Hành · Ban Giám Khảo Soi Lỗi Song Song):
- *       + Boss 1 (Câu 13 · Bài 4 · Mức 2): Thực hành Cây thư mục OnTap_Lop5 + Soi lỗi song song & câu bẫy cấp thư mục.
- *       + Boss 2 (Câu 14 · Bài 7 · Mức 3): Hoàn thiện văn bản Word "Ngày Tết" + Sàn Ban Giám Khảo soi lỗi song song + tự chấm XML.
+ * Tiết 15 Khối 5 – ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I
+ * - Slide 3: 12 câu Trắc nghiệm song song (tất cả các tổ cùng chốt đáp án mỗi câu).
+ * - Slide 4: Thực hành từng phần đủ cho 2–6 tổ + Đánh giá chéo Đạt / Chưa đạt (+100 Xu đồng đều):
+ *     + Thực hành 1: Cây thư mục OnTap_Lop5 — máy tự quét cây thư mục thật (showDirectoryPicker / webkitdirectory).
+ *     + Thực hành 2: Văn bản Word "Ngày Tết" — sinh .docx + ảnh PNG offline, máy tự chấm từng phần theo tiêu chí của bước đó.
  *
  * Nguồn dữ liệu duy nhất (Single Source of Truth) — 100% offline, không CDN.
- * Kế thừa OoxmlCore.SimpleZipBuilder (shared/js/ooxml-core.js) & DocxGrader.loadDocument (shared/js/docx-grader.js).
  */
 (function (window) {
   'use strict';
 
   // =========================================================================
-  // 1. SLIDE 1 — TÌNH HUỐNG KHỞI ĐỘNG (HOOK · CHỈ GHI LOG TT27, KHÔNG CỘNG XU TỔ)
+  // 1. SLIDE 1 — KHỞI ĐỘNG
   // =========================================================================
   const WARMUP_HOOK = {
-    badge: '🛡️ KHỞI ĐỘNG • ~2 PHÚT • CHỈ GHI NHẬN PHÁT BIỂU CÁ NHÂN',
+    badge: '🛡️ KHỞI ĐỘNG',
     title: '🚀 Tổng Duyệt Kiểm Tra Cuối Học Kì I',
-    story: 'Tuần sau lớp mình bước vào bài kiểm tra cuối Học kì I. Hôm nay cả lớp sẽ cùng tổng duyệt trọn vẹn <b>12 câu Trắc nghiệm (Bài 1 → Bài 7)</b> và <b>2 bài Thực hành Cây thư mục &amp; Word</b>. Luật thi đua hôm nay <b>công bằng 100%</b>: mọi câu hỏi, <b>tất cả các tổ đều cùng chốt đáp án song song</b> — tổ nào chắc kiến thức là ăn điểm!',
+    story: 'Tuần sau lớp mình bước vào bài kiểm tra cuối Học kì I. Hôm nay cả lớp cùng ôn trọn bộ <b>12 câu Trắc nghiệm</b> và <b>2 phần Thực hành Cây thư mục &amp; Word</b>. Mọi câu hỏi và phần thực hành đều chấm công bằng cho tất cả các tổ!',
     question: 'Cấu trúc đề kiểm tra cuối Học kì I môn Tin học lớp 5 gồm 2 phần chính nào?',
     options: [
       'A. Chỉ làm trắc nghiệm trên giấy, không làm thực hành máy tính',
-      'B. Phần Trắc nghiệm 12 câu (Bài 1 → Bài 7) và Phần Thực hành 2 câu (Cây thư mục + Soạn thảo Word)',
+      'B. Phần Trắc nghiệm 12 câu và Phần Thực hành 2 câu (Cây thư mục + Soạn thảo Word)',
       'C. Chỉ vẽ tranh trên phần mềm đồ họa',
       'D. Chỉ luyện gõ bàn phím 10 ngón'
     ],
     correctIdx: 1,
-    explain: 'Đề kiểm tra cuối Học kì I gồm 12 câu Trắc nghiệm (6 điểm) và 2 câu Thực hành Cây thư mục & Word (4 điểm). Nắm chắc cả 2 phần này là tự tin đạt điểm cao tuần sau!'
+    explain: 'Đề kiểm tra cuối Học kì I gồm 12 câu Trắc nghiệm (6 điểm) và 2 câu Thực hành Cây thư mục & Word (4 điểm).'
   };
 
   // =========================================================================
-  // 2. CHẶNG 1 — 12 CÂU TNKQ SONG SONG (KHỚP 1-1 MA TRẬN & BẢN ĐẶC TẢ)
-  //    Đi tuần tự Bài 1 → Bài 7 (10 câu Mức 1: +100 Xu | 2 câu Mức 2: +200 Xu)
+  // 2. SLIDE 3 — 12 CÂU TRẮC NGHIỆM SONG SONG
   // =========================================================================
   const QUIZ_QUESTIONS = [
     {
-      id: 'q01',
-      no: 1,
-      lesson: 'Bài 1',
-      lessonName: 'Em có thể làm gì với máy tính?',
-      level: 1,
-      points: 100,
+      id: 'q01', no: 1, level: 1, points: 100,
       question: 'Việc nào dưới đây cho thấy máy tính hỗ trợ em hợp tác và trao đổi thông tin trong học tập?',
       options: [
         'A. Gửi và chia sẻ tệp bài nhóm qua mạng để các bạn cùng góp ý chỉnh sửa',
@@ -57,12 +45,7 @@
       explain: 'Máy tính giúp trao đổi thông tin và hợp tác học tập hiệu quả qua việc gửi, chia sẻ và cùng chỉnh sửa bài với các bạn.'
     },
     {
-      id: 'q02',
-      no: 2,
-      lesson: 'Bài 1',
-      lessonName: 'Em có thể làm gì với máy tính?',
-      level: 1,
-      points: 100,
+      id: 'q02', no: 2, level: 1, points: 100,
       question: 'Sản phẩm nào dưới đây là sản phẩm số được tạo ra bằng máy tính?',
       options: [
         'A. Bức tranh tô màu sáp trên giấy vẽ A4',
@@ -74,12 +57,7 @@
       explain: 'Bài trình chiếu, văn bản Word, tranh vẽ máy tính, video… là các sản phẩm số được tạo ra nhờ phần mềm trên máy tính.'
     },
     {
-      id: 'q03',
-      no: 3,
-      lesson: 'Bài 2',
-      lessonName: 'Tìm kiếm thông tin trên website',
-      level: 1,
-      points: 100,
+      id: 'q03', no: 3, level: 1, points: 100,
       question: 'Khi đang mở một website có rất nhiều bài viết, cách nào giúp em tìm nhanh thông tin mình cần?',
       options: [
         'A. Đóng trình duyệt rồi mở lại nhiều lần',
@@ -88,15 +66,10 @@
         'D. Phóng to chữ trên màn hình lên hết cỡ'
       ],
       correctIdx: 1,
-      explain: 'Trên website, em có thể tìm thông tin theo danh mục chủ đề hoặc dùng công cụ tìm kiếm (ô có biểu tượng kính lúp 🔍) của trang web.'
+      explain: 'Trên website, em có thể tìm thông tin theo danh mục chủ đề hoặc dùng công cụ tìm kiếm (ô kính lúp 🔍) của trang web.'
     },
     {
-      id: 'q04',
-      no: 4,
-      lesson: 'Bài 3',
-      lessonName: 'Tìm kiếm thông tin trong giải quyết vấn đề',
-      level: 1,
-      points: 100,
+      id: 'q04', no: 4, level: 1, points: 100,
       question: 'Vì sao trước khi giải quyết một vấn đề (ví dụ chuẩn bị chuyến tham quan), ta cần tìm kiếm và thu thập thông tin?',
       options: [
         'A. Để có đủ dữ liệu chính xác, giúp đưa ra lựa chọn và quyết định hợp lí',
@@ -108,12 +81,7 @@
       explain: 'Thu thập và tìm kiếm thông tin đầy đủ giúp ta hiểu rõ vấn đề và đưa ra quyết định chính xác, phù hợp nhất.'
     },
     {
-      id: 'q05',
-      no: 5,
-      lesson: 'Bài 4',
-      lessonName: 'Cây thư mục',
-      level: 1,
-      points: 100,
+      id: 'q05', no: 5, level: 1, points: 100,
       question: 'Cách tổ chức tệp và thư mục nào dưới đây giúp em tìm lại bài học nhanh và khoa học nhất trên máy tính?',
       options: [
         'A. Lưu hết mọi tệp ra màn hình nền Desktop và đặt tên 1, 2, 3',
@@ -122,15 +90,10 @@
         'D. Đặt tên tệp ngẫu nhiên bằng các chữ cái không có nghĩa'
       ],
       correctIdx: 1,
-      explain: 'Phân loại thư mục theo cây chủ đề và đặt tên gợi nhớ giúp quản lí gọn gàng và tìm lại tệp cực nhanh (hoặc dùng ô Search trong File Explorer).'
+      explain: 'Phân loại thư mục theo cây chủ đề và đặt tên gợi nhớ giúp quản lí gọn gàng và tìm lại tệp cực nhanh.'
     },
     {
-      id: 'q06',
-      no: 6,
-      lesson: 'Bài 5',
-      lessonName: 'Bản quyền nội dung thông tin',
-      level: 1,
-      points: 100,
+      id: 'q06', no: 6, level: 1, points: 100,
       question: 'Ai là người có quyền cho phép hoặc không cho phép người khác sao chép, sử dụng bức ảnh hay bài viết do chính họ sáng tạo ra?',
       options: [
         'A. Bất kỳ ai tải được bức ảnh đó từ trên mạng xuống',
@@ -139,15 +102,10 @@
         'D. Cửa hàng bán máy tính'
       ],
       correctIdx: 1,
-      explain: 'Tác giả có quyền bản quyền đối với nội dung thông tin mình tạo ra; người khác muốn dùng cần xin phép hoặc tuân thủ quy định ghi nguồn.'
+      explain: 'Tác giả có quyền bản quyền đối với nội dung thông tin mình tạo ra; người khác muốn dùng cần xin phép hoặc ghi rõ nguồn.'
     },
     {
-      id: 'q07',
-      no: 7,
-      lesson: 'Bài 6',
-      lessonName: 'Định dạng kí tự và bố trí hình ảnh',
-      level: 1,
-      points: 100,
+      id: 'q07', no: 7, level: 1, points: 100,
       question: 'Trong phần mềm Word, ba nút lệnh B, I, U nằm trong nhóm Font (thẻ Home) lần lượt có tác dụng gì?',
       options: [
         'A. Chèn bảng, Chèn ảnh, Chèn hình khối',
@@ -156,15 +114,10 @@
         'D. Phóng to trang, Thu nhỏ trang, Căn giữa trang'
       ],
       correctIdx: 2,
-      explain: 'Trong nhóm Font (thẻ Home): B là in đậm (Bold), I là in nghiêng (Italic), U là gạch chân (Underline). Nhớ bôi đen chữ trước khi bấm nha!'
+      explain: 'B là in đậm (Bold), I là in nghiêng (Italic), U là gạch chân (Underline). Nhớ bôi đen chữ trước khi bấm nha!'
     },
     {
-      id: 'q08',
-      no: 8,
-      lesson: 'Bài 6',
-      lessonName: 'Định dạng kí tự và bố trí hình ảnh',
-      level: 1,
-      points: 100,
+      id: 'q08', no: 8, level: 1, points: 100,
       question: 'Sau khi chèn hình ảnh vào Word, muốn chữ bao quanh gọn gàng bên cạnh ảnh và kéo ảnh di chuyển dễ dàng, em chọn kiểu bố trí (Wrap Text) nào?',
       options: [
         'A. Square (hoặc Tight)',
@@ -173,15 +126,10 @@
         'D. Copy (Ctrl + C)'
       ],
       correctIdx: 0,
-      explain: 'Chọn Layout Options / Wrap Text → Square (hoặc Tight) giúp ảnh không làm vỡ dòng chữ và kéo đặt vị trí rất gọn gàng.'
+      explain: 'Chọn Layout Options / Wrap Text → Square (hoặc Tight) giúp chữ ôm gọn quanh ảnh và kéo đặt vị trí rất dễ.'
     },
     {
-      id: 'q09',
-      no: 9,
-      lesson: 'Bài 7',
-      lessonName: 'Thực hành soạn thảo văn bản',
-      level: 1,
-      points: 100,
+      id: 'q09', no: 9, level: 1, points: 100,
       question: 'Muốn di chuyển một dòng chữ từ trên xuống cuối trang trong Word mà không phải gõ lại, sau khi bôi đen dòng chữ đó em nhấn tổ hợp phím nào?',
       options: [
         'A. Ctrl + C rồi Ctrl + V',
@@ -190,15 +138,10 @@
         'D. Ctrl + A rồi nhấn phím Delete'
       ],
       correctIdx: 1,
-      explain: 'Ctrl + X (Cut) để cắt di chuyển, còn Ctrl + C (Copy) là sao chép giữ nguyên bản cũ. Sau đó đặt con trỏ vào chỗ mới rồi nhấn Ctrl + V.'
+      explain: 'Ctrl + X (Cut) để cắt di chuyển, còn Ctrl + C (Copy) là sao chép giữ nguyên bản cũ. Sau đó đặt con trỏ chỗ mới rồi nhấn Ctrl + V.'
     },
     {
-      id: 'q10',
-      no: 10,
-      lesson: 'Bài 7',
-      lessonName: 'Thực hành soạn thảo văn bản',
-      level: 1,
-      points: 100,
+      id: 'q10', no: 10, level: 1, points: 100,
       question: 'Để chèn một hình ảnh đã lưu sẵn trên máy tính vào văn bản Word, em thực hiện thao tác nào?',
       options: [
         'A. Chọn thẻ Home → nhóm Font → đổi màu chữ',
@@ -210,13 +153,8 @@
       explain: 'Muốn chèn hình ảnh vào Word, em vào thẻ Insert → Pictures (→ This Device) rồi chọn đúng tệp ảnh trên máy tính.'
     },
     {
-      id: 'q11',
-      no: 11,
-      lesson: 'Bài 3',
-      lessonName: 'Tìm kiếm thông tin trong giải quyết vấn đề',
-      level: 2,
-      points: 200,
-      question: '⭐ [CÂU MỨC 2 · ×2 XU] Tổ em đang làm bài giới thiệu về bánh chưng ngày Tết. Thông tin nào dưới đây phù hợp nhất để chọn đưa vào bài?',
+      id: 'q11', no: 11, level: 2, points: 200,
+      question: 'Tổ em đang làm bài giới thiệu về bánh chưng ngày Tết. Thông tin nào dưới đây phù hợp nhất để chọn đưa vào bài?',
       options: [
         'A. Lịch thi đấu bóng đá cuối tuần trên truyền hình',
         'B. Nguyên liệu gói bánh, ý nghĩa bánh chưng ngày Tết và ảnh minh họa rõ nét',
@@ -227,13 +165,8 @@
       explain: 'Thông tin về nguyên liệu, ý nghĩa và hình ảnh bánh chưng đi thẳng vào chủ đề bài giới thiệu; các thông tin còn lại bị lạc đề.'
     },
     {
-      id: 'q12',
-      no: 12,
-      lesson: 'Bài 5',
-      lessonName: 'Bản quyền nội dung thông tin',
-      level: 2,
-      points: 200,
-      question: '⭐ [CÂU MỨC 2 · ×2 XU] Bạn Minh tìm thấy ảnh hoa mai đẹp của tác giả khác trên mạng để làm báo tường, đồng thời có ảnh riêng tư của bạn cùng lớp. Cách làm nào đúng quy định về bản quyền và tôn trọng riêng tư?',
+      id: 'q12', no: 12, level: 2, points: 200,
+      question: 'Bạn Minh tìm thấy ảnh hoa mai đẹp của tác giả khác trên mạng để làm báo tường, đồng thời có ảnh riêng tư của bạn cùng lớp. Cách làm nào đúng quy định về bản quyền và tôn trọng riêng tư?',
       options: [
         'A. Xóa tên tác giả ảnh hoa mai đi rồi ghi tên mình vào',
         'B. Tự ý đăng ảnh riêng tư của bạn lên mạng xã hội để trêu đùa',
@@ -241,58 +174,230 @@
         'D. Tải hết mọi ảnh trên mạng về dùng mà không cần quan tâm ai là tác giả'
       ],
       correctIdx: 2,
-      explain: 'Sử dụng thông tin có bản quyền cần xin phép hoặc ghi rõ nguồn/tác giả, và luôn tôn trọng quyền riêng tư hình ảnh của người khác.'
+      explain: 'Sử dụng thông tin có bản quyền cần xin phép hoặc ghi rõ nguồn/tác giả, và luôn tôn trọng quyền riêng tư của người khác.'
     }
   ];
 
   // =========================================================================
-  // 3. CHẶNG 2 — BOSS 1: CÂY THƯ MỤC (CÂU 13 · BÀI 4 · MỨC 2)
-  //    Gồm: Đề dựng trực tiếp trên File Explorer + Sàn soi lỗi song song + Câu bẫy cấp thư mục
+  // 3. SLIDE 4 — THỰC HÀNH 1: CÂY THƯ MỤC (ĐỦ BƯỚC CHO 2..6 TỔ + TỰ CHẤM FOLDER)
+  //    Đường dẫn chuẩn tính từ bên trong (hoặc bao gồm) thư mục gốc OnTap_Lop5
   // =========================================================================
-  const BOSS1_DATA = {
-    treeText: '📁 OnTap_Lop5\n ├── 📁 VanBan\n └── 📁 HinhAnh',
-    checklist: [
-      'Tạo đúng thư mục gốc <b>OnTap_Lop5</b> tại vị trí Thầy chỉ định.',
-      'Nháy đúp <b>mở vào trong OnTap_Lop5</b> rồi tạo 2 thư mục con <b>VanBan</b> và <b>HinhAnh</b> nằm ngang hàng nhau.',
-      'Đặt tên gọn, không sai chính tả, không tạo nhầm <b>HinhAnh</b> chui vào trong <b>VanBan</b>.'
-    ],
-    trapQuestion: {
-      title: '🐛 Tình huống bẫy hay mất điểm ở Câu 13 (Soi lỗi song song · +100 Xu):',
-      wrongTree: '📁 OnTap_Lop5\n └── 📁 VanBan\n      └── 📁 HinhAnh   ← ❌ SAI CẤP!',
-      question: 'Bạn An muốn tạo VanBan và HinhAnh cùng nằm trong OnTap_Lop5, nhưng lại tạo nhầm HinhAnh chui vào trong VanBan như hình trên. Cách sửa nhanh nhất là gì?',
-      options: [
-        'A. Xóa luôn thư mục OnTap_Lop5 rồi tắt máy tính',
-        'B. Mở VanBan → chọn HinhAnh → nhấn Ctrl + X → quay ra OnTap_Lop5 → nhấn Ctrl + V (hoặc kéo ra ngoài vào OnTap_Lop5)',
-        'C. Đổi tên VanBan thành HinhAnh',
-        'D. Để nguyên vậy cũng không sao'
-      ],
-      correctIdx: 1,
-      explain: 'Dùng Ctrl + X (Cut) thư mục HinhAnh rồi quay ra thư mục cha OnTap_Lop5 nhấn Ctrl + V (Paste) để đưa HinhAnh về đúng cấp ngang hàng với VanBan!'
+  function getFolderPlan(teamCount) {
+    const n = Math.max(2, Math.min(6, Number(teamCount) || 4));
+    if (n === 2) {
+      return {
+        treeText: '📁 OnTap_Lop5\n ├── 📁 VanBan\n └── 📁 HinhAnh',
+        targetPaths: ['OnTap_Lop5/', 'OnTap_Lop5/VanBan/', 'OnTap_Lop5/HinhAnh/'],
+        steps: [
+          {
+            stepNo: 1,
+            title: 'Tại Desktop tạo OnTap_Lop5 & nhánh VanBan',
+            detail: '<b>Tại Desktop</b> → tạo thư mục gốc <b>OnTap_Lop5</b> → mở vào trong tạo thư mục con <b>VanBan</b>.',
+            expectDirs: ['OnTap_Lop5', 'OnTap_Lop5/VanBan']
+          },
+          {
+            stepNo: 2,
+            title: 'Tạo thư mục con HinhAnh ngang hàng VanBan',
+            detail: 'Đứng bên trong <b>OnTap_Lop5</b> (cùng cấp <b>VanBan</b>) → tạo thư mục con <b>HinhAnh</b>.',
+            expectDirs: ['OnTap_Lop5/HinhAnh'],
+            forbidDirs: ['OnTap_Lop5/VanBan/HinhAnh']
+          }
+        ]
+      };
     }
-  };
+    if (n === 3) {
+      return {
+        treeText: '📁 OnTap_Lop5\n ├── 📁 VanBan\n └── 📁 HinhAnh',
+        targetPaths: ['OnTap_Lop5/', 'OnTap_Lop5/VanBan/', 'OnTap_Lop5/HinhAnh/'],
+        steps: [
+          {
+            stepNo: 1,
+            title: 'Tại Desktop tạo thư mục gốc OnTap_Lop5',
+            detail: '<b>Tại Desktop</b> → nháy chuột phải chọn <b>New → Folder</b> → đặt tên <b>OnTap_Lop5</b>.',
+            expectDirs: ['OnTap_Lop5']
+          },
+          {
+            stepNo: 2,
+            title: 'Tạo thư mục con VanBan',
+            detail: 'Mở vào trong <b>OnTap_Lop5</b> → tạo thư mục con <b>VanBan</b>.',
+            expectDirs: ['OnTap_Lop5/VanBan']
+          },
+          {
+            stepNo: 3,
+            title: 'Tạo thư mục con HinhAnh ngang hàng VanBan',
+            detail: 'Đứng trong <b>OnTap_Lop5</b> (không mở vào VanBan) → tạo thư mục con <b>HinhAnh</b>.',
+            expectDirs: ['OnTap_Lop5/HinhAnh'],
+            forbidDirs: ['OnTap_Lop5/VanBan/HinhAnh']
+          }
+        ]
+      };
+    }
+    if (n === 4) {
+      return {
+        treeText: '📁 OnTap_Lop5\n ├── 📁 VanBan\n │    └── 📁 BaiTap\n └── 📁 HinhAnh',
+        targetPaths: ['OnTap_Lop5/', 'OnTap_Lop5/VanBan/', 'OnTap_Lop5/VanBan/BaiTap/', 'OnTap_Lop5/HinhAnh/'],
+        steps: [
+          {
+            stepNo: 1,
+            title: 'Tại Desktop tạo thư mục gốc OnTap_Lop5',
+            detail: '<b>Tại Desktop</b> → nháy chuột phải chọn <b>New → Folder</b> → đặt tên <b>OnTap_Lop5</b>.',
+            expectDirs: ['OnTap_Lop5']
+          },
+          {
+            stepNo: 2,
+            title: 'Tạo thư mục con VanBan',
+            detail: 'Mở vào trong <b>OnTap_Lop5</b> → tạo thư mục con <b>VanBan</b>.',
+            expectDirs: ['OnTap_Lop5/VanBan']
+          },
+          {
+            stepNo: 3,
+            title: 'Tạo thư mục con HinhAnh ngang hàng VanBan',
+            detail: 'Đứng trong <b>OnTap_Lop5</b> (cùng cấp <b>VanBan</b>) → tạo thư mục con <b>HinhAnh</b>.',
+            expectDirs: ['OnTap_Lop5/HinhAnh'],
+            forbidDirs: ['OnTap_Lop5/VanBan/HinhAnh']
+          },
+          {
+            stepNo: 4,
+            title: 'Tạo thư mục con BaiTap trong VanBan',
+            detail: 'Mở vào trong <b>VanBan</b> → tạo thư mục con <b>BaiTap</b>.',
+            expectDirs: ['OnTap_Lop5/VanBan/BaiTap'],
+            forbidDirs: ['OnTap_Lop5/BaiTap']
+          }
+        ]
+      };
+    }
+    if (n === 5) {
+      return {
+        treeText: '📁 OnTap_Lop5\n ├── 📁 VanBan\n │    └── 📁 BaiTap\n └── 📁 HinhAnh\n      └── 📁 NgayTet',
+        targetPaths: ['OnTap_Lop5/', 'OnTap_Lop5/VanBan/', 'OnTap_Lop5/VanBan/BaiTap/', 'OnTap_Lop5/HinhAnh/', 'OnTap_Lop5/HinhAnh/NgayTet/'],
+        steps: [
+          { stepNo: 1, title: 'Tại Desktop tạo thư mục gốc OnTap_Lop5', detail: '<b>Tại Desktop</b> → tạo thư mục gốc <b>OnTap_Lop5</b>.', expectDirs: ['OnTap_Lop5'] },
+          { stepNo: 2, title: 'Tạo nhánh con VanBan', detail: 'Mở vào <b>OnTap_Lop5</b> → tạo <b>VanBan</b>.', expectDirs: ['OnTap_Lop5/VanBan'] },
+          { stepNo: 3, title: 'Tạo nhánh con HinhAnh', detail: 'Trong <b>OnTap_Lop5</b> (cùng cấp VanBan) → tạo <b>HinhAnh</b>.', expectDirs: ['OnTap_Lop5/HinhAnh'], forbidDirs: ['OnTap_Lop5/VanBan/HinhAnh'] },
+          { stepNo: 4, title: 'Tạo BaiTap trong VanBan', detail: 'Mở vào <b>VanBan</b> → tạo <b>BaiTap</b>.', expectDirs: ['OnTap_Lop5/VanBan/BaiTap'], forbidDirs: ['OnTap_Lop5/BaiTap'] },
+          { stepNo: 5, title: 'Tạo NgayTet trong HinhAnh', detail: 'Quay ra <b>OnTap_Lop5</b> → mở <b>HinhAnh</b> → tạo <b>NgayTet</b>.', expectDirs: ['OnTap_Lop5/HinhAnh/NgayTet'], forbidDirs: ['OnTap_Lop5/NgayTet'] }
+        ]
+      };
+    }
+    return {
+      treeText: '📁 OnTap_Lop5\n ├── 📁 VanBan\n │    └── 📁 BaiTap\n ├── 📁 HinhAnh\n │    └── 📁 NgayTet\n └── 📁 GhiChu',
+      targetPaths: ['OnTap_Lop5/', 'OnTap_Lop5/VanBan/', 'OnTap_Lop5/VanBan/BaiTap/', 'OnTap_Lop5/HinhAnh/', 'OnTap_Lop5/HinhAnh/NgayTet/', 'OnTap_Lop5/GhiChu/'],
+      steps: [
+        { stepNo: 1, title: 'Tại Desktop tạo thư mục gốc OnTap_Lop5', detail: '<b>Tại Desktop</b> → tạo thư mục gốc <b>OnTap_Lop5</b>.', expectDirs: ['OnTap_Lop5'] },
+        { stepNo: 2, title: 'Tạo nhánh con VanBan', detail: 'Mở vào <b>OnTap_Lop5</b> → tạo <b>VanBan</b>.', expectDirs: ['OnTap_Lop5/VanBan'] },
+        { stepNo: 3, title: 'Tạo nhánh con HinhAnh', detail: 'Trong <b>OnTap_Lop5</b> (cùng cấp VanBan) → tạo <b>HinhAnh</b>.', expectDirs: ['OnTap_Lop5/HinhAnh'], forbidDirs: ['OnTap_Lop5/VanBan/HinhAnh'] },
+        { stepNo: 4, title: 'Tạo BaiTap trong VanBan', detail: 'Mở vào <b>VanBan</b> → tạo <b>BaiTap</b>.', expectDirs: ['OnTap_Lop5/VanBan/BaiTap'], forbidDirs: ['OnTap_Lop5/BaiTap'] },
+        { stepNo: 5, title: 'Tạo NgayTet trong HinhAnh', detail: 'Mở vào <b>HinhAnh</b> → tạo <b>NgayTet</b>.', expectDirs: ['OnTap_Lop5/HinhAnh/NgayTet'], forbidDirs: ['OnTap_Lop5/NgayTet'] },
+        { stepNo: 6, title: 'Tạo GhiChu cùng cấp VanBan & HinhAnh', detail: 'Quay ra <b>OnTap_Lop5</b> → tạo <b>GhiChu</b>.', expectDirs: ['OnTap_Lop5/GhiChu'] }
+      ]
+    };
+  }
 
   // =========================================================================
-  // 4. CHẶNG 2 — BOSS 2: HOÀN THIỆN VĂN BẢN WORD "NGÀY TẾT" (CÂU 14 · BÀI 7 · MỨC 3)
+  // 4. SLIDE 4 — THỰC HÀNH 2: SOẠN THẢO WORD "NGÀY TẾT" (MỖI BƯỚC SIÊU GỌN)
   // =========================================================================
   const TET_DOC = {
     fileName: 'OnTap_NgayTet.docx',
     imageFileName: 'Anh_NgayTet.png',
-    suggestedTitle: 'Không khí ngày Tết',
     rawLines: [
       'Mỗi dịp Tết đến xuân về, đường phố lại rực rỡ sắc hoa mai vàng và đèn lồng đỏ.',
       'Cả gia đình em cùng nhau dọn dẹp nhà cửa, gói bánh chưng xanh và chuẩn bị mâm ngũ quả.',
       'Em rất thích khoảnh khắc giao thừa ấm áp bên ông bà, ba mẹ và những lời chúc năm mới bình an.'
-    ],
-    fourActions: [
-      { no: 1, icon: '⌨️', title: 'Bật UniKey (chữ V) & gõ tiêu đề có dấu', detail: 'Kiểm tra biểu tượng <b>UniKey chữ V</b> ở góc phải Taskbar → tạo dòng trống trên cùng → gõ tiêu đề tiếng Việt có dấu (ví dụ: <b>Không khí ngày Tết</b>).' },
-      { no: 2, icon: '🖍️', title: 'Bôi đen & định dạng kí tự', detail: '<b>Bôi đen</b> dòng tiêu đề chọn cỡ <b>16–18</b>, in đậm <b>B</b>, <b>màu Đỏ</b> (hoặc màu nổi); bôi đen 1 cụm từ trong đoạn văn bấm <b>I</b> hoặc <b>U</b>.' },
-      { no: 3, icon: '🖼️', title: 'Chèn ảnh & chỉnh Wrap Text', detail: 'Vào <b>Insert → Pictures</b> chọn ảnh <b>Anh_NgayTet.png</b> → bấm <b>Layout Options / Wrap Text</b> chọn <b>Square</b> (hoặc <b>Tight</b>) và kéo gọn.' },
-      { no: 4, icon: '💾', title: 'Lưu tệp (Ctrl + S) vào đúng thư mục VanBan', detail: 'Nhấn <b>File → Save As</b> (hoặc <b>Ctrl + S</b>) → mở đúng thư mục <b>OnTap_Lop5 → VanBan</b> vừa tạo ở Boss 1 và bấm <b>Save</b>.' }
     ]
   };
 
+  function getWordPlan(teamCount) {
+    const n = Math.max(2, Math.min(6, Number(teamCount) || 4));
+    if (n === 2) {
+      return [
+        {
+          stepNo: 1, icon: '⌨️',
+          title: 'Gõ tiêu đề “Ngày Tết” (UniKey V) & in đậm B',
+          detail: 'Bật chữ <b>V</b> trên UniKey → gõ dòng trên cùng: <b>Ngày Tết</b> → <b>bôi đen</b> bấm nút <b>B</b> → nhấn <b>Ctrl + S</b>.',
+          ruleIds: ['r_title_vn', 'r_bold']
+        },
+        {
+          stepNo: 2, icon: '🖼️',
+          title: 'Chèn ảnh, chọn Wrap Text Square & lưu vào VanBan',
+          detail: 'Vào <b>Insert → Pictures</b> chọn <b>Anh_NgayTet.png</b> → chỉnh <b>Wrap Text → Square</b> → <b>Save As</b> vào <b>Desktop → OnTap_Lop5 → VanBan</b>.',
+          ruleIds: ['r_image', 'r_wrap'],
+          checkSavedInVanBan: true
+        }
+      ];
+    }
+    if (n === 3) {
+      return [
+        {
+          stepNo: 1, icon: '⌨️',
+          title: 'Bật UniKey (V) & gõ tiêu đề “Ngày Tết”',
+          detail: 'Kiểm tra chữ <b>V</b> trên UniKey → tạo dòng trên cùng gõ: <b>Ngày Tết</b> → nhấn <b>Ctrl + S</b>.',
+          ruleIds: ['r_title_vn']
+        },
+        {
+          stepNo: 2, icon: '🖍️',
+          title: 'Bôi đen tiêu đề → In đậm B & Màu đỏ',
+          detail: '<b>Bôi đen</b> chữ <b>Ngày Tết</b> → bấm <b>B</b> (in đậm) và đổi sang <b>màu Đỏ</b> → nhấn <b>Ctrl + S</b>.',
+          ruleIds: ['r_bold', 'r_color']
+        },
+        {
+          stepNo: 3, icon: '🖼️',
+          title: 'Chèn ảnh, Wrap Text Square & lưu vào VanBan',
+          detail: 'Vào <b>Insert → Pictures</b> chọn <b>Anh_NgayTet.png</b> → chọn <b>Wrap Text → Square</b> → <b>Save As</b> vào <b>OnTap_Lop5 → VanBan</b>.',
+          ruleIds: ['r_image', 'r_wrap'],
+          checkSavedInVanBan: true
+        }
+      ];
+    }
+    if (n === 4) {
+      return [
+        {
+          stepNo: 1, icon: '⌨️',
+          title: 'Bật UniKey (V) & gõ tiêu đề “Ngày Tết”',
+          detail: 'Kiểm tra chữ <b>V</b> trên UniKey → tạo dòng trên cùng gõ: <b>Ngày Tết</b> → nhấn <b>Ctrl + S</b>.',
+          ruleIds: ['r_title_vn']
+        },
+        {
+          stepNo: 2, icon: '🖍️',
+          title: 'Bôi đen tiêu đề → In đậm B & Màu đỏ',
+          detail: '<b>Bôi đen</b> chữ <b>Ngày Tết</b> → bấm nút <b>B</b> (in đậm) và chọn <b>màu Đỏ</b> → nhấn <b>Ctrl + S</b>.',
+          ruleIds: ['r_bold', 'r_color']
+        },
+        {
+          stepNo: 3, icon: '🖼️',
+          title: 'Chèn ảnh & chỉnh Wrap Text (Square)',
+          detail: 'Vào <b>Insert → Pictures</b> chọn <b>Anh_NgayTet.png</b> → chọn <b>Layout Options / Wrap Text → Square</b> → nhấn <b>Ctrl + S</b>.',
+          ruleIds: ['r_image', 'r_wrap']
+        },
+        {
+          stepNo: 4, icon: '💾',
+          title: 'Lưu tệp vào Desktop → OnTap_Lop5 → VanBan',
+          detail: 'Chọn <b>File → Save As</b> → mở đúng thư mục <b>Desktop → OnTap_Lop5 → VanBan</b> rồi bấm <b>Save</b>.',
+          ruleIds: ['r_title_vn', 'r_bold', 'r_image', 'r_wrap'],
+          checkSavedInVanBan: true
+        }
+      ];
+    }
+    if (n === 5) {
+      return [
+        { stepNo: 1, icon: '⌨️', title: 'Bật UniKey (V) & gõ “Ngày Tết”', detail: 'Kiểm tra chữ <b>V</b> → thêm dòng trên cùng gõ <b>Ngày Tết</b> → <b>Ctrl + S</b>.', ruleIds: ['r_title_vn'] },
+        { stepNo: 2, icon: '🖍️', title: 'Bôi đen tiêu đề → In đậm B & Màu đỏ', detail: '<b>Bôi đen</b> dòng tiêu đề → bấm <b>B</b> và đổi <b>màu Đỏ</b> → <b>Ctrl + S</b>.', ruleIds: ['r_bold', 'r_color'] },
+        { stepNo: 3, icon: '🖼️', title: 'Chèn ảnh Anh_NgayTet.png', detail: 'Vào <b>Insert → Pictures</b> → chọn ảnh <b>Anh_NgayTet.png</b> → <b>Ctrl + S</b>.', ruleIds: ['r_image'] },
+        { stepNo: 4, icon: '📐', title: 'Chỉnh ảnh Wrap Text → Square', detail: 'Nháy vào ảnh → chọn <b>Layout Options / Wrap Text → Square</b> → <b>Ctrl + S</b>.', ruleIds: ['r_wrap'] },
+        { stepNo: 5, icon: '💾', title: 'Lưu tệp vào OnTap_Lop5 → VanBan', detail: 'Chọn <b>File → Save As</b> lưu vào <b>Desktop → OnTap_Lop5 → VanBan</b>.', ruleIds: ['r_title_vn', 'r_bold', 'r_image', 'r_wrap'], checkSavedInVanBan: true }
+      ];
+    }
+    return [
+      { stepNo: 1, icon: '⌨️', title: 'Bật UniKey (V) & gõ “Ngày Tết”', detail: 'Kiểm tra chữ <b>V</b> → thêm dòng trên cùng gõ <b>Ngày Tết</b> → <b>Ctrl + S</b>.', ruleIds: ['r_title_vn'] },
+      { stepNo: 2, icon: '🅱️', title: 'Bôi đen tiêu đề → bấm In đậm B', detail: '<b>Bôi đen</b> dòng tiêu đề → bấm nút <b>B</b> → <b>Ctrl + S</b>.', ruleIds: ['r_bold'] },
+      { stepNo: 3, icon: '🎨', title: 'Bôi đen tiêu đề → đổi Màu đỏ', detail: '<b>Bôi đen</b> dòng tiêu đề → chọn <b>màu Đỏ</b> (nút chữ A) → <b>Ctrl + S</b>.', ruleIds: ['r_color'] },
+      { stepNo: 4, icon: '🖼️', title: 'Chèn ảnh Anh_NgayTet.png', detail: 'Vào <b>Insert → Pictures</b> → chọn ảnh <b>Anh_NgayTet.png</b> → <b>Ctrl + S</b>.', ruleIds: ['r_image'] },
+      { stepNo: 5, icon: '📐', title: 'Chỉnh ảnh Wrap Text → Square', detail: 'Nháy vào ảnh → chọn <b>Layout Options / Wrap Text → Square</b> → <b>Ctrl + S</b>.', ruleIds: ['r_wrap'] },
+      { stepNo: 6, icon: '💾', title: 'Lưu tệp vào OnTap_Lop5 → VanBan', detail: 'Chọn <b>File → Save As</b> lưu vào <b>Desktop → OnTap_Lop5 → VanBan</b>.', ruleIds: ['r_title_vn', 'r_bold', 'r_image', 'r_wrap'], checkSavedInVanBan: true }
+    ];
+  }
+
   // =========================================================================
-  // 5. SLIDE 5 — 3 THẺ CHỐT KIẾN THỨC (3 LỖI MẤT ĐIỂM OAN KHI THI)
+  // 5. SLIDE 5 — 3 LỖI MẤT ĐIỂM OAN
   // =========================================================================
   const SUMMARY_CARDS = [
     {
@@ -395,7 +500,6 @@
     triggerDownload(URL.createObjectURL(blob), TET_DOC.fileName, true);
   }
 
-  // Vẽ tranh minh họa Ngày Tết 640×420 bằng Canvas (100% offline, không cần file ảnh rời)
   function downloadTetImagePng() {
     const c = document.createElement('canvas');
     c.width = 640;
@@ -508,7 +612,7 @@
   }
 
   // =========================================================================
-  // 7. BỘ CHẤM TỰ ĐỘNG XML CHO BOSS 2 (KẾ THỪA DOCX-GRADER.JS)
+  // 7. BỘ CHẤM TỰ ĐỘNG XML WORD THEO TỪNG PHẦN (STEP-BY-STEP)
   // =========================================================================
   function normPlain(str) {
     return String(str || '')
@@ -539,7 +643,24 @@
     return !!(t && t !== 'dark1' && t !== 'text1');
   }
 
-  async function gradeBoss2File(file) {
+  function inspectParaStyle(p) {
+    const runs = (p.runs && p.runs.length) ? p.runs : [p];
+    let bold = false, iu = false, color = false, big = false, fontChanged = false;
+    runs.forEach(r => {
+      const txt = String(r.text || p.text || '').trim();
+      if (!txt) return;
+      if (r.bold || p.bold) bold = true;
+      if (r.italic || p.italic || r.underline || p.underline) iu = true;
+      if (isNonBlackColor(r.colorHex || p.colorHex, r.colorTheme || p.colorTheme)) color = true;
+      const sz = typeof r.fontSize === 'number' ? r.fontSize : p.fontSize;
+      if (typeof sz === 'number' && sz >= 14) big = true;
+      const f = String(r.fontFamily || p.fontFamily || '').toLowerCase();
+      if (f && !f.includes('times new roman')) fontChanged = true;
+    });
+    return { bold, iu, color, big, fontChanged, count: [bold, iu, color, big, fontChanged].filter(Boolean).length };
+  }
+
+  async function gradeWordStepFile(file, ruleIds) {
     if (!window.DocxGrader || typeof window.DocxGrader.loadDocument !== 'function') {
       return { ok: false, error: 'Thiếu thư viện docx-grader.js.' };
     }
@@ -553,80 +674,90 @@
         if (!np) return false;
         return !starterKeys.some(k => np === k || (np.length > 20 && (k.includes(np) || np.includes(k))));
       });
+      const bodyParas = nonEmptyParas.filter(p => !addedParas.includes(p));
 
       const hasAddedLine = addedParas.length > 0;
       const hasAddedVn = addedParas.some(p => hasVietnameseDiacritics(p.text));
 
-      let hasBold = false;
-      let hasItalicOrU = false;
-      let hasColor = false;
-      let hasBigSize = false;
-      let hasChangedFont = false;
-
+      let allBold = false, allIU = false, allColor = false, allBig = false, allFont = false;
       nonEmptyParas.forEach(p => {
-        const runs = (p.runs && p.runs.length) ? p.runs : [p];
-        runs.forEach(r => {
-          const txt = String(r.text || p.text || '').trim();
-          if (!txt) return;
-          if (r.bold || p.bold) hasBold = true;
-          if (r.italic || p.italic || r.underline || p.underline) hasItalicOrU = true;
-          if (isNonBlackColor(r.colorHex || p.colorHex, r.colorTheme || p.colorTheme)) hasColor = true;
-          const sz = typeof r.fontSize === 'number' ? r.fontSize : p.fontSize;
-          if (typeof sz === 'number' && sz >= 14) hasBigSize = true;
-          const f = String(r.fontFamily || p.fontFamily || '').toLowerCase();
-          if (f && !f.includes('times new roman')) hasChangedFont = true;
-        });
+        const s = inspectParaStyle(p);
+        if (s.bold) allBold = true;
+        if (s.iu) allIU = true;
+        if (s.color) allColor = true;
+        if (s.big) allBig = true;
+        if (s.fontChanged) allFont = true;
       });
+      const totalFormatFeatures = [allBold, allIU, allColor, allBig, allFont].filter(Boolean).length;
 
-      const formatFeatures = [hasBold, hasItalicOrU, hasColor, hasBigSize, hasChangedFont].filter(Boolean).length;
-      const formatPass = formatFeatures >= 2;
+      const titlePara = addedParas[0] || nonEmptyParas[0] || null;
+      const titleStyle = titlePara ? inspectParaStyle(titlePara) : { count: 0 };
+      const bodyFormatted = bodyParas.some(p => {
+        const s = inspectParaStyle(p);
+        return s.iu || s.color || s.fontChanged || s.bold || s.big;
+      });
 
       const hasImg = !!(doc.hasImages || /<w:drawing\b|<wp:inline\b|<wp:anchor\b|<w:pict\b|<a:blip\b/i.test(String(doc.rawXml || '')));
       const hasWrap = !!(doc.hasSquareWrap || doc.hasTightWrap);
-      const looksUneditedStarter = !hasAddedLine && formatFeatures === 0 && !hasImg;
+      const looksUneditedStarter = !hasAddedLine && totalFormatFeatures === 0 && !hasImg;
 
-      const details = [
-        {
+      const ruleMap = {
+        r_title_vn: {
           id: 'r_title_vn',
           name: 'Gõ tiêu đề tiếng Việt có dấu (UniKey V)',
           passed: hasAddedVn,
           message: hasAddedVn
-            ? `Đã gõ tiêu đề có dấu: “${addedParas.find(p => hasVietnameseDiacritics(p.text)).text.trim()}”.`
-            : (hasAddedLine
-              ? 'Đã gõ dòng tiêu đề nhưng CHƯA có dấu tiếng Việt → kiểm tra chữ V trên UniKey nha!'
-              : 'Chưa thấy dòng tiêu đề gõ thêm ở đầu bài.')
+            ? `Đã gõ: “${addedParas.find(p => hasVietnameseDiacritics(p.text)).text.trim()}”.`
+            : (hasAddedLine ? 'Có dòng tiêu đề nhưng chưa có dấu tiếng Việt (quên chữ V trên UniKey!).' : 'Chưa thấy dòng tiêu đề mới ở đầu bài.')
         },
-        {
+        r_bold: {
+          id: 'r_bold',
+          name: 'Bôi đen & In đậm (B)',
+          passed: allBold,
+          message: allBold ? 'Đã in đậm (B) nổi bật.' : 'Chưa thấy chữ in đậm (nhớ bôi đen trước khi bấm B!).'
+        },
+        r_color: {
+          id: 'r_color',
+          name: 'Đổi màu chữ',
+          passed: allColor,
+          message: allColor ? 'Đã đổi màu chữ.' : 'Chưa thấy đổi màu chữ (nhớ bôi đen rồi chọn màu ở nút A!).'
+        },
+        r_format: {
           id: 'r_format',
-          name: 'Định dạng kí tự (Font / Cỡ / B-I-U / Màu)',
-          passed: formatPass,
-          message: formatPass
-            ? 'Đã bôi đen và định dạng kí tự nổi bật (cỡ chữ, kiểu B/I/U, màu hoặc phông chữ).'
-            : 'Chưa thấy đủ định dạng kí tự (nhớ bôi đen chữ trước khi chỉnh Cỡ chữ, B/I/U, Màu chữ nha!).'
+          name: 'Định dạng kí tự (B / Màu / Cỡ)',
+          passed: totalFormatFeatures >= 1,
+          message: totalFormatFeatures >= 1
+            ? 'Đã bôi đen và định dạng kí tự.'
+            : 'Chưa thấy định dạng kí tự (nhớ bôi đen trước khi bấm lệnh!).'
         },
-        {
+        r_image: {
           id: 'r_image',
           name: 'Chèn hình ảnh minh họa (Insert → Pictures)',
           passed: hasImg,
-          message: hasImg ? 'Đã chèn hình ảnh vào văn bản.' : 'Chưa thấy hình ảnh minh họa (Insert → Pictures).'
+          message: hasImg ? 'Đã chèn ảnh vào văn bản.' : 'Chưa thấy hình ảnh (Insert → Pictures).'
         },
-        {
+        r_wrap: {
           id: 'r_wrap',
           name: 'Bố trí ảnh Wrap Text (Square / Tight)',
           passed: hasImg && hasWrap,
           message: (hasImg && hasWrap)
             ? 'Đã chỉnh Wrap Text (Square / Tight) gọn gàng.'
-            : (hasImg ? 'Đã có ảnh nhưng chưa chọn Layout Options / Wrap Text → Square hoặc Tight.' : 'Cần chèn ảnh trước rồi chỉnh Wrap Text.')
+            : (hasImg ? 'Đã có ảnh nhưng chưa chọn Wrap Text → Square hoặc Tight.' : 'Cần chèn ảnh trước rồi chỉnh Wrap Text.')
         }
-      ];
+      };
 
+      const targetIds = (Array.isArray(ruleIds) && ruleIds.length)
+        ? ruleIds
+        : ['r_title_vn', 'r_format', 'r_image', 'r_wrap'];
+      const details = targetIds.map(id => ruleMap[id]).filter(Boolean);
       const passedCount = details.filter(d => d.passed).length;
+
       return {
         ok: true,
         fileName: file.name,
         looksUneditedStarter,
         result: {
-          pass: passedCount === details.length,
+          pass: details.length > 0 && passedCount === details.length,
           passedCount,
           totalCount: details.length,
           details
@@ -643,15 +774,14 @@
   window.QUESTS_DATA = {
     warmup: WARMUP_HOOK,
     questions: QUIZ_QUESTIONS,
-    boss1: BOSS1_DATA,
+    getFolderPlan: getFolderPlan,
+    getWordPlan: getWordPlan,
     tetDoc: TET_DOC,
     summaryCards: SUMMARY_CARDS,
     points: {
       quizLevel1: 100,
       quizLevel2: 200,
-      boss1Judge: 100,
-      boss1Trap: 100,
-      boss2Judge: 150
+      practiceEqual: 100
     }
   };
 
@@ -659,6 +789,6 @@
     createTetStarterDocxBlob,
     downloadTetDocx,
     downloadTetImagePng,
-    gradeBoss2File
+    gradeWordStepFile
   };
 })(typeof window !== 'undefined' ? window : globalThis);
