@@ -1,6 +1,6 @@
 /**
  * Ngân hàng dữ liệu Tiết 15 Khối 3: Bài 7 – Sắp xếp để dễ tìm (Gọn 1 tiết – 35 phút)
- * Chuẩn SGK Tin học 3 Kết nối tri thức (trang 34–37), PTNLS 1.3.CB1b & Tích hợp AI 3.D1.1.a.
+ * Chuẩn SGK Tin học 3 Kết nối tri thức (trang 34–37), PTNLS 1.3.CB1b & Ôn tập cuối học kì I.
  * Nguồn dữ liệu duy nhất (DRY) — không nhúng cứng mảng câu hỏi trong HTML.
  */
 window.QUESTS_DATA = {
@@ -10,7 +10,7 @@ window.QUESTS_DATA = {
     code: '315',
     key: 'K3_T15',
     title: 'Bài 7: Sắp xếp để dễ tìm',
-    subtitle: 'Phân loại theo đặc điểm chung • Tích hợp AI (3.D1.1.a) & Năng lực số (1.3.CB1b)'
+    subtitle: 'Phân loại theo đặc điểm chung • Ôn tập cuối học kì I'
   },
 
   /* =========================================================================
@@ -47,102 +47,406 @@ window.QUESTS_DATA = {
   },
 
   /* =========================================================================
-   * SLIDE 3A: KHÁM PHÁ — 8 CON VẬT SGK HÌNH 44, 45 (TRANG 36)
+   * SLIDE 3: BỐN CON VẬT MỖI TỔ — PHÂN LOẠI THEO NƠI SỐNG
    * ========================================================================= */
   animals: {
     step1Buckets: [
       { id: 'water', title: 'Sống dưới nước', icon: '🌊', color: '#0284c7', bg: '#e0f2fe', border: '#38bdf8' },
       { id: 'land', title: 'Sống trên cạn', icon: '🌿', color: '#15803d', bg: '#dcfce7', border: '#4ade80' }
     ],
-    step2Buckets: [
-      { id: 'forest', title: 'Sống trong rừng', icon: '🌲', color: '#b45309', bg: '#fef3c7', border: '#f59e0b' },
-      { id: 'home', title: 'Nuôi trong nhà', icon: '🏠', color: '#7c3aed', bg: '#f3e8ff', border: '#c084fc' }
-    ],
     cards: [
-      { id: 'a-camap', name: 'Cá mập', icon: '🦈', step1: 'water', step2: null, hint: 'Cá mập bơi dưới biển nên thuộc nhóm Sống dưới nước nha.' },
-      { id: 'a-voi', name: 'Con voi', icon: '🐘', step1: 'land', step2: 'forest', isTarget: true, hint: 'Con voi đi trên mặt đất và sống trong rừng nha.' },
-      { id: 'a-meo', name: 'Con mèo', icon: '🐱', step1: 'land', step2: 'home', hint: 'Con mèo sống trên cạn và được nuôi thân quen trong nhà nha.' },
-      { id: 'a-tom', name: 'Con tôm', icon: '🦐', step1: 'water', step2: null, hint: 'Con tôm sống dưới nước nha.' },
-      { id: 'a-sutu', name: 'Sư tử', icon: '🦁', step1: 'land', step2: 'forest', hint: 'Sư tử sống trên cạn và là loài sống trong rừng nha.' },
-      { id: 'a-cho', name: 'Con chó', icon: '🐶', step1: 'land', step2: 'home', hint: 'Con chó sống trên cạn và được nuôi giữ nhà nha.' },
-      { id: 'a-cahe', name: 'Cá hề', icon: '🐠', step1: 'water', step2: null, hint: 'Cá hề bơi ở rạn san hô dưới nước nha.' },
-      { id: 'a-ngua', name: 'Con ngựa', icon: '🐎', step1: 'land', step2: 'forest', hint: 'Theo Hình 45 SGK, con ngựa nằm trong nhóm sống trong rừng (hoang dã) nha.' }
+      { id: 'a-camap', name: 'Cá mập', icon: '🦈', step1: 'water', hint: 'Cá mập bơi dưới biển nên thuộc nhóm Sống dưới nước nha.' },
+      { id: 'a-voi', name: 'Con voi', icon: '🐘', step1: 'land', hint: 'Con voi đi trên mặt đất nên thuộc nhóm Sống trên cạn nha.' },
+      { id: 'a-meo', name: 'Con mèo', icon: '🐱', step1: 'land', hint: 'Con mèo sống trên cạn nha.' },
+      { id: 'a-tom', name: 'Con tôm', icon: '🦐', step1: 'water', hint: 'Con tôm sống dưới nước nha.' },
+      { id: 'a-sutu', name: 'Sư tử', icon: '🦁', step1: 'land', hint: 'Sư tử sống trên cạn nha.' },
+      { id: 'a-cho', name: 'Con chó', icon: '🐶', step1: 'land', hint: 'Con chó sống trên cạn nha.' },
+      { id: 'a-cahe', name: 'Cá hề', icon: '🐠', step1: 'water', hint: 'Cá hề bơi ở rạn san hô dưới nước nha.' },
+      { id: 'a-ngua', name: 'Con ngựa', icon: '🐎', step1: 'land', hint: 'Con ngựa sống trên cạn nha.' },
+      { id: 'a-caheo', name: 'Cá heo', icon: '🐬', step1: 'water', hint: 'Cá heo bơi dưới biển nên thuộc nhóm Sống dưới nước nha.' },
+      { id: 'a-bo', name: 'Con bò', icon: '🐄', step1: 'land', hint: 'Con bò sống trên cạn nha.' },
+      { id: 'a-ca-voi', name: 'Cá voi', icon: '🐋', step1: 'water', hint: 'Cá voi sống và bơi dưới nước nha.' },
+      { id: 'a-tho', name: 'Con thỏ', icon: '🐇', step1: 'land', hint: 'Con thỏ sống trên cạn nha.' },
+      { id: 'a-cua', name: 'Con cua', icon: '🦀', step1: 'water', hint: 'Con cua biển sống dưới nước nha.' },
+      { id: 'a-khi', name: 'Con khỉ', icon: '🐒', step1: 'land', hint: 'Con khỉ sống trên cạn nha.' },
+      { id: 'a-bachtuoc', name: 'Bạch tuộc', icon: '🐙', step1: 'water', hint: 'Bạch tuộc sống dưới biển nha.' },
+      { id: 'a-ho', name: 'Con hổ', icon: '🐅', step1: 'land', hint: 'Con hổ sống trên cạn nha.' },
+      { id: 'a-suatu', name: 'Sứa biển', icon: '🪼', step1: 'water', hint: 'Sứa biển trôi nổi dưới nước nha.' },
+      { id: 'a-huou', name: 'Hươu cao cổ', icon: '🦒', step1: 'land', hint: 'Hươu cao cổ sống trên cạn nha.' },
+      { id: 'a-cangu', name: 'Cá ngựa', icon: '🐟', step1: 'water', hint: 'Cá ngựa sống dưới nước nha.' },
+      { id: 'a-gau', name: 'Con gấu', icon: '🐻', step1: 'land', hint: 'Con gấu sống trên cạn nha.' },
+      { id: 'a-muc', name: 'Con mực', icon: '🦑', step1: 'water', hint: 'Con mực bơi dưới biển nên thuộc nhóm Sống dưới nước nha.' },
+      { id: 'a-nai', name: 'Con nai', icon: '🦌', step1: 'land', hint: 'Con nai sống trên cạn nha.' },
+      { id: 'a-hai-cau', name: 'Hải cẩu', icon: '🦭', step1: 'water', hint: 'Hải cẩu sống và bơi dưới nước nha.' },
+      { id: 'a-ga', name: 'Con gà', icon: '🐓', step1: 'land', hint: 'Con gà sống trên cạn nha.' },
+      { id: 'a-ca-duoi', name: 'Cá đuối', icon: '🐟', step1: 'water', hint: 'Cá đuối bơi dưới biển nha.' },
+      { id: 'a-tho-rung', name: 'Con cáo', icon: '🦊', step1: 'land', hint: 'Con cáo sống trên cạn nha.' }
     ]
   },
 
   /* =========================================================================
-   * SLIDE 3B: TÍCH HỢP AI (3.D1.1.a) — HUẤN LUYỆN AI NHẬN BIẾT KHẨU TRANG
+   * SLIDE 4: ÔN BÀI THI CUỐI HỌC KÌ I — KHO 24 CÂU TRẮC NGHIỆM BÁM MA TRẬN
+   * (3 câu x 8 bài: Bài 1 -> Bài 8, đủ Mức 1, Mức 2, Mức 3 theo Bản đặc tả)
    * ========================================================================= */
-  aiTraining: {
-    samples: [
-      { id: 'ai-1', name: 'Bạn An', hasMask: true, hair: '#1e293b', shirt: '#3b82f6' },
-      { id: 'ai-2', name: 'Bạn Bình', hasMask: true, hair: '#451a03', shirt: '#10b981' },
-      { id: 'ai-3', name: 'Bạn Chi', hasMask: true, hair: '#312e81', shirt: '#ec4899' },
-      { id: 'ai-4', name: 'Bạn Duy', hasMask: false, hair: '#1e293b', shirt: '#f59e0b' },
-      { id: 'ai-5', name: 'Bạn Hà', hasMask: false, hair: '#7c2d12', shirt: '#8b5cf6' },
-      { id: 'ai-6', name: 'Bạn Khoa', hasMask: false, hair: '#0f172a', shirt: '#0ea5e9' }
-    ],
-    testSample: {
-      name: 'Bạn Minh (Ảnh mới)',
-      hasMask: true,
-      hair: '#1e293b',
-      shirt: '#2563eb'
-    }
-  },
-
-  /* =========================================================================
-   * SLIDE 4 — NHIỆM VỤ 1 (BÀI 1 SGK TRANG 37): PHÂN LOẠI 10 RAU QUẢ VÀO 3 GIỎ
-   * ========================================================================= */
-  produceTask: {
-    baskets: [
-      { id: 'cu', title: 'GIỎ CỦ', icon: '🥕', color: '#c2410c', bg: '#fff7ed', border: '#fb923c', expectedCount: 3 },
-      { id: 'qua', title: 'GIỎ QUẢ', icon: '🍉', color: '#be123c', bg: '#fff1f2', border: '#fb7185', expectedCount: 5 },
-      { id: 'rau', title: 'GIỎ RAU', icon: '🥬', color: '#15803d', bg: '#f0fdf4', border: '#4ade80', expectedCount: 2 }
-    ],
-    items: [
-      { id: 'p-carot', name: 'Cà rốt', art: 'carot', basket: 'cu', hint: 'Cà rốt mọc dưới đất, là loại Củ nha.' },
-      { id: 'p-nhan', name: 'Nhãn', art: 'nhan', basket: 'qua', hint: 'Nhãn mọc thành chùm trên cây, là loại Quả nha.' },
-      { id: 'p-mongtoi', name: 'Mồng tơi', art: 'mongtoi', basket: 'rau', hint: 'Mồng tơi dùng lá nấu canh, là loại Rau nha.' },
-      { id: 'p-duahau', name: 'Dưa hấu', art: 'duahau', basket: 'qua', hint: 'Dưa hấu là loại Quả (trái cây) nha.' },
-      { id: 'p-khoaitay', name: 'Khoai tây', art: 'khoaitay', basket: 'cu', hint: 'Khoai tây nằm dưới mặt đất, là loại Củ nha.' },
-      { id: 'p-mit', name: 'Mít', art: 'mit', basket: 'qua', hint: 'Mít có múi ngọt, mọc trên thân cây, là loại Quả nha.' },
-      { id: 'p-bapcai', name: 'Bắp cải', art: 'bapcai', basket: 'rau', hint: 'Bắp cải gồm nhiều lá cuộn tròn, là loại Rau nha.' },
-      { id: 'p-nho', name: 'Nho', art: 'nho', basket: 'qua', hint: 'Nho mọc thành chùm, là loại Quả nha.' },
-      { id: 'p-suhao', name: 'Su hào', art: 'suhao', basket: 'cu', hint: 'Su hào có phần thân phình tròn như củ, SGK xếp vào nhóm Củ nha.' },
-      { id: 'p-catim', name: 'Cà tím', art: 'catim', basket: 'qua', hint: 'Cà tím là quả mọc trên cây cà, SGK xếp vào nhóm Quả nha.' }
-    ]
-  },
-
-  /* =========================================================================
-   * SLIDE 4 — NHIỆM VỤ 2 (BÀI 2 SGK TRANG 37): CHIA SỐ 1 ĐẾN 20 THÀNH 2 NHÓM
-   * ========================================================================= */
-  numberTask: {
-    modes: {
-      evenodd: {
-        id: 'evenodd',
-        label: 'Cách 1: Số chẵn – Số lẻ',
-        groupA: { id: 'A', title: 'Nhóm Số chẵn', sub: 'Chia hết cho 2 (10 số)', color: '#2563eb', bg: '#eff6ff', border: '#60a5fa' },
-        groupB: { id: 'B', title: 'Nhóm Số lẻ', sub: 'Không chia hết cho 2 (10 số)', color: '#d97706', bg: '#fffbeb', border: '#fbbf24' },
-        findTarget: 14,
-        findGroup: 'A',
-        findAnswer: 'Số 14 là số chẵn → mở ngay nhóm Số chẵn là thấy liền!'
+  examReview: {
+    points: 100,
+    questions: [
+      /* ----- BÀI 1: THÔNG TIN VÀ QUYẾT ĐỊNH (MỨC 1) ----- */
+      {
+        id: 'b1-1',
+        topic: 'bai-1',
+        tag: 'Bài 1: Thông tin và quyết định • Mức 1',
+        question: 'Nghe tiếng trống trường báo giờ ra chơi, em gấp sách vở ra sân chơi. Đâu là thông tin em thu nhận và thuộc dạng nào?',
+        options: [
+          'A. Tiếng trống trường — dạng âm thanh',
+          'B. Tiếng trống trường — dạng hình ảnh',
+          'C. Việc em ra sân chơi — dạng chữ',
+          'D. Quyển sách vở — dạng âm thanh'
+        ],
+        correctIdx: 0,
+        explain: 'Tiếng trống trường là thông tin dạng âm thanh; việc em gấp sách ra sân chơi là quyết định.'
       },
-      range10: {
-        id: 'range10',
-        label: 'Cách 2: Từ 1 đến 10 – Từ 11 đến 20',
-        groupA: { id: 'A', title: 'Nhóm Từ 1 đến 10', sub: 'Các số nhỏ hơn hoặc bằng 10', color: '#059669', bg: '#ecfdf5', border: '#34d399' },
-        groupB: { id: 'B', title: 'Nhóm Từ 11 đến 20', sub: 'Các số lớn hơn 10', color: '#7c3aed', bg: '#f5f3ff', border: '#a78bfa' },
-        findTarget: 17,
-        findGroup: 'B',
-        findAnswer: 'Số 17 lớn hơn 10 → mở ngay nhóm Từ 11 đến 20 là tìm ra ngay!'
+      {
+        id: 'b1-2',
+        topic: 'bai-1',
+        tag: 'Bài 1: Thông tin và quyết định • Mức 1',
+        question: 'Thấy bầu trời nhiều mây đen kéo đến, mẹ mang theo áo mưa khi đi làm. Trong tình huống này, đâu là quyết định của mẹ?',
+        options: [
+          'A. Bầu trời nhiều mây đen',
+          'B. Mang theo áo mưa',
+          'C. Tiếng sấm trên trời',
+          'D. Cơn mưa sắp rơi'
+        ],
+        correctIdx: 1,
+        explain: 'Mây đen là thông tin dạng hình ảnh, còn việc mang theo áo mưa là quyết định của mẹ.'
+      },
+      {
+        id: 'b1-3',
+        topic: 'bai-1',
+        tag: 'Bài 1: Thông tin và quyết định • Mức 1',
+        question: 'Biển báo giao thông vẽ hình người đi bộ sang đường thuộc dạng thông tin nào?',
+        options: [
+          'A. Dạng âm thanh',
+          'B. Dạng chữ',
+          'C. Dạng hình ảnh',
+          'D. Chỉ có dạng âm thanh'
+        ],
+        correctIdx: 2,
+        explain: 'Biển báo vẽ hình người đi bộ cung cấp thông tin ở dạng hình ảnh.'
+      },
+
+      /* ----- BÀI 2: XỬ LÍ THÔNG TIN (MỨC 1 & MỨC 2) ----- */
+      {
+        id: 'b2-1',
+        topic: 'bai-2',
+        tag: 'Bài 2: Xử lí thông tin • Mức 1',
+        question: 'Khi thấy đèn giao thông chuyển màu đỏ, bộ phận nào của con người xử lí thông tin để quyết định dừng xe lại?',
+        options: [
+          'A. Đôi mắt',
+          'B. Đôi tai',
+          'C. Bộ não',
+          'D. Đôi tay'
+        ],
+        correctIdx: 2,
+        explain: 'Đôi mắt thu nhận thông tin đèn đỏ, còn bộ não xử lí thông tin và đưa ra quyết định dừng lại.'
+      },
+      {
+        id: 'b2-2',
+        topic: 'bai-2',
+        tag: 'Bài 2: Xử lí thông tin • Mức 2',
+        question: 'Khi em bấm nút bật trên điều khiển ti vi và màn hình ti vi sáng lên, kết quả xử lí thông tin của ti vi là gì?',
+        options: [
+          'A. Ngón tay em bấm nút',
+          'B. Màn hình ti vi sáng lên và chiếu chương trình',
+          'C. Chiếc điều khiển ti vi',
+          'D. Tín hiệu từ điều khiển gửi tới ti vi'
+        ],
+        correctIdx: 1,
+        explain: 'Tín hiệu điều khiển là thông tin đầu vào; màn hình ti vi sáng lên là kết quả xử lí thông tin.'
+      },
+      {
+        id: 'b2-3',
+        topic: 'bai-2',
+        tag: 'Bài 2: Xử lí thông tin • Mức 2',
+        question: 'Trên chiếc máy tính cầm tay, khi em bấm phép tính 5 + 3 =, máy hiện số 8. Thông tin máy thu nhận là gì?',
+        options: [
+          'A. Phép tính 5 + 3 = em vừa bấm',
+          'B. Số 8 hiện trên màn hình',
+          'C. Pin bên trong máy tính',
+          'D. Vỏ nhựa của máy tính'
+        ],
+        correctIdx: 0,
+        explain: 'Phép tính 5 + 3 = là thông tin thu nhận; số 8 hiện trên màn hình là kết quả xử lí.'
+      },
+
+      /* ----- BÀI 3: MÁY TÍNH VÀ EM (MỨC 1) ----- */
+      {
+        id: 'b3-1',
+        topic: 'bai-3',
+        tag: 'Bài 3: Máy tính và em • Mức 1',
+        question: 'Bốn bộ phận cơ bản của máy tính để bàn gồm những bộ phận nào?',
+        options: [
+          'A. Màn hình, loa, máy in, bàn phím',
+          'B. Thân máy, màn hình, bàn phím, chuột',
+          'C. Màn hình, tai nghe, chuột, loa',
+          'D. Thân máy, máy chiếu, bàn phím, máy in'
+        ],
+        correctIdx: 1,
+        explain: 'Bốn bộ phận cơ bản của máy tính để bàn là thân máy, màn hình, bàn phím và chuột.'
+      },
+      {
+        id: 'b3-2',
+        topic: 'bai-3',
+        tag: 'Bài 3: Máy tính và em • Mức 1',
+        question: 'Bộ phận nào của máy tính có chức năng hiển thị kết quả làm việc (chữ, hình ảnh, video) cho người dùng xem?',
+        options: [
+          'A. Bàn phím',
+          'B. Chuột máy tính',
+          'C. Màn hình',
+          'D. Thân máy'
+        ],
+        correctIdx: 2,
+        explain: 'Màn hình là bộ phận hiển thị kết quả làm việc của máy tính.'
+      },
+      {
+        id: 'b3-3',
+        topic: 'bai-3',
+        tag: 'Bài 3: Máy tính và em • Mức 1',
+        question: 'Bộ phận nào của máy tính chứa bộ xử lí và điều khiển hoạt động của toàn bộ máy tính?',
+        options: [
+          'A. Thân máy',
+          'B. Chuột máy tính',
+          'C. Màn hình',
+          'D. Bàn phím'
+        ],
+        correctIdx: 0,
+        explain: 'Thân máy chứa bộ xử lí — được ví như “bộ não” của máy tính.'
+      },
+
+      /* ----- BÀI 4: LÀM VIỆC VỚI MÁY TÍNH (MỨC 1 & MỨC 2) ----- */
+      {
+        id: 'b4-1',
+        topic: 'bai-4',
+        tag: 'Bài 4: Làm việc với máy tính • Mức 1',
+        question: 'Tư thế ngồi nào dưới đây là ĐÚNG khi làm việc với máy tính?',
+        options: [
+          'A. Ngồi cúi sát màn hình để nhìn rõ chữ',
+          'B. Ngồi thẳng lưng, vai thả lỏng, mắt ngang tầm màn hình',
+          'C. Ngồi nghiêng người, gác chân lên bàn',
+          'D. Ngồi thật xa màn hình, vươn cổ nhìn tới trước'
+        ],
+        correctIdx: 1,
+        explain: 'Ngồi thẳng lưng, mắt ngang tầm và cách màn hình 50–80 cm giúp bảo vệ mắt và cột sống.'
+      },
+      {
+        id: 'b4-2',
+        topic: 'bai-4',
+        tag: 'Bài 4: Làm việc với máy tính • Mức 1',
+        question: 'Thao tác nhấn nhanh 2 lần liên tiếp vào nút trái chuột rồi thả ngón tay ra được gọi là gì?',
+        options: [
+          'A. Nháy chuột',
+          'B. Nháy nút phải chuột',
+          'C. Nháy đúp chuột',
+          'D. Kéo thả chuột'
+        ],
+        correctIdx: 2,
+        explain: 'Nhấn nhanh 2 lần liên tiếp nút trái chuột gọi là nháy đúp chuột (thường dùng để mở phần mềm hoặc tệp).'
+      },
+      {
+        id: 'b4-3',
+        topic: 'bai-4',
+        tag: 'Bài 4: Làm việc với máy tính • Mức 2',
+        question: 'Nếu tay đang bị ướt hoặc thấy dây điện máy tính bị hở vỏ nhựa, em nên làm gì để đảm bảo an toàn?',
+        options: [
+          'A. Lau khô tay sơ qua rồi tự quấn dây điện lại',
+          'B. Không chạm vào dây điện hay máy tính và báo ngay cho người lớn',
+          'C. Dùng khăn ướt lau chỗ dây bị hở',
+          'D. Vẫn bật máy tính dùng bình thường'
+        ],
+        correctIdx: 1,
+        explain: 'Tuyệt đối không chạm vào thiết bị điện khi tay ướt hoặc dây bị hở; phải báo ngay cho thầy cô hoặc bố mẹ.'
+      },
+
+      /* ----- BÀI 5: SỬ DỤNG BÀN PHÍM (MỨC 1) ----- */
+      {
+        id: 'b5-1',
+        topic: 'bai-5',
+        tag: 'Bài 5: Sử dụng bàn phím • Mức 1',
+        question: 'Trên hàng phím cơ sở, hai phím có gai giúp em đặt đúng hai ngón tay trỏ là hai phím nào?',
+        options: [
+          'A. Phím A và S',
+          'B. Phím F và J',
+          'C. Phím G và H',
+          'D. Phím K và L'
+        ],
+        correctIdx: 1,
+        explain: 'Hai phím F và J nằm trên hàng phím cơ sở và có gai nổi để đặt hai ngón tay trỏ.'
+      },
+      {
+        id: 'b5-2',
+        topic: 'bai-5',
+        tag: 'Bài 5: Sử dụng bàn phím • Mức 1',
+        question: 'Hàng phím chứa các phím A, S, D, F, G, H, J, K, L, ; được gọi là hàng phím nào?',
+        options: [
+          'A. Hàng phím số',
+          'B. Hàng phím trên',
+          'C. Hàng phím cơ sở',
+          'D. Hàng phím dưới'
+        ],
+        correctIdx: 2,
+        explain: 'Hàng phím chứa A, S, D, F, G, H, J, K, L, ; là hàng phím cơ sở (vị trí xuất phát của các ngón tay).'
+      },
+      {
+        id: 'b5-3',
+        topic: 'bai-5',
+        tag: 'Bài 5: Sử dụng bàn phím • Mức 1',
+        question: 'Khi đặt tay đúng chuẩn trên hàng phím cơ sở, hai ngón tay cái của em đặt lên phím nào?',
+        options: [
+          'A. Phím Enter',
+          'B. Phím Shift',
+          'C. Phím cách (Space)',
+          'D. Phím Backspace'
+        ],
+        correctIdx: 2,
+        explain: 'Hai ngón tay cái luôn đặt nhẹ lên phím cách (Space) ở hàng phím dưới cùng.'
+      },
+
+      /* ----- BÀI 6: KHÁM PHÁ THÔNG TIN TRÊN INTERNET (MỨC 2 & MỨC 3) ----- */
+      {
+        id: 'b6-1',
+        topic: 'bai-6',
+        tag: 'Bài 6: Thông tin trên Internet • Mức 2',
+        question: 'Nội dung nào dưới đây trên Internet là PHÙ HỢP với học sinh lớp 3?',
+        options: [
+          'A. Video hướng dẫn gấp giấy thủ công và bài học tiếng Anh thiếu nhi',
+          'B. Trang web có hình ảnh bạo lực, rùng rợn',
+          'C. Lời mời nhập mật khẩu tài khoản ngân hàng của bố mẹ để nhận quà',
+          'D. Tin nhắn người lạ rủ gặp mặt riêng ngoài cổng trường'
+        ],
+        correctIdx: 0,
+        explain: 'Nội dung học tập, thủ công, thiếu nhi là lành mạnh và phù hợp với lứa tuổi học sinh lớp 3.'
+      },
+      {
+        id: 'b6-2',
+        topic: 'bai-6',
+        tag: 'Bài 6: Thông tin trên Internet • Mức 3',
+        question: 'Khi đang xem bài học trên Internet, bỗng hiện ra trang web có hình ảnh lạ, không phù hợp lứa tuổi, em nên làm gì?',
+        options: [
+          'A. Bấm vào xem thử cho biết',
+          'B. Chia sẻ cho bạn cùng xem',
+          'C. Nhập tên và số điện thoại của mình vào',
+          'D. Đóng ngay trang web và báo cho bố mẹ hoặc thầy cô'
+        ],
+        correctIdx: 3,
+        explain: 'Khi gặp nội dung không phù hợp hoặc đáng ngờ trên Internet, cần đóng ngay và báo cho người lớn.'
+      },
+      {
+        id: 'b6-3',
+        topic: 'bai-6',
+        tag: 'Bài 6: Thông tin trên Internet • Mức 3',
+        question: 'Màn hình hiện tin nhắn lạ báo “Em trúng thưởng xe đạp, hãy bấm vào link và gửi địa chỉ nhà ngay!”. Em nên xử lí thế nào?',
+        options: [
+          'A. Bấm vào link và điền địa chỉ nhà để nhận quà',
+          'B. Gửi ảnh thẻ học sinh cho người gửi tin nhắn',
+          'C. Không bấm vào link, không cung cấp thông tin cá nhân và báo người lớn',
+          'D. Chuyển tiếp link đó cho cả lớp cùng bấm'
+        ],
+        correctIdx: 2,
+        explain: 'Tin nhắn trúng thưởng đòi thông tin cá nhân là dấu hiệu lừa đảo; không bấm link và báo ngay cho người lớn.'
+      },
+
+      /* ----- BÀI 7: SẮP XẾP ĐỂ DỄ TÌM (MỨC 1) ----- */
+      {
+        id: 'b7-1',
+        topic: 'bai-7',
+        tag: 'Bài 7: Sắp xếp để dễ tìm • Mức 1',
+        question: 'Vì sao chúng ta nên sắp xếp sách vở, đồ dùng học tập theo từng nhóm gọn gàng?',
+        options: [
+          'A. Để chiếc cặp nặng hơn',
+          'B. Để tìm kiếm nhanh hơn và dễ dàng hơn khi cần',
+          'C. Để không cần dùng đến sách vở nữa',
+          'D. Để giấu đồ dùng đi cho khó thấy'
+        ],
+        correctIdx: 1,
+        explain: 'Sắp xếp hợp lí theo nhóm giúp tìm kiếm đồ vật, thông tin nhanh chóng và dễ dàng hơn.'
+      },
+      {
+        id: 'b7-2',
+        topic: 'bai-7',
+        tag: 'Bài 7: Sắp xếp để dễ tìm • Mức 1',
+        question: 'Muốn sắp xếp sách trong thư viện lớp học cho dễ tìm, cách phân loại nào dưới đây là hợp lí nhất?',
+        options: [
+          'A. Xếp lẫn lộn tất cả vào chung một thùng lớn',
+          'B. Chia theo từng nhóm: Sách giáo khoa, Truyện tranh, Sách tham khảo',
+          'C. Để rải rác khắp các góc lớp',
+          'D. Chỉ xếp theo màu giấy bên trong trang sách'
+        ],
+        correctIdx: 1,
+        explain: 'Phân loại theo đặc điểm chung (loại sách) giúp dễ dàng tìm đúng quyển sách cần đọc.'
+      },
+      {
+        id: 'b7-3',
+        topic: 'bai-7',
+        tag: 'Bài 7: Sắp xếp để dễ tìm • Mức 1',
+        question: 'Trong tủ lạnh nhà em, cách sắp xếp nào hợp lí để mẹ tìm thực phẩm nhanh nhất?',
+        options: [
+          'A. Bỏ lẫn thịt cá sống, rau củ và trái cây vào chung một túi',
+          'B. Chia riêng từng ngăn: thịt cá, rau củ, trái cây, đồ uống',
+          'C. Xếp chồng hết lên nhau ở một ngăn duy nhất',
+          'D. Bỏ tất cả đồ ăn ra ngoài bàn'
+        ],
+        correctIdx: 1,
+        explain: 'Chia từng ngăn theo nhóm thực phẩm cùng loại vừa sạch sẽ vừa giúp tìm kiếm rất nhanh.'
+      },
+
+      /* ----- BÀI 8: SƠ ĐỒ HÌNH CÂY. TỔ CHỨC THÔNG TIN TRONG MÁY TÍNH (MỨC 3) ----- */
+      {
+        id: 'b8-1',
+        topic: 'bai-8',
+        tag: 'Bài 8: Sơ đồ hình cây • Mức 3',
+        question: 'Để tổ chức gọn gàng các tệp học tập trên máy tính theo sơ đồ hình cây, trong thư mục Hoc_Tap em nên tạo các thư mục con nào?',
+        options: [
+          'A. Lưu tất cả lẫn lộn ngoài màn hình nền',
+          'B. Tạo các thư mục con theo từng môn: Toan, Tieng_Viet, Tin_Hoc',
+          'C. Tạo 10 thư mục trống có tên giống hệt nhau',
+          'D. Đặt tất cả bài tập vào thư mục Tro_Choi'
+        ],
+        correctIdx: 1,
+        explain: 'Chia thư mục Hoc_Tap thành các nhánh con theo từng môn giống sơ đồ hình cây giúp tìm bài cực nhanh.'
+      },
+      {
+        id: 'b8-2',
+        topic: 'bai-8',
+        tag: 'Bài 8: Sơ đồ hình cây • Mức 3',
+        question: 'Sơ đồ hình cây phân loại “Con vật” có 2 nhánh: “Sống trên cạn” và “Sống dưới nước”. Nhánh “Sống dưới nước” nên chứa nhóm nào?',
+        options: [
+          'A. Con voi, con mèo, con gà',
+          'B. Cá heo, con tôm, bạch tuộc',
+          'C. Con chó, cá mập, con ngựa',
+          'D. Sư tử, con thỏ, con cua'
+        ],
+        correctIdx: 1,
+        explain: 'Cá heo, con tôm và bạch tuộc đều sống dưới nước nên bố trí vào cùng nhánh “Sống dưới nước” là hợp lí.'
+      },
+      {
+        id: 'b8-3',
+        topic: 'bai-8',
+        tag: 'Bài 8: Sơ đồ hình cây • Mức 3',
+        question: 'Trong sơ đồ hình cây “Đồ dùng học tập” gồm 2 nhánh “Sách vở” và “Dụng cụ viết – vẽ”. Món nào xếp vào nhánh “Dụng cụ viết – vẽ” là ĐÚNG?',
+        options: [
+          'A. Sách Tin học 3',
+          'B. Vở ô li',
+          'C. Bút chì và bút màu',
+          'D. Truyện cổ tích'
+        ],
+        correctIdx: 2,
+        explain: 'Bút chì và bút màu thuộc nhóm “Dụng cụ viết – vẽ”, còn sách và vở thuộc nhánh “Sách vở”.'
       }
-    },
-    /* Thứ tự trộn sẵn 20 số để học sinh thực sự quan sát và phân loại */
-    scrambledNumbers: [7, 14, 3, 20, 11, 2, 19, 8, 15, 6, 1, 18, 9, 12, 5, 16, 13, 4, 17, 10]
+    ]
   },
 
   /* =========================================================================
-   * SLIDE 5: CHỐT KIẾN THỨC (ACTIVE RECALL) & CỦNG CỐ VẬN DỤNG (6 CÂU CHO 2–6 TỔ)
+   * SLIDE 5: BA THẺ GHI NHỚ & TÌNH HUỐNG THƯ MỤC X2
    * ========================================================================= */
   summaryCards: [
     {
@@ -160,9 +464,9 @@ window.QUESTS_DATA = {
       bg: '#f0fdf4'
     },
     {
-      badge: 'Ý 3 • AI & MÁY TÍNH',
-      title: 'Dữ liệu chuẩn & Thư mục gọn',
-      desc: 'Dạy <strong>AI</strong> cần gom ảnh mẫu đúng nhóm để AI không học sai; trên máy tính cần xếp tệp vào đúng <strong>thư mục (Folder)</strong>.',
+      badge: 'Ý 3 • TRÊN MÁY TÍNH',
+      title: 'Xếp tệp vào đúng thư mục',
+      desc: 'Trên máy tính, xếp các tệp cùng loại vào đúng <strong>thư mục (Folder)</strong> giúp tìm lại bài học nhanh và gọn gàng hơn.',
       color: '#d97706',
       bg: '#fffbeb'
     }
@@ -170,88 +474,13 @@ window.QUESTS_DATA = {
 
   consolidationQuiz: [
     {
-      id: 'q1',
-      tag: 'Vận dụng ở nhà',
-      question: 'Ở nhà, em nên xếp sách vở trên giá sách như thế nào để khi cần lấy đi học sẽ tìm nhanh nhất?',
-      options: [
-        '1. Xếp lẫn lộn hết tất cả sách, vở và truyện tranh vào một chồng.',
-        '2. Phân loại theo từng môn học (Toán, Tiếng Việt, Tin học...) hoặc tách riêng sách và vở.',
-        '3. Bỏ hết vào một chiếc thùng lớn không cần phân loại.',
-        '4. Để mỗi chỗ trong phòng một quyển.'
-      ],
-      correctIdx: 1,
-      points: 100,
-      explain: 'Chính xác! Xếp sách vở theo môn học hoặc tách riêng sách với vở giúp em tìm đúng quyển cần lấy chỉ trong vài giây.'
-    },
-    {
-      id: 'q2',
-      tag: 'PTNLS 1.3.CB1b • Máy tính',
-      question: 'Trên máy tính, em nên sắp xếp các tệp bài học, hình ảnh và nhạc vào đâu để dễ tìm kiếm?',
-      options: [
-        '1. Để rải rác toàn bộ ra màn hình nền (Desktop).',
-        '2. Xóa bớt tệp cũ đi cho đỡ nhiều.',
-        '3. Phân loại và cất vào từng thư mục (Folder) riêng, đặt tên rõ ràng, dễ hiểu.',
-        '4. Bỏ hết tất cả vào Thùng rác (Recycle Bin).'
-      ],
+      id: 'folder-x2',
+      tag: 'PTNLS 1.3.CB1b • Sắp xếp tệp',
+      question: 'Tệp “Bai7_SapXep.docx” nên được lưu vào thư mục nào?',
+      options: ['Anh_Lop_3', 'Nhac_Thieu_Nhi', 'Bai_Tap_Tin_Hoc', 'Để ngoài màn hình nền'],
       correctIdx: 2,
-      points: 100,
-      explain: 'Chuẩn luôn! Trên máy tính, tạo các thư mục (Folder) đặt tên rõ ràng để phân loại tệp giúp tìm kiếm cực kỳ nhanh chóng.'
-    },
-    {
-      id: 'q3',
-      tag: 'Tích hợp AI • 3.D1.1.a',
-      question: 'Để huấn luyện AI phân biệt học sinh đeo khẩu trang và không đeo khẩu trang, việc nào dưới đây là ĐÚNG?',
-      options: [
-        '1. Gom chung tất cả ảnh vào một nhóm rồi cho AI tự đoán.',
-        '2. Thu thập ảnh mẫu, phân loại rõ vào 2 nhóm rồi mới cho AI học.',
-        '3. Cố tình xếp lẫn vài ảnh sang nhóm kia cho AI thông minh hơn.',
-        '4. Chỉ cần đưa duy nhất 1 bức ảnh là đủ.'
-      ],
-      correctIdx: 1,
-      points: 100,
-      explain: 'Đúng rồi! Huấn luyện AI cần thu thập nhiều ví dụ, sắp xếp đúng nhóm thì AI mới học chính xác.'
-    },
-    {
-      id: 'q4',
-      tag: 'PTNLS 1.3.CB1b • Lưu tệp',
-      question: 'Trong máy tính có 3 thư mục: Anh_Lop_3, Bai_Tap_Tin_Hoc và Nhac_Thieu_Nhi. Tệp "Bai7_SapXep.docx" nên xếp vào thư mục nào?',
-      options: [
-        '1. Thư mục Anh_Lop_3.',
-        '2. Thư mục Nhac_Thieu_Nhi.',
-        '3. Thư mục Bai_Tap_Tin_Hoc.',
-        '4. Không cần cho vào thư mục nào cả.'
-      ],
-      correctIdx: 2,
-      points: 100,
-      explain: 'Chính xác! Tệp bài tập Tin học có đặc điểm chung với nhóm bài học nên cất vào thư mục Bai_Tap_Tin_Hoc là hợp lí nhất.'
-    },
-    {
-      id: 'q5',
-      tag: 'Tư duy phân loại',
-      question: 'Khi đã chia 8 thẻ con vật thành "Dưới nước" và "Trên cạn", rồi tiếp tục chia "Trên cạn" thành "Trong rừng" và "Nuôi trong nhà", vì sao tìm thẻ Con voi lại nhanh hơn?',
-      options: [
-        '1. Vì số lượng thẻ trong nhóm cần tìm đã ít hơn nhiều.',
-        '2. Vì thẻ Con voi tự đổi sang màu đỏ.',
-        '3. Vì các thẻ con vật khác đã biến mất.',
-        '4. Vì không cần nhìn chữ trên thẻ nữa.'
-      ],
-      correctIdx: 0,
-      points: 100,
-      explain: 'Đúng rồi! Chia nhóm chi tiết hơn giúp thu hẹp phạm vi tìm từ 8 thẻ xuống còn 5 thẻ rồi chỉ còn 3 thẻ trong rừng.'
-    },
-    {
-      id: 'q6',
-      tag: 'Tích hợp AI • Xử lí lỗi',
-      question: 'Nếu trong lúc chuẩn bị ảnh dạy AI phân biệt Củ và Quả, ta xếp nhầm ảnh Dưa hấu vào nhóm "Củ" thì điều gì có thể xảy ra?',
-      options: [
-        '1. AI vẫn nhận diện chính xác 100%, không ảnh hưởng gì.',
-        '2. AI có thể học sai và nhận nhầm dưa hấu là loại củ.',
-        '3. Máy tính sẽ tự động tắt nguồn ngay lập tức.',
-        '4. Ảnh dưa hấu sẽ tự biến thành củ cà rốt.'
-      ],
-      correctIdx: 1,
-      points: 100,
-      explain: 'Chính xác! AI học từ dữ liệu mẫu ta cung cấp, nên xếp sai nhóm sẽ làm AI học sai và nhận diện nhầm.'
+      points: 200,
+      explain: 'Tệp bài tập Tin học được xếp vào thư mục Bai_Tap_Tin_Hoc để dễ tìm lại.'
     }
   ]
 };
