@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="vi" data-grade="5">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học sinh | Ôn tập kiểm tra cuối Học kì I – Tin học 5</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f8a73'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="../../shared/css/fonts.css">
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/subjects.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/sfx.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/student-shell.js"></script>
+    <script src="quests.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+            background: #eaf5f2;
+            color: #0f172a;
+        }
+
+        .q-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .q-title {
+            margin: 0;
+            font-size: clamp(1.2rem, 2vw, 1.55rem);
+            font-weight: 900;
+            color: #0f172a;
+        }
+        .q-meta-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .q-pill-info {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            background: #ecfdf5;
+            color: #0f8a73;
+            border: 2px solid #6ee7b7;
+        }
+        .q-pill-score {
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 900;
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #f59e0b;
+        }
+
+        .q-progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .q-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #16b89a, #2563eb);
+            border-radius: 999px;
+            transition: width 0.28s ease;
+        }
+
+        .q-nav-dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .q-dot {
+            min-width: 30px;
+            height: 30px;
+            padding: 0 6px;
+            border-radius: 9px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 900;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .q-dot.active {
+            border-color: #0f172a;
+            background: #0f172a;
+            color: #5eead4;
+        }
+        .q-dot.correct {
+            border-color: #16a34a;
+            background: #dcfce7;
+            color: #14532d;
+        }
+        .q-dot.wrong {
+            border-color: #dc2626;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .q-dot.active.correct {
+            background: #16a34a;
+            color: #ffffff;
+            border-color: #14532d;
+        }
+        .q-dot.active.wrong {
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #7f1d1d;
+        }
+
+        .q-turn-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #fffbeb;
+            border: 2.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 9px 14px;
+            margin-bottom: 14px;
+            font-weight: 900;
+            color: #92400e;
+            font-size: 1rem;
+        }
+        .q-turn-name {
+            color: #0f172a;
+            background: #fef08a;
+            padding: 3px 12px;
+            border-radius: 999px;
+            border: 1.5px solid #eab308;
+        }
+
+        .q-question-box {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 20px 22px;
+            margin-bottom: 14px;
+        }
+        .q-num-tag {
+            display: inline-block;
+            background: #0f172a;
+            color: #5eead4;
+            font-weight: 900;
+            font-size: 0.9rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .q-lvl2-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1.5px solid #f59e0b;
+            font-weight: 900;
+            font-size: 0.84rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-left: 6px;
+            margin-bottom: 10px;
+        }
+        .q-question-text {
+            font-size: clamp(1.18rem, 2vw, 1.48rem);
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.45;
+            margin: 0 0 16px;
+        }
+
+        .q-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
+        .q-opt {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 15px;
+            border: 2.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 1.04rem;
+            font-weight: 800;
+            line-height: 1.4;
+            cursor: pointer;
+            transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+        .q-opt:hover:not(:disabled) {
+            border-color: #0f8a73;
+            background: #ecfdf5;
+            transform: translateY(-2px);
+        }
+        .q-opt:disabled {
+            cursor: default;
+        }
+        .q-opt-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+        .q-opt.correct {
+            border-color: #16a34a;
+            background: #dcfce7;
+            color: #14532d;
+        }
+        .q-opt.correct .q-opt-letter {
+            background: #16a34a;
+            color: #ffffff;
+        }
+        .q-opt.wrong {
+            border-color: #dc2626;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .q-opt.wrong .q-opt-letter {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .q-feedback {
+            margin-top: 14px;
+            border-radius: 14px;
+            padding: 12px 15px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            line-height: 1.45;
+        }
+        .q-feedback.ok {
+            background: #dcfce7;
+            border: 2px solid #16a34a;
+            color: #14532d;
+        }
+        .q-feedback.bad {
+            background: #fff7ed;
+            border: 2px solid #ea580c;
+            color: #9a3412;
+        }
+
+        .q-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .q-btn {
+            padding: 12px 20px;
+            border-radius: 14px;
+            border: 0;
+            font-size: 1.04rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .q-btn-prev {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .q-btn-next {
+            background: linear-gradient(135deg, #16b89a, #0f8a73);
+            color: #ffffff;
+            box-shadow: 0 4px 0 #065f46;
+        }
+        .q-btn-finish {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #ffffff;
+            box-shadow: 0 4px 0 #14532d;
+        }
+        .q-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .q-finish-card {
+            text-align: center;
+            padding: 20px 16px;
+        }
+        .q-finish-trophy {
+            font-size: 3.6rem;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .q-finish-score {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            color: #15803d;
+            margin: 6px 0;
+        }
+        .q-finish-sub {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #334155;
+            margin: 0 0 14px;
+        }
+        .q-member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 8px;
+            max-width: 780px;
+            margin: 14px auto;
+            text-align: left;
+        }
+        .q-member-chip {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+        .q-sync-ok {
+            display: inline-block;
+            background: #dcfce7;
+            border: 2px solid #16a34a;
+            color: #14532d;
+            border-radius: 999px;
+            padding: 7px 16px;
+            font-weight: 900;
+            font-size: 0.96rem;
+            margin: 8px 0 14px;
+        }
+        .k5-roster-cta {
+            display: block;
+            width: 100%;
+            max-width: 560px;
+            margin: 12px auto 0;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 0;
+            background: #ea580c;
+            color: #ffffff;
+            font-size: 1.04rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #9a3412;
+        }
+
+        .q-pill-best {
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 900;
+            background: #dcfce7;
+            color: #14532d;
+            border: 2px solid #16a34a;
+        }
+        .q-best-banner {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2.5px solid #f59e0b;
+            color: #92400e;
+            border-radius: 14px;
+            padding: 10px 18px;
+            font-weight: 900;
+            font-size: 1rem;
+            margin: 6px 0 12px;
+        }
+        .q-best-banner.record {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .q-btn-retry {
+            background: linear-gradient(135deg, #ea580c, #d97706);
+            color: #ffffff;
+            box-shadow: 0 4px 0 #9a3412;
+        }
+        .q-finish-actions {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 760px) {
+            .q-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        (function () {
+            'use strict';
+
+            const QUIZ = window.K5T15Quiz;
+            const LETTERS = ['A', 'B', 'C', 'D'];
+
+            let progress = {
+                seedKey: '',
+                attemptSeed: '',
+                attemptNo: 1,
+                prevBestScore: 0,
+                recentIds: [],
+                questions: [],   // [{ id, lesson, level, question, options, correctIdx, explain }]
+                answers: {},     // { [qId]: { selectedIdx, correct, performer } }
+                currentIdx: 0,
+                finished: false,
+                celebrated: false,
+                bestResult: null // { score, correct, total, answered, attemptNo, stageItems }
+            };
+
+            function esc(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            function getMembersList() {
+                const profile = window.StudentShell.getProfile ? window.StudentShell.getProfile() : {};
+                return Array.isArray(profile.members) ? profile.members.filter(Boolean) : [];
+            }
+
+            function getEffectiveMemberCount() {
+                return Math.max(1, Math.min(10, getMembersList().length || 1));
+            }
+
+            function makeRandomNonce() {
+                return `${Date.now().toString(36)}_${Math.floor(Math.random() * 1e6).toString(36)}`;
+            }
+
+            function buildSeedKey() {
+                const profile = window.StudentShell.getProfile ? window.StudentShell.getProfile() : {};
+                return `${profile.classId || '5_1'}|${profile.teamName || 'Tổ 1'}|${profile.groupId || profile.stationName || 'solo'}`;
+            }
+
+            function getAssignedPerformer(qIdx) {
+                const members = getMembersList();
+                if (members.length === 0) {
+                    const profile = window.StudentShell.getProfile ? window.StudentShell.getProfile() : {};
+                    return profile.activeStudent || profile.primaryStudent || '';
+                }
+                return members[qIdx % members.length];
+            }
+
+            function getAttemptSeed() {
+                if (!progress.seedKey) progress.seedKey = buildSeedKey();
+                if (!progress.attemptSeed) {
+                    const attempt = Math.max(1, Number(progress.attemptNo) || 1);
+                    progress.attemptSeed = `${progress.seedKey}#try${attempt}#${makeRandomNonce()}`;
+                }
+                return progress.attemptSeed;
+            }
+
+            function ensureQuizMatchesGroup() {
+                const targetCount = QUIZ.getQuestionCountForGroup(getEffectiveMemberCount());
+                const answeredCount = Object.keys(progress.answers || {}).length;
+                const attemptSeed = getAttemptSeed();
+
+                // Nếu chưa trả lời câu nào và số câu chưa khớp định mức nhóm -> tạo mới trọn bộ
+                if (answeredCount === 0 && progress.questions.length !== targetCount) {
+                    progress.questions = QUIZ.buildQuizForGroup(getEffectiveMemberCount(), attemptSeed, [], {
+                        deprioritizeIds: progress.recentIds || []
+                    });
+                    progress.currentIdx = 0;
+                    progress.finished = false;
+                    return;
+                }
+
+                // Nếu đã làm dở và nhóm vừa thêm bạn -> giữ nguyên các câu cũ, nối thêm câu chưa dùng cho đủ định mức mới
+                if (progress.questions.length < targetCount) {
+                    const existingIds = progress.questions.map(q => q.id);
+                    const extra = QUIZ.buildQuizForGroup(getEffectiveMemberCount(), attemptSeed + '_ext', existingIds, {
+                        deprioritizeIds: progress.recentIds || []
+                    });
+                    if (extra.length > 0) {
+                        progress.questions = progress.questions.concat(extra);
+                        progress.finished = false;
+                    }
+                }
+            }
+
+            function loadSaved() {
+                const saved = window.StudentShell.loadProgress();
+                if (saved && typeof saved === 'object' && Array.isArray(saved.questions) && saved.questions.length > 0) {
+                    progress = Object.assign({
+                        seedKey: '',
+                        attemptSeed: '',
+                        attemptNo: 1,
+                        prevBestScore: 0,
+                        recentIds: [],
+                        questions: [],
+                        answers: {},
+                        currentIdx: 0,
+                        finished: false,
+                        celebrated: false,
+                        bestResult: null
+                    }, saved);
+                }
+                ensureQuizMatchesGroup();
+                updateBestResultIfImproved();
+            }
+
+            function persist(syncNetwork) {
+                window.StudentShell.saveProgress(progress);
+                if (syncNetwork) window.StudentShell.notifySync(350);
+                else window.StudentShell.updateStatus();
+            }
+
+            function getCorrectCount() {
+                return (progress.questions || []).filter(q => {
+                    const ans = progress.answers && progress.answers[q.id];
+                    return !!(ans && ans.correct);
+                }).length;
+            }
+
+            function getAnsweredCount() {
+                return (progress.questions || []).filter(q => !!(progress.answers && progress.answers[q.id])).length;
+            }
+
+            function getCurrentScore() {
+                const total = (progress.questions || []).length;
+                if (!total) return 0;
+                return QUIZ.computeNormalizedScore(getCorrectCount(), total);
+            }
+
+            function buildCurrentStageItems() {
+                const total = Math.max(1, (progress.questions || []).length);
+                const pointPerQ = Math.round(1000 / total);
+                return (progress.questions || []).map((q, idx) => {
+                    const ans = progress.answers && progress.answers[q.id];
+                    const done = !!ans;
+                    const passed = !!(ans && ans.correct);
+                    return {
+                        id: `q_${idx + 1}_${q.id}`,
+                        label: `Câu ${idx + 1}: ${q.question.slice(0, 60)}`,
+                        shortLabel: `Câu ${idx + 1}`,
+                        performer: (ans && ans.performer) ? ans.performer : getAssignedPerformer(idx),
+                        done,
+                        pass: passed,
+                        passed,
+                        score: passed ? pointPerQ : 0
+                    };
+                });
+            }
+
+            function isCurrentBetterThanBest(best) {
+                if (!best) return true;
+                const curScore = getCurrentScore();
+                const curCorrect = getCorrectCount();
+                const curAnswered = getAnsweredCount();
+                if (curScore !== best.score) return curScore > best.score;
+                if (curCorrect !== best.correct) return curCorrect > best.correct;
+                return curAnswered >= (best.answered || 0);
+            }
+
+            function refreshBestPerformers() {
+                if (!progress.bestResult || !Array.isArray(progress.bestResult.stageItems)) return;
+                progress.bestResult.stageItems = progress.bestResult.stageItems.map((item, idx) => ({
+                    ...item,
+                    performer: item.performer || getAssignedPerformer(idx)
+                }));
+            }
+
+            function updateBestResultIfImproved() {
+                const total = (progress.questions || []).length;
+                const answered = getAnsweredCount();
+                if (!total || answered === 0) return false;
+
+                const prevBest = progress.bestResult;
+                const curScore = getCurrentScore();
+                const curCorrect = getCorrectCount();
+                const strictlyImproved = !prevBest
+                    || curScore > prevBest.score
+                    || (curScore === prevBest.score && curCorrect > prevBest.correct);
+
+                if (isCurrentBetterThanBest(prevBest)) {
+                    progress.bestResult = {
+                        score: curScore,
+                        correct: curCorrect,
+                        total,
+                        answered,
+                        attemptNo: Math.max(1, Number(progress.attemptNo) || 1),
+                        stageItems: buildCurrentStageItems()
+                    };
+                    return strictlyImproved;
+                }
+                return false;
+            }
+
+            function getTotalScore() {
+                const cur = getCurrentScore();
+                if (progress.bestResult && progress.bestResult.score > cur) {
+                    return progress.bestResult.score;
+                }
+                return cur;
+            }
+
+            function getStageItems() {
+                if (progress.bestResult && !isCurrentBetterThanBest(progress.bestResult)) {
+                    return (progress.bestResult.stageItems || []).map((item, idx) => ({
+                        ...item,
+                        performer: item.performer || getAssignedPerformer(idx)
+                    }));
+                }
+                return buildCurrentStageItems();
+            }
+
+            function getSummaryMetric() {
+                const total = (progress.questions || []).length;
+                const answered = getAnsweredCount();
+                const correct = getCorrectCount();
+                const curScore = getCurrentScore();
+                const memberCount = getEffectiveMemberCount();
+                const groupTag = memberCount > 1 ? ` · ${memberCount} bạn` : '';
+                const attemptNo = Math.max(1, Number(progress.attemptNo) || 1);
+                const tryTag = attemptNo > 1 ? ` · Lượt ${attemptNo}` : '';
+                const best = progress.bestResult;
+
+                if (best && best.score > curScore) {
+                    if (answered >= total && total > 0) {
+                        return `Tốt nhất: ${best.correct}/${best.total} ✅ (${best.score} Xu${groupTag}${tryTag})`;
+                    }
+                    return `Kỷ lục: ${best.score} Xu · Lượt ${attemptNo}: ${answered}/${total}${groupTag}`;
+                }
+
+                if (answered >= total && total > 0) {
+                    return `Đúng ${correct}/${total} câu ✅ (${curScore} Xu${groupTag}${tryTag})`;
+                }
+                return `Đang làm ${answered}/${total} · Đúng ${correct} (${curScore} Xu${groupTag}${tryTag})`;
+            }
+
+            function startNewAttempt() {
+                updateBestResultIfImproved();
+                const prevBestScore = progress.bestResult ? progress.bestResult.score : 0;
+                const nextAttempt = Math.max(1, Number(progress.attemptNo) || 1) + 1;
+                if (!progress.seedKey) progress.seedKey = buildSeedKey();
+
+                // Ghi nhớ các câu vừa làm để lượt mới ưu tiên bốc câu hoàn toàn mới từ kho 108 câu
+                const prevIds = (progress.questions || []).map(q => q.id);
+                const freshSeed = `${progress.seedKey}#try${nextAttempt}#${makeRandomNonce()}`;
+
+                progress.attemptNo = nextAttempt;
+                progress.attemptSeed = freshSeed;
+                progress.prevBestScore = prevBestScore;
+                progress.recentIds = prevIds;
+                progress.questions = QUIZ.buildQuizForGroup(getEffectiveMemberCount(), freshSeed, [], {
+                    deprioritizeIds: prevIds
+                });
+                progress.answers = {};
+                progress.currentIdx = 0;
+                progress.finished = false;
+                progress.celebrated = false;
+
+                if (window.SFX) window.SFX.click();
+                if (typeof window.showToast === 'function') {
+                    window.showToast(`🔄 Lượt ${nextAttempt} (${progress.questions.length} câu trộn mới)! Kỷ lục đang giữ: ${prevBestScore} Xu.`, 'info');
+                }
+                persist(false);
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function chooseOption(optIdx) {
+                const q = progress.questions[progress.currentIdx];
+                if (!q) return;
+                if (progress.answers[q.id]) return;
+
+                const isCorrect = Number(optIdx) === Number(q.correctIdx);
+                const performer = getAssignedPerformer(progress.currentIdx);
+                progress.answers[q.id] = {
+                    selectedIdx: Number(optIdx),
+                    correct: isCorrect,
+                    performer
+                };
+
+                if (window.SFX) {
+                    isCorrect ? window.SFX.correct() : window.SFX.wrong();
+                }
+
+                const improved = updateBestResultIfImproved();
+                const answered = getAnsweredCount();
+                const total = progress.questions.length;
+                if (answered >= total && total > 0) {
+                    progress.finished = true;
+                }
+
+                const attemptNo = Math.max(1, Number(progress.attemptNo) || 1);
+                const shouldSync = attemptNo === 1 || improved || progress.finished;
+                persist(shouldSync);
+                render();
+            }
+
+            function goToQuestion(idx) {
+                const total = progress.questions.length;
+                if (!total) return;
+                progress.currentIdx = Math.max(0, Math.min(total - 1, Number(idx) || 0));
+                progress.finished = false;
+                persist(false);
+                render();
+            }
+
+            function goNext() {
+                const nextUnanswered = progress.questions.findIndex((q, i) => i > progress.currentIdx && !progress.answers[q.id]);
+                if (nextUnanswered >= 0) {
+                    progress.currentIdx = nextUnanswered;
+                } else {
+                    const anyUnanswered = progress.questions.findIndex(q => !progress.answers[q.id]);
+                    if (anyUnanswered >= 0) {
+                        progress.currentIdx = anyUnanswered;
+                    } else {
+                        progress.finished = true;
+                        if (!progress.celebrated) {
+                            progress.celebrated = true;
+                            if (window.SFX) window.SFX.win();
+                            if (window.confetti) window.confetti({ particleCount: 70, spread: 90 });
+                        }
+                        persist(true);
+                        render();
+                        return;
+                    }
+                }
+                persist(false);
+                render();
+            }
+
+            function renderFinishView(root) {
+                updateBestResultIfImproved();
+                const total = progress.questions.length;
+                const correct = getCorrectCount();
+                const curScore = getCurrentScore();
+                const best = progress.bestResult || { score: curScore, correct, total, attemptNo: progress.attemptNo || 1 };
+                const bestScore = best.score;
+                const attemptNo = Math.max(1, Number(progress.attemptNo) || 1);
+                const brokeRecord = attemptNo > 1 && curScore > (Number(progress.prevBestScore) || 0);
+                const members = getMembersList();
+                const needRoster = !!(window.StudentShell.needsRoster && window.StudentShell.needsRoster());
+
+                if (!progress.celebrated) {
+                    progress.celebrated = true;
+                    if (window.SFX) window.SFX.win();
+                    if (window.confetti) window.confetti({ particleCount: brokeRecord ? 100 : 70, spread: 90 });
+                    persist(true);
+                }
+
+                let membersHtml = '';
+                if (members.length >= 2) {
+                    const stats = {};
+                    members.forEach(m => { stats[m] = { right: 0, total: 0 }; });
+                    progress.questions.forEach((q, idx) => {
+                        const ans = progress.answers[q.id];
+                        if (!ans) return;
+                        const who = ans.performer || getAssignedPerformer(idx);
+                        if (!stats[who]) stats[who] = { right: 0, total: 0 };
+                        stats[who].total += 1;
+                        if (ans.correct) stats[who].right += 1;
+                    });
+                    membersHtml = `
+                        <div class="q-member-grid">
+                            ${Object.keys(stats).map(name => `
+                                <div class="q-member-chip">
+                                    <span>👤 ${esc(name)}</span>
+                                    <span style="color:#15803d;">${stats[name].right}/${stats[name].total} câu</span>
+                                </div>`).join('')}
+                        </div>`;
+                }
+
+                const titleText = brokeRecord
+                    ? `🎉 Phá Kỷ Lục Mới! (Lượt ${attemptNo})`
+                    : (attemptNo > 1 ? `Hoàn Thành Lượt ${attemptNo}!` : 'Hoàn Thành Bài Ôn Tập!');
+
+                let bestBannerHtml = '';
+                if (bestScore > curScore) {
+                    bestBannerHtml = `<div class="q-best-banner">🏆 Kỷ lục cao nhất vẫn được giữ nguyên: <b>${best.correct}/${best.total} câu · ${bestScore} Xu</b> (Lượt ${best.attemptNo})</div>`;
+                } else if (brokeRecord) {
+                    bestBannerHtml = `<div class="q-best-banner record">🚀 Đã cập nhật kỷ lục mới lên <b>${bestScore} Xu</b> (vượt kỷ lục cũ ${progress.prevBestScore} Xu)!</div>`;
+                } else if (attemptNo > 1) {
+                    bestBannerHtml = `<div class="q-best-banner record">🏆 Kỷ lục cao nhất đang giữ: <b>${best.correct}/${best.total} câu · ${bestScore} Xu</b></div>`;
+                }
+
+                root.innerHTML = `
+                    <div class="ss-card">
+                        <div class="q-finish-card">
+                            <div class="q-finish-trophy">${bestScore >= 800 ? '🏆' : (bestScore >= 500 ? '🌟' : '💪')}</div>
+                            <h2 class="q-title" style="font-size:1.75rem;">${titleText}</h2>
+                            <div class="q-finish-score">${correct} / ${total} câu đúng · ${curScore} Xu</div>
+                            ${bestBannerHtml}
+                            <p class="q-finish-sub">Con có thể làm đi làm lại nhiều lượt với đề xáo mới — hệ thống luôn lấy <b>kết quả cao nhất (${bestScore} Xu)</b> gửi về máy Thầy!</p>
+                            <div class="q-sync-ok">✅ Đã tự động gửi kết quả tốt nhất (${bestScore} Xu) về máy Thầy!</div>
+                            ${membersHtml}
+                            ${needRoster ? `<button type="button" class="k5-roster-cta" id="btnPickRosterEnd">👥 BƯỚC CUỐI: Chạm chọn tên các bạn ngồi chung máy để thầy ghi điểm!</button>` : ''}
+                            <div class="q-finish-actions">
+                                <button type="button" class="q-btn q-btn-retry" id="btnRetryQuiz">🔄 Làm lại đề mới (Phá kỷ lục)</button>
+                                <button type="button" class="q-btn q-btn-prev" id="btnReviewAnswers">🔍 Xem lại các câu đã làm</button>
+                            </div>
+                        </div>
+                    </div>`;
+
+                document.getElementById('btnPickRosterEnd')?.addEventListener('click', () => {
+                    if (window.StudentShell.openRosterPicker) window.StudentShell.openRosterPicker();
+                });
+                document.getElementById('btnRetryQuiz')?.addEventListener('click', startNewAttempt);
+                document.getElementById('btnReviewAnswers')?.addEventListener('click', () => {
+                    progress.finished = false;
+                    progress.currentIdx = 0;
+                    render();
+                });
+            }
+
+            function render() {
+                const root = document.getElementById('ss-stage-wrap');
+                if (!root) return;
+                ensureQuizMatchesGroup();
+
+                const total = progress.questions.length;
+                if (!total) return;
+
+                if (progress.finished && getAnsweredCount() >= total) {
+                    renderFinishView(root);
+                    return;
+                }
+
+                const q = progress.questions[progress.currentIdx] || progress.questions[0];
+                const ans = progress.answers[q.id];
+                const answered = getAnsweredCount();
+                const curScore = getCurrentScore();
+                const best = progress.bestResult;
+                const attemptNo = Math.max(1, Number(progress.attemptNo) || 1);
+                const pct = Math.round((answered / total) * 100);
+                const members = getMembersList();
+                const turnName = (ans && ans.performer) ? ans.performer : getAssignedPerformer(progress.currentIdx);
+
+                const dotsHtml = progress.questions.map((item, idx) => {
+                    const a = progress.answers[item.id];
+                    let cls = 'q-dot';
+                    if (idx === progress.currentIdx) cls += ' active';
+                    if (a) cls += a.correct ? ' correct' : ' wrong';
+                    return `<button type="button" class="${cls}" data-qidx="${idx}">${idx + 1}</button>`;
+                }).join('');
+
+                const turnBannerHtml = members.length >= 2
+                    ? `<div class="q-turn-banner">
+                            <span>🖱️ Lượt trả lời câu ${progress.currentIdx + 1}:</span>
+                            <span class="q-turn-name">👤 ${esc(turnName)}</span>
+                       </div>`
+                    : '';
+
+                const optsHtml = q.options.map((optText, idx) => {
+                    let cls = 'q-opt';
+                    if (ans) {
+                        if (idx === q.correctIdx) cls += ' correct';
+                        else if (idx === ans.selectedIdx) cls += ' wrong';
+                    }
+                    return `
+                        <button type="button" class="${cls}" data-opt="${idx}" ${ans ? 'disabled' : ''}>
+                            <span class="q-opt-letter">${LETTERS[idx] || (idx + 1)}</span>
+                            <span>${esc(optText)}</span>
+                        </button>`;
+                }).join('');
+
+                let feedbackHtml = '';
+                if (ans) {
+                    feedbackHtml = ans.correct
+                        ? `<div class="q-feedback ok">✅ Chính xác! ${esc(q.explain)}</div>`
+                        : `<div class="q-feedback bad">💡 Chưa đúng rồi! Đáp án đúng là <b>${LETTERS[q.correctIdx]}</b>. ${esc(q.explain)}</div>`;
+                }
+
+                const allDone = answered >= total;
+                const nextBtnText = allDone ? '🏆 Xem kết quả tổng hợp' : 'Câu tiếp theo ▶';
+                const nextBtnCls = allDone ? 'q-btn q-btn-finish' : 'q-btn q-btn-next';
+                const bestPillHtml = (attemptNo > 1 && best)
+                    ? `<span class="q-pill-best">🏆 Kỷ lục: ${best.score} Xu</span>`
+                    : '';
+
+                root.innerHTML = `
+                    <div class="ss-card">
+                        <div class="q-top-bar">
+                            <h2 class="q-title">🏆 Ôn Tập Trắc Nghiệm Cuối Học Kì I (Lớp 5)</h2>
+                            <div class="q-meta-pills">
+                                <span class="q-pill-info">${members.length > 1 ? `👥 ${members.length} bạn · ` : ''}${attemptNo > 1 ? `Lượt ${attemptNo} · ` : ''}${answered}/${total} câu</span>
+                                <span class="q-pill-score">⭐ ${curScore} / 1000 Xu</span>
+                                ${bestPillHtml}
+                            </div>
+                        </div>
+
+                        <div class="q-progress-track">
+                            <div class="q-progress-fill" style="width:${pct}%"></div>
+                        </div>
+
+                        <div class="q-nav-dots">${dotsHtml}</div>
+
+                        ${turnBannerHtml}
+
+                        <div class="q-question-box">
+                            <span class="q-num-tag">Câu ${progress.currentIdx + 1} / ${total}</span>
+                            ${q.level === 2 ? '<span class="q-lvl2-tag">⭐ Vận dụng</span>' : ''}
+                            <div class="q-question-text">${esc(q.question)}</div>
+                            <div class="q-options">${optsHtml}</div>
+                            ${feedbackHtml}
+                        </div>
+
+                        <div class="q-actions">
+                            <button type="button" class="q-btn q-btn-prev" id="btnPrevQ" ${progress.currentIdx === 0 ? 'disabled' : ''}>◀ Câu trước</button>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                ${allDone ? `<button type="button" class="q-btn q-btn-retry" id="btnRetryInline">🔄 Làm lại đề mới</button>` : ''}
+                                <button type="button" class="${nextBtnCls}" id="btnNextQ" ${ans ? '' : 'disabled'}>${nextBtnText}</button>
+                            </div>
+                        </div>
+                    </div>`;
+
+                root.querySelectorAll('.q-dot').forEach(btn => {
+                    btn.addEventListener('click', () => goToQuestion(Number(btn.dataset.qidx)));
+                });
+                root.querySelectorAll('.q-opt').forEach(btn => {
+                    btn.addEventListener('click', () => chooseOption(Number(btn.dataset.opt)));
+                });
+                document.getElementById('btnPrevQ')?.addEventListener('click', () => {
+                    if (progress.currentIdx > 0) goToQuestion(progress.currentIdx - 1);
+                });
+                document.getElementById('btnRetryInline')?.addEventListener('click', startNewAttempt);
+                document.getElementById('btnNextQ')?.addEventListener('click', goNext);
+            }
+
+            window.StudentShell.mount({
+                lessonKey: 'K5_T15',
+                lessonPath: 'khoi-5/tiet-15',
+                lessonTitle: 'Ôn tập kiểm tra cuối Học kì I (Trắc nghiệm)',
+                defaultClass: '5_1',
+                layout: 'full',
+                activityType: 'quiz',
+                getStageItems,
+                getTotalScore,
+                getSummaryMetric,
+                onStart: () => {
+                    loadSaved();
+                    render();
+                },
+                onProfileUpdated: () => {
+                    const prevSeed = progress.seedKey;
+                    const nextSeed = buildSeedKey();
+                    const answeredCount = getAnsweredCount();
+                    if (answeredCount === 0 && !progress.bestResult && prevSeed !== nextSeed) {
+                        progress = {
+                            seedKey: nextSeed,
+                            attemptSeed: '',
+                            attemptNo: 1,
+                            prevBestScore: 0,
+                            recentIds: [],
+                            questions: [],
+                            answers: {},
+                            currentIdx: 0,
+                            finished: false,
+                            celebrated: false,
+                            bestResult: null
+                        };
+                        loadSaved();
+                    } else {
+                        refreshBestPerformers();
+                        ensureQuizMatchesGroup();
+                        persist(true);
+                    }
+                    render();
+                },
+                onCloudResume: cloud => {
+                    const details = Array.isArray(cloud && cloud.details) ? cloud.details : [];
+                    if (!details.length) return false;
+                    ensureQuizMatchesGroup();
+                    let restored = 0;
+                    details.forEach(d => {
+                        if (!d || !d.done || !d.id) return;
+                        const match = String(d.id).match(/^q_\d+_(.+)$/);
+                        if (!match) return;
+                        const qId = match[1];
+                        const q = progress.questions.find(item => item.id === qId);
+                        if (q && !progress.answers[qId]) {
+                            progress.answers[qId] = {
+                                selectedIdx: d.pass ? q.correctIdx : ((q.correctIdx + 1) % q.options.length),
+                                correct: !!d.pass,
+                                performer: d.performer || ''
+                            };
+                            restored++;
+                        }
+                    });
+                    if (restored > 0) {
+                        updateBestResultIfImproved();
+                        if (getAnsweredCount() >= progress.questions.length) progress.finished = true;
+                        window.StudentShell.saveProgress(progress);
+                        render();
+                        return true;
+                    }
+                    return false;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
