@@ -83,19 +83,19 @@
         .q-nav-dots {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
+            gap: 5px;
+            margin-bottom: 12px;
         }
         .q-dot {
-            min-width: 34px;
-            height: 34px;
-            padding: 0 7px;
-            border-radius: 10px;
+            min-width: 30px;
+            height: 30px;
+            padding: 0 6px;
+            border-radius: 9px;
             border: 2px solid #cbd5e1;
             background: #f8fafc;
             color: #334155;
             font-weight: 900;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             cursor: pointer;
         }
         .q-dot.active {
@@ -353,6 +353,45 @@
             box-shadow: 0 4px 0 #9a3412;
         }
 
+        .q-pill-best {
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 900;
+            background: #dcfce7;
+            color: #14532d;
+            border: 2px solid #16a34a;
+        }
+        .q-best-banner {
+            display: inline-block;
+            background: #fef3c7;
+            border: 2.5px solid #f59e0b;
+            color: #92400e;
+            border-radius: 14px;
+            padding: 10px 18px;
+            font-weight: 900;
+            font-size: 1rem;
+            margin: 6px 0 12px;
+        }
+        .q-best-banner.record {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .q-btn-retry {
+            background: linear-gradient(135deg, #ea580c, #d97706);
+            color: #ffffff;
+            box-shadow: 0 4px 0 #9a3412;
+        }
+        .q-finish-actions {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         @media (max-width: 760px) {
             .q-options {
                 grid-template-columns: 1fr;
@@ -370,11 +409,16 @@
 
             let progress = {
                 seedKey: '',
+                attemptSeed: '',
+                attemptNo: 1,
+                prevBestScore: 0,
+                recentIds: [],
                 questions: [],   // [{ id, lesson, level, question, options, correctIdx, explain }]
                 answers: {},     // { [qId]: { selectedIdx, correct, performer } }
                 currentIdx: 0,
                 finished: false,
-                celebrated: false
+                celebrated: false,
+                bestResult: null // { score, correct, total, answered, attemptNo, stageItems }
             };
 
             function esc(str) {
@@ -393,6 +437,10 @@
                 return Math.max(1, Math.min(10, getMembersList().length || 1));
             }
 
+            function makeRandomNonce() {
+                return `${Date.now().toString(36)}_${Math.floor(Math.random() * 1e6).toString(36)}`;
+            }
+
             function buildSeedKey() {
                 const profile = window.StudentShell.getProfile ? window.StudentShell.getProfile() : {};
                 return `${profile.classId || '4_1'}|${profile.teamName || 'Tổ 1'}|${profile.groupId || profile.stationName || 'solo'}`;
@@ -407,14 +455,25 @@
                 return members[qIdx % members.length];
             }
 
+            function getAttemptSeed() {
+                if (!progress.seedKey) progress.seedKey = buildSeedKey();
+                if (!progress.attemptSeed) {
+                    const attempt = Math.max(1, Number(progress.attemptNo) || 1);
+                    progress.attemptSeed = `${progress.seedKey}#try${attempt}#${makeRandomNonce()}`;
+                }
+                return progress.attemptSeed;
+            }
+
             function ensureQuizMatchesGroup() {
                 const targetCount = QUIZ.getQuestionCountForGroup(getEffectiveMemberCount());
                 const answeredCount = Object.keys(progress.answers || {}).length;
-                if (!progress.seedKey) progress.seedKey = buildSeedKey();
+                const attemptSeed = getAttemptSeed();
 
                 // Nếu chưa trả lời câu nào và số câu chưa khớp định mức nhóm -> tạo mới trọn bộ
                 if (answeredCount === 0 && progress.questions.length !== targetCount) {
-                    progress.questions = QUIZ.buildQuizForGroup(getEffectiveMemberCount(), progress.seedKey, []);
+                    progress.questions = QUIZ.buildQuizForGroup(getEffectiveMemberCount(), attemptSeed, [], {
+                        deprioritizeIds: progress.recentIds || []
+                    });
                     progress.currentIdx = 0;
                     progress.finished = false;
                     return;
@@ -423,7 +482,9 @@
                 // Nếu đã làm dở và nhóm vừa thêm bạn -> giữ nguyên các câu cũ, nối thêm câu chưa dùng cho đủ định mức mới
                 if (progress.questions.length < targetCount) {
                     const existingIds = progress.questions.map(q => q.id);
-                    const extra = QUIZ.buildQuizForGroup(getEffectiveMemberCount(), progress.seedKey + '_ext', existingIds);
+                    const extra = QUIZ.buildQuizForGroup(getEffectiveMemberCount(), attemptSeed + '_ext', existingIds, {
+                        deprioritizeIds: progress.recentIds || []
+                    });
                     if (extra.length > 0) {
                         progress.questions = progress.questions.concat(extra);
                         progress.finished = false;
@@ -436,14 +497,20 @@
                 if (saved && typeof saved === 'object' && Array.isArray(saved.questions) && saved.questions.length > 0) {
                     progress = Object.assign({
                         seedKey: '',
+                        attemptSeed: '',
+                        attemptNo: 1,
+                        prevBestScore: 0,
+                        recentIds: [],
                         questions: [],
                         answers: {},
                         currentIdx: 0,
                         finished: false,
-                        celebrated: false
+                        celebrated: false,
+                        bestResult: null
                     }, saved);
                 }
                 ensureQuizMatchesGroup();
+                updateBestResultIfImproved();
             }
 
             function persist(syncNetwork) {
@@ -463,13 +530,13 @@
                 return (progress.questions || []).filter(q => !!(progress.answers && progress.answers[q.id])).length;
             }
 
-            function getTotalScore() {
+            function getCurrentScore() {
                 const total = (progress.questions || []).length;
                 if (!total) return 0;
                 return QUIZ.computeNormalizedScore(getCorrectCount(), total);
             }
 
-            function getStageItems() {
+            function buildCurrentStageItems() {
                 const total = Math.max(1, (progress.questions || []).length);
                 const pointPerQ = Math.round(1000 / total);
                 return (progress.questions || []).map((q, idx) => {
@@ -489,17 +556,121 @@
                 });
             }
 
+            function isCurrentBetterThanBest(best) {
+                if (!best) return true;
+                const curScore = getCurrentScore();
+                const curCorrect = getCorrectCount();
+                const curAnswered = getAnsweredCount();
+                if (curScore !== best.score) return curScore > best.score;
+                if (curCorrect !== best.correct) return curCorrect > best.correct;
+                return curAnswered >= (best.answered || 0);
+            }
+
+            function refreshBestPerformers() {
+                if (!progress.bestResult || !Array.isArray(progress.bestResult.stageItems)) return;
+                progress.bestResult.stageItems = progress.bestResult.stageItems.map((item, idx) => ({
+                    ...item,
+                    performer: item.performer || getAssignedPerformer(idx)
+                }));
+            }
+
+            function updateBestResultIfImproved() {
+                const total = (progress.questions || []).length;
+                const answered = getAnsweredCount();
+                if (!total || answered === 0) return false;
+
+                const prevBest = progress.bestResult;
+                const curScore = getCurrentScore();
+                const curCorrect = getCorrectCount();
+                const strictlyImproved = !prevBest
+                    || curScore > prevBest.score
+                    || (curScore === prevBest.score && curCorrect > prevBest.correct);
+
+                if (isCurrentBetterThanBest(prevBest)) {
+                    progress.bestResult = {
+                        score: curScore,
+                        correct: curCorrect,
+                        total,
+                        answered,
+                        attemptNo: Math.max(1, Number(progress.attemptNo) || 1),
+                        stageItems: buildCurrentStageItems()
+                    };
+                    return strictlyImproved;
+                }
+                return false;
+            }
+
+            function getTotalScore() {
+                const cur = getCurrentScore();
+                if (progress.bestResult && progress.bestResult.score > cur) {
+                    return progress.bestResult.score;
+                }
+                return cur;
+            }
+
+            function getStageItems() {
+                if (progress.bestResult && !isCurrentBetterThanBest(progress.bestResult)) {
+                    return (progress.bestResult.stageItems || []).map((item, idx) => ({
+                        ...item,
+                        performer: item.performer || getAssignedPerformer(idx)
+                    }));
+                }
+                return buildCurrentStageItems();
+            }
+
             function getSummaryMetric() {
                 const total = (progress.questions || []).length;
                 const answered = getAnsweredCount();
                 const correct = getCorrectCount();
-                const score = getTotalScore();
+                const curScore = getCurrentScore();
                 const memberCount = getEffectiveMemberCount();
                 const groupTag = memberCount > 1 ? ` · ${memberCount} bạn` : '';
-                if (answered >= total && total > 0) {
-                    return `Đúng ${correct}/${total} câu ✅ (${score} Xu${groupTag})`;
+                const attemptNo = Math.max(1, Number(progress.attemptNo) || 1);
+                const tryTag = attemptNo > 1 ? ` · Lượt ${attemptNo}` : '';
+                const best = progress.bestResult;
+
+                if (best && best.score > curScore) {
+                    if (answered >= total && total > 0) {
+                        return `Tốt nhất: ${best.correct}/${best.total} ✅ (${best.score} Xu${groupTag}${tryTag})`;
+                    }
+                    return `Kỷ lục: ${best.score} Xu · Lượt ${attemptNo}: ${answered}/${total}${groupTag}`;
                 }
-                return `Đang làm ${answered}/${total} · Đúng ${correct} (${score} Xu${groupTag})`;
+
+                if (answered >= total && total > 0) {
+                    return `Đúng ${correct}/${total} câu ✅ (${curScore} Xu${groupTag}${tryTag})`;
+                }
+                return `Đang làm ${answered}/${total} · Đúng ${correct} (${curScore} Xu${groupTag}${tryTag})`;
+            }
+
+            function startNewAttempt() {
+                updateBestResultIfImproved();
+                const prevBestScore = progress.bestResult ? progress.bestResult.score : 0;
+                const nextAttempt = Math.max(1, Number(progress.attemptNo) || 1) + 1;
+                if (!progress.seedKey) progress.seedKey = buildSeedKey();
+
+                // Ghi nhớ các câu vừa làm để lượt mới ưu tiên bốc câu hoàn toàn mới từ kho 108 câu
+                const prevIds = (progress.questions || []).map(q => q.id);
+                const freshSeed = `${progress.seedKey}#try${nextAttempt}#${makeRandomNonce()}`;
+
+                progress.attemptNo = nextAttempt;
+                progress.attemptSeed = freshSeed;
+                progress.prevBestScore = prevBestScore;
+                progress.recentIds = prevIds;
+                progress.questions = QUIZ.buildQuizForGroup(getEffectiveMemberCount(), freshSeed, [], {
+                    deprioritizeIds: prevIds
+                });
+                progress.answers = {};
+                progress.currentIdx = 0;
+                progress.finished = false;
+                progress.celebrated = false;
+
+                if (window.SFX) window.SFX.click();
+                if (typeof window.showToast === 'function') {
+                    window.showToast(`🔄 Lượt ${nextAttempt} (${progress.questions.length} câu trộn mới)! Kỷ lục đang giữ: ${prevBestScore} Xu.`, 'info');
+                }
+                persist(false);
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
             function chooseOption(optIdx) {
@@ -519,13 +690,16 @@
                     isCorrect ? window.SFX.correct() : window.SFX.wrong();
                 }
 
+                const improved = updateBestResultIfImproved();
                 const answered = getAnsweredCount();
                 const total = progress.questions.length;
                 if (answered >= total && total > 0) {
                     progress.finished = true;
                 }
 
-                persist(true);
+                const attemptNo = Math.max(1, Number(progress.attemptNo) || 1);
+                const shouldSync = attemptNo === 1 || improved || progress.finished;
+                persist(shouldSync);
                 render();
             }
 
@@ -565,16 +739,21 @@
             }
 
             function renderFinishView(root) {
+                updateBestResultIfImproved();
                 const total = progress.questions.length;
                 const correct = getCorrectCount();
-                const score = getTotalScore();
+                const curScore = getCurrentScore();
+                const best = progress.bestResult || { score: curScore, correct, total, attemptNo: progress.attemptNo || 1 };
+                const bestScore = best.score;
+                const attemptNo = Math.max(1, Number(progress.attemptNo) || 1);
+                const brokeRecord = attemptNo > 1 && curScore > (Number(progress.prevBestScore) || 0);
                 const members = getMembersList();
                 const needRoster = !!(window.StudentShell.needsRoster && window.StudentShell.needsRoster());
 
                 if (!progress.celebrated) {
                     progress.celebrated = true;
                     if (window.SFX) window.SFX.win();
-                    if (window.confetti) window.confetti({ particleCount: 70, spread: 90 });
+                    if (window.confetti) window.confetti({ particleCount: brokeRecord ? 100 : 70, spread: 90 });
                     persist(true);
                 }
 
@@ -600,17 +779,32 @@
                         </div>`;
                 }
 
+                const titleText = brokeRecord
+                    ? `🎉 Phá Kỷ Lục Mới! (Lượt ${attemptNo})`
+                    : (attemptNo > 1 ? `Hoàn Thành Lượt ${attemptNo}!` : 'Hoàn Thành Bài Ôn Tập!');
+
+                let bestBannerHtml = '';
+                if (bestScore > curScore) {
+                    bestBannerHtml = `<div class="q-best-banner">🏆 Kỷ lục cao nhất vẫn được giữ nguyên: <b>${best.correct}/${best.total} câu · ${bestScore} Xu</b> (Lượt ${best.attemptNo})</div>`;
+                } else if (brokeRecord) {
+                    bestBannerHtml = `<div class="q-best-banner record">🚀 Đã cập nhật kỷ lục mới lên <b>${bestScore} Xu</b> (vượt kỷ lục cũ ${progress.prevBestScore} Xu)!</div>`;
+                } else if (attemptNo > 1) {
+                    bestBannerHtml = `<div class="q-best-banner record">🏆 Kỷ lục cao nhất đang giữ: <b>${best.correct}/${best.total} câu · ${bestScore} Xu</b></div>`;
+                }
+
                 root.innerHTML = `
                     <div class="ss-card">
                         <div class="q-finish-card">
-                            <div class="q-finish-trophy">${score >= 800 ? '🏆' : (score >= 500 ? '🌟' : '💪')}</div>
-                            <h2 class="q-title" style="font-size:1.75rem;">Hoàn Thành Bài Ôn Tập!</h2>
-                            <div class="q-finish-score">${correct} / ${total} câu đúng · ${score} Xu</div>
-                            <p class="q-finish-sub">Điểm đã được quy đổi công bằng theo thang 1000 Xu để xếp hạng Tổ Nhất – Nhì – Ba.</p>
-                            <div class="q-sync-ok">✅ Đã tự động gửi kết quả về máy Thầy!</div>
+                            <div class="q-finish-trophy">${bestScore >= 800 ? '🏆' : (bestScore >= 500 ? '🌟' : '💪')}</div>
+                            <h2 class="q-title" style="font-size:1.75rem;">${titleText}</h2>
+                            <div class="q-finish-score">${correct} / ${total} câu đúng · ${curScore} Xu</div>
+                            ${bestBannerHtml}
+                            <p class="q-finish-sub">Con có thể làm đi làm lại nhiều lượt với đề xáo mới — hệ thống luôn lấy <b>kết quả cao nhất (${bestScore} Xu)</b> gửi về máy Thầy!</p>
+                            <div class="q-sync-ok">✅ Đã tự động gửi kết quả tốt nhất (${bestScore} Xu) về máy Thầy!</div>
                             ${membersHtml}
                             ${needRoster ? `<button type="button" class="k4-roster-cta" id="btnPickRosterEnd">👥 BƯỚC CUỐI: Chạm chọn tên các bạn ngồi chung máy để thầy ghi điểm!</button>` : ''}
-                            <div style="margin-top:16px;">
+                            <div class="q-finish-actions">
+                                <button type="button" class="q-btn q-btn-retry" id="btnRetryQuiz">🔄 Làm lại đề mới (Phá kỷ lục)</button>
                                 <button type="button" class="q-btn q-btn-prev" id="btnReviewAnswers">🔍 Xem lại các câu đã làm</button>
                             </div>
                         </div>
@@ -619,6 +813,7 @@
                 document.getElementById('btnPickRosterEnd')?.addEventListener('click', () => {
                     if (window.StudentShell.openRosterPicker) window.StudentShell.openRosterPicker();
                 });
+                document.getElementById('btnRetryQuiz')?.addEventListener('click', startNewAttempt);
                 document.getElementById('btnReviewAnswers')?.addEventListener('click', () => {
                     progress.finished = false;
                     progress.currentIdx = 0;
@@ -642,8 +837,9 @@
                 const q = progress.questions[progress.currentIdx] || progress.questions[0];
                 const ans = progress.answers[q.id];
                 const answered = getAnsweredCount();
-                const correct = getCorrectCount();
-                const score = getTotalScore();
+                const curScore = getCurrentScore();
+                const best = progress.bestResult;
+                const attemptNo = Math.max(1, Number(progress.attemptNo) || 1);
                 const pct = Math.round((answered / total) * 100);
                 const members = getMembersList();
                 const turnName = (ans && ans.performer) ? ans.performer : getAssignedPerformer(progress.currentIdx);
@@ -686,14 +882,18 @@
                 const allDone = answered >= total;
                 const nextBtnText = allDone ? '🏆 Xem kết quả tổng hợp' : 'Câu tiếp theo ▶';
                 const nextBtnCls = allDone ? 'q-btn q-btn-finish' : 'q-btn q-btn-next';
+                const bestPillHtml = (attemptNo > 1 && best)
+                    ? `<span class="q-pill-best">🏆 Kỷ lục: ${best.score} Xu</span>`
+                    : '';
 
                 root.innerHTML = `
                     <div class="ss-card">
                         <div class="q-top-bar">
                             <h2 class="q-title">🏆 Ôn Tập Trắc Nghiệm Cuối Học Kì I</h2>
                             <div class="q-meta-pills">
-                                <span class="q-pill-info">${members.length > 1 ? `👥 ${members.length} bạn · ` : ''}${answered}/${total} câu</span>
-                                <span class="q-pill-score">⭐ ${score} / 1000 Xu</span>
+                                <span class="q-pill-info">${members.length > 1 ? `👥 ${members.length} bạn · ` : ''}${attemptNo > 1 ? `Lượt ${attemptNo} · ` : ''}${answered}/${total} câu</span>
+                                <span class="q-pill-score">⭐ ${curScore} / 1000 Xu</span>
+                                ${bestPillHtml}
                             </div>
                         </div>
 
@@ -714,7 +914,10 @@
 
                         <div class="q-actions">
                             <button type="button" class="q-btn q-btn-prev" id="btnPrevQ" ${progress.currentIdx === 0 ? 'disabled' : ''}>◀ Câu trước</button>
-                            <button type="button" class="${nextBtnCls}" id="btnNextQ" ${ans ? '' : 'disabled'}>${nextBtnText}</button>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                ${allDone ? `<button type="button" class="q-btn q-btn-retry" id="btnRetryInline">🔄 Làm lại đề mới</button>` : ''}
+                                <button type="button" class="${nextBtnCls}" id="btnNextQ" ${ans ? '' : 'disabled'}>${nextBtnText}</button>
+                            </div>
                         </div>
                     </div>`;
 
@@ -727,6 +930,7 @@
                 document.getElementById('btnPrevQ')?.addEventListener('click', () => {
                     if (progress.currentIdx > 0) goToQuestion(progress.currentIdx - 1);
                 });
+                document.getElementById('btnRetryInline')?.addEventListener('click', startNewAttempt);
                 document.getElementById('btnNextQ')?.addEventListener('click', goNext);
             }
 
@@ -748,17 +952,23 @@
                     const prevSeed = progress.seedKey;
                     const nextSeed = buildSeedKey();
                     const answeredCount = getAnsweredCount();
-                    if (answeredCount === 0 && prevSeed !== nextSeed) {
+                    if (answeredCount === 0 && !progress.bestResult && prevSeed !== nextSeed) {
                         progress = {
                             seedKey: nextSeed,
+                            attemptSeed: '',
+                            attemptNo: 1,
+                            prevBestScore: 0,
+                            recentIds: [],
                             questions: [],
                             answers: {},
                             currentIdx: 0,
                             finished: false,
-                            celebrated: false
+                            celebrated: false,
+                            bestResult: null
                         };
                         loadSaved();
                     } else {
+                        refreshBestPerformers();
                         ensureQuizMatchesGroup();
                         persist(true);
                     }
@@ -785,6 +995,7 @@
                         }
                     });
                     if (restored > 0) {
+                        updateBestResultIfImproved();
                         if (getAnsweredCount() >= progress.questions.length) progress.finished = true;
                         window.StudentShell.saveProgress(progress);
                         render();

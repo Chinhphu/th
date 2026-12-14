@@ -798,11 +798,18 @@
                 <div class="stage-card">
                     <div class="set-switcher">
                         <div class="set-btns" id="tvSetButtons">
-                            <button type="button" class="set-btn active" data-set="1" onclick="switchTvSet(1)">Bộ đề 1 (12 câu)</button>
-                            <button type="button" class="set-btn" data-set="2" onclick="switchTvSet(2)">Bộ đề 2 (12 câu)</button>
-                            <button type="button" class="set-btn" data-set="3" onclick="switchTvSet(3)">Bộ đề 3 (12 câu)</button>
+                            <button type="button" class="set-btn active" data-set="1" onclick="switchTvSet(1)">Đề 1</button>
+                            <button type="button" class="set-btn" data-set="2" onclick="switchTvSet(2)">Đề 2</button>
+                            <button type="button" class="set-btn" data-set="3" onclick="switchTvSet(3)">Đề 3</button>
+                            <button type="button" class="set-btn" data-set="4" onclick="switchTvSet(4)">Đề 4</button>
+                            <button type="button" class="set-btn" data-set="5" onclick="switchTvSet(5)">Đề 5</button>
+                            <button type="button" class="set-btn" data-set="6" onclick="switchTvSet(6)">Đề 6</button>
+                            <button type="button" class="set-btn" data-set="7" onclick="switchTvSet(7)">Đề 7</button>
+                            <button type="button" class="set-btn" data-set="8" onclick="switchTvSet(8)">Đề 8</button>
+                            <button type="button" class="set-btn" data-set="9" onclick="switchTvSet(9)">Đề 9</button>
+                            <button type="button" class="set-btn" data-set="random" onclick="switchTvSet('random')">🔀 Trộn ngẫu nhiên</button>
                         </div>
-                        <span style="font-weight:800;color:#475569;font-size:0.94rem;">🖐️ Giơ 1–2–3–4 ngón tay tương ứng A–B–C–D</span>
+                        <span style="font-weight:800;color:#475569;font-size:0.94rem;">🖐️ Giơ 1–2–3–4 ngón tay tương ứng A–B–C–D · Kho 108 câu (12 câu/đề)</span>
                     </div>
 
                     <div class="q-strip" id="tvQuestionStrip"></div>
@@ -819,7 +826,7 @@
             <!-- SLIDE 4: PHÒNG MÁY LIVE (1 -> 10 EM / MÁY) -->
             <section class="slide-view" id="slide-4">
                 <div class="stage-card">
-                    <div class="sgk-badge">💻 Thi đua Phòng máy · Tự chia số câu cho 1 – 10 em/máy</div>
+                    <div class="sgk-badge">💻 Thi đua Phòng máy · Kho 108 câu ngẫu nhiên (30 – 60 câu/lượt)</div>
                     <h2 class="slide-title" style="text-align:left;">Phòng Máy Làm Trắc Nghiệm &amp; Tổng Hợp Điểm Tổ</h2>
 
                     <div class="lab-hero">
@@ -827,7 +834,7 @@
                             Học sinh mở <b>Cổng HS (/vao/)</b> → chọn <b>Tổ</b> và chạm chọn tên các bạn ngồi chung máy (tối đa <b>10 em/máy</b>).
                         </div>
                         <div style="font-weight:700;color:#334155;margin-top:6px;line-height:1.5;">
-                            Hệ thống tự bốc đề đúng tỷ lệ Ma trận (xáo câu &amp; đáp án riêng từng máy), tự luân phiên tên bạn cầm chuột, và quy đổi điểm công bằng về thang <b>1000 Xu</b> để cộng về Tổ xếp hạng Nhất – Nhì – Ba.
+                            Hệ thống bốc ngẫu nhiên từ <b>kho 108 câu chuẩn Ma trận</b> (xáo câu &amp; đáp án riêng từng máy, ưu tiên câu mới mỗi lượt), tự luân phiên tên bạn cầm chuột, cho phép <b>làm đi làm lại nhiều lượt và tự động lấy kết quả cao nhất</b> (thang <b>1000 Xu</b>) để cộng về Tổ xếp hạng Nhất – Nhì – Ba.
                         </div>
 
                         <div class="lab-actions">
@@ -988,6 +995,7 @@
                 sidebarHidden: false,
                 warmupRevealed: false,
                 tvSetNo: 1,
+                tvRandomSeed: 'tv_rnd_1',
                 tvQuestionIdx: 0,
                 tvVotes: {},     // { "1_0": { teamIdx: optIdx } }
                 tvLocked: {},    // { "1_0": true }
@@ -1438,29 +1446,39 @@
 
             // ================= SLIDE 3: TV PARALLEL QUIZ =================
             window.switchTvSet = function (setNo) {
-                state.tvSetNo = Number(setNo) || 1;
+                if (setNo === 'random') {
+                    state.tvSetNo = 'random';
+                    state.tvRandomSeed = 'tv_rnd_' + Date.now();
+                } else {
+                    state.tvSetNo = Number(setNo) || 1;
+                }
                 state.tvQuestionIdx = 0;
                 renderTvQuiz();
                 saveState();
             };
 
+            function getTvSetKeyPrefix() {
+                return state.tvSetNo === 'random' ? (state.tvRandomSeed || 'tv_rnd_1') : String(state.tvSetNo);
+            }
+
             function renderTvQuiz() {
                 document.querySelectorAll('#tvSetButtons .set-btn').forEach(btn => {
-                    btn.classList.toggle('active', Number(btn.dataset.set) === state.tvSetNo);
+                    btn.classList.toggle('active', String(btn.dataset.set) === String(state.tvSetNo));
                 });
-                const list = QUIZ.getTvQuestionSet(state.tvSetNo);
+                const list = QUIZ.getTvQuestionSet(state.tvSetNo, state.tvRandomSeed);
                 const idx = Math.max(0, Math.min(list.length - 1, Number(state.tvQuestionIdx) || 0));
                 state.tvQuestionIdx = idx;
+                const setKeyPrefix = getTvSetKeyPrefix();
 
                 const strip = document.getElementById('tvQuestionStrip');
                 strip.innerHTML = list.map((q, i) => {
-                    const key = `${state.tvSetNo}_${i}`;
+                    const key = `${setKeyPrefix}_${i}`;
                     const done = !!state.tvLocked[key];
                     return `<button type="button" class="q-pill ${i === idx ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectTvQuestion(${i})">${i + 1}</button>`;
                 }).join('');
 
                 const q = list[idx];
-                const qKey = `${state.tvSetNo}_${idx}`;
+                const qKey = `${setKeyPrefix}_${idx}`;
                 const locked = !!state.tvLocked[qKey];
                 const votes = state.tvVotes[qKey] || {};
                 const stage = document.getElementById('tvQuestionStage');
@@ -1512,7 +1530,7 @@
             };
 
             window.pickTeamVote = function (teamIdx, optIdx) {
-                const qKey = `${state.tvSetNo}_${state.tvQuestionIdx}`;
+                const qKey = `${getTvSetKeyPrefix()}_${state.tvQuestionIdx}`;
                 if (state.tvLocked[qKey]) return;
                 state.tvVotes[qKey] = state.tvVotes[qKey] || {};
                 state.tvVotes[qKey][teamIdx] = optIdx;
@@ -1522,9 +1540,9 @@
             };
 
             window.gradeTvQuestion = function () {
-                const list = QUIZ.getTvQuestionSet(state.tvSetNo);
+                const list = QUIZ.getTvQuestionSet(state.tvSetNo, state.tvRandomSeed);
                 const q = list[state.tvQuestionIdx];
-                const qKey = `${state.tvSetNo}_${state.tvQuestionIdx}`;
+                const qKey = `${getTvSetKeyPrefix()}_${state.tvQuestionIdx}`;
                 if (!q || state.tvLocked[qKey]) return;
                 const votes = state.tvVotes[qKey] || {};
                 const votedCount = Object.keys(votes).length;
