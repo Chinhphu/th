@@ -110,12 +110,16 @@
             font-weight: 900;
         }
 
-        /* Khung chính tối ưu chia đôi màn hình (split-screen ~640px) */
+        /* Khung chính tối ưu chia đôi màn hình (split-screen ~680px); mở rộng 2 cột ở Bước Câu 13 */
         .exam-wrap {
             width: 100%;
             max-width: 680px;
             margin: 10px auto 0;
             padding: 0 12px;
+            transition: max-width 0.18s ease;
+        }
+        .exam-wrap.wide-c13 {
+            max-width: 1080px;
         }
 
         .card {
@@ -293,17 +297,44 @@
             flex-shrink: 0;
         }
 
-        /* Câu 13: Sơ đồ + 4 câu trắc nghiệm */
+        /* Câu 13: Sơ đồ ghim cố định (2 cột trên màn rộng, sticky trên đỉnh ở màn hẹp) */
+        .c13-layout {
+            display: grid;
+            grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+            gap: 16px;
+            align-items: start;
+        }
         .diagram-box {
+            position: sticky;
+            top: 68px;
+            z-index: 30;
             background: #0f172a;
             color: #e2e8f0;
-            border-radius: 14px;
-            padding: 12px 16px;
-            margin-bottom: 14px;
-            border: 2px solid #334155;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 0;
+            border: 2.5px solid #38bdf8;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+        }
+        @media (max-width: 860px) {
+            .exam-wrap.wide-c13 {
+                max-width: 680px;
+            }
+            .c13-layout {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .diagram-box {
+                top: 58px;
+                padding: 10px 14px;
+            }
+            .diagram-pre {
+                font-size: 0.9rem;
+                line-height: 1.4;
+            }
         }
         .diagram-label {
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             font-weight: 800;
             color: #fcd34d;
             margin-bottom: 6px;
@@ -311,8 +342,8 @@
         .diagram-pre {
             margin: 0;
             font-family: Consolas, 'Courier New', monospace;
-            font-size: 0.96rem;
-            line-height: 1.5;
+            font-size: 1rem;
+            line-height: 1.55;
             white-space: pre;
             overflow-x: auto;
         }
@@ -632,6 +663,95 @@
             line-height: 1.55;
             margin-top: 10px;
         }
+        /* Overlay Animation Đang Gửi Bài (hiển thị rõ để HS không tưởng bị đơ) */
+        .submitting-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9900;
+        }
+        .submitting-overlay.open { display: flex; }
+        .submitting-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border: 4px solid #2563eb;
+            border-radius: 24px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.4);
+        }
+        .upload-anim-wrap {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .upload-spinner {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 6px solid #dbeafe;
+            border-top-color: #2563eb;
+            border-right-color: #38bdf8;
+            animation: examSpin 0.9s linear infinite;
+        }
+        .upload-cloud {
+            font-size: 2.1rem;
+            animation: examFloat 1.4s ease-in-out infinite;
+        }
+        @keyframes examSpin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes examFloat {
+            0%, 100% { transform: translateY(2px); }
+            50% { transform: translateY(-4px); }
+        }
+        .submitting-title {
+            margin: 0 0 6px;
+            font-size: 1.24rem;
+            font-weight: 900;
+            color: #14213d;
+        }
+        .submitting-status {
+            margin: 0 0 14px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #2563eb;
+            min-height: 22px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .progress-bar-anim {
+            width: 45%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #2563eb, #38bdf8, #22c55e);
+            animation: examProgressSlide 1.35s ease-in-out infinite;
+        }
+        @keyframes examProgressSlide {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(240%); }
+        }
+        .submitting-hint {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #64748b;
+        }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -685,16 +805,19 @@
                 <span id="c13ProgressBadge" class="badge-grade">0/4 câu</span>
             </h2>
 
-            <div class="diagram-box" id="c13DiagramBox">
-                <div class="diagram-label" id="c13ContextTitle">Quan sát sơ đồ:</div>
-                <pre class="diagram-pre" id="c13DiagramPre"></pre>
+            <div class="c13-layout">
+                <div class="diagram-box" id="c13DiagramBox">
+                    <div class="diagram-label" id="c13ContextTitle">Quan sát sơ đồ:</div>
+                    <pre class="diagram-pre" id="c13DiagramPre"></pre>
+                </div>
+
+                <div>
+                    <div id="c13QuestionsWrap"></div>
+                    <button type="button" id="btnNextToC14" class="btn-primary" disabled>
+                        Tiếp sang Câu 14 ➡️
+                    </button>
+                </div>
             </div>
-
-            <div id="c13QuestionsWrap"></div>
-
-            <button type="button" id="btnNextToC14" class="btn-primary" disabled>
-                Tiếp sang Câu 14 ➡️
-            </button>
         </section>
 
         <!-- ==================== BƯỚC 2: CÂU 14 (WORD / POWERPOINT & NỘP BÀI) ==================== -->
@@ -758,6 +881,22 @@
             </div>
         </section>
     </main>
+
+    <!-- OVERLAY ANIMATION ĐANG GỬI BÀI LÊN GOOGLE DRIVE -->
+    <div id="submittingOverlay" class="submitting-overlay" aria-live="polite">
+        <div class="submitting-card">
+            <div class="upload-anim-wrap">
+                <div class="upload-spinner"></div>
+                <div class="upload-cloud">☁️</div>
+            </div>
+            <h3 class="submitting-title">Đang gửi bài thi của em...</h3>
+            <p class="submitting-status" id="submittingStatusText">Đang tải tệp lên Google Drive (0 giây)</p>
+            <div class="progress-track">
+                <div class="progress-bar-anim"></div>
+            </div>
+            <div class="submitting-hint">⏳ Em chờ một chút nhé, đừng tắt hay tải lại trang web!</div>
+        </div>
+    </div>
 
     <!-- MODAL XÁC NHẬN TÊN HỌC SINH -->
     <div id="confirmModal" class="modal-backdrop">
@@ -1188,6 +1327,9 @@
                 document.getElementById(id).classList.toggle('hidden', idx !== stepIdx);
             });
 
+            const wrapEl = document.querySelector('.exam-wrap');
+            if (wrapEl) wrapEl.classList.toggle('wide-c13', stepIdx === 1);
+
             document.getElementById('stepPillC13').classList.toggle('hidden', !state.enableC13);
             document.querySelectorAll('.step-pill').forEach(el => {
                 const s = Number(el.dataset.step);
@@ -1585,8 +1727,42 @@
             }
         }
 
-        /* ================= GỬI BÀI LÊN EXAMHUB.GS (AUTO-RETRY 3 LẦN) ================= */
-        async function postExamPayloadWithRetry(payload, maxRetries = 3) {
+        /* ================= GỬI BÀI LÊN EXAMHUB.GS (AUTO-RETRY 3 LẦN + ANIMATION) ================= */
+        let _submitElapsedTimer = null;
+        let _submitBaseMsg = 'Đang tải tệp lên Google Drive';
+        let _submitStartMs = 0;
+
+        function openSubmittingOverlay(initialMsg) {
+            _submitStartMs = Date.now();
+            _submitBaseMsg = initialMsg || 'Đang tải tệp lên Google Drive';
+            const ov = document.getElementById('submittingOverlay');
+            const st = document.getElementById('submittingStatusText');
+            if (st) st.textContent = `${_submitBaseMsg}... (0 giây)`;
+            if (ov) ov.classList.add('open');
+            if (_submitElapsedTimer) clearInterval(_submitElapsedTimer);
+            _submitElapsedTimer = setInterval(() => {
+                const sec = Math.max(1, Math.floor((Date.now() - _submitStartMs) / 1000));
+                if (st) st.textContent = `${_submitBaseMsg}... (${sec} giây)`;
+            }, 500);
+        }
+
+        function updateSubmittingStatus(msg) {
+            _submitBaseMsg = msg;
+            const st = document.getElementById('submittingStatusText');
+            const sec = Math.max(0, Math.floor((Date.now() - _submitStartMs) / 1000));
+            if (st) st.textContent = `${_submitBaseMsg}... (${sec} giây)`;
+        }
+
+        function closeSubmittingOverlay() {
+            if (_submitElapsedTimer) {
+                clearInterval(_submitElapsedTimer);
+                _submitElapsedTimer = null;
+            }
+            const ov = document.getElementById('submittingOverlay');
+            if (ov) ov.classList.remove('open');
+        }
+
+        async function postExamPayloadWithRetry(payload, maxRetries = 3, onProgress = null) {
             const url = getGasUrl();
             if (!url) {
                 throw new Error('CHUA_CAU_HINH_GAS_URL');
@@ -1595,6 +1771,11 @@
             let lastErr = null;
             for (let attempt = 1; attempt <= maxRetries; attempt++) {
                 try {
+                    if (typeof onProgress === 'function') {
+                        onProgress(attempt === 1
+                            ? 'Đang tải tệp lên Google Drive & lưu bảng điểm'
+                            : `Mạng hơi chậm, đang thử gửi lại lần ${attempt}/${maxRetries}`);
+                    }
                     const res = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1606,6 +1787,9 @@
                     }
                     if (json && json.status === 'busy' && attempt < maxRetries) {
                         const waitMs = 900 * attempt + Math.floor(Math.random() * 1100);
+                        if (typeof onProgress === 'function') {
+                            onProgress(`Máy chủ đang ghi bài bạn khác, tự gửi lại lần ${attempt + 1}/${maxRetries}`);
+                        }
                         await new Promise(r => setTimeout(r, waitMs));
                         continue;
                     }
@@ -1614,6 +1798,9 @@
                     lastErr = err;
                     if (attempt < maxRetries) {
                         const waitMs = 900 * attempt + Math.floor(Math.random() * 1100);
+                        if (typeof onProgress === 'function') {
+                            onProgress(`Đang kết nối lại lần ${attempt + 1}/${maxRetries}`);
+                        }
                         await new Promise(r => setTimeout(r, waitMs));
                     }
                 }
@@ -1648,7 +1835,8 @@
 
             const submitBtn = document.getElementById('btnSubmitExam');
             submitBtn.disabled = true;
-            submitBtn.textContent = '☁️ Đang gửi bài lên hệ thống...';
+            submitBtn.textContent = '⏳ Đang gửi bài lên hệ thống...';
+            openSubmittingOverlay('Đang đóng gói & gửi bài lên Google Drive');
 
             const exam = getGradeExam(state.grade);
             const c13 = computeC13Result();
@@ -1666,7 +1854,7 @@
             });
 
             try {
-                const result = await postExamPayloadWithRetry(payload, 3);
+                const result = await postExamPayloadWithRetry(payload, 3, updateSubmittingStatus);
                 removePendingC13Record(state.classId, state.selectedStudent.stt);
 
                 const subInfo = {
@@ -1713,6 +1901,7 @@
                 `;
                 setStep(3);
             } finally {
+                closeSubmittingOverlay();
                 state.isSubmitting = false;
                 submitBtn.textContent = '✅ NỘP BÀI THI';
             }

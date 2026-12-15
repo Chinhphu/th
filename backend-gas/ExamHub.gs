@@ -219,17 +219,19 @@ function handleSubmitExam(data) {
     var prevHistory = '';
     var prevC13Auto = '';
     var prevC13Detail = '';
-    var prevDriveLinkFormula = '';
+    var prevDriveLinkText = '';
+    var prevDriveLinkUrl = '';
     var prevFileName = '';
 
     if (existingRow > 1) {
       var oldVals = sheet.getRange(existingRow, 1, 1, EXAM_HEADERS.length).getValues()[0];
-      var oldFormulas = sheet.getRange(existingRow, 12, 1, 1).getFormulas()[0];
+      var oldRich = sheet.getRange(existingRow, 12).getRichTextValue();
       prevCount = Number(oldVals[4]) || 0;
       prevC13Auto = oldVals[6];
       prevC13Teacher = oldVals[8];
       prevC14Teacher = oldVals[9];
-      prevDriveLinkFormula = oldFormulas[0] || oldVals[11] || '';
+      prevDriveLinkText = oldRich ? oldRich.getText() : String(oldVals[11] || '');
+      prevDriveLinkUrl = oldRich ? (oldRich.getLinkUrl() || '') : '';
       prevFileName = String(oldVals[12] || '');
       prevC13Detail = String(oldVals[13] || '');
       prevHistory = String(oldVals[15] || '');
@@ -244,10 +246,10 @@ function handleSubmitExam(data) {
     }
 
     var targetRow = existingRow > 1 ? existingRow : (sheet.getLastRow() + 1);
-    var totalFormula = '=IF(I' + targetRow + '<>"",I' + targetRow + ',N(G' + targetRow + '))+IF(J' + targetRow + '<>"",J' + targetRow + ',N(H' + targetRow + '))';
-    var linkCell = driveUrl
-      ? '=HYPERLINK("' + driveUrl + '","📄 Mở bài (' + savedFileName.replace(/"/g, '') + ')")'
-      : prevDriveLinkFormula;
+    var linkText = driveUrl
+      ? ('📄 Mở bài (' + savedFileName + ')')
+      : (prevDriveLinkText || '');
+    var finalLinkUrl = driveUrl || prevDriveLinkUrl;
 
     var statusText = driveFileId ? 'Đã nộp' : (prevFileName ? 'Đã nộp (Cập nhật C13)' : 'Chỉ có C13');
 
@@ -262,8 +264,8 @@ function handleSubmitExam(data) {
       c14AutoScore,
       prevC13Teacher,
       prevC14Teacher,
-      totalFormula,
-      linkCell,
+      '', // Cột K (Tổng TH) sẽ được ghi công thức chuẩn theo locale bên dưới
+      linkText,
       savedFileName || prevFileName,
       finalC13Detail,
       c14Detail,
@@ -272,14 +274,29 @@ function handleSubmitExam(data) {
 
     sheet.getRange(targetRow, 1, 1, EXAM_HEADERS.length).setValues([rowValues]);
 
-    // Gắn dropdown chấm đè 1 chạm cho cột I (C13 GV chốt) và J (C14 GV chốt)
-    applyScoreValidation(sheet, targetRow);
+    // Ghi Link Drive bằng RichTextValue (100% miễn nhiễm lỗi công thức HYPERLINK ở mọi locale)
+    if (finalLinkUrl && linkText) {
+      try {
+        var richLink = SpreadsheetApp.newRichTextValue()
+          .setText(linkText)
+          .setLinkUrl(finalLinkUrl)
+          .build();
+        sheet.getRange(targetRow, 12).setRichTextValue(richLink);
+      } catch (_) {}
+    }
 
-    // Tự động sắp xếp theo STT tăng dần để GV dễ tra cứu cuốn chiếu
+    // Tự động sắp xếp theo STT tăng dần trước rồi mới gắn công thức đúng dòng
     var lastRow = sheet.getLastRow();
     if (lastRow > 2) {
       sheet.getRange(2, 1, lastRow - 1, EXAM_HEADERS.length).sort({ column: 1, ascending: true });
+      targetRow = findStudentRowIndex(sheet, stt, studentName);
+      if (targetRow < 2) targetRow = lastRow;
     }
+
+    // Gắn dropdown chấm đè & công thức Tổng TH tương thích cả locale Tiếng Việt (;) lẫn Tiếng Anh (,)
+    var useSemi = isSemicolonFormulaLocale(sheet.getParent());
+    applyScoreValidation(sheet, targetRow, useSemi);
+    setSafeTotalFormula(sheet, targetRow, useSemi);
 
     return createJsonResponse({
       status: 'success',
@@ -376,10 +393,37 @@ function getOrCreateClassSheet(examId, classId) {
   return sheet;
 }
 
-function applyScoreValidation(sheet, rowIndex) {
+function isSemicolonFormulaLocale(ss) {
   try {
+    var locale = String((ss && ss.getSpreadsheetLocale()) || 'en_US').toLowerCase();
+    return /^(vi|fr|de|es|it|nl|pl|pt|ru|tr|id|sv|da|fi|nb|cs|hu|ro|uk)/i.test(locale);
+  } catch (_) {
+    return false;
+  }
+}
+
+function buildTotalFormulaForRow(rowIndex, sep) {
+  var r = String(rowIndex);
+  return '=IF(ISBLANK(I' + r + ')' + sep + 'N(G' + r + ')' + sep + 'I' + r + ')+IF(ISBLANK(J' + r + ')' + sep + 'N(H' + r + ')' + sep + 'J' + r + ')';
+}
+
+function setSafeTotalFormula(sheet, rowIndex, useSemi) {
+  var cell = sheet.getRange(rowIndex, 11);
+  var primarySep = useSemi ? ';' : ',';
+  var fallbackSep = useSemi ? ',' : ';';
+  cell.setFormula(buildTotalFormulaForRow(rowIndex, primarySep));
+  SpreadsheetApp.flush();
+  var disp = String(cell.getDisplayValue() || '');
+  if (disp.indexOf('#ERROR') === 0 || disp.indexOf('#NAME') === 0) {
+    cell.setFormula(buildTotalFormulaForRow(rowIndex, fallbackSep));
+  }
+}
+
+function applyScoreValidation(sheet, rowIndex, useSemi) {
+  try {
+    var choices = useSemi ? ['2', '1,5', '1', '0,5', '0'] : ['2', '1.5', '1', '0.5', '0'];
     var rule = SpreadsheetApp.newDataValidation()
-      .requireValueInList(['2.0', '1.5', '1.0', '0.5', '0'], true)
+      .requireValueInList(choices, true)
       .setAllowInvalid(true)
       .build();
     sheet.getRange(rowIndex, 9, 1, 2).setDataValidation(rule);
