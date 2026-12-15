@@ -531,7 +531,7 @@
                         </div>
                         <div class="step-card">
                             <span class="step-num">2</span>
-                            <div class="step-body"><b>Câu 13:</b> Làm 4 câu hỏi nhanh → Bấm <b>Tiếp sang Câu 14</b>.</div>
+                            <div class="step-body"><b>Câu 13:</b> Làm 2 câu hỏi nhanh → Bấm <b>Tiếp sang Câu 14</b>.</div>
                         </div>
                         <div class="step-card">
                             <span class="step-num">3</span>

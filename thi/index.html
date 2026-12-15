@@ -752,6 +752,40 @@
             font-weight: 700;
             color: #64748b;
         }
+        .skip-c14-wrap {
+            margin-top: 12px;
+            text-align: center;
+        }
+        .btn-skip-c14 {
+            background: transparent;
+            color: #64748b;
+            font-size: 0.84rem;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1.5px dashed #cbd5e1;
+            transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+        }
+        .btn-skip-c14:hover {
+            color: #b45309;
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+        .nudge-banner {
+            background: #fffbeb;
+            border: 2.5px solid #f59e0b;
+            color: #92400e;
+            border-radius: 14px;
+            padding: 11px 14px;
+            font-size: 0.94rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            animation: nudgeFadeIn 0.35s ease;
+        }
+        @keyframes nudgeFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -802,7 +836,7 @@
         <section id="step1" class="card hidden">
             <h2 class="card-title">
                 <span id="c13Title">Câu 13</span>
-                <span id="c13ProgressBadge" class="badge-grade">0/4 câu</span>
+                <span id="c13ProgressBadge" class="badge-grade">0/2 câu</span>
             </h2>
 
             <div class="c13-layout">
@@ -826,6 +860,10 @@
                 <span id="c14Title">Câu 14</span>
                 <span id="c14AppBadge" class="badge-grade">📝 Word</span>
             </h2>
+
+            <div id="c14SoftNudgeBox" class="nudge-banner hidden">
+                ⏰ <b>Đã hơi lâu rồi</b> — em làm tới đâu nhớ bấm <span class="kbd-chip">Ctrl + S</span> lưu bài và nộp tới đó nhé!
+            </div>
 
             <div class="alert-box warn" id="c14EmbeddedNotice" style="margin-bottom:14px;">
                 📄 <b>Đề bài Câu 14 đã ghi sẵn ngay bên trong tệp tải về!</b><br>
@@ -867,6 +905,12 @@
             <button type="button" id="btnSubmitExam" class="btn-success" disabled>
                 ✅ NỘP BÀI THI
             </button>
+
+            <div class="skip-c14-wrap">
+                <button type="button" id="btnSkipC14Submit" class="btn-skip-c14" title="Dành cho Giáo viên khi hết giờ hoặc học sinh không làm được Câu 14">
+                    ⏭️ Hết giờ / Chưa làm được Câu 14 — Chỉ nộp Câu 13 (GV)
+                </button>
+            </div>
         </section>
 
         <!-- ==================== BƯỚC 3: HOÀN TẤT & LƯỢT TIẾP THEO ==================== -->
@@ -943,7 +987,7 @@
 
                 <label style="display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;font-size:0.92rem;cursor:pointer;">
                     <input type="checkbox" id="chkEnableC13" checked>
-                    <span>Bật Câu 13 (4 câu trắc nghiệm tình huống trước khi nộp file)</span>
+                    <span>Bật Câu 13 (2 câu trắc nghiệm tình huống trước khi nộp file)</span>
                 </label>
 
                 <label class="field-label" for="bookmarkUrlBox">Link nhanh giữ sẵn Lớp & Tuần (để ghim trên 10 máy / 2 laptop):</label>
@@ -1491,6 +1535,30 @@
         }
 
         /* ================= BƯỚC 2: CÂU 14 (TẢI PHÔI, KIỂM TRA & CHẤM NGẦM) ================= */
+        let _c14SoftNudgeTimer = null;
+
+        function clearSoftNudgeTimer() {
+            if (_c14SoftNudgeTimer) {
+                clearTimeout(_c14SoftNudgeTimer);
+                _c14SoftNudgeTimer = null;
+            }
+            const box = document.getElementById('c14SoftNudgeBox');
+            if (box) box.classList.add('hidden');
+        }
+
+        function startSoftNudgeTimer() {
+            clearSoftNudgeTimer();
+            const sec = Number(CFG.softNudgeSeconds);
+            if (!sec || sec <= 0) return;
+            _c14SoftNudgeTimer = setTimeout(() => {
+                const step2 = document.getElementById('step2');
+                const box = document.getElementById('c14SoftNudgeBox');
+                if (box && step2 && !step2.classList.contains('hidden')) {
+                    box.classList.remove('hidden');
+                }
+            }, sec * 1000);
+        }
+
         function prepareC14Step(exam) {
             document.getElementById('c14Title').textContent = exam.c14.title;
             document.getElementById('c14AppBadge').textContent = `${exam.appIcon} ${exam.appName} (.${exam.ext})`;
@@ -1506,8 +1574,16 @@
             fileInput.value = '';
             fileInput.accept = '.' + exam.ext;
 
+            const skipBtn = document.getElementById('btnSkipC14Submit');
+            if (skipBtn) {
+                skipBtn.textContent = state.enableC13
+                    ? '⏭️ Hết giờ / Chưa làm được Câu 14 — Chỉ nộp Câu 13 (GV)'
+                    : '⏭️ Hết giờ / Bỏ qua em này → Lượt bạn tiếp theo (GV)';
+            }
+
             resetFileDropzoneUi();
             document.getElementById('btnSubmitExam').disabled = true;
+            startSoftNudgeTimer();
         }
 
         function resetFileDropzoneUi() {
@@ -1606,8 +1682,7 @@
                             const hasAnyColor = sl.paragraphs.some(p => p.hasNonBlackColor);
                             const hasAnyBold = sl.paragraphs.some(p => p.anyBold || p.bold);
                             const hasAnyBullet = sl.paragraphs.some(p => p.hasBullet);
-                            const maxSz = sl.paragraphs.reduce((m, p) => Math.max(m, Number(p.maxFontSizePt) || Number(p.fontSizePt) || 0), 0);
-                            if (!hasAnyColor && !hasAnyBold && !hasAnyBullet && maxSz <= 27) {
+                            if (!hasAnyColor && !hasAnyBold && !hasAnyBullet) {
                                 isUnedited = true;
                             }
                         }
@@ -1854,6 +1929,7 @@
 
         async function submitCurrentStudentExam() {
             if (state.isSubmitting || !state.selectedStudent || !state.selectedFile) return;
+            clearSoftNudgeTimer();
             state.isSubmitting = true;
 
             const submitBtn = document.getElementById('btnSubmitExam');
@@ -1943,8 +2019,96 @@
             }
         }
 
+        async function submitC13OnlyEscapeHatch() {
+            if (state.isSubmitting || !state.selectedStudent) return;
+            if (!state.enableC13) {
+                if (window.confirm(`Bỏ qua lượt của ${state.selectedStudent.name} để chuyển sang bạn tiếp theo?`)) {
+                    resetForNextStudent();
+                }
+                return;
+            }
+            const okConfirm = window.confirm(
+                `Xác nhận HẾT GIỜ / CHƯA LÀM ĐƯỢC CÂU 14 cho học sinh:\n` +
+                `${pad2(state.selectedStudent.stt)} – ${state.selectedStudent.name}\n\n` +
+                `Hệ thống sẽ gửi ngay kết quả Câu 13 (Câu 14 ghi nhận 0 điểm, không gửi tệp) và chuyển sang bạn tiếp theo.`
+            );
+            if (!okConfirm) return;
+
+            clearSoftNudgeTimer();
+            state.isSubmitting = true;
+            openSubmittingOverlay('Đang ghi nhận kết quả Câu 13 lên Google Sheets');
+
+            const nowMs = Date.now();
+            const totalSec = state.turnStartedAt ? Math.max(1, Math.round((nowMs - state.turnStartedAt) / 1000)) : 0;
+            const c14StartMs = state.c13FinishedAt || state.turnStartedAt || nowMs;
+            const c14Sec = Math.max(1, Math.round((nowMs - c14StartMs) / 1000));
+            const exam = getGradeExam(state.grade);
+            const c13 = computeC13Result();
+            const vLabel = exam.variantLabel || 'Đề A';
+            const c14Note = `[${vLabel} · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)}] Hết giờ / Chưa làm được Câu 14 (GV chốt)`;
+
+            const payload = await buildSignedPayload({
+                classId: state.classId,
+                stt: state.selectedStudent.stt,
+                studentName: state.selectedStudent.name,
+                c13Score: c13.score,
+                c13Detail: c13.detail,
+                c14AutoScore: 0,
+                c14Detail: c14Note,
+                fileName: '',
+                fileExt: '',
+                fileBase64: ''
+            });
+
+            try {
+                const result = await postExamPayloadWithRetry(payload, 3, updateSubmittingStatus);
+                removePendingC13Record(state.classId, state.selectedStudent.stt);
+                const subInfo = {
+                    displayTime: result.displayTime || '',
+                    submitCount: result.submitCount || 1
+                };
+                state.submittedMap[String(state.selectedStudent.stt)] = subInfo;
+                markLocalSubmitted(state.classId, state.selectedStudent.stt, subInfo);
+
+                document.getElementById('doneEmoji').textContent = '✅';
+                const titleEl = document.getElementById('doneTitle');
+                titleEl.textContent = 'ĐÃ GHI NHẬN BÀI LÀM!';
+                titleEl.classList.remove('offline');
+                document.getElementById('doneMeta').innerHTML = `
+                    <div><b>Học sinh:</b> ${pad2(state.selectedStudent.stt)} – ${esc(state.selectedStudent.name)}</div>
+                    <div><b>Lớp:</b> ${esc(state.classId.replace(/_/g, '/'))}</div>
+                    <div><b>Trạng thái:</b> Đã ghi nhận phần Câu 13 (chưa nộp tệp Câu 14)</div>
+                    <div><b>Thời gian:</b> ${esc(result.displayTime || 'Vừa xong')}</div>
+                    <div style="margin-top:8px;color:#15803d;">Em nhẹ nhàng về chỗ để bạn tiếp theo lên thi nhé!</div>
+                `;
+                setStep(3);
+            } catch (err) {
+                savePendingC13Record(state.classId, state.selectedStudent.stt, {
+                    classId: state.classId,
+                    stt: state.selectedStudent.stt,
+                    studentName: state.selectedStudent.name,
+                    c13Score: c13.score,
+                    c13Detail: c13.detail,
+                    expectedFileName: state.starterFileName
+                });
+                document.getElementById('doneEmoji').textContent = '💾';
+                const titleEl = document.getElementById('doneTitle');
+                titleEl.textContent = 'ĐÃ LƯU TẠM KẾT QUẢ CÂU 13!';
+                titleEl.classList.add('offline');
+                document.getElementById('doneMeta').innerHTML = `
+                    <div><b>Học sinh:</b> ${pad2(state.selectedStudent.stt)} – ${esc(state.selectedStudent.name)}</div>
+                    <div style="margin-top:6px;">✅ Kết quả Câu 13 đã lưu tạm trên máy này. Bấm <b>Lượt bạn tiếp theo</b> cho khỏi kẹt ca thi!</div>
+                `;
+                setStep(3);
+            } finally {
+                closeSubmittingOverlay();
+                state.isSubmitting = false;
+            }
+        }
+
         /* ================= LƯỢT BẠN TIẾP THEO (GIỮ NGUYÊN LỚP & BỘ LỌC) ================= */
         function resetForNextStudent() {
+            clearSoftNudgeTimer();
             state.selectedStudent = null;
             state.c13Shuffled = [];
             state.c13Answers = {};
@@ -1955,8 +2119,8 @@
             state.c14Detail = '';
             state.starterDownloaded = false;
             state.starterSha256 = '';
-            state.turnStartedAt = Date.now();
-            state.c13FinishedAt = state.enableC13 ? 0 : Date.now();
+            state.turnStartedAt = 0;
+            state.c13FinishedAt = 0;
             state.searchQuery = '';
             document.getElementById('studentSearch').value = '';
             document.getElementById('examFileInput').value = '';
@@ -2289,6 +2453,7 @@
             });
 
             document.getElementById('btnSubmitExam').onclick = submitCurrentStudentExam;
+            document.getElementById('btnSkipC14Submit').onclick = submitC13OnlyEscapeHatch;
             document.getElementById('btnNextStudent').onclick = resetForNextStudent;
         }
 

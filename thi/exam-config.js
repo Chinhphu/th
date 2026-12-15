@@ -14,13 +14,31 @@
 (function (window) {
     'use strict';
 
-    /* ================= HÀM DỰNG NHANH MÃ ĐỀ TƯƠNG ĐƯƠNG (DRY) ================= */
-    function makeGrade4Variant({ code, rootDir, subDir, copyDir, fileName, renameTo, slideTitle, lines }) {
+    /* ================= HÀM DỰNG NHANH MÃ ĐỀ TƯƠNG ĐƯƠNG (SIÊU GỌN ~2 PHÚT/EM) ================= */
+    function makeGrade4Variant({ code, rootDir, subDir, copyDir, fileName, actionType, slideTitle, lines }) {
+        const isMove = actionType === 'move';
+        const q2Text = isMove
+            ? `DI CHUYỂN ${fileName} sang ${copyDir} (${subDir} không còn tệp), em dùng lệnh nào?`
+            : `SAO CHÉP ${fileName} sang ${copyDir} (cả 2 nơi đều có tệp), em dùng lệnh nào?`;
+        const q2Opts = isMove
+            ? [
+                { key: 'A', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: true },
+                { key: 'B', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: false },
+                { key: 'C', text: 'Delete → Paste', correct: false },
+                { key: 'D', text: 'Rename → Paste', correct: false }
+            ]
+            : [
+                { key: 'A', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: true },
+                { key: 'B', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: false },
+                { key: 'C', text: 'Delete → Paste', correct: false },
+                { key: 'D', text: 'Rename → Paste', correct: false }
+            ];
+
         return {
             code,
             c13: {
                 title: 'Câu 13: Thao tác với tệp và thư mục (2,0 điểm)',
-                pointsPerQuestion: 0.5,
+                pointsPerQuestion: 1.0,
                 contextTitle: 'Quan sát cấu trúc thư mục dưới đây:',
                 visualDiagram: [
                     `📁 ${rootDir}`,
@@ -41,33 +59,8 @@
                     },
                     {
                         id: `k4_${code}_q2`,
-                        text: `SAO CHÉP ${fileName} sang ${copyDir} (cả 2 nơi đều có), em dùng lệnh nào?`,
-                        options: [
-                            { key: 'A', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: true },
-                            { key: 'B', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: false },
-                            { key: 'C', text: 'Delete → Paste', correct: false },
-                            { key: 'D', text: 'Rename → Paste', correct: false }
-                        ]
-                    },
-                    {
-                        id: `k4_${code}_q3`,
-                        text: `DI CHUYỂN ${fileName} sang ${copyDir} (${subDir} không còn tệp), em dùng lệnh nào?`,
-                        options: [
-                            { key: 'A', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: true },
-                            { key: 'B', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: false },
-                            { key: 'C', text: 'New folder → Paste', correct: false },
-                            { key: 'D', text: 'Rename → Copy', correct: false }
-                        ]
-                    },
-                    {
-                        id: `k4_${code}_q4`,
-                        text: `Đổi tên thư mục ${copyDir} thành ${renameTo}, em chọn lệnh nào?`,
-                        options: [
-                            { key: 'A', text: 'Rename', correct: true },
-                            { key: 'B', text: 'Copy', correct: false },
-                            { key: 'C', text: 'Cut', correct: false },
-                            { key: 'D', text: 'Paste', correct: false }
-                        ]
+                        text: q2Text,
+                        options: q2Opts
                     }
                 ]
             },
@@ -77,14 +70,13 @@
                 workSlideIndex: 1,
                 promptTitle: 'CÂU 14 — THỰC HÀNH POWERPOINT (Bấm sang Trang 2 để làm)',
                 promptLines: [
-                    `1. Tiêu đề "${slideTitle}": In đậm (B), cỡ ≥ 36, đổi màu chữ khác đen.`,
-                    '2. Nội dung 3 dòng: Bật gạch đầu dòng (Bullets), cỡ ≥ 22.',
-                    '3. Làm xong bấm Ctrl + S để lưu bài rồi nộp!'
+                    `1. Tiêu đề "${slideTitle}": In đậm (B) và đổi màu chữ khác đen.`,
+                    '2. Nội dung 3 dòng: Bật gạch đầu dòng (Bullets) → Bấm Ctrl + S lưu bài!'
                 ],
                 workSlide: {
                     title: slideTitle,
                     titleStyle: {
-                        fontSizePt: 26,
+                        fontSizePt: 34,
                         bold: false,
                         color: '000000',
                         fontName: 'Arial',
@@ -92,7 +84,7 @@
                     },
                     lines: lines,
                     bodyStyle: {
-                        fontSizePt: 18,
+                        fontSizePt: 22,
                         bold: false,
                         color: '000000',
                         fontName: 'Arial',
@@ -102,16 +94,16 @@
                     bgHex: 'FFFFFF',
                     hasImage: false
                 },
+                // 3 quy tắc chấm chi tiết (0,5 + 0,5 + 1,0 = 2,0 điểm) để ghi nhận công bằng từng phần nhỏ
                 rules: [
                     {
-                        id: `k4_${code}_title_bold_size`,
-                        name: 'Tiêu đề In đậm & Cỡ ≥ 36',
+                        id: `k4_${code}_title_bold`,
+                        name: 'Tiêu đề In đậm (B)',
                         points: 0.5,
                         type: 'slide_para_format',
                         slideIndex: 1,
                         target: 'title',
-                        requireBold: true,
-                        minSizePt: 36
+                        requireBold: true
                     },
                     {
                         id: `k4_${code}_title_color`,
@@ -125,21 +117,11 @@
                     {
                         id: `k4_${code}_body_bullets`,
                         name: 'Nội dung có Gạch đầu dòng (Bullets)',
-                        points: 0.5,
+                        points: 1.0,
                         type: 'slide_para_format',
                         slideIndex: 1,
                         target: 'body',
                         requireBullet: true,
-                        minMatchedParas: 2
-                    },
-                    {
-                        id: `k4_${code}_body_size`,
-                        name: 'Nội dung cỡ chữ ≥ 22',
-                        points: 0.5,
-                        type: 'slide_para_format',
-                        slideIndex: 1,
-                        target: 'body',
-                        minSizePt: 22,
                         minMatchedParas: 2
                     }
                 ]
@@ -147,12 +129,12 @@
         };
     }
 
-    function makeGrade5Variant({ code, rootDir, branch1, fileName, branch2, branch3, docTitle, titleMatch, colorCode, colorLabel, bodyMatch, bodyPreview, paragraphs, imageTheme }) {
+    function makeGrade5Variant({ code, rootDir, branch1, fileName, branch2, branch3, docTitle, titleMatch, colorCode, colorLabel, paragraphs, imageTheme }) {
         return {
             code,
             c13: {
                 title: 'Câu 13: Cây thư mục (2,0 điểm)',
-                pointsPerQuestion: 0.5,
+                pointsPerQuestion: 1.0,
                 contextTitle: 'Quan sát sơ đồ cây thư mục dưới đây:',
                 visualDiagram: [
                     `📁 ${rootDir}`,
@@ -164,16 +146,6 @@
                 questions: [
                     {
                         id: `k5_${code}_q1`,
-                        text: `Thư mục mẹ trực tiếp của ${branch1} là thư mục nào?`,
-                        options: [
-                            { key: 'A', text: rootDir, correct: true },
-                            { key: 'B', text: branch2, correct: false },
-                            { key: 'C', text: branch3, correct: false },
-                            { key: 'D', text: fileName, correct: false }
-                        ]
-                    },
-                    {
-                        id: `k5_${code}_q2`,
                         text: `Tạo thư mục con ${branch2} trong ${rootDir}, em mở thư mục nào trước?`,
                         options: [
                             { key: 'A', text: rootDir, correct: true },
@@ -183,18 +155,8 @@
                         ]
                     },
                     {
-                        id: `k5_${code}_q3`,
-                        text: `Chuyển ${branch3} từ trong ${branch2} ra lại ${rootDir}, em dùng lệnh nào?`,
-                        options: [
-                            { key: 'A', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: true },
-                            { key: 'B', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: false },
-                            { key: 'C', text: 'Rename → Delete', correct: false },
-                            { key: 'D', text: 'New folder → Copy', correct: false }
-                        ]
-                    },
-                    {
-                        id: `k5_${code}_q4`,
-                        text: `Đường dẫn nào đúng vị trí tệp ${fileName}?`,
+                        id: `k5_${code}_q2`,
+                        text: `Đường dẫn nào chỉ đúng vị trí tệp ${fileName}?`,
                         options: [
                             { key: 'A', text: `${rootDir} \\ ${branch1} \\ ${fileName}`, correct: true },
                             { key: 'B', text: `${branch1} \\ ${rootDir} \\ ${fileName}`, correct: false },
@@ -210,45 +172,35 @@
                 imageTheme: imageTheme || 'tree',
                 promptHeading: 'CÂU 14 — THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG XÓA KHUNG NÀY',
                 promptLines: [
-                    `1. Tiêu đề "${docTitle}": In đậm (B), căn giữa, cỡ ≥ 16, ${colorLabel}.`,
-                    `2. Đoạn 1 ("${bodyPreview}..."): Cỡ chữ ≥ 14.`,
-                    '3. Hình ảnh: Layout Options → Square → Bấm Ctrl + S lưu bài!'
+                    `1. Tiêu đề "${docTitle}": In đậm (B) và đổi sang ${colorLabel}.`,
+                    '2. Hình ảnh: Bấm Layout Options → chọn Square → Bấm Ctrl + S lưu bài!'
                 ],
                 starterDocx: {
                     title: docTitle,
                     paragraphs: paragraphs
                 },
+                // 3 quy tắc chấm chi tiết (0,5 + 0,5 + 1,0 = 2,0 điểm)
                 rules: [
                     {
-                        id: `k5_${code}_title_bold_center`,
-                        name: 'Tiêu đề In đậm & Căn giữa',
+                        id: `k5_${code}_title_bold`,
+                        name: 'Tiêu đề In đậm (B)',
                         points: 0.5,
                         type: 'paragraph_format',
                         match: titleMatch,
-                        bold: true,
-                        align: 'center'
+                        bold: true
                     },
                     {
-                        id: `k5_${code}_title_size_color`,
-                        name: `Tiêu đề Cỡ ≥ 16 & ${colorLabel}`,
+                        id: `k5_${code}_title_color`,
+                        name: `Tiêu đề đổi ${colorLabel}`,
                         points: 0.5,
                         type: 'paragraph_format',
                         match: titleMatch,
-                        fontSize: { min: 16 },
                         color: colorCode
-                    },
-                    {
-                        id: `k5_${code}_body_size`,
-                        name: 'Đoạn nội dung cỡ chữ ≥ 14',
-                        points: 0.5,
-                        type: 'paragraph_format',
-                        match: bodyMatch,
-                        fontSize: { min: 14 }
                     },
                     {
                         id: `k5_${code}_img_square`,
                         name: 'Bố trí hình ảnh kiểu Square',
-                        points: 0.5,
+                        points: 1.0,
                         type: 'image_wrap',
                         expectedWrap: 'square'
                     }
@@ -266,6 +218,9 @@
         SECRET_SALT: 'TieuHoc_ExamHub_HK1_2026_2027!@#',
 
         maxFileSizeMB: 10,
+
+        // Mốc nhắc dịu nhẹ (giây) ở bước Câu 14 (0 = tắt; mặc định 180 = 3 phút, KHÔNG hiện đồng hồ đếm ngược)
+        softNudgeSeconds: 180,
 
         weekFilters: [
             { id: 'all', label: 'Tất cả' },
@@ -298,7 +253,7 @@
                                 subDir: 'BaiTrinhChieu',
                                 copyDir: 'BanSao',
                                 fileName: 'QueHuong.pptx',
-                                renameTo: 'HinhAnh',
+                                actionType: 'copy',
                                 slideTitle: 'QUÊ HƯƠNG EM',
                                 lines: [
                                     'Trường Tiểu học Trưng Vương thân yêu',
@@ -312,7 +267,7 @@
                                 subDir: 'TrinhChieu',
                                 copyDir: 'LuuTru',
                                 fileName: 'MaiTruong.pptx',
-                                renameTo: 'TuLieu',
+                                actionType: 'move',
                                 slideTitle: 'MÁI TRƯỜNG CỦA EM',
                                 lines: [
                                     'Sân trường rộng rãi có nhiều hàng cây xanh',
@@ -326,7 +281,7 @@
                                 subDir: 'SanPham',
                                 copyDir: 'Nhom4',
                                 fileName: 'NgayTet.pptx',
-                                renameTo: 'KetQua',
+                                actionType: 'copy',
                                 slideTitle: 'NGÀY TẾT QUÊ EM',
                                 lines: [
                                     'Hoa mai vàng nở rộ trước hiên nhà',
