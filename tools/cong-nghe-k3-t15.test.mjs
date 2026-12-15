@@ -28,11 +28,13 @@ test('Công nghệ 3 – Tiết 15 tuân thủ Tầng 1, giao diện Khối 3 m�
     assert.match(indexHtml, /buildLessonStorageKey/);
     assert.match(indexHtml, /BÀI 6: AN TOÀN VỚI MÔI TRƯỜNG CÔNG NGHỆ TRONG GIA ĐÌNH \(TIẾT 1\)/);
     assert.doesNotMatch(indexHtml, /class="nb-content"/);
-    // Kiểm tra giao diện Khối 3 đời mới + khung tranh lớn Đợt 1
+    // Kiểm tra giao diện Khối 3 đời mới + khung tranh lớn Đợt 1 + khóa đủ lượt Đợt 2 + không lộ TT27 trên slide
     assert.match(indexHtml, /id="btn-hamburger"/);
     assert.match(indexHtml, /class="top-nav"/);
     assert.match(indexHtml, /class="d1-hero-stage"/);
     assert.match(indexHtml, /class="finger-legend-strip"/);
+    assert.match(indexHtml, /getRound2QuotaInfo/);
+    assert.doesNotMatch(indexHtml, /TT27|Thông tư 27/);
 });
 
 test('Công nghệ 3 – Tiết 15 dùng ảnh .png Hình 1a–1g và Đợt 2 luôn đủ 6 thẻ SGK + chia đều 2–6 tổ', () => {

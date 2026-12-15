@@ -60,15 +60,15 @@
     .btn-hamburger-toggle:hover { background: #1e293b; transform: scale(1.06); }
     .btn-hamburger-toggle:active { transform: scale(0.95); }
 
-    /* Bố cục 2 cột hiện đại Khối 3 */
+    /* Bố cục 2 cột hiện đại Khối 3 (tối ưu chiều rộng sân khấu TV) */
     #app-shell {
       display: none;
       width: 100%;
       max-width: 1920px;
       margin: 0 auto;
-      padding: 12px 16px 80px;
-      grid-template-columns: minmax(0, 1fr) 340px;
-      gap: 16px;
+      padding: 10px 14px 48px;
+      grid-template-columns: minmax(0, 1fr) 315px;
+      gap: 14px;
       align-items: start;
     }
     #app-shell.active { display: grid; }
@@ -77,17 +77,17 @@
 
     .main-stage { min-width: 0; }
 
-    /* Topbar tối màu + Tab chuyển trực tiếp 8 slide */
+    /* Topbar tối màu gọn 1 dòng + Tab chuyển trực tiếp 8 slide */
     .top-nav {
       background: #0f172a;
-      border-radius: 18px;
-      padding: 10px 14px 10px 56px;
-      margin-bottom: 14px;
+      border-radius: 16px;
+      padding: 8px 14px 8px 56px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
     }
     .top-lesson-meta {
@@ -141,16 +141,16 @@
       background: #ffffff;
       border: 3px solid #cbd5e1;
       border-radius: 22px;
-      padding: 18px 22px;
+      padding: 14px 18px;
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
     }
     .stage-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .sgk-badge {
       display: inline-flex;
@@ -160,19 +160,19 @@
       color: #c2410c;
       border: 2px solid #fdba74;
       border-radius: 999px;
-      padding: 4px 13px;
+      padding: 5px 14px;
       font-weight: 900;
-      font-size: 0.9rem;
+      font-size: 0.96rem;
     }
     .slide-title {
       margin: 0 0 6px;
-      font-size: clamp(1.55rem, 2.3vw, 2.15rem);
+      font-size: clamp(1.6rem, 2.3vw, 2.2rem);
       font-weight: 900;
       color: var(--k3-primary-dark);
       line-height: 1.24;
     }
     .lead-text {
-      font-size: 1.06rem;
+      font-size: 1.1rem;
       font-weight: 700;
       line-height: 1.45;
       color: #334155;
@@ -410,27 +410,36 @@
       background: #f8fafc;
       border: 2.5px solid #cbd5e1;
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
-      gap: 12px;
+      gap: 14px;
       align-items: flex-start;
     }
-    .rule-icon { font-size: 1.85rem; line-height: 1; flex-shrink: 0; }
-    .rule-body strong { display: block; font-size: 1.06rem; font-weight: 900; color: #0f172a; margin-bottom: 3px; }
-    .rule-body span { display: block; font-size: 0.94rem; font-weight: 700; color: #334155; line-height: 1.38; }
+    .rule-icon { font-size: 2.1rem; line-height: 1; flex-shrink: 0; }
+    .rule-body strong { display: block; font-size: 1.18rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+    .rule-body span { display: block; font-size: 1.04rem; font-weight: 700; color: #334155; line-height: 1.42; }
 
-    /* ========= ĐỢT 1: TRANH TO NHẤT Ở TRÊN, ĐÁP ÁN 1-2-3-4 GỌN Ở DƯỚI ========= */
+    /* ========= ĐỢT 1: BỐ CỤC TỐI ƯU ẢNH 4:3 SIÊU TO + ĐÁP ÁN 1-4 CHỮ LỚN ========= */
+    .d1-tv-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(330px, 0.92fr);
+      gap: 16px;
+      align-items: stretch;
+    }
     .d1-hero-stage {
       background: #f8fafc;
       border: 3px solid #cbd5e1;
       border-radius: 20px;
-      padding: 12px;
-      margin-bottom: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
     .d1-hero-frame {
       position: relative;
       width: 100%;
-      height: clamp(320px, 47vh, 520px);
+      aspect-ratio: 4 / 3;
+      max-height: 62vh;
       background: #ffffff;
       border: 2px solid #e2e8f0;
       border-radius: 14px;
@@ -439,6 +448,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 0 auto;
     }
     .d1-hero-frame img {
       width: 100%;
@@ -448,48 +458,48 @@
     }
     .picture-zoom-hint {
       position: absolute;
-      right: 12px;
-      bottom: 12px;
+      right: 10px;
+      bottom: 10px;
       background: rgba(15, 23, 42, 0.78);
       color: #ffffff;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 800;
     }
     .d1-hero-caption {
-      margin-top: 8px;
-      padding: 8px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
       background: #ffffff;
       border: 2px solid #e2e8f0;
-      font-size: 1.02rem;
-      font-weight: 800;
+      font-size: clamp(1.08rem, 1.45vw, 1.26rem);
+      font-weight: 900;
       color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      line-height: 1.38;
     }
 
-    /* Hàng quy ước 4 số ngón tay nhỏ gọn nằm ngang dưới tranh */
+    .d1-control-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    /* 4 THẺ QUY ƯỚC NGÓN TAY TO RÕ CHO HỌC SINH CUỐI LỚP NHÌN 10M */
     .finger-legend-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
     .finger-chip {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 13px;
-      border: 2px solid #cbd5e1;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 15px;
+      border: 3px solid #cbd5e1;
       background: #ffffff;
-      font-size: 0.96rem;
+      font-size: clamp(1.12rem, 1.5vw, 1.36rem);
       font-weight: 900;
       color: #0f172a;
       transition: all 0.15s ease;
@@ -497,43 +507,51 @@
     .finger-chip.is-correct-answer {
       border-color: #16a34a !important;
       background: #dcfce7 !important;
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.28);
-      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.28);
+      transform: scale(1.03);
     }
     .finger-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 1.42rem;
       font-weight: 900;
       color: #ffffff;
       flex-shrink: 0;
     }
 
-    /* Bảng chấm đồng loạt gọn dạng lưới 2 cột (Kiểu 2) */
+    /* Bảng chấm đồng loạt (Kiểu 2) gọn, đều, không bị lẻ hàng */
     .batch-board {
       background: #f8fafc;
       border: 2.5px solid #cbd5e1;
       border-radius: 18px;
       padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
     }
     .batch-board-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
       font-weight: 900;
       color: #1e293b;
-      font-size: 0.96rem;
+      font-size: 1rem;
+    }
+    .team-pick-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .team-pick-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
     .team-pick-row {
@@ -541,7 +559,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 11px;
+      padding: 8px 12px;
       border-radius: 13px;
       border: 2px solid #cbd5e1;
       background: #ffffff;
@@ -556,17 +574,17 @@
     .team-pick-row.res-correct { border-color: #16a34a; background: #dcfce7; }
     .team-pick-row.res-shield { border-color: #2563eb; background: #dbeafe; }
     .team-pick-row.res-wrong { border-color: #dc2626; background: #fee2e2; }
-    .team-pick-label { font-size: 0.98rem; font-weight: 900; color: #0f172a; }
-    .pick-btn-group { display: flex; gap: 5px; }
+    .team-pick-label { font-size: 1.06rem; font-weight: 900; color: #0f172a; }
+    .pick-btn-group { display: flex; gap: 6px; }
     .pick-num-btn {
-      min-width: 38px;
-      height: 36px;
-      padding: 0 10px;
-      border-radius: 9px;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 10px;
       border: 2px solid #cbd5e1;
       background: #f8fafc;
       color: #1e293b;
-      font-size: 1rem;
+      font-size: 1.14rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -575,49 +593,55 @@
       background: var(--k3-primary);
       border-color: var(--k3-primary-dark);
       color: #ffffff;
-      box-shadow: 0 2px 0 var(--k3-primary-dark);
+      box-shadow: 0 3px 0 var(--k3-primary-dark);
     }
     .pick-num-btn:disabled { cursor: default; opacity: 0.72; }
     .pick-result-badge {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 900;
-      padding: 3px 9px;
-      border-radius: 8px;
+      padding: 4px 10px;
+      border-radius: 9px;
       white-space: nowrap;
+    }
+    .btn-grade-full {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1.14rem;
+      margin-top: auto;
     }
     .answer-reveal-box {
       margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: 14px;
+      padding: 14px 18px;
+      border-radius: 15px;
       border: 2.5px solid #16a34a;
       background: #f0fdf4;
       color: #14532d;
-      font-size: 1rem;
+      font-size: 1.12rem;
       font-weight: 800;
       line-height: 1.45;
     }
     .shield-award-box {
       margin-top: 12px;
-      padding: 14px 16px;
+      padding: 14px 18px;
       border-radius: 16px;
       border: 2.5px solid #3b82f6;
       background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
     }
-    .shield-award-box h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 900; color: #1d4ed8; }
+    .shield-award-box h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 900; color: #1d4ed8; }
     .team-target-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
     .team-target-pill {
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 2px solid #93c5fd;
       background: #ffffff;
       color: #1e3a8a;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 900;
       cursor: pointer;
     }
     .team-target-pill.active { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
 
-    /* ========= ĐỢT 2: HOT POTATO ========= */
+    /* ========= ĐỢT 2: HOT POTATO CHỮ TO RÕ ========= */
     .holder-banner {
       display: flex;
       align-items: center;
@@ -628,45 +652,71 @@
       border-radius: 16px;
       background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
       border: 3px solid #f97316;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .holder-banner-main { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 900; color: #9a3412; }
+    .d2-quota-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .d2-quota-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+    .d2-quota-pill.full {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+    .d2-quota-pill.current {
+      background: #ffedd5;
+      border-color: #f97316;
+      color: #9a3412;
+    }
+    .holder-banner-main { font-size: clamp(1.25rem, 2.2vw, 1.68rem); font-weight: 900; color: #9a3412; }
     .bonus-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: #fef3c7;
       border: 2px solid #f59e0b;
       color: #92400e;
-      font-size: 0.86rem;
+      font-size: 0.92rem;
       font-weight: 900;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .hot-card {
       background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
       border: 3.5px solid #f97316;
       border-radius: 24px;
-      padding: 24px 26px;
+      padding: 26px 28px;
       text-align: center;
       box-shadow: 0 12px 28px rgba(249, 115, 22, 0.12);
     }
-    .hot-card-icon { font-size: 3.5rem; line-height: 1.1; margin-bottom: 8px; }
-    .hot-card-title { font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 900; color: #0f172a; margin: 0 0 8px; }
-    .hot-card-prompt { font-size: clamp(1.08rem, 1.65vw, 1.32rem); font-weight: 700; color: #334155; margin: 0 auto 20px; max-width: 760px; }
+    .hot-card-icon { font-size: 4.2rem; line-height: 1.08; margin-bottom: 10px; }
+    .hot-card-title { font-size: clamp(1.8rem, 2.9vw, 2.55rem); font-weight: 900; color: #0f172a; margin: 0 0 10px; }
+    .hot-card-prompt { font-size: clamp(1.22rem, 1.85vw, 1.52rem); font-weight: 800; color: #334155; margin: 0 auto 24px; max-width: 820px; line-height: 1.45; }
     .hot-choice-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      max-width: 720px;
+      gap: 18px;
+      max-width: 780px;
       margin: 0 auto;
     }
     .btn-hot-choice {
-      padding: 20px 18px;
-      border-radius: 18px;
+      padding: 24px 20px;
+      border-radius: 20px;
       border: 3.5px solid #0f172a;
-      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
       font-weight: 900;
       cursor: pointer;
       transition: transform 0.14s ease;
@@ -675,18 +725,18 @@
       background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);
       border-color: #ea580c;
       color: #9a3412;
-      box-shadow: 0 5px 0 #c2410c;
+      box-shadow: 0 6px 0 #c2410c;
     }
     .btn-hot-choice.dien {
       background: linear-gradient(135deg, #eff6ff 0%, #bfdbfe 100%);
       border-color: #2563eb;
       color: #1e3a8a;
-      box-shadow: 0 5px 0 #1d4ed8;
+      box-shadow: 0 6px 0 #1d4ed8;
     }
     .btn-hot-choice:hover:not(:disabled) { transform: translateY(-3px); }
     .btn-hot-choice:disabled { opacity: 0.72; cursor: default; }
-    .btn-hot-choice.is-correct { background: #16a34a !important; border-color: #14532d !important; color: #ffffff !important; box-shadow: 0 5px 0 #14532d !important; }
-    .btn-hot-choice.is-wrong { background: #dc2626 !important; border-color: #7f1d1d !important; color: #ffffff !important; box-shadow: 0 5px 0 #7f1d1d !important; }
+    .btn-hot-choice.is-correct { background: #16a34a !important; border-color: #14532d !important; color: #ffffff !important; box-shadow: 0 6px 0 #14532d !important; }
+    .btn-hot-choice.is-wrong { background: #dc2626 !important; border-color: #7f1d1d !important; color: #ffffff !important; box-shadow: 0 6px 0 #7f1d1d !important; }
     .pass-card-panel {
       margin-top: 16px;
       padding: 16px 18px;
@@ -694,15 +744,16 @@
       border: 3px solid #16a34a;
       background: #f0fdf4;
       text-align: center;
+      font-size: 1.08rem;
     }
     .pass-card-panel.wrong-panel { border-color: #dc2626; background: #fef2f2; }
-    .pass-targets { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .pass-targets { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
-    /* ========= ĐỢT 3: 3 BIỂN BÁO ẢNH PNG SGK ========= */
+    /* ========= ĐỢT 3: 3 BIỂN BÁO PNG LỚN RÕ + 2 CỘT CÂN ĐỐI ========= */
     .signs-showcase {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 12px;
     }
     .sign-card {
@@ -721,45 +772,73 @@
     .sign-card.highlight-sign {
       border-color: #16a34a;
       background: #f0fdf4;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.25);
-      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.28);
+      transform: translateY(-3px);
     }
     .sign-img {
       width: 100%;
-      height: clamp(115px, 16vh, 175px);
+      aspect-ratio: 1.15 / 1;
+      max-height: 28vh;
       object-fit: contain;
       display: block;
       margin: 0 auto 8px;
       border-radius: 12px;
-      background: #f8fafc;
+      background: #ffffff;
     }
-    .sign-title { font-size: 1.08rem; font-weight: 900; color: #0f172a; }
+    .sign-title {
+      font-size: clamp(1.18rem, 1.65vw, 1.44rem);
+      font-weight: 900;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sign-num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .d3-play-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.15fr);
+      gap: 14px;
+      align-items: stretch;
+    }
     .d3-count-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 13px;
       background: #f8fafc;
       border: 2px solid #cbd5e1;
       margin-bottom: 10px;
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: #334155;
     }
     .d3-object-card {
       background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
-      border: 3px solid var(--k3-primary);
-      border-radius: 18px;
-      padding: 16px 20px;
+      border: 3.5px solid var(--k3-primary);
+      border-radius: 20px;
+      padding: 20px 22px;
       text-align: center;
-      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
-    .d3-object-icon { font-size: 2.9rem; line-height: 1; }
-    .d3-object-name { font-size: clamp(1.38rem, 2.3vw, 1.95rem); font-weight: 900; color: #0f172a; margin: 6px 0 3px; }
-    .d3-object-hint { font-size: 1rem; font-weight: 700; color: #475569; margin: 0; }
+    .d3-object-icon { font-size: 3.8rem; line-height: 1; }
+    .d3-object-name { font-size: clamp(1.55rem, 2.5vw, 2.2rem); font-weight: 900; color: #0f172a; margin: 10px 0 6px; line-height: 1.25; }
+    .d3-object-hint { font-size: 1.12rem; font-weight: 700; color: #475569; margin: 0; line-height: 1.4; }
 
     /* Chốt kiến thức & Dặn dò */
     .choral-box {
@@ -854,8 +933,11 @@
       #app-shell { grid-template-columns: 1fr; }
       .side-panel { position: static; }
     }
+    @media (max-width: 960px) {
+      .d1-tv-split, .d3-play-split { grid-template-columns: 1fr; }
+      .team-pick-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 820px) {
-      .finger-legend-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .rules-grid, .signs-showcase, .hot-choice-row { grid-template-columns: 1fr; }
     }
   </style>
@@ -960,41 +1042,39 @@
         </div>
       </section>
 
-      <!-- SLIDE 3: ĐỢT 1 – NÉ BẪY TRONG NHÀ (TRANH LỚN NHẤT Ở TRÊN, ĐÁP ÁN 1–4 GỌN Ở DƯỚI) -->
+      <!-- SLIDE 3: ĐỢT 1 – NÉ BẪY TRONG NHÀ (BỐ CỤC 4:3 KHÔNG KHOẢNG TRỐNG + ĐÁP ÁN TO RÕ) -->
       <section class="slide" id="slide-3">
         <div class="stage-card">
           <div class="stage-header-row">
-            <div>
-              <div class="sgk-badge">🔍 ĐỢT 1 · NÉ BẪY TRONG NHÀ (HÌNH 1: a–g)</div>
-              <h2 class="slide-title" style="margin-top:6px;">Quan sát tranh → Thầy hô "Chốt!" → Giơ 1–4 ngón tay</h2>
-            </div>
+            <div class="sgk-badge">🔍 ĐỢT 1 · NÉ BẪY TRONG NHÀ · Hô "Chốt!" → Giơ 1–4 ngón tay</div>
             <div class="subtab-group" id="d1StepStrip"></div>
           </div>
 
-          <!-- KHUNG TRANH LỚN NHẤT CHIẾM TRỌN CHIỀU NGANG -->
-          <div class="d1-hero-stage">
-            <div class="d1-hero-frame" onclick="openLightboxCurrentD1()" title="Bấm để phóng toàn màn hình">
-              <img id="d1PictureImg" src="../../../assets/images/minh-hoa/cn3-b6-h1-a.png" alt="Tranh Hình 1 SGK">
-              <span class="picture-zoom-hint">🔍 Phóng toàn màn hình</span>
+          <div class="d1-tv-split">
+            <!-- CỘT TRÁI (60%): TRANH 4:3 PHÓNG ĐẦY KHUNG KHÔNG KHOẢNG TRỐNG -->
+            <div class="d1-hero-stage">
+              <div class="d1-hero-frame" onclick="openLightboxCurrentD1()" title="Bấm để phóng toàn màn hình">
+                <img id="d1PictureImg" src="../../../assets/images/minh-hoa/cn3-b6-h1-a.png" alt="Tranh Hình 1 SGK">
+                <span class="picture-zoom-hint">🔍 Phóng toàn màn hình</span>
+              </div>
+              <div class="d1-hero-caption" id="d1PictureCaption"></div>
             </div>
-            <div class="d1-hero-caption">
-              <span id="d1PictureCaption"></span>
-              <span style="font-size:0.88rem;color:#64748b;">Không bấm giờ — cả tổ mở SGK quan sát kỹ!</span>
+
+            <!-- CỘT PHẢI (40%): 4 THẺ ĐÁP ÁN CỰC TO + BẢNG CHỌN NGÓN TAY TỪNG TỔ -->
+            <div class="d1-control-col">
+              <div class="finger-legend-strip" id="d1Legend"></div>
+
+              <div class="batch-board">
+                <div class="batch-board-head">
+                  <span id="d1BoardStatus">✋ Ghi nhận số ngón tay (1–4) từng tổ:</span>
+                </div>
+                <div class="team-pick-stack" id="d1TeamPickList"></div>
+                <button type="button" class="btn btn-primary btn-grade-full" id="d1GradeBtn" onclick="gradeRound1Current()">🎯 Chốt &amp; Chấm đồng loạt!</button>
+              </div>
             </div>
           </div>
 
-          <!-- HÀNG QUY ƯỚC 4 ĐÁP ÁN NHỎ GỌN NẰM NGANG NGAY DƯỚI TRANH -->
-          <div class="finger-legend-strip" id="d1Legend"></div>
-
-          <!-- BẢNG GHI NHẬN NGÓN TAY TỪNG TỔ (KIỂU 2) -->
-          <div class="batch-board">
-            <div class="batch-board-head">
-              <span id="d1BoardStatus">✋ Chọn số ngón tay (1–4) từng tổ đang giơ rồi bấm Chốt:</span>
-              <button type="button" class="btn btn-primary" id="d1GradeBtn" onclick="gradeRound1Current()">🎯 Chốt &amp; Chấm đồng loạt!</button>
-            </div>
-            <div class="team-pick-grid" id="d1TeamPickList"></div>
-            <div id="d1AnswerReveal" class="answer-reveal-box" style="display:none;"></div>
-          </div>
+          <div id="d1AnswerReveal" class="answer-reveal-box" style="display:none;"></div>
 
           <!-- CƠ HỘI NHẬN KHIÊN SAU MỖI TRANH -->
           <div id="d1ShieldPanel" class="shield-award-box" style="display:none;">
@@ -1002,8 +1082,8 @@
             <div class="caller-bar" style="margin-bottom:8px;">
               <select id="d1ExplainSelect" aria-label="Chọn học sinh giải thích nhận khiên"></select>
               <button type="button" class="btn btn-gacha" onclick="rollGacha('d1ExplainSelect')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-              <button type="button" class="btn btn-success" onclick="awardRound1Shield('T')">🛡️ Giải thích đúng → Tặng Khiên (+50 Xu · T)</button>
-              <button type="button" class="btn btn-ghost" onclick="awardRound1Shield('H')">📝 Chia sẻ (H)</button>
+              <button type="button" class="btn btn-success" onclick="awardRound1Shield('T')">🛡️ Giải thích đúng → Tặng Khiên (+50 Xu)</button>
+              <button type="button" class="btn btn-ghost" onclick="awardRound1Shield('H')">👏 Khen tham gia chia sẻ</button>
             </div>
             <div class="team-target-pills" id="d1ShieldTeamPills"></div>
             <div id="d1ShieldAwardedNote" style="font-weight:800;color:#15803d;"></div>
@@ -1023,28 +1103,26 @@
       <section class="slide" id="slide-4">
         <div class="stage-card">
           <div class="stage-header-row">
-            <div>
-              <div class="sgk-badge" id="d2CountBadge">🔥 ĐỢT 2 · ĐẨY THẺ NGUY HIỂM (HOT POTATO)</div>
-              <h2 class="slide-title" style="margin-top:6px;">Chọn 🔥 BỎNG hoặc ⚡ ĐIỆN GIẬT</h2>
-            </div>
+            <div class="sgk-badge" id="d2CountBadge">🔥 ĐỢT 2 · ĐẨY THẺ NGUY HIỂM (HOT POTATO)</div>
             <div class="subtab-group" id="d2StepStrip"></div>
           </div>
-          <p class="lead-text">Đúng → giữ ❤️ (+100 Xu) và <strong>chỉ tay đẩy thẻ</strong> sang tổ mình muốn. Sai → vỡ 🛡️ hoặc mất 1 ❤️ (-100 Xu) và <strong>tự chuyển vòng tròn</strong>!</p>
 
           <div class="holder-banner">
             <div class="holder-banner-main" id="d2HolderBanner">🔥 ĐANG GIỮ THẺ: Tổ 1</div>
-            <div style="font-size:0.9rem;font-weight:800;color:#9a3412;">💡 Bấm trực tiếp thẻ Tổ trên Sidebar nếu muốn đổi lượt nhanh</div>
+            <div style="font-size:0.92rem;font-weight:800;color:#9a3412;">Đúng → chỉ tay đẩy thẻ sang tổ chưa đủ lượt · Sai → mất 1 ❤️ &amp; chuyển vòng tròn</div>
           </div>
+
+          <div class="d2-quota-bar" id="d2TurnQuotaBar"></div>
 
           <div class="caller-bar">
             <select id="d2CallerSelect" aria-label="Chọn học sinh đại diện tổ trả lời"></select>
             <button type="button" class="btn btn-gacha" onclick="rollGacha('d2CallerSelect')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-            <span style="font-size:0.94rem;font-weight:800;color:#475569;">Chọn 1 bạn đại diện của tổ đang giữ thẻ để ghi nhận TT27</span>
+            <span style="font-size:0.96rem;font-weight:800;color:#475569;">Chọn 1 bạn đại diện của tổ đang giữ thẻ lên trả lời</span>
           </div>
 
           <div class="hot-card" id="d2HotCard">
             <div id="d2CardBonusBadge" class="bonus-pill" style="display:none;">⭐ Thẻ mở rộng (bù chia đều lượt theo số tổ)</div>
-            <div class="hot-card-icon" id="d2CardIcon">🔥🧯</div>
+            <div class="hot-card-icon" id="d2CardIcon">🔥</div>
             <h3 class="hot-card-title" id="d2CardTitle">Thẻ 1</h3>
             <p class="hot-card-prompt" id="d2CardPrompt"></p>
             <div class="hot-choice-row">
@@ -1060,7 +1138,7 @@
               <button type="button" class="btn" onclick="stepRound2(-1)">◀ Thẻ trước</button>
               <button type="button" class="btn btn-primary" onclick="stepRound2(1)">Thẻ tiếp ▶</button>
             </div>
-            <button type="button" class="btn btn-warn" onclick="goToSlide(5)">🔺 Sang Đợt 3: Đọc Đúng Biển Báo ▶</button>
+            <button type="button" class="btn btn-warn" onclick="goToSlide(5)">⚠️ Sang Đợt 3: Đọc Đúng Biển Báo ▶</button>
           </div>
         </div>
       </section>
@@ -1069,26 +1147,23 @@
       <section class="slide" id="slide-5">
         <div class="stage-card">
           <div class="stage-header-row">
-            <div>
-              <div class="sgk-badge">🔺 ĐỢT 3 · ĐỌC ĐÚNG BIỂN BÁO</div>
-              <h2 class="slide-title" style="margin-top:6px;">Hô "Chốt!" → Đồng loạt giơ 1, 2 hoặc 3 ngón tay</h2>
-            </div>
+            <div class="sgk-badge">⚠️ ĐỢT 3 · ĐỌC ĐÚNG BIỂN BÁO · Hô "Chốt!" → Giơ 1, 2 hoặc 3 ngón tay</div>
             <div class="subtab-group" id="d3StepStrip"></div>
           </div>
 
-          <!-- 3 BIỂN BÁO MINH HỌA SGK (.PNG — BẤM ĐỂ PHÓNG TO) -->
+          <!-- 3 BIỂN BÁO MINH HỌA SGK (.PNG — TO RÕ, BẤM ĐỂ PHÓNG TO) -->
           <div class="signs-showcase" id="d3SignsShowcase">
             <div class="sign-card" data-sign-num="1" onclick="openLightboxImage('../../../assets/images/minh-hoa/cn3-b6-bb-1.png', 'Biển báo 1: ⚡ Có điện')" title="Bấm để phóng to biển báo 1">
               <img class="sign-img" src="../../../assets/images/minh-hoa/cn3-b6-bb-1.png" alt="Biển báo số 1: Có điện">
-              <div class="sign-title">1 = ⚡ Có điện</div>
+              <div class="sign-title"><span class="sign-num-badge" style="background:#d97706;">1</span> ⚡ Có điện</div>
             </div>
             <div class="sign-card" data-sign-num="2" onclick="openLightboxImage('../../../assets/images/minh-hoa/cn3-b6-bb-2.png', 'Biển báo 2: 🔪 Vật sắc nhọn')" title="Bấm để phóng to biển báo 2">
               <img class="sign-img" src="../../../assets/images/minh-hoa/cn3-b6-bb-2.png" alt="Biển báo số 2: Vật sắc nhọn">
-              <div class="sign-title">2 = 🔪 Vật sắc nhọn</div>
+              <div class="sign-title"><span class="sign-num-badge" style="background:#0f766e;">2</span> 🔪 Vật sắc nhọn</div>
             </div>
             <div class="sign-card" data-sign-num="3" onclick="openLightboxImage('../../../assets/images/minh-hoa/cn3-b6-bb-3.png', 'Biển báo 3: 🔥 Khí ga')" title="Bấm để phóng to biển báo 3">
               <img class="sign-img" src="../../../assets/images/minh-hoa/cn3-b6-bb-3.png" alt="Biển báo số 3: Khí ga">
-              <div class="sign-title">3 = 🔥 Khí ga</div>
+              <div class="sign-title"><span class="sign-num-badge" style="background:#dc2626;">3</span> 🔥 Khí ga</div>
             </div>
           </div>
 
@@ -1097,26 +1172,29 @@
             <div style="display:flex;gap:6px;flex-wrap:wrap;" id="d3CountPills"></div>
           </div>
 
-          <div class="d3-object-card">
-            <div class="d3-object-icon" id="d3ObjIcon">🔌</div>
-            <div class="d3-object-name" id="d3ObjName">Ổ cắm điện</div>
-            <p class="d3-object-hint" id="d3ObjHint"></p>
+          <div class="d3-play-split">
+            <div class="d3-object-card">
+              <div class="d3-object-icon" id="d3ObjIcon">🔌</div>
+              <div class="d3-object-name" id="d3ObjName">Ổ cắm điện</div>
+              <p class="d3-object-hint" id="d3ObjHint"></p>
+            </div>
+
+            <div class="batch-board">
+              <div class="batch-board-head">
+                <span id="d3BoardStatus">✋ Ghi nhận số biển báo (1 / 2 / 3) từng tổ:</span>
+              </div>
+              <div class="team-pick-stack" id="d3TeamPickList"></div>
+              <button type="button" class="btn btn-primary btn-grade-full" id="d3GradeBtn" onclick="gradeRound3Current()">🎯 Chốt &amp; Chấm đồng loạt!</button>
+            </div>
           </div>
 
-          <div class="batch-board">
-            <div class="batch-board-head">
-              <span id="d3BoardStatus">✋ Ghi nhận số biển báo (1 / 2 / 3) từng tổ đang giơ:</span>
-              <button type="button" class="btn btn-primary" id="d3GradeBtn" onclick="gradeRound3Current()">🎯 Chốt &amp; Chấm đồng loạt!</button>
-            </div>
-            <div class="team-pick-grid" id="d3TeamPickList"></div>
-            <div id="d3AnswerReveal" class="answer-reveal-box" style="display:none;"></div>
-          </div>
+          <div id="d3AnswerReveal" class="answer-reveal-box" style="display:none;"></div>
 
           <div class="caller-bar" style="margin-top:12px;">
             <select id="d3CallerSelect" aria-label="Chọn học sinh chia sẻ ví dụ biển báo"></select>
             <button type="button" class="btn btn-gacha" onclick="rollGacha('d3CallerSelect')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-            <button type="button" class="btn btn-success" onclick="logFreeAnswer('d3CallerSelect', 'Đợt 3 – Biển báo', 'T')">✅ Chia sẻ ví dụ tốt (T)</button>
-            <button type="button" class="btn btn-ghost" onclick="logFreeAnswer('d3CallerSelect', 'Đợt 3 – Biển báo', 'H')">📝 Ghi nhận (H)</button>
+            <button type="button" class="btn btn-success" onclick="logFreeAnswer('d3CallerSelect', 'Đợt 3 – Biển báo', 'T')">✅ Chia sẻ ví dụ hay</button>
+            <button type="button" class="btn btn-ghost" onclick="logFreeAnswer('d3CallerSelect', 'Đợt 3 – Biển báo', 'H')">👏 Khen tham gia</button>
           </div>
 
           <div class="footer-nav">
@@ -1140,8 +1218,8 @@
           <div class="caller-bar">
             <select id="recapCallerSelect" aria-label="Chọn học sinh chốt bài"></select>
             <button type="button" class="btn btn-gacha" onclick="rollGacha('recapCallerSelect')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-            <button type="button" class="btn btn-success" onclick="logFreeAnswer('recapCallerSelect', 'Chốt kiến thức', 'T')">✅ Nhớ tốt (T)</button>
-            <button type="button" class="btn btn-ghost" onclick="logFreeAnswer('recapCallerSelect', 'Chốt kiến thức', 'H')">📝 Ghi nhận (H)</button>
+            <button type="button" class="btn btn-success" onclick="logFreeAnswer('recapCallerSelect', 'Chốt kiến thức', 'T')">✅ Nhớ rất tốt</button>
+            <button type="button" class="btn btn-ghost" onclick="logFreeAnswer('recapCallerSelect', 'Chốt kiến thức', 'H')">👏 Khen phát biểu</button>
           </div>
 
           <div class="summary-card-grid grid-3" id="recapCardGrid"></div>
@@ -1172,15 +1250,15 @@
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
             <button type="button" class="btn" onclick="goToSlide(6)">◀ Chốt bài</button>
             <button type="button" class="btn btn-primary" id="btn-slide6-export" onclick="exportExcel()">📥 Xuất CSV &amp; Lưu Drive</button>
-            <button type="button" class="btn" id="btn-slide6-review" onclick="goToSlide(8)">📋 Rà soát TT27 / SMAS</button>
+            <button type="button" class="btn" id="btn-slide6-review" onclick="goToSlide(8)">📋 Chốt sổ lớp &amp; Xuất báo cáo</button>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 8: RÀ SOÁT TT27 / SMAS -->
+      <!-- SLIDE 8: CHỐT SỔ LỚP & XUẤT BÁO CÁO (CỦA GIÁO VIÊN) -->
       <section class="slide" id="slide-8" data-slide-role="review">
         <div class="stage-card">
-          <h2 class="slide-title">📋 Rà soát đánh giá TT27 / SMAS</h2>
+          <h2 class="slide-title">📋 Chốt sổ lớp &amp; Xuất báo cáo</h2>
           <div id="reviewTeamsGrid"></div>
           <div id="reviewStudentStats" class="review-stats-pill" style="margin:12px 0;"></div>
           <div class="review-toolbar">
@@ -1197,8 +1275,8 @@
                   <th style="width:46px;">STT</th>
                   <th>Họ và Tên · Tổ / Hoạt động</th>
                   <th style="width:74px;text-align:center;">Lượt</th>
-                  <th style="width:170px;">Xếp loại TT27</th>
-                  <th>Nhận xét SMAS</th>
+                  <th style="width:170px;">Mức đạt</th>
+                  <th>Nhận xét</th>
                 </tr>
               </thead>
               <tbody id="reviewStudentsTbody"></tbody>
@@ -1206,7 +1284,7 @@
           </div>
           <div class="footer-nav">
             <button type="button" class="btn" onclick="goToSlide(7)">◀ Bảng Vàng</button>
-            <button type="button" class="btn btn-success" onclick="exportExcel()">📥 Xuất CSV Chuẩn SMAS &amp; Lưu Drive</button>
+            <button type="button" class="btn btn-success" onclick="exportExcel()">📥 Xuất CSV &amp; Lưu Drive</button>
           </div>
         </div>
       </section>
@@ -1229,7 +1307,7 @@
       <div class="side-tools">
         <button type="button" class="btn-side-tool" onclick="openAddHs()">➕ Thêm HS</button>
         <button type="button" class="btn-side-tool" onclick="goToSlide(7)">🏆 Bảng vàng</button>
-        <button type="button" class="btn-side-tool" onclick="goToSlide(8)">📋 Rà soát TT27</button>
+        <button type="button" class="btn-side-tool" onclick="goToSlide(8)">📋 Chốt sổ lớp</button>
         <button type="button" class="btn-side-tool" onclick="exportExcel()">📥 Xuất CSV</button>
         <button type="button" class="btn-side-tool danger" onclick="resetClassSession()">🔄 Dạy lớp mới</button>
       </div>
@@ -1578,7 +1656,7 @@
         deltaScore: 0,
         tt27
       });
-      window.showToast(`✅ Đã ghi nhận ${studentName} (${stage} · Mức ${tt27})`, 'ok');
+      window.showToast(`👏 Khen ngợi ${studentName} đã phát biểu (${stage})!`, 'ok');
       saveState();
     }
 
@@ -1634,15 +1712,48 @@
       return (fromIdx + 1) % n;
     }
 
+    function getRound2QuotaInfo() {
+      const cards = getActiveRound2Cards();
+      const n = state.teams.length || 1;
+      const quota = Math.max(1, Math.round(cards.length / n));
+      const counts = Array.from({ length: n }, () => 0);
+      cards.forEach(c => {
+        const r = state.d2Records[c.id];
+        if (r && r.answered && r.holderIdx >= 0 && r.holderIdx < n) {
+          counts[r.holderIdx] += 1;
+        }
+      });
+      return { cards, quota, counts };
+    }
+
+    function findNextRound2Team(fromIdx) {
+      const n = state.teams.length;
+      if (!n) return 0;
+      const { quota, counts } = getRound2QuotaInfo();
+      // Ưu tiên 1: tổ kế tiếp chưa đủ lượt và không đang nghỉ dưỡng
+      for (let step = 1; step <= n; step++) {
+        const cand = (fromIdx + step) % n;
+        if (counts[cand] < quota && !state.teams[cand].resting) return cand;
+      }
+      // Ưu tiên 2: tổ kế tiếp chưa đủ lượt (kể cả vừa nghỉ)
+      for (let step = 1; step <= n; step++) {
+        const cand = (fromIdx + step) % n;
+        if (counts[cand] < quota) return cand;
+      }
+      return findNextRoundRobinTeam(fromIdx);
+    }
+
     function switchActiveTeam(idx) {
       if (idx < 0 || idx >= state.teams.length) return;
       state.activeTurn = idx;
       if (state.currentSlide === 4) {
-        const cards = getActiveRound2Cards();
+        const { cards, quota, counts } = getRound2QuotaInfo();
         const card = cards[state.d2Index];
         const rec = card && state.d2Records[card.id];
         if (!rec || !rec.answered) {
-          if (state.teams[idx].resting) {
+          if (counts[idx] >= quota) {
+            window.showToast(`✅ ${state.teams[idx].name} đã trả lời đủ ${quota}/${quota} lượt ở Đợt 2! Hãy chọn tổ chưa đủ lượt.`, 'warn');
+          } else if (state.teams[idx].resting) {
             window.showToast(`💤 ${state.teams[idx].name} đang nghỉ dưỡng 1 lượt, không thể giữ thẻ lúc này!`, 'warn');
           } else {
             state.d2HolderIdx = idx;
@@ -1973,23 +2084,23 @@
       const rec = getRound1Record(pic.id);
       const team = state.teams[state.d1ShieldTeamIdx];
       let delta = 0;
-      let summary = 'Tham gia chia sẻ (TT27: H)';
+      let summary = 'Đã tham gia chia sẻ';
 
       if (tt27 === 'T' && team) {
         delta = SCORE_SHIELD_BONUS;
         team.score += SCORE_SHIELD_BONUS;
         if (team.shields < MAX_SHIELDS) {
           team.shields = MAX_SHIELDS;
-          summary = `Nhận 1 🛡️ +${SCORE_SHIELD_BONUS} Xu (TT27: T)`;
+          summary = `Nhận 1 🛡️ (+${SCORE_SHIELD_BONUS} Xu)`;
           window.showToast(`🛡️ Tuyệt vời! ${studentName} giúp ${team.name} nhận 1 Khiên 🛡️ (+${SCORE_SHIELD_BONUS} Xu)!`, 'ok');
         } else {
-          summary = `Đã có sẵn 1 🛡️ · Thưởng +${SCORE_SHIELD_BONUS} Xu (TT27: T)`;
+          summary = `Đã có sẵn 1 🛡️ · Thưởng +${SCORE_SHIELD_BONUS} Xu`;
           window.showToast(`✅ ${studentName} giải thích đúng! ${team.name} đã có đủ 1 🛡️ (tối đa 1), tặng thưởng +${SCORE_SHIELD_BONUS} Xu!`, 'ok');
         }
         if (window.SFX && window.SFX.correct) window.SFX.correct();
       } else {
         if (window.SFX && window.SFX.click) window.SFX.click();
-        window.showToast(`📝 Đã ghi nhận ${studentName} tham gia giải thích (TT27: H)`, 'info');
+        window.showToast(`👏 Khen ngợi ${studentName} đã tham gia chia sẻ!`, 'info');
       }
 
       state.doneStudents = Array.from(new Set([...state.doneStudents, studentName]));
@@ -2037,9 +2148,9 @@
       if (box) box.classList.remove('active');
     }
 
-    /* ================= ĐỢT 2: ĐẨY THẺ NGUY HIỂM (6 THẺ SGK + BÙ CHIA ĐỀU TỔ) ================= */
+    /* ================= ĐỢT 2: ĐẨY THẺ NGUY HIỂM (6 THẺ SGK + BÙ CHIA ĐỀU + KHÓA TỔ ĐỦ LƯỢT) ================= */
     function renderRound2() {
-      const cards = getActiveRound2Cards();
+      const { cards, quota, counts } = getRound2QuotaInfo();
       if (!cards.length) return;
       state.d2Index = Math.max(0, Math.min(cards.length - 1, state.d2Index));
       const card = cards[state.d2Index];
@@ -2050,15 +2161,26 @@
       const countBadge = document.getElementById('d2CountBadge');
       if (countBadge) {
         countBadge.textContent = bonusCount > 0
-          ? `🔥 ĐỢT 2 · 6 THẺ SGK + ${bonusCount} THẺ BÙ = ${cards.length} THẺ (CHIA ĐỀU ${nTeams} TỔ)`
-          : `🔥 ĐỢT 2 · ${cards.length} THẺ SGK (CHIA ĐỀU ${nTeams} TỔ)`;
+          ? `🔥 ĐỢT 2 · 6 THẺ SGK + ${bonusCount} THẺ BÙ = ${cards.length} THẺ (MỖI TỔ ${quota} LƯỢT)`
+          : `🔥 ĐỢT 2 · ${cards.length} THẺ SGK (MỖI TỔ ${quota} LƯỢT)`;
       }
 
-      if (!rec && state.teams[state.d2HolderIdx] && state.teams[state.d2HolderIdx].resting) {
-        state.d2HolderIdx = findNextRoundRobinTeam(state.d2HolderIdx);
+      if (!rec && state.teams[state.d2HolderIdx] && (state.teams[state.d2HolderIdx].resting || counts[state.d2HolderIdx] >= quota)) {
+        state.d2HolderIdx = findNextRound2Team(state.d2HolderIdx);
       }
       const holderIdx = rec ? rec.holderIdx : state.d2HolderIdx;
       const holderTeam = state.teams[holderIdx] || state.teams[0];
+
+      const quotaBar = document.getElementById('d2TurnQuotaBar');
+      if (quotaBar) {
+        quotaBar.innerHTML = state.teams.map((t, idx) => {
+          const used = counts[idx] || 0;
+          const isFull = used >= quota;
+          const isCur = idx === holderIdx && (!rec || !rec.answered);
+          const cls = isFull ? 'full' : (isCur ? 'current' : '');
+          return `<span class="d2-quota-pill ${cls}">${escHtml(t.name)}: ${used}/${quota} lượt${isFull ? ' ✅' : ''}</span>`;
+        }).join('');
+      }
 
       const strip = document.getElementById('d2StepStrip');
       if (strip) {
@@ -2105,28 +2227,48 @@
           resPanel.style.display = 'block';
           const isLastCard = state.d2Index >= cards.length - 1;
           if (rec.correct) {
-            const otherTargets = state.teams.map((t, idx) => ({ t, idx })).filter(item => item.idx !== rec.holderIdx);
-            const hasPlayableOther = otherTargets.some(item => !item.t.resting);
+            const otherTargets = state.teams.map((t, idx) => ({ t, idx, used: counts[idx] || 0 })).filter(item => item.idx !== rec.holderIdx);
+            const underQuotaOthers = otherTargets.filter(item => item.used < quota);
+            const playableUnderQuota = underQuotaOthers.filter(item => !item.t.resting);
+            const hasPlayableUnderQuota = playableUnderQuota.length > 0;
             resPanel.className = 'pass-card-panel';
+
+            let pushButtonsHtml = '';
+            if (isLastCard) {
+              pushButtonsHtml = `<div class="pass-targets"><button type="button" class="btn btn-primary" onclick="goToSlide(5)">⚠️ Hoàn thành ${cards.length} thẻ · Sang Đợt 3 ▶</button></div>`;
+            } else if (underQuotaOthers.length === 0) {
+              // Mọi tổ khác đều đã đủ số lượt tối đa — chỉ còn tổ hiện tại còn lượt
+              pushButtonsHtml = `
+                <div style="margin-top:12px;font-weight:900;color:#0f172a;">✅ Các tổ khác đã trả lời đủ ${quota}/${quota} lượt!</div>
+                <div class="pass-targets">
+                  <button type="button" class="btn btn-primary" onclick="pushCardToTeam(${rec.holderIdx})">👉 ${escHtml(holderTeam.name)} tiếp tục nhận Thẻ ${card.no + 1} (${counts[rec.holderIdx] || 0}/${quota} lượt)</button>
+                </div>`;
+            } else {
+              pushButtonsHtml = `
+                <div style="margin-top:12px;font-weight:900;color:#0f172a;">👉 ${escHtml(holderTeam.name)} CHỈ TAY ĐẨY THẺ ${card.no + 1} CHO TỔ NÀO? (Tổ đủ ${quota}/${quota} lượt đã khóa)</div>
+                <div class="pass-targets">
+                  ${otherTargets.map(({ t, idx, used }) => {
+                    const isFull = used >= quota;
+                    const isRestLock = !isFull && t.resting && hasPlayableUnderQuota;
+                    const locked = isFull || isRestLock;
+                    const label = isFull
+                      ? `✅ ${escHtml(t.name)} (Đủ ${used}/${quota} lượt)`
+                      : (isRestLock
+                        ? `💤 ${escHtml(t.name)} (Nghỉ dưỡng)`
+                        : `👉 Đẩy sang ${escHtml(t.name)} (${used}/${quota})`);
+                    return `<button type="button" class="btn ${locked ? '' : 'btn-warn'}" ${locked ? 'disabled' : ''} onclick="pushCardToTeam(${idx})">${label}</button>`;
+                  }).join('')}
+                </div>`;
+            }
+
             resPanel.innerHTML = `
               <div style="font-size:1.12rem;font-weight:900;color:#15803d;">
                 ✅ CHÍNH XÁC! ${escHtml(rec.studentName)} giúp ${escHtml(holderTeam.name)} né thành công (+${SCORE_CORRECT} Xu · giữ ❤️)!
               </div>
               <div style="margin-top:6px;font-weight:700;color:#14532d;">${escHtml(card.explain)}</div>
-              ${isLastCard
-                ? `<div class="pass-targets"><button type="button" class="btn btn-primary" onclick="goToSlide(5)">🔺 Hoàn thành ${cards.length} thẻ · Sang Đợt 3 ▶</button></div>`
-                : `<div style="margin-top:12px;font-weight:900;color:#0f172a;">👉 ${escHtml(holderTeam.name)} CHỈ TAY ĐẨY THẺ ${card.no + 1} CHO TỔ NÀO?</div>
-                   <div class="pass-targets">
-                     ${otherTargets.map(({ t, idx }) => {
-                       const locked = t.resting && hasPlayableOther;
-                       return `<button type="button" class="btn ${locked ? '' : 'btn-warn'}" ${locked ? 'disabled' : ''} onclick="pushCardToTeam(${idx})">
-                         ${locked ? `💤 ${escHtml(t.name)} (Nghỉ dưỡng)` : `👉 Đẩy sang ${escHtml(t.name)}`}
-                       </button>`;
-                     }).join('')}
-                   </div>`
-              }`;
+              ${pushButtonsHtml}`;
           } else {
-            const nextIdx = rec.autoNextIdx != null ? rec.autoNextIdx : findNextRoundRobinTeam(rec.holderIdx);
+            const nextIdx = rec.autoNextIdx != null ? rec.autoNextIdx : findNextRound2Team(rec.holderIdx);
             const nextTeam = state.teams[nextIdx];
             const dmgText = rec.outcome === 'shield'
               ? `🛡️ ${holderTeam.name} có Khiên 🛡️ tự động đỡ đòn (giữ nguyên ❤️)!`
@@ -2141,7 +2283,7 @@
               <div style="margin-top:6px;font-weight:700;color:#7f1d1d;">${escHtml(card.explain)}</div>
               <div class="pass-targets">
                 ${isLastCard
-                  ? `<button type="button" class="btn btn-primary" onclick="goToSlide(5)">🔺 Hoàn thành ${cards.length} thẻ · Sang Đợt 3 ▶</button>`
+                  ? `<button type="button" class="btn btn-primary" onclick="goToSlide(5)">⚠️ Hoàn thành ${cards.length} thẻ · Sang Đợt 3 ▶</button>`
                   : `<button type="button" class="btn btn-primary" onclick="pushCardToTeam(${nextIdx})">➡️ Chuyển vòng tròn sang ${escHtml(nextTeam ? nextTeam.name : 'tổ tiếp')} (Thẻ ${card.no + 1}) ▶</button>`
                 }
               </div>`;
@@ -2190,7 +2332,7 @@
 
       recoverRestingTeams(otherResting);
 
-      const autoNextIdx = correct ? null : findNextRoundRobinTeam(holderIdx);
+      // Ghi nhận bản ghi trước để tính đúng số lượt đã trả lời của từng tổ khi tìm tổ tiếp theo
       state.d2Records[card.id] = {
         answered: true,
         chosenKey,
@@ -2199,8 +2341,11 @@
         studentName,
         outcome,
         delta,
-        autoNextIdx
+        autoNextIdx: null
       };
+      if (!correct) {
+        state.d2Records[card.id].autoNextIdx = findNextRound2Team(holderIdx);
+      }
       state.answeredMap[card.id] = { answered: true, correct, studentName, teamName: team.name };
       state.doneStudents = Array.from(new Set([...state.doneStudents, studentName]));
       state.logs.push({
@@ -2223,8 +2368,12 @@
     }
 
     function pushCardToTeam(targetIdx) {
-      const cards = getActiveRound2Cards();
+      const { cards, quota, counts } = getRound2QuotaInfo();
       if (targetIdx < 0 || targetIdx >= state.teams.length) return;
+      if (counts[targetIdx] >= quota) {
+        window.showToast(`✅ ${state.teams[targetIdx].name} đã đủ ${quota}/${quota} lượt rồi, không đẩy thêm nữa!`, 'warn');
+        return;
+      }
       state.d2HolderIdx = targetIdx;
       state.activeTurn = targetIdx;
       if (state.d2Index < cards.length - 1) state.d2Index += 1;
@@ -2448,7 +2597,7 @@
         else if (window.SFX.correct) window.SFX.correct();
       }
       const sign = (window.ROUND3_SIGNS || []).find(s => s.num === item.correctNum);
-      window.showToast(`🔺 Đã chốt: ${item.objectName} → ${sign ? sign.short : item.correctNum}!`, 'ok');
+      window.showToast(`⚠️ Đã chốt: ${item.objectName} → ${sign ? sign.short : item.correctNum}!`, 'ok');
       renderTeams();
       renderRound3();
       saveState();
