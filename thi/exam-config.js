@@ -19,9 +19,9 @@
         return {
             code,
             c13: {
-                title: `Câu 13: Thao tác với tệp và thư mục (2,0 điểm · Đề ${code})`,
+                title: 'Câu 13: Thao tác với tệp và thư mục (2,0 điểm)',
                 pointsPerQuestion: 0.5,
-                contextTitle: `Quan sát cấu trúc thư mục (Đề ${code}):`,
+                contextTitle: 'Quan sát cấu trúc thư mục dưới đây:',
                 visualDiagram: [
                     `📁 ${rootDir}`,
                     ` ├── 📁 ${subDir}`,
@@ -72,10 +72,10 @@
                 ]
             },
             c14: {
-                title: `Câu 14: Thực hành PowerPoint (2,0 điểm · Đề ${code})`,
+                title: 'Câu 14: Thực hành PowerPoint (2,0 điểm)',
                 totalPoints: 2.0,
                 workSlideIndex: 1,
-                promptTitle: `ĐỀ ${code} — CÂU 14 (Bấm sang Trang 2 để làm)`,
+                promptTitle: 'CÂU 14 — THỰC HÀNH POWERPOINT (Bấm sang Trang 2 để làm)',
                 promptLines: [
                     `1. Tiêu đề "${slideTitle}": In đậm (B), cỡ ≥ 36, đổi màu chữ khác đen.`,
                     '2. Nội dung 3 dòng: Bật gạch đầu dòng (Bullets), cỡ ≥ 22.',
@@ -151,9 +151,9 @@
         return {
             code,
             c13: {
-                title: `Câu 13: Cây thư mục (2,0 điểm · Đề ${code})`,
+                title: 'Câu 13: Cây thư mục (2,0 điểm)',
                 pointsPerQuestion: 0.5,
-                contextTitle: `Quan sát sơ đồ cây thư mục (Đề ${code}):`,
+                contextTitle: 'Quan sát sơ đồ cây thư mục dưới đây:',
                 visualDiagram: [
                     `📁 ${rootDir}`,
                     ` ├── 📁 ${branch1}`,
@@ -205,10 +205,10 @@
                 ]
             },
             c14: {
-                title: `Câu 14: Thực hành soạn thảo văn bản Word (2,0 điểm · Đề ${code})`,
+                title: 'Câu 14: Thực hành soạn thảo văn bản Word (2,0 điểm)',
                 totalPoints: 2.0,
                 imageTheme: imageTheme || 'tree',
-                promptHeading: `ĐỀ ${code} — CÂU 14 WORD (2,0 ĐIỂM) — KHÔNG XÓA KHUNG NÀY`,
+                promptHeading: 'CÂU 14 — THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG XÓA KHUNG NÀY',
                 promptLines: [
                     `1. Tiêu đề "${docTitle}": In đậm (B), căn giữa, cỡ ≥ 16, ${colorLabel}.`,
                     `2. Đoạn 1 ("${bodyPreview}..."): Cỡ chữ ≥ 14.`,
@@ -426,7 +426,7 @@
                             {
                                 code: 'A',
                                 c13: {
-                                    title: 'Câu 13: Ôn tập kĩ năng thực hành HK2 (2,0 điểm · Đề A)',
+                                    title: 'Câu 13: Ôn tập kĩ năng thực hành HK2 (2,0 điểm)',
                                     pointsPerQuestion: 0.5,
                                     contextTitle: 'Câu hỏi mẫu HK2 (Giáo viên cập nhật theo Ma trận HK2):',
                                     visualDiagram: '📌 Thay nội dung đề HK2 tại file thi/exam-config.js (mục terms.hk2)',
@@ -474,7 +474,7 @@
                                     ]
                                 },
                                 c14: {
-                                    title: 'Câu 14: Thực hành PowerPoint HK2 (2,0 điểm · Đề A)',
+                                    title: 'Câu 14: Thực hành PowerPoint HK2 (2,0 điểm)',
                                     totalPoints: 2.0,
                                     workSlideIndex: 1,
                                     promptTitle: 'ĐỀ BÀI HK2 — CÂU 14 (Đọc xong bấm sang Trang 2 để làm)',
@@ -516,7 +516,7 @@
                             {
                                 code: 'A',
                                 c13: {
-                                    title: 'Câu 13: Ôn tập kĩ năng thực hành HK2 (2,0 điểm · Đề A)',
+                                    title: 'Câu 13: Ôn tập kĩ năng thực hành HK2 (2,0 điểm)',
                                     pointsPerQuestion: 0.5,
                                     contextTitle: 'Câu hỏi mẫu HK2 (Giáo viên cập nhật theo Ma trận HK2):',
                                     visualDiagram: '📌 Thay nội dung đề HK2 tại file thi/exam-config.js (mục terms.hk2)',
@@ -564,7 +564,7 @@
                                     ]
                                 },
                                 c14: {
-                                    title: 'Câu 14: Thực hành Word HK2 (2,0 điểm · Đề A)',
+                                    title: 'Câu 14: Thực hành Word HK2 (2,0 điểm)',
                                     totalPoints: 2.0,
                                     imageTheme: 'tree',
                                     promptHeading: 'ĐỀ BÀI HK2 — CÂU 14 THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG CẦN XÓA KHUNG NÀY',

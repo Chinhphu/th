@@ -1493,7 +1493,7 @@
         /* ================= BƯỚC 2: CÂU 14 (TẢI PHÔI, KIỂM TRA & CHẤM NGẦM) ================= */
         function prepareC14Step(exam) {
             document.getElementById('c14Title').textContent = exam.c14.title;
-            document.getElementById('c14AppBadge').textContent = `${exam.appIcon} ${exam.appName} (.${exam.ext}) · ${exam.variantLabel || 'Đề A'}`;
+            document.getElementById('c14AppBadge').textContent = `${exam.appIcon} ${exam.appName} (.${exam.ext})`;
             const inlineApp = document.getElementById('c14AppNameInline');
             if (inlineApp) inlineApp.textContent = exam.appName;
 
