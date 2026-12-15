@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiết 16–17: Kiểm tra Thực hành Cuối HK1 – Tin học 5</title>
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/subjects.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/lesson-catalog.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../thi/exam-config.js"></script>
+    <script src="../../thi/exam-teacher.js"></script>
+</head>
+
+<body>
+    <script>
+        (function () {
+            const p = new URLSearchParams(window.location.search);
+            if (p.get('role') === 'team') {
+                window.location.replace('hoc-sinh.html' + window.location.search);
+                return;
+            }
+            window.ExamTeacher.init({
+                termKey: 'hk1',
+                grade: 5,
+                lessonPath: 'khoi-5/tiet-16',
+                lessonKey: 'K5_T16',
+                lessonTitle: 'Tiết 16–17: Kiểm tra Thực hành Cuối Học kì I (Khối 5)',
+                defaultClass: '5_1'
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -253,7 +253,7 @@
             <summary title="Dành cho Giáo viên nhập mã tiết khi mạng chậm">🔑 Nhập mã tiết thủ công</summary>
             <div class="code-fallback-panel">
                 <div style="font-weight:800;font-size:0.84rem;color:#475569;">
-                    Nhập mã 3 số (VD: <b>212</b>, <b>413</b>, <b>513</b>, <b>514</b>) và chọn đúng Lớp:
+                    Nhập mã tiết (VD: <b>212</b>, <b>413</b>, <b>514</b>) hoặc mã thi (<b>THI1</b>, <b>THI2</b>) và chọn đúng Lớp:
                 </div>
                 <form class="code-row" onsubmit="event.preventDefault(); enterByLessonCode();">
                     <input id="codeInput" class="code-input" type="text" inputmode="numeric" maxlength="10" placeholder="Mã: 514" oninput="onCodeInputPreview()">
@@ -291,13 +291,68 @@
                 }
             }
 
+            function parseManualExamCode(raw) {
+                const compact = String(raw || '').trim().toUpperCase().replace(/[\s_-]+/g, '');
+                if (compact === 'THI1' || compact === 'HK1' || compact === 'THIHK1') {
+                    return { ky: 'hk1', label: '📝 Kiểm tra Thực hành Tin học HK1' };
+                }
+                if (compact === 'THI2' || compact === 'HK2' || compact === 'THIHK2') {
+                    return { ky: 'hk2', label: '📝 Kiểm tra Thực hành Tin học HK2' };
+                }
+                return null;
+            }
+
+            function isExamRoom(room) {
+                if (!room) return false;
+                const p = String(room.lessonPath || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+                const k = String(room.lessonKey || '').trim().toUpperCase();
+                if (p === 'thi' || p.startsWith('thi/') || k.startsWith('THI_')) return true;
+                if (window.LessonCatalog) {
+                    const baseKey = k.split('__')[0];
+                    const cat = window.LessonCatalog.findByPath(p) || window.LessonCatalog.findByKey(baseKey);
+                    if (cat && cat.type === 'exam') return true;
+                }
+                return false;
+            }
+
+            function extractExamFilterFromKey(lessonKey) {
+                const m = String(lessonKey || '').toUpperCase().match(/__(W16|W17|TODO|ALL)$/);
+                return (m && m[1] !== 'ALL') ? m[1].toLowerCase() : '';
+            }
+
+            function buildExamTargetUrl(classId, roomMeta) {
+                const entry = window.location.protocol === 'file:' ? '/index.html' : '/';
+                const q = new URLSearchParams();
+                let ky = 'hk1';
+                let tuan = 'all';
+                if (roomMeta && roomMeta.ky) {
+                    ky = String(roomMeta.ky).toLowerCase();
+                } else if (roomMeta && roomMeta.lessonKey) {
+                    const m = String(roomMeta.lessonKey).toUpperCase().match(/^THI_([A-Z0-9]+)(?:_([A-Z0-9]+))?/);
+                    if (m) {
+                        if (m[1]) ky = m[1].toLowerCase();
+                        if (m[2]) tuan = m[2].toLowerCase();
+                    }
+                }
+                q.set('ky', ky);
+                if (classId) q.set('lop', classId);
+                if (tuan && tuan !== 'all') q.set('tuan', tuan);
+                return `../thi${entry}?${q.toString()}`;
+            }
+
             window.onCodeInputPreview = function () {
                 const raw = String(document.getElementById('codeInput').value || '').trim();
                 const hintEl = document.getElementById('codePreviewHint');
                 const errEl = document.getElementById('codeErr');
                 errEl.textContent = '';
                 hintEl.textContent = '';
-                if (!raw || !window.LessonCatalog) return;
+                if (!raw) return;
+                const examMatch = parseManualExamCode(raw);
+                if (examMatch) {
+                    hintEl.textContent = `✅ ${examMatch.label}`;
+                    return;
+                }
+                if (!window.LessonCatalog) return;
                 const parsed = window.LessonCatalog.parseCodeInput(raw);
                 if (!parsed) return;
 
@@ -316,13 +371,22 @@
             };
 
             function resolveStudentTargetUrl(lessonPath, classId, roomMeta) {
+                const cleanP = String(lessonPath || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+                if (cleanP === 'thi' || cleanP.startsWith('thi/')) {
+                    return buildExamTargetUrl(classId, roomMeta || { lessonPath });
+                }
                 if (window.LessonCatalog) {
                     const forceStudent = Boolean(roomMeta && roomMeta.hasStudentPage);
-                    return window.LessonCatalog.buildStudentUrl(lessonPath, {
+                    let target = window.LessonCatalog.buildStudentUrl(lessonPath, {
                         classId: classId || '',
                         basePrefix: '../',
                         forceStudentPage: forceStudent
                     });
+                    const tuanFilter = extractExamFilterFromKey(roomMeta && roomMeta.lessonKey);
+                    if (target && tuanFilter) {
+                        target += (target.includes('?') ? '&' : '?') + 'tuan=' + encodeURIComponent(tuanFilter);
+                    }
+                    return target;
                 }
                 const clean = String(lessonPath || '').replace(/^\/+|\/+$/g, '');
                 const suffix = window.location.protocol === 'file:' ? '/index.html' : '/';
@@ -363,6 +427,12 @@
                 const errEl = document.getElementById('codeErr');
                 errEl.textContent = '';
 
+                const examMatch = parseManualExamCode(raw);
+                if (examMatch) {
+                    window.location.href = buildExamTargetUrl(classId, { ky: examMatch.ky });
+                    return;
+                }
+
                 if (window.LessonCatalog) {
                     const parsed = window.LessonCatalog.parseCodeInput(raw);
                     if (!parsed) {
@@ -396,16 +466,17 @@
                 const titleText = room.lessonTitle || room.lessonPath;
                 document.title = `${classLabel} · ${titleText}`;
                 const tvOnly = isRoomTvOnly(room, subject);
+                const examMode = !tvOnly && isExamRoom(room);
 
                 const actionHtml = tvOnly
                     ? `<div class="waiting-body" style="padding:18px 12px 6px;">
                         <p class="waiting-msg" style="color:#b45309;">📺 Tiết này dạy trên TV, con không cần vào máy nha!</p>
                        </div>`
-                    : `<button type="button" class="btn-start-tactile" onclick="enterActiveRoom()">BẮT ĐẦU HỌC ➔</button>`;
+                    : `<button type="button" class="btn-start-tactile" onclick="enterActiveRoom()">${examMode ? '📝 VÀO LÀM BÀI THI ➔' : 'BẮT ĐẦU HỌC ➔'}</button>`;
                 card.innerHTML = `
                     <div class="portal-top-row">
                         <span class="class-badge">🏫 ${esc(classLabel)}</span>
-                        <span class="status-badge ${tvOnly ? 'warn' : 'open'}">${tvOnly ? '📺 Chỉ dạy TV' : '🟢 Đang mở lớp'}</span>
+                        <span class="status-badge ${tvOnly ? 'warn' : 'open'}">${tvOnly ? '📺 Chỉ dạy TV' : (examMode ? '📝 Đang mở ca thi' : '🟢 Đang mở lớp')}</span>
                     </div>
                     <h1 class="lesson-hero-title">${esc(titleText)}</h1>
                     ${actionHtml}

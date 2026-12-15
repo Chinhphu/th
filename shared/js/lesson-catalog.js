@@ -103,6 +103,7 @@
         { key: 'K4_T13', code: '413', grade: 4, tiet: '13', path: 'khoi-4/tiet-13', title: 'Tiết 13: Bài 7 – Tạo bài trình chiếu PowerPoint & AI (Tiết 2)', type: 'pptx', hasStudentPage: true },
         { key: 'K4_T14', code: '414', grade: 4, tiet: '14', path: 'khoi-4/tiet-14', title: 'Tiết 14: Bài 8 – Định dạng văn bản trên trang chiếu (Tiết 1)', type: 'pptx', hasStudentPage: true },
         { key: 'K4_T17', code: '417', grade: 4, tiet: '17', path: 'khoi-4/tiet-17', title: 'Tiết 17: Bài 8 – Định dạng văn bản trên trang chiếu (Tiết 2)', type: 'quiz', hasStudentPage: false },
+        { key: 'K4_T18', code: '418', grade: 4, tiet: '18', path: 'khoi-4/tiet-18', title: 'Kiểm tra Thực hành Cuối Học kì I – Tuần 16–17 (PowerPoint)', type: 'exam', hasStudentPage: true },
 
         // ================= KHỐI 5 (12 TIẾT ĐÃ PHÁT HÀNH) =================
         { key: 'K5_T03', code: '503', grade: 5, tiet: '03', path: 'khoi-5/tiet-03', title: 'Tiết 03: Bài 2 – Tìm kiếm thông tin trên website (Tiết 1)', type: 'quiz', hasStudentPage: false },
@@ -118,6 +119,7 @@
         { key: 'K5_T13', code: '513', grade: 5, tiet: '13', path: 'khoi-5/tiet-13', title: 'Tiết 13: Bài 7 – Thực hành soạn thảo văn bản Word (Tiết 1)', type: 'docx', hasStudentPage: true },
         { key: 'K5_T14', code: '514', grade: 5, tiet: '14', path: 'khoi-5/tiet-14', title: 'Tiết 14: Bài 7 – Thực hành soạn thảo văn bản Word (Tiết 2)', type: 'docx', hasStudentPage: true },
         { key: 'K5_T15', code: '515', grade: 5, tiet: '15', path: 'khoi-5/tiet-15', title: 'Tiết 15: Ôn tập kiểm tra cuối Học kì I (Trắc nghiệm phòng máy & Thực hành)', type: 'quiz', hasStudentPage: true, tvOnly: false },
+        { key: 'K5_T16', code: '516', grade: 5, tiet: '16', path: 'khoi-5/tiet-16', title: 'Tiết 16–17: Kiểm tra Thực hành Cuối Học kì I (Word & Cây thư mục)', type: 'exam', hasStudentPage: true, tvOnly: false },
         { key: 'K5_T17', code: '517', grade: 5, tiet: '17', path: 'khoi-5/tiet-17', title: 'Tiết 17: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 1)', type: 'paint', hasStudentPage: true },
         { key: 'K5_T18', code: '518', grade: 5, tiet: '18', path: 'khoi-5/tiet-18', title: 'Tiết 18: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 2: Triển lãm & Bình chọn)', type: 'paint', hasStudentPage: true },
         { key: "CN_K3_T01", code: "CN301", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "01", path: "cn/khoi-3/tiet-01", title: "Nhận diện nguồn điện", type: "quiz", hasStudentPage: false, tvOnly: true },
@@ -134,7 +136,8 @@
         story: { icon: '📖', label: 'Tình Huống' },
         pptx: { icon: '📊', label: 'PowerPoint (.pptx)' },
         docx: { icon: '📝', label: 'Word (.docx)' },
-        paint: { icon: '🎨', label: 'Vẽ Paint' }
+        paint: { icon: '🎨', label: 'Vẽ Paint' },
+        exam: { icon: '📝', label: 'Kiểm tra Thực hành' }
     };
 
     function cleanPath(p) {

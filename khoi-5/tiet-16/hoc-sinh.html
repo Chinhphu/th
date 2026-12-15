@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đang vào bài thi Thực hành HK1 – Khối 5</title>
+</head>
+
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 16px;color:#14213d;">
+    <p style="font-weight:800;font-size:1.1rem;">⏳ Đang mở bài kiểm tra Thực hành Tin học 5 (HK1)...</p>
+    <script>
+        (function () {
+            const p = new URLSearchParams(window.location.search);
+            const lop = p.get('lop') || p.get('class') || '5_1';
+            const tuan = p.get('tuan') || '';
+            const entry = window.location.protocol === 'file:' ? 'index.html' : '';
+            const q = new URLSearchParams({ ky: 'hk1', lop });
+            if (tuan) q.set('tuan', tuan);
+            window.location.replace(`../../thi/${entry}?${q.toString()}`);
+        })();
+    </script>
+</body>
+
+</html>

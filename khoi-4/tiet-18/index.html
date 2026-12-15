@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm tra Thực hành Cuối HK1 (Tuần 16–17) – Tin học 4</title>
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/subjects.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/lesson-catalog.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../thi/exam-config.js"></script>
+    <script src="../../thi/exam-teacher.js"></script>
+</head>
+
+<body>
+    <script>
+        (function () {
+            const p = new URLSearchParams(window.location.search);
+            if (p.get('role') === 'team') {
+                window.location.replace('hoc-sinh.html' + window.location.search);
+                return;
+            }
+            window.ExamTeacher.init({
+                termKey: 'hk1',
+                grade: 4,
+                lessonPath: 'khoi-4/tiet-18',
+                lessonKey: 'K4_T18',
+                lessonTitle: 'Kiểm tra Thực hành Cuối Học kì I – Tuần 16–17 (Khối 4)',
+                defaultClass: '4_1'
+            });
+        })();
+    </script>
+</body>
+
+</html>

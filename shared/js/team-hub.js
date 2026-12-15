@@ -2217,13 +2217,19 @@
             if (!silent) notify('⚠️ Chưa có Link Google Sheet (TeamHub.gs)!', 'warn');
             return false;
         }
-        const lessonPath = detectLessonPath();
+        const lessonPath = (opts && opts.lessonPath) ? String(opts.lessonPath).trim() : detectLessonPath();
         if (!lessonPath) {
             if (!silent) notify('⚠️ Không nhận diện được đường dẫn bài học!', 'warn');
             return false;
         }
-        const catItem = window.LessonCatalog && (window.LessonCatalog.findByKey(hubState.lessonKey) || window.LessonCatalog.findByPath(lessonPath));
-        const hasStudentPage = Boolean(hubState.hasStudentPage || (hubState.runtimeCfg && hubState.runtimeCfg.hasStudentPage) || (catItem && catItem.hasStudentPage));
+        const classId = (opts && opts.classId) ? String(opts.classId).trim() : hubState.classId;
+        const lessonKey = (opts && opts.lessonKey) ? String(opts.lessonKey).trim() : hubState.lessonKey;
+        const lessonTitle = (opts && opts.lessonTitle) ? String(opts.lessonTitle).trim() : hubState.lessonTitle;
+        const subjectId = (opts && opts.subjectId) ? String(opts.subjectId).trim() : hubState.subjectId;
+        const catItem = window.LessonCatalog && (window.LessonCatalog.findByKey(lessonKey) || window.LessonCatalog.findByPath(lessonPath));
+        const hasStudentPage = (opts && opts.hasStudentPage !== undefined)
+            ? Boolean(opts.hasStudentPage)
+            : Boolean(hubState.hasStudentPage || (hubState.runtimeCfg && hubState.runtimeCfg.hasStudentPage) || (catItem && catItem.hasStudentPage));
 
         const btn = document.getElementById('th-btn-open-portal');
         const oldHtml = btn ? btn.innerHTML : '';
@@ -2231,7 +2237,7 @@
 
         try {
             const salt = (window.TEAM_HUB_CONFIG && window.TEAM_HUB_CONFIG.SECRET_SALT) || DEFAULT_CONFIG.SECRET_SALT;
-            const signInput = `ROOM|${lessonPath}|${hubState.classId}|${salt}`;
+            const signInput = `ROOM|${lessonPath}|${classId}|${salt}`;
             const signature = await computeSha256Hex(signInput);
             const res = await fetch(gasUrl, {
                 method: 'POST',
@@ -2239,10 +2245,10 @@
                 body: JSON.stringify({
                     action: 'set_room',
                     lessonPath,
-                    lessonKey: hubState.lessonKey,
-                    ...getSubjectContext(hubState.subjectId),
-                    lessonTitle: hubState.lessonTitle,
-                    classId: hubState.classId,
+                    lessonKey,
+                    ...getSubjectContext(subjectId),
+                    lessonTitle,
+                    classId,
                     hasStudentPage,
                     signature
                 })
@@ -2251,7 +2257,7 @@
             if (json && json.status === 'success') {
                 if (btn) btn.textContent = '✅ Cổng /vao/ đang mở';
                 if (!silent && window.SFX && window.SFX.click) window.SFX.click();
-                notify(`📢 Đã mở cổng /vao/ cho Lớp ${String(hubState.classId).replace('_', '/')} (${hubState.lessonKey})!`, 'ok', 3600);
+                notify(`📢 Đã mở cổng /vao/ cho Lớp ${String(classId).replace('_', '/')} (${lessonKey || lessonPath})!`, 'ok', 3600);
                 setTimeout(() => { if (btn && oldHtml) btn.innerHTML = oldHtml; }, 3500);
                 return true;
             }
