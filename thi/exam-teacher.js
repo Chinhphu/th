@@ -577,7 +577,7 @@
 
         function buildStudentPageHref() {
             const entry = window.location.protocol === 'file:' ? '/index.html' : '/';
-            const q = new URLSearchParams({ ky: term.key, lop: state.classId });
+            const q = new URLSearchParams({ ky: term.key, khoi: String(grade), lop: state.classId });
             if (state.weekFilter && state.weekFilter !== 'all') q.set('tuan', state.weekFilter);
             return `../../thi${entry}?${q.toString()}`;
         }

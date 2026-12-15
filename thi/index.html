@@ -1154,10 +1154,11 @@
             return term.grades[Number(gradeNum)] || term.grades[5];
         }
 
-        function inferGradeFromClass(classId) {
+        function inferGradeFromClass(classId, fallbackGrade) {
             const m = String(classId || '').match(/^([1-5])/);
-            const g = m ? Number(m[1]) : 5;
-            return (g === 4) ? 4 : 5;
+            const g = m ? Number(m[1]) : 0;
+            if (g === 4 || g === 5) return g;
+            return (Number(fallbackGrade) === 4) ? 4 : 5;
         }
 
         /* ================= LƯU TẠM OFFLINE (DỰ PHÒNG CHO 2 LAPTOP 5G) ================= */
@@ -2094,7 +2095,7 @@
         /* ================= GẮN SỰ KIỆN & KHỞI ĐỘNG ================= */
         function switchClass(newClassId) {
             state.classId = newClassId;
-            state.grade = inferGradeFromClass(newClassId);
+            state.grade = inferGradeFromClass(newClassId, state.grade);
             try { sessionStorage.setItem(SS_CLASS_KEY, newClassId); } catch (_) {}
 
             syncTermUi();
@@ -2256,6 +2257,7 @@
         function init() {
             const params = new URLSearchParams(window.location.search);
             const urlKy = params.get('ky') || params.get('term');
+            const urlKhoi = params.get('khoi') || params.get('grade');
             const urlLop = params.get('lop') || params.get('class');
             const urlTuan = params.get('tuan') || params.get('filter');
             const urlC13 = params.get('c13');
@@ -2274,8 +2276,9 @@
             state.termKey = CFG.getTerm(urlKy || savedTerm || CFG.defaultTerm).key;
             state.classId = (urlLop && /^[1-5]_\d+$/.test(urlLop))
                 ? urlLop
-                : ((savedClass && /^[1-5]_\d+$/.test(savedClass)) ? savedClass : '5_1');
-            state.grade = inferGradeFromClass(state.classId);
+                : ((savedClass && /^[1-5]_\d+$/.test(savedClass)) ? savedClass : (urlKhoi === '4' ? '4_1' : '5_1'));
+            const explicitGrade = (urlKhoi === '4' || urlKhoi === '5') ? Number(urlKhoi) : null;
+            state.grade = explicitGrade || inferGradeFromClass(state.classId, 5);
 
             const validFilters = CFG.weekFilters.map(f => f.id);
             const chosenFilter = urlTuan || savedFilter || 'all';

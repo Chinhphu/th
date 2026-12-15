@@ -15,7 +15,7 @@
             const lop = p.get('lop') || p.get('class') || '5_1';
             const tuan = p.get('tuan') || '';
             const entry = window.location.protocol === 'file:' ? 'index.html' : '';
-            const q = new URLSearchParams({ ky: 'hk1', lop });
+            const q = new URLSearchParams({ ky: 'hk1', khoi: '5', lop });
             if (tuan) q.set('tuan', tuan);
             window.location.replace(`../../thi/${entry}?${q.toString()}`);
         })();
