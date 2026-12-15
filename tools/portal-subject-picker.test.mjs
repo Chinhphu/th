@@ -42,6 +42,7 @@ test('/gv/ nạp subjects trước lesson-catalog và có bộ chọn môn', () 
     assert.doesNotMatch(gvSource, /Tất cả \(55 tiết\)/);
     assert.match(gvSource, /id="gvSubjectTitle"/);
     assert.match(gvSource, /updateSubjectHeading/);
+    assert.doesNotMatch(gvSource, /id="gvClassSelect"/);
 });
 
 test('/gv/ lọc Tin học đã bổ sung T15; Công nghệ có CN_K3_T01 và CN_K3_T15', () => {

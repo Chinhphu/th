@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cổng Điều Hành Giáo Viên – Tiểu Học</title>
     <link rel="stylesheet" href="../shared/css/core.css">
-    <script src="../assets/data/students_all_2026_2027.js"></script>
     <script src="../shared/js/subjects.js"></script>
     <script src="../shared/js/core.js"></script>
     <script src="../shared/js/lesson-catalog.js"></script>
@@ -119,10 +118,10 @@
         }
         .btn-head:hover { background: rgba(255, 255, 255, 0.22); }
 
-        /* Control Bar: Class + Teaching Mode */
+        /* Control Bar: Subject + Teaching Mode */
         .control-grid {
             display: grid;
-            grid-template-columns: 1fr 1.35fr;
+            grid-template-columns: 0.85fr 1.45fr;
             gap: 16px;
             margin-bottom: 18px;
         }
@@ -145,30 +144,12 @@
             margin-bottom: 10px;
             display: block;
         }
-        .class-picker-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .class-select-big {
-            flex: 1;
-            min-width: 210px;
-            padding: 12px 16px;
-            border-radius: 14px;
-            border: 2.5px solid #2563eb;
-            font-size: 1.12rem;
-            font-weight: 900;
-            color: #0f172a;
-            background: #eff6ff;
-        }
-        .student-count-pill {
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: #dcfce7;
-            color: #166534;
-            font-weight: 900;
-            font-size: 0.92rem;
+        .ctrl-hint {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #64748b;
+            line-height: 1.4;
         }
 
         .mode-switch-grid {
@@ -432,11 +413,9 @@
 
         <div class="control-grid">
             <div class="ctrl-card">
-                <span class="ctrl-label">1. Chọn Lớp đang dạy (Hỗ trợ đảo bài liên khối 48 lớp)</span>
-                <div class="class-picker-row">
-                    <select id="gvClassSelect" class="class-select-big"></select>
-                    <span id="gvStudentCount" class="student-count-pill">0 HS</span>
-                </div>
+                <span class="ctrl-label">1. Chọn Môn học</span>
+                <div class="subject-tabs" id="subjectTabs" style="margin-bottom:0;"></div>
+                <div class="ctrl-hint">💡 Chọn thẳng tiết dạy bên dưới; lớp học &amp; số tổ được chọn ngay trong màn hình bắt đầu của từng tiết.</div>
             </div>
 
             <div class="ctrl-card">
@@ -464,18 +443,15 @@
         </div>
 
         <div class="filter-bar">
-            <div>
-                <div class="subject-tabs" id="subjectTabs"></div>
-                <div class="grade-tabs" id="gradeTabs">
-                    <button type="button" class="grade-tab" data-grade="1" onclick="setGradeFilter(1)">Khối 1</button>
-                    <button type="button" class="grade-tab" data-grade="2" onclick="setGradeFilter(2)">Khối 2</button>
-                    <button type="button" class="grade-tab" data-grade="3" onclick="setGradeFilter(3)">Khối 3</button>
-                    <button type="button" class="grade-tab" data-grade="4" onclick="setGradeFilter(4)">Khối 4</button>
-                    <button type="button" class="grade-tab" data-grade="5" onclick="setGradeFilter(5)">Khối 5</button>
-                    <button type="button" class="grade-tab" data-grade="all" onclick="setGradeFilter('all')" id="gradeAllBtn">Tất cả (58 tiết)</button>
-                </div>
+            <div class="grade-tabs" id="gradeTabs">
+                <button type="button" class="grade-tab" data-grade="1" onclick="setGradeFilter(1)">Khối 1</button>
+                <button type="button" class="grade-tab" data-grade="2" onclick="setGradeFilter(2)">Khối 2</button>
+                <button type="button" class="grade-tab" data-grade="3" onclick="setGradeFilter(3)">Khối 3</button>
+                <button type="button" class="grade-tab" data-grade="4" onclick="setGradeFilter(4)">Khối 4</button>
+                <button type="button" class="grade-tab" data-grade="5" onclick="setGradeFilter(5)">Khối 5</button>
+                <button type="button" class="grade-tab" data-grade="all" onclick="setGradeFilter('all')" id="gradeAllBtn">Tất cả (58 tiết)</button>
             </div>
-            <input id="lessonSearch" class="search-box" type="text" placeholder="🔍 Tìm tên bài hoặc mã tiết (VD: 413, Word, Bàn phím)..." oninput="renderLessons()">
+            <input id="lessonSearch" class="search-box" type="text" placeholder="🔍 Tìm tên bài hoặc mã tiết (VD: CN315, 413, Word)..." oninput="renderLessons()">
         </div>
 
         <div id="lessonsGrid" class="lessons-grid"></div>
@@ -490,7 +466,6 @@
             const LS_GV_PREFS_KEY = 'bgtieu_hoc_gv_portal_prefs_v1';
 
             const state = {
-                classId: '4_1',
                 mode: 'lab', // 'tv' | 'lab'
                 gradeFilter: 4,
                 subjectId: 'tin-hoc'
@@ -508,7 +483,6 @@
                 try {
                     const saved = JSON.parse(localStorage.getItem(LS_GV_PREFS_KEY) || 'null');
                     if (saved) {
-                        if (saved.classId) state.classId = saved.classId;
                         if (saved.mode === 'tv' || saved.mode === 'lab') state.mode = saved.mode;
                         if (saved.gradeFilter) state.gradeFilter = saved.gradeFilter;
                         if (saved.subjectId) state.subjectId = saved.subjectId;
@@ -562,13 +536,6 @@
                     checkActiveRoom();
                 } catch (_) {}
             };
-
-            function updateClassCountBadge() {
-                const list = (typeof window.getClassStudents === 'function')
-                    ? window.getClassStudents(state.classId, state.classId)
-                    : [];
-                document.getElementById('gvStudentCount').textContent = `${list.length} học sinh`;
-            }
 
             function getCurrentSubject() {
                 if (window.SubjectRegistry && typeof window.SubjectRegistry.get === 'function') {
@@ -707,11 +674,9 @@
                     const itemLabel = tvOnly ? '📺 Dạy 1 TV ▶' : modeLabel;
                     const teacherHref = window.LessonCatalog.buildTeacherUrl(item, {
                         mode: itemMode,
-                        classId: state.classId,
                         basePrefix: '../'
                     });
                     const studentHref = window.LessonCatalog.buildStudentUrl(item, {
-                        classId: state.classId,
                         basePrefix: '../'
                     });
                     return `
@@ -777,26 +742,6 @@
                 document.getElementById('gvShell').classList.add('unlocked');
 
                 loadPrefs();
-                const sel = document.getElementById('gvClassSelect');
-                if (typeof window.renderAllClassOptions === 'function') {
-                    sel.innerHTML = window.renderAllClassOptions(state.classId);
-                }
-                sel.value = state.classId;
-                sel.addEventListener('change', () => {
-                    state.classId = sel.value || '4_1';
-                    const m = state.classId.match(/^([1-5])_/);
-                    if (m && state.gradeFilter !== 'all') {
-                        state.gradeFilter = Number(m[1]);
-                        document.querySelectorAll('#gradeTabs .grade-tab').forEach(btn => {
-                            btn.classList.toggle('active', String(btn.dataset.grade) === String(state.gradeFilter));
-                        });
-                    }
-                    updateClassCountBadge();
-                    savePrefs();
-                    renderLessons();
-                });
-
-                updateClassCountBadge();
                 setTeachingMode(state.mode);
                 renderSubjectTabs();
                 updateFilterCounts();
