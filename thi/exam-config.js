@@ -1,16 +1,261 @@
 /**
  * =========================================================================
- * THI/EXAM-CONFIG.JS - CẤU HÌNH ĐỀ THI THỰC HÀNH ĐA KỲ (HK1 · HK2 · MỞ RỘNG)
+ * THI/EXAM-CONFIG.JS - CẤU HÌNH ĐỀ THI THỰC HÀNH ĐA KỲ & ĐA MÃ ĐỀ (A / B / C)
  * =========================================================================
- * Nguồn sự thật duy nhất (SSOT) cho cổng /thi/, /gv/ và /vao/.
- *  - Đề bài Câu 14 được NHÚNG TRỰC TIẾP BÊN TRONG tệp Word (.docx) / PowerPoint (.pptx)
- *    tải về để học sinh không phải chuyển qua lại giữa cửa sổ web và Office.
- *  - Tới Học kì II (HK2), Giáo viên chỉ cần sửa nội dung trong `terms.hk2`
- *    (không cần tạo trang mới hay triển khai lại ExamHub.gs).
+ * Nguồn sự thật duy nhất (SSOT) cho cổng /thi/, /gv/, /vao/ và các tiết thi.
+ *  - Hỗ trợ nhiều mã đề tương đương 100% độ khó (Đề A, Đề B, Đề C), tự chia
+ *    tất định theo STT học sinh (1->A, 2->B, 3->C, 4->A...):
+ *      + 2 học sinh ngồi cạnh nhau chắc chắn khác đề.
+ *      + Đổi máy hỏng hay đẩy hàng loạt cuối giờ vẫn chấm đúng mã đề của em đó.
+ *  - Đề bài Câu 14 được NHÚNG TRỰC TIẾP BÊN TRONG tệp Word (.docx) / PowerPoint (.pptx).
+ *  - Tới Học kì II (HK2), chỉ cần cập nhật trong `terms.hk2` (có thể để 1 hoặc 3 đề).
  * =========================================================================
  */
 (function (window) {
     'use strict';
+
+    /* ================= HÀM DỰNG NHANH MÃ ĐỀ TƯƠNG ĐƯƠNG (DRY) ================= */
+    function makeGrade4Variant({ code, rootDir, subDir, copyDir, fileName, renameTo, slideTitle, lines }) {
+        return {
+            code,
+            c13: {
+                title: `Câu 13: Thao tác với tệp và thư mục (2,0 điểm · Đề ${code})`,
+                pointsPerQuestion: 0.5,
+                contextTitle: `Quan sát cấu trúc thư mục (Đề ${code}):`,
+                visualDiagram: [
+                    `📁 ${rootDir}`,
+                    ` ├── 📁 ${subDir}`,
+                    ` │    └── 📊 ${fileName}`,
+                    ` └── 📁 ${copyDir}`
+                ].join('\n'),
+                questions: [
+                    {
+                        id: `k4_${code}_q1`,
+                        text: `Tạo thư mục mới trong ${rootDir}, em chọn lệnh nào?`,
+                        options: [
+                            { key: 'A', text: 'New folder', correct: true },
+                            { key: 'B', text: 'Delete', correct: false },
+                            { key: 'C', text: 'Rename', correct: false },
+                            { key: 'D', text: 'Close', correct: false }
+                        ]
+                    },
+                    {
+                        id: `k4_${code}_q2`,
+                        text: `SAO CHÉP ${fileName} sang ${copyDir} (cả 2 nơi đều có), em dùng lệnh nào?`,
+                        options: [
+                            { key: 'A', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: true },
+                            { key: 'B', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: false },
+                            { key: 'C', text: 'Delete → Paste', correct: false },
+                            { key: 'D', text: 'Rename → Paste', correct: false }
+                        ]
+                    },
+                    {
+                        id: `k4_${code}_q3`,
+                        text: `DI CHUYỂN ${fileName} sang ${copyDir} (${subDir} không còn tệp), em dùng lệnh nào?`,
+                        options: [
+                            { key: 'A', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: true },
+                            { key: 'B', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: false },
+                            { key: 'C', text: 'New folder → Paste', correct: false },
+                            { key: 'D', text: 'Rename → Copy', correct: false }
+                        ]
+                    },
+                    {
+                        id: `k4_${code}_q4`,
+                        text: `Đổi tên thư mục ${copyDir} thành ${renameTo}, em chọn lệnh nào?`,
+                        options: [
+                            { key: 'A', text: 'Rename', correct: true },
+                            { key: 'B', text: 'Copy', correct: false },
+                            { key: 'C', text: 'Cut', correct: false },
+                            { key: 'D', text: 'Paste', correct: false }
+                        ]
+                    }
+                ]
+            },
+            c14: {
+                title: `Câu 14: Thực hành PowerPoint (2,0 điểm · Đề ${code})`,
+                totalPoints: 2.0,
+                workSlideIndex: 1,
+                promptTitle: `ĐỀ ${code} — CÂU 14 (Bấm sang Trang 2 để làm)`,
+                promptLines: [
+                    `1. Tiêu đề "${slideTitle}": In đậm (B), cỡ ≥ 36, đổi màu chữ khác đen.`,
+                    '2. Nội dung 3 dòng: Bật gạch đầu dòng (Bullets), cỡ ≥ 22.',
+                    '3. Làm xong bấm Ctrl + S để lưu bài rồi nộp!'
+                ],
+                workSlide: {
+                    title: slideTitle,
+                    titleStyle: {
+                        fontSizePt: 26,
+                        bold: false,
+                        color: '000000',
+                        fontName: 'Arial',
+                        align: 'ctr'
+                    },
+                    lines: lines,
+                    bodyStyle: {
+                        fontSizePt: 18,
+                        bold: false,
+                        color: '000000',
+                        fontName: 'Arial',
+                        align: 'l',
+                        bullet: false
+                    },
+                    bgHex: 'FFFFFF',
+                    hasImage: false
+                },
+                rules: [
+                    {
+                        id: `k4_${code}_title_bold_size`,
+                        name: 'Tiêu đề In đậm & Cỡ ≥ 36',
+                        points: 0.5,
+                        type: 'slide_para_format',
+                        slideIndex: 1,
+                        target: 'title',
+                        requireBold: true,
+                        minSizePt: 36
+                    },
+                    {
+                        id: `k4_${code}_title_color`,
+                        name: 'Tiêu đề đổi màu nổi bật',
+                        points: 0.5,
+                        type: 'slide_para_format',
+                        slideIndex: 1,
+                        target: 'title',
+                        requireNonBlackColor: true
+                    },
+                    {
+                        id: `k4_${code}_body_bullets`,
+                        name: 'Nội dung có Gạch đầu dòng (Bullets)',
+                        points: 0.5,
+                        type: 'slide_para_format',
+                        slideIndex: 1,
+                        target: 'body',
+                        requireBullet: true,
+                        minMatchedParas: 2
+                    },
+                    {
+                        id: `k4_${code}_body_size`,
+                        name: 'Nội dung cỡ chữ ≥ 22',
+                        points: 0.5,
+                        type: 'slide_para_format',
+                        slideIndex: 1,
+                        target: 'body',
+                        minSizePt: 22,
+                        minMatchedParas: 2
+                    }
+                ]
+            }
+        };
+    }
+
+    function makeGrade5Variant({ code, rootDir, branch1, fileName, branch2, branch3, docTitle, titleMatch, colorCode, colorLabel, bodyMatch, bodyPreview, paragraphs, imageTheme }) {
+        return {
+            code,
+            c13: {
+                title: `Câu 13: Cây thư mục (2,0 điểm · Đề ${code})`,
+                pointsPerQuestion: 0.5,
+                contextTitle: `Quan sát sơ đồ cây thư mục (Đề ${code}):`,
+                visualDiagram: [
+                    `📁 ${rootDir}`,
+                    ` ├── 📁 ${branch1}`,
+                    ` │    └── 📝 ${fileName}`,
+                    ` ├── 📁 ${branch2}`,
+                    ` └── 📁 ${branch3}`
+                ].join('\n'),
+                questions: [
+                    {
+                        id: `k5_${code}_q1`,
+                        text: `Thư mục mẹ trực tiếp của ${branch1} là thư mục nào?`,
+                        options: [
+                            { key: 'A', text: rootDir, correct: true },
+                            { key: 'B', text: branch2, correct: false },
+                            { key: 'C', text: branch3, correct: false },
+                            { key: 'D', text: fileName, correct: false }
+                        ]
+                    },
+                    {
+                        id: `k5_${code}_q2`,
+                        text: `Tạo thư mục con ${branch2} trong ${rootDir}, em mở thư mục nào trước?`,
+                        options: [
+                            { key: 'A', text: rootDir, correct: true },
+                            { key: 'B', text: branch1, correct: false },
+                            { key: 'C', text: branch3, correct: false },
+                            { key: 'D', text: fileName, correct: false }
+                        ]
+                    },
+                    {
+                        id: `k5_${code}_q3`,
+                        text: `Chuyển ${branch3} từ trong ${branch2} ra lại ${rootDir}, em dùng lệnh nào?`,
+                        options: [
+                            { key: 'A', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: true },
+                            { key: 'B', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: false },
+                            { key: 'C', text: 'Rename → Delete', correct: false },
+                            { key: 'D', text: 'New folder → Copy', correct: false }
+                        ]
+                    },
+                    {
+                        id: `k5_${code}_q4`,
+                        text: `Đường dẫn nào đúng vị trí tệp ${fileName}?`,
+                        options: [
+                            { key: 'A', text: `${rootDir} \\ ${branch1} \\ ${fileName}`, correct: true },
+                            { key: 'B', text: `${branch1} \\ ${rootDir} \\ ${fileName}`, correct: false },
+                            { key: 'C', text: `${rootDir} \\ ${branch2} \\ ${fileName}`, correct: false },
+                            { key: 'D', text: `${rootDir} \\ ${fileName}`, correct: false }
+                        ]
+                    }
+                ]
+            },
+            c14: {
+                title: `Câu 14: Thực hành soạn thảo văn bản Word (2,0 điểm · Đề ${code})`,
+                totalPoints: 2.0,
+                imageTheme: imageTheme || 'tree',
+                promptHeading: `ĐỀ ${code} — CÂU 14 WORD (2,0 ĐIỂM) — KHÔNG XÓA KHUNG NÀY`,
+                promptLines: [
+                    `1. Tiêu đề "${docTitle}": In đậm (B), căn giữa, cỡ ≥ 16, ${colorLabel}.`,
+                    `2. Đoạn 1 ("${bodyPreview}..."): Cỡ chữ ≥ 14.`,
+                    '3. Hình ảnh: Layout Options → Square → Bấm Ctrl + S lưu bài!'
+                ],
+                starterDocx: {
+                    title: docTitle,
+                    paragraphs: paragraphs
+                },
+                rules: [
+                    {
+                        id: `k5_${code}_title_bold_center`,
+                        name: 'Tiêu đề In đậm & Căn giữa',
+                        points: 0.5,
+                        type: 'paragraph_format',
+                        match: titleMatch,
+                        bold: true,
+                        align: 'center'
+                    },
+                    {
+                        id: `k5_${code}_title_size_color`,
+                        name: `Tiêu đề Cỡ ≥ 16 & ${colorLabel}`,
+                        points: 0.5,
+                        type: 'paragraph_format',
+                        match: titleMatch,
+                        fontSize: { min: 16 },
+                        color: colorCode
+                    },
+                    {
+                        id: `k5_${code}_body_size`,
+                        name: 'Đoạn nội dung cỡ chữ ≥ 14',
+                        points: 0.5,
+                        type: 'paragraph_format',
+                        match: bodyMatch,
+                        fontSize: { min: 14 }
+                    },
+                    {
+                        id: `k5_${code}_img_square`,
+                        name: 'Bố trí hình ảnh kiểu Square',
+                        points: 0.5,
+                        type: 'image_wrap',
+                        expectedWrap: 'square'
+                    }
+                ]
+            }
+        };
+    }
 
     const EXAM_CONFIG = {
         defaultTerm: 'hk1',
@@ -20,10 +265,8 @@
         GAS_URL: 'https://script.google.com/macros/s/AKfycbyKGkWbcMbhROhbJdQNLuBT1Y0VYTl_ki-m7JZXn91RrhbZcQoLIwf4FUden4TW6PX80Q/exec',
         SECRET_SALT: 'TieuHoc_ExamHub_HK1_2026_2027!@#',
 
-        // Giới hạn dung lượng tệp nộp (MB)
         maxFileSizeMB: 10,
 
-        // Các nút lọc STT nhanh trên 1 phiên bản duy nhất:
         weekFilters: [
             { id: 'all', label: 'Tất cả' },
             { id: 'w16', label: 'Ca 1 (STT 1–25)', min: 1, max: 25 },
@@ -33,7 +276,7 @@
 
         terms: {
             // =================================================================
-            // HỌC KÌ I (2026 - 2027)
+            // HỌC KÌ I (2026 - 2027) — 3 MÃ ĐỀ TƯƠNG ĐƯƠNG (A / B / C) MỖI KHỐI
             // =================================================================
             hk1: {
                 key: 'hk1',
@@ -48,142 +291,50 @@
                         ext: 'pptx',
                         appName: 'PowerPoint',
                         appIcon: '📊',
-
-                        c13: {
-                            title: 'Câu 13: Thao tác với tệp và thư mục (2,0 điểm)',
-                            pointsPerQuestion: 0.5,
-                            contextTitle: 'Tình huống thực hành trên Windows Explorer:',
-                            visualDiagram: [
-                                '📁 HocTap',
-                                ' ├── 📁 BaiTrinhChieu',
-                                ' │    └── 📊 QueHuong.pptx',
-                                ' └── 📁 BanSao'
-                            ].join('\n'),
-                            questions: [
-                                {
-                                    id: 'hk1_k4_q1',
-                                    text: 'Để tạo thêm một thư mục mới bên trong thư mục HocTap, em chọn lệnh nào?',
-                                    options: [
-                                        { key: 'A', text: 'New folder', correct: true },
-                                        { key: 'B', text: 'Delete', correct: false },
-                                        { key: 'C', text: 'Rename', correct: false },
-                                        { key: 'D', text: 'Close', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk1_k4_q2',
-                                    text: 'Muốn SAO CHÉP tệp QueHuong.pptx sang thư mục BanSao (để cả hai thư mục đều có tệp), em dùng cặp lệnh nào?',
-                                    options: [
-                                        { key: 'A', text: 'Copy → Paste (Ctrl + C rồi Ctrl + V)', correct: true },
-                                        { key: 'B', text: 'Cut → Paste (Ctrl + X rồi Ctrl + V)', correct: false },
-                                        { key: 'C', text: 'Delete → Paste', correct: false },
-                                        { key: 'D', text: 'Rename → Paste', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk1_k4_q3',
-                                    text: 'Muốn DI CHUYỂN tệp QueHuong.pptx sang thư mục BanSao (thư mục cũ không còn tệp nữa), em dùng cặp lệnh nào?',
-                                    options: [
-                                        { key: 'A', text: 'Cut → Paste (Ctrl + X rồi Ctrl + V)', correct: true },
-                                        { key: 'B', text: 'Copy → Paste (Ctrl + C rồi Ctrl + V)', correct: false },
-                                        { key: 'C', text: 'New folder → Paste', correct: false },
-                                        { key: 'D', text: 'Rename → Copy', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk1_k4_q4',
-                                    text: 'Để đổi tên thư mục BanSao thành HinhAnh, em nháy chuột phải vào thư mục đó rồi chọn lệnh nào?',
-                                    options: [
-                                        { key: 'A', text: 'Rename', correct: true },
-                                        { key: 'B', text: 'Copy', correct: false },
-                                        { key: 'C', text: 'Cut', correct: false },
-                                        { key: 'D', text: 'Paste', correct: false }
-                                    ]
-                                }
-                            ]
-                        },
-
-                        c14: {
-                            title: 'Câu 14: Thực hành PowerPoint (2,0 điểm)',
-                            totalPoints: 2.0,
-                            workSlideIndex: 1, // Trang 1 chứa Đề bài, học sinh làm trên Trang 2 (index 1)
-                            // Yêu cầu đề bài được nhúng thẳng vào TRANG 1 của tệp .pptx tải về:
-                            promptTitle: 'ĐỀ BÀI CÂU 14 (Đọc xong bấm sang Trang 2 để làm)',
-                            promptLines: [
-                                '1. Tiêu đề "QUÊ HƯƠNG EM": In đậm (B) và chỉnh cỡ chữ từ 36 trở lên.',
-                                '2. Tiêu đề "QUÊ HƯƠNG EM": Đổi sang màu chữ nổi bật (khác màu đen).',
-                                '3. Khung nội dung 3 dòng: Bật Gạch đầu dòng (Bullets).',
-                                '4. Khung nội dung 3 dòng: Chỉnh cỡ chữ từ 22 trở lên → Bấm Ctrl + S lưu bài!'
-                            ],
-                            // Nội dung TRANG 2 (chưa định dạng, để HS chỉnh trong ~1,5–2 phút)
-                            workSlide: {
-                                title: 'QUÊ HƯƠNG EM',
-                                titleStyle: {
-                                    fontSizePt: 26,
-                                    bold: false,
-                                    color: '000000',
-                                    fontName: 'Arial',
-                                    align: 'ctr'
-                                },
+                        variants: [
+                            makeGrade4Variant({
+                                code: 'A',
+                                rootDir: 'HocTap',
+                                subDir: 'BaiTrinhChieu',
+                                copyDir: 'BanSao',
+                                fileName: 'QueHuong.pptx',
+                                renameTo: 'HinhAnh',
+                                slideTitle: 'QUÊ HƯƠNG EM',
                                 lines: [
                                     'Trường Tiểu học Trưng Vương thân yêu',
                                     'Cánh đồng lúa xanh mát trải dài',
                                     'Con người hiền hòa và mến khách'
-                                ],
-                                bodyStyle: {
-                                    fontSizePt: 18,
-                                    bold: false,
-                                    color: '000000',
-                                    fontName: 'Arial',
-                                    align: 'l',
-                                    bullet: false
-                                },
-                                bgHex: 'FFFFFF',
-                                hasImage: false
-                            },
-                            // 4 tiêu chí chấm tự động trên Trang 2 (slideIndex: 1) — mỗi ý 0,5đ = 2,0đ
-                            rules: [
-                                {
-                                    id: 'k4_title_bold_size',
-                                    name: 'Tiêu đề In đậm & Cỡ ≥ 36',
-                                    points: 0.5,
-                                    type: 'slide_para_format',
-                                    slideIndex: 1,
-                                    target: 'title',
-                                    requireBold: true,
-                                    minSizePt: 36
-                                },
-                                {
-                                    id: 'k4_title_color',
-                                    name: 'Tiêu đề đổi màu nổi bật',
-                                    points: 0.5,
-                                    type: 'slide_para_format',
-                                    slideIndex: 1,
-                                    target: 'title',
-                                    requireNonBlackColor: true
-                                },
-                                {
-                                    id: 'k4_body_bullets',
-                                    name: 'Nội dung có Gạch đầu dòng (Bullets)',
-                                    points: 0.5,
-                                    type: 'slide_para_format',
-                                    slideIndex: 1,
-                                    target: 'body',
-                                    requireBullet: true,
-                                    minMatchedParas: 2
-                                },
-                                {
-                                    id: 'k4_body_size',
-                                    name: 'Nội dung cỡ chữ ≥ 22',
-                                    points: 0.5,
-                                    type: 'slide_para_format',
-                                    slideIndex: 1,
-                                    target: 'body',
-                                    minSizePt: 22,
-                                    minMatchedParas: 2
-                                }
-                            ]
-                        }
+                                ]
+                            }),
+                            makeGrade4Variant({
+                                code: 'B',
+                                rootDir: 'DuAnLop4',
+                                subDir: 'TrinhChieu',
+                                copyDir: 'LuuTru',
+                                fileName: 'MaiTruong.pptx',
+                                renameTo: 'TuLieu',
+                                slideTitle: 'MÁI TRƯỜNG CỦA EM',
+                                lines: [
+                                    'Sân trường rộng rãi có nhiều hàng cây xanh',
+                                    'Thầy cô tận tâm hướng dẫn chúng em mỗi ngày',
+                                    'Bạn bè đoàn kết cùng nhau thi đua học tốt'
+                                ]
+                            }),
+                            makeGrade4Variant({
+                                code: 'C',
+                                rootDir: 'TaiLieu',
+                                subDir: 'SanPham',
+                                copyDir: 'Nhom4',
+                                fileName: 'NgayTet.pptx',
+                                renameTo: 'KetQua',
+                                slideTitle: 'NGÀY TẾT QUÊ EM',
+                                lines: [
+                                    'Hoa mai vàng nở rộ trước hiên nhà',
+                                    'Cả gia đình quây quần gói bánh tét ngày xuân',
+                                    'Trẻ em háo hức chúc Tết ông bà và người thân'
+                                ]
+                            })
+                        ]
                     },
 
                     5: {
@@ -192,117 +343,65 @@
                         ext: 'docx',
                         appName: 'Word',
                         appIcon: '📝',
-
-                        c13: {
-                            title: 'Câu 13: Cây thư mục (2,0 điểm)',
-                            pointsPerQuestion: 0.5,
-                            contextTitle: 'Quan sát sơ đồ cây thư mục dưới đây:',
-                            visualDiagram: [
-                                '📁 HocTap',
-                                ' ├── 📁 TinHoc',
-                                ' │    └── 📝 BaiThi.docx',
-                                ' ├── 📁 Toan',
-                                ' └── 📁 TiengViet'
-                            ].join('\n'),
-                            questions: [
-                                {
-                                    id: 'hk1_k5_q1',
-                                    text: 'Theo sơ đồ trên, thư mục nào là thư mục mẹ trực tiếp của thư mục TinHoc?',
-                                    options: [
-                                        { key: 'A', text: 'HocTap', correct: true },
-                                        { key: 'B', text: 'Toan', correct: false },
-                                        { key: 'C', text: 'TiengViet', correct: false },
-                                        { key: 'D', text: 'BaiThi.docx', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk1_k5_q2',
-                                    text: 'Để tạo thư mục con Toan nằm đúng bên trong HocTap, em cần mở thư mục nào trước rồi mới bấm New folder?',
-                                    options: [
-                                        { key: 'A', text: 'Mở thư mục HocTap', correct: true },
-                                        { key: 'B', text: 'Mở thư mục TinHoc', correct: false },
-                                        { key: 'C', text: 'Mở thư mục TiengViet', correct: false },
-                                        { key: 'D', text: 'Mở tệp BaiThi.docx', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk1_k5_q3',
-                                    text: 'Em lỡ tạo thư mục TiengViet bên trong thư mục Toan. Để chuyển TiengViet ra đúng vị trí trong HocTap, em dùng cặp lệnh nào?',
-                                    options: [
-                                        { key: 'A', text: 'Cut → Paste (Ctrl + X rồi Ctrl + V)', correct: true },
-                                        { key: 'B', text: 'Copy → Paste (Ctrl + C rồi Ctrl + V)', correct: false },
-                                        { key: 'C', text: 'Rename → Delete', correct: false },
-                                        { key: 'D', text: 'New folder → Copy', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk1_k5_q4',
-                                    text: 'Đường dẫn nào sau đây chỉ đúng vị trí tệp BaiThi.docx theo sơ đồ?',
-                                    options: [
-                                        { key: 'A', text: 'HocTap \\ TinHoc \\ BaiThi.docx', correct: true },
-                                        { key: 'B', text: 'TinHoc \\ HocTap \\ BaiThi.docx', correct: false },
-                                        { key: 'C', text: 'HocTap \\ Toan \\ BaiThi.docx', correct: false },
-                                        { key: 'D', text: 'HocTap \\ BaiThi.docx', correct: false }
-                                    ]
-                                }
-                            ]
-                        },
-
-                        c14: {
-                            title: 'Câu 14: Thực hành soạn thảo văn bản Word (2,0 điểm)',
-                            totalPoints: 2.0,
-                            // Khung Đề Bài được nhúng ngay ĐẦU TỆP .docx (DocxGrader tự bỏ qua phần trên dòng phân cách!)
-                            promptHeading: 'ĐỀ BÀI CÂU 14 — THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG CẦN XÓA KHUNG NÀY',
-                            promptLines: [
-                                '1. Tiêu đề "CÂY XANH QUANH EM": bấm In đậm (B) và Căn giữa (Center).',
-                                '2. Tiêu đề "CÂY XANH QUANH EM": chọn cỡ chữ từ 16 trở lên và đổi sang Màu đỏ.',
-                                '3. Đoạn văn "Cây xanh mang lại...": chọn cỡ chữ từ 14 trở lên.',
-                                '4. Nháy vào hình cây xanh → bấm Layout Options → chọn kiểu Square → Bấm Ctrl + S lưu bài!'
-                            ],
-                            starterDocx: {
-                                title: 'CÂY XANH QUANH EM',
+                        variants: [
+                            makeGrade5Variant({
+                                code: 'A',
+                                rootDir: 'HocTap',
+                                branch1: 'TinHoc',
+                                fileName: 'BaiThi.docx',
+                                branch2: 'Toan',
+                                branch3: 'TiengViet',
+                                docTitle: 'CÂY XANH QUANH EM',
+                                titleMatch: 'CAY XANH QUANH EM',
+                                colorCode: 'RED',
+                                colorLabel: 'Màu đỏ',
+                                bodyMatch: 'mang lai bong mat',
+                                bodyPreview: 'Cây xanh mang lại',
+                                imageTheme: 'tree',
                                 paragraphs: [
                                     'Cây xanh mang lại bóng mát và giúp không khí quanh trường luôn trong lành.',
                                     'Chúng em cùng nhau tưới nước, nhặt lá rụng để giữ sân trường xanh, sạch, đẹp.'
                                 ]
-                            },
-                            // 4 tiêu chí chấm tự động (mỗi ý 0,5đ = 2,0đ) — dùng DocxGrader
-                            rules: [
-                                {
-                                    id: 'k5_title_bold_center',
-                                    name: 'Tiêu đề In đậm & Căn giữa',
-                                    points: 0.5,
-                                    type: 'paragraph_format',
-                                    match: 'CAY XANH QUANH EM',
-                                    bold: true,
-                                    align: 'center'
-                                },
-                                {
-                                    id: 'k5_title_size_red',
-                                    name: 'Tiêu đề Cỡ ≥ 16 & Màu đỏ',
-                                    points: 0.5,
-                                    type: 'paragraph_format',
-                                    match: 'CAY XANH QUANH EM',
-                                    fontSize: { min: 16 },
-                                    color: 'RED'
-                                },
-                                {
-                                    id: 'k5_body_size',
-                                    name: 'Đoạn nội dung cỡ chữ ≥ 14',
-                                    points: 0.5,
-                                    type: 'paragraph_format',
-                                    match: 'mang lai bong mat',
-                                    fontSize: { min: 14 }
-                                },
-                                {
-                                    id: 'k5_img_square',
-                                    name: 'Bố trí hình ảnh kiểu Square',
-                                    points: 0.5,
-                                    type: 'image_wrap',
-                                    expectedWrap: 'square'
-                                }
-                            ]
-                        }
+                            }),
+                            makeGrade5Variant({
+                                code: 'B',
+                                rootDir: 'TuSach',
+                                branch1: 'TruyenTranh',
+                                fileName: 'Doraemon.docx',
+                                branch2: 'KhoaHoc',
+                                branch3: 'LichSu',
+                                docTitle: 'BẢO VỆ MÔI TRƯỜNG',
+                                titleMatch: 'BAO VE MOI TRUONG',
+                                colorCode: 'BLUE',
+                                colorLabel: 'Màu xanh dương',
+                                bodyMatch: 'bo rac dung noi',
+                                bodyPreview: 'Mỗi học sinh hãy',
+                                imageTheme: 'ocean',
+                                paragraphs: [
+                                    'Mỗi học sinh hãy bỏ rác đúng nơi quy định và hạn chế sử dụng túi ni lông.',
+                                    'Giữ gìn môi trường sạch đẹp giúp cuộc sống quanh ta luôn khỏe mạnh và tươi vui.'
+                                ]
+                            }),
+                            makeGrade5Variant({
+                                code: 'C',
+                                rootDir: 'HoatDong',
+                                branch1: 'TheThao',
+                                fileName: 'BongDa.docx',
+                                branch2: 'AmNhac',
+                                branch3: 'MyThuat',
+                                docTitle: 'THƯ VIỆN TRƯỜNG EM',
+                                titleMatch: 'THU VIEN TRUONG EM',
+                                colorCode: 'PURPLE',
+                                colorLabel: 'Màu tím',
+                                bodyMatch: 'nhieu cuon sach hay',
+                                bodyPreview: 'Thư viện có rất',
+                                imageTheme: 'books',
+                                paragraphs: [
+                                    'Thư viện có rất nhiều cuốn sách hay về khoa học, lịch sử và thế giới tự nhiên.',
+                                    'Vào giờ ra chơi, chúng em thường ghé đọc sách và giữ gìn trang sách thật cẩn thận.'
+                                ]
+                            })
+                        ]
                     }
                 }
             },
@@ -323,84 +422,89 @@
                         ext: 'pptx',
                         appName: 'PowerPoint',
                         appIcon: '📊',
-                        c13: {
-                            title: 'Câu 13: Ôn tập kĩ năng thực hành HK2 (2,0 điểm)',
-                            pointsPerQuestion: 0.5,
-                            contextTitle: 'Câu hỏi mẫu HK2 (Giáo viên cập nhật theo Ma trận HK2):',
-                            visualDiagram: '📌 Thay nội dung đề HK2 tại file thi/exam-config.js (mục terms.hk2)',
-                            questions: [
-                                {
-                                    id: 'hk2_k4_q1',
-                                    text: 'Để tạo hiệu ứng chuyển trang chiếu trong PowerPoint, em vào thẻ lệnh nào?',
-                                    options: [
-                                        { key: 'A', text: 'Transitions', correct: true },
-                                        { key: 'B', text: 'Insert', correct: false },
-                                        { key: 'C', text: 'Design', correct: false },
-                                        { key: 'D', text: 'View', correct: false }
+                        variants: [
+                            {
+                                code: 'A',
+                                c13: {
+                                    title: 'Câu 13: Ôn tập kĩ năng thực hành HK2 (2,0 điểm · Đề A)',
+                                    pointsPerQuestion: 0.5,
+                                    contextTitle: 'Câu hỏi mẫu HK2 (Giáo viên cập nhật theo Ma trận HK2):',
+                                    visualDiagram: '📌 Thay nội dung đề HK2 tại file thi/exam-config.js (mục terms.hk2)',
+                                    questions: [
+                                        {
+                                            id: 'hk2_k4_q1',
+                                            text: 'Để tạo hiệu ứng chuyển trang chiếu trong PowerPoint, em vào thẻ lệnh nào?',
+                                            options: [
+                                                { key: 'A', text: 'Transitions', correct: true },
+                                                { key: 'B', text: 'Insert', correct: false },
+                                                { key: 'C', text: 'Design', correct: false },
+                                                { key: 'D', text: 'View', correct: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 'hk2_k4_q2',
+                                            text: 'Để chèn hình ảnh từ máy tính vào trang chiếu, em chọn Insert rồi chọn lệnh nào?',
+                                            options: [
+                                                { key: 'A', text: 'Pictures', correct: true },
+                                                { key: 'B', text: 'New Slide', correct: false },
+                                                { key: 'C', text: 'Shapes', correct: false },
+                                                { key: 'D', text: 'WordArt', correct: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 'hk2_k4_q3',
+                                            text: 'Phím tắt nào giúp lưu nhanh bài trình chiếu đang làm?',
+                                            options: [
+                                                { key: 'A', text: 'Ctrl + S', correct: true },
+                                                { key: 'B', text: 'Ctrl + P', correct: false },
+                                                { key: 'C', text: 'Ctrl + Z', correct: false },
+                                                { key: 'D', text: 'Ctrl + A', correct: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 'hk2_k4_q4',
+                                            text: 'Để trình chiếu bài PowerPoint từ trang đầu tiên, em nhấn phím nào?',
+                                            options: [
+                                                { key: 'A', text: 'F5', correct: true },
+                                                { key: 'B', text: 'F1', correct: false },
+                                                { key: 'C', text: 'Esc', correct: false },
+                                                { key: 'D', text: 'Delete', correct: false }
+                                            ]
+                                        }
                                     ]
                                 },
-                                {
-                                    id: 'hk2_k4_q2',
-                                    text: 'Để chèn hình ảnh từ máy tính vào trang chiếu, em chọn Insert rồi chọn lệnh nào?',
-                                    options: [
-                                        { key: 'A', text: 'Pictures', correct: true },
-                                        { key: 'B', text: 'New Slide', correct: false },
-                                        { key: 'C', text: 'Shapes', correct: false },
-                                        { key: 'D', text: 'WordArt', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk2_k4_q3',
-                                    text: 'Phím tắt nào giúp lưu nhanh bài trình chiếu đang làm?',
-                                    options: [
-                                        { key: 'A', text: 'Ctrl + S', correct: true },
-                                        { key: 'B', text: 'Ctrl + P', correct: false },
-                                        { key: 'C', text: 'Ctrl + Z', correct: false },
-                                        { key: 'D', text: 'Ctrl + A', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk2_k4_q4',
-                                    text: 'Để trình chiếu bài PowerPoint từ trang đầu tiên, em nhấn phím nào?',
-                                    options: [
-                                        { key: 'A', text: 'F5', correct: true },
-                                        { key: 'B', text: 'F1', correct: false },
-                                        { key: 'C', text: 'Esc', correct: false },
-                                        { key: 'D', text: 'Delete', correct: false }
+                                c14: {
+                                    title: 'Câu 14: Thực hành PowerPoint HK2 (2,0 điểm · Đề A)',
+                                    totalPoints: 2.0,
+                                    workSlideIndex: 1,
+                                    promptTitle: 'ĐỀ BÀI HK2 — CÂU 14 (Đọc xong bấm sang Trang 2 để làm)',
+                                    promptLines: [
+                                        '1. Tiêu đề "MÙA HÈ CỦA EM": In đậm (B) và chỉnh cỡ chữ từ 36 trở lên.',
+                                        '2. Tiêu đề "MÙA HÈ CỦA EM": Đổi màu chữ nổi bật (khác màu đen).',
+                                        '3. Nội dung 3 dòng: Bật Gạch đầu dòng (Bullets).',
+                                        '4. Nội dung 3 dòng: Chỉnh cỡ chữ từ 22 trở lên → Bấm Ctrl + S lưu bài!'
+                                    ],
+                                    workSlide: {
+                                        title: 'MÙA HÈ CỦA EM',
+                                        titleStyle: { fontSizePt: 26, bold: false, color: '000000', fontName: 'Arial', align: 'ctr' },
+                                        lines: [
+                                            'Nghỉ hè em được về thăm ông bà ngoại',
+                                            'Em tập bơi và đọc nhiều sách hay',
+                                            'Chuẩn bị sẵn sàng cho năm học lớp 5'
+                                        ],
+                                        bodyStyle: { fontSizePt: 18, bold: false, color: '000000', fontName: 'Arial', align: 'l', bullet: false },
+                                        bgHex: 'FFFFFF',
+                                        hasImage: false
+                                    },
+                                    rules: [
+                                        { id: 'hk2_k4_r1', name: 'Tiêu đề In đậm & Cỡ ≥ 36', points: 0.5, type: 'slide_para_format', slideIndex: 1, target: 'title', requireBold: true, minSizePt: 36 },
+                                        { id: 'hk2_k4_r2', name: 'Tiêu đề đổi màu nổi bật', points: 0.5, type: 'slide_para_format', slideIndex: 1, target: 'title', requireNonBlackColor: true },
+                                        { id: 'hk2_k4_r3', name: 'Nội dung có Bullets', points: 0.5, type: 'slide_para_format', slideIndex: 1, target: 'body', requireBullet: true, minMatchedParas: 2 },
+                                        { id: 'hk2_k4_r4', name: 'Nội dung cỡ chữ ≥ 22', points: 0.5, type: 'slide_para_format', slideIndex: 1, target: 'body', minSizePt: 22, minMatchedParas: 2 }
                                     ]
                                 }
-                            ]
-                        },
-                        c14: {
-                            title: 'Câu 14: Thực hành PowerPoint HK2 (2,0 điểm)',
-                            totalPoints: 2.0,
-                            workSlideIndex: 1,
-                            promptTitle: 'ĐỀ BÀI HK2 — CÂU 14 (Đọc xong bấm sang Trang 2 để làm)',
-                            promptLines: [
-                                '1. Tiêu đề "MÙA HÈ CỦA EM": In đậm (B) và chỉnh cỡ chữ từ 36 trở lên.',
-                                '2. Tiêu đề "MÙA HÈ CỦA EM": Đổi màu chữ nổi bật (khác màu đen).',
-                                '3. Nội dung 3 dòng: Bật Gạch đầu dòng (Bullets).',
-                                '4. Nội dung 3 dòng: Chỉnh cỡ chữ từ 22 trở lên → Bấm Ctrl + S lưu bài!'
-                            ],
-                            workSlide: {
-                                title: 'MÙA HÈ CỦA EM',
-                                titleStyle: { fontSizePt: 26, bold: false, color: '000000', fontName: 'Arial', align: 'ctr' },
-                                lines: [
-                                    'Nghỉ hè em được về thăm ông bà ngoại',
-                                    'Em tập bơi và đọc nhiều sách hay',
-                                    'Chuẩn bị sẵn sàng cho năm học lớp 5'
-                                ],
-                                bodyStyle: { fontSizePt: 18, bold: false, color: '000000', fontName: 'Arial', align: 'l', bullet: false },
-                                bgHex: 'FFFFFF',
-                                hasImage: false
-                            },
-                            rules: [
-                                { id: 'hk2_k4_r1', name: 'Tiêu đề In đậm & Cỡ ≥ 36', points: 0.5, type: 'slide_para_format', slideIndex: 1, target: 'title', requireBold: true, minSizePt: 36 },
-                                { id: 'hk2_k4_r2', name: 'Tiêu đề đổi màu nổi bật', points: 0.5, type: 'slide_para_format', slideIndex: 1, target: 'title', requireNonBlackColor: true },
-                                { id: 'hk2_k4_r3', name: 'Nội dung có Bullets', points: 0.5, type: 'slide_para_format', slideIndex: 1, target: 'body', requireBullet: true, minMatchedParas: 2 },
-                                { id: 'hk2_k4_r4', name: 'Nội dung cỡ chữ ≥ 22', points: 0.5, type: 'slide_para_format', slideIndex: 1, target: 'body', minSizePt: 22, minMatchedParas: 2 }
-                            ]
-                        }
+                            }
+                        ]
                     },
                     5: {
                         grade: 5,
@@ -408,78 +512,84 @@
                         ext: 'docx',
                         appName: 'Word',
                         appIcon: '📝',
-                        c13: {
-                            title: 'Câu 13: Ôn tập kĩ năng thực hành HK2 (2,0 điểm)',
-                            pointsPerQuestion: 0.5,
-                            contextTitle: 'Câu hỏi mẫu HK2 (Giáo viên cập nhật theo Ma trận HK2):',
-                            visualDiagram: '📌 Thay nội dung đề HK2 tại file thi/exam-config.js (mục terms.hk2)',
-                            questions: [
-                                {
-                                    id: 'hk2_k5_q1',
-                                    text: 'Trong Scratch, nhóm lệnh nào chứa các lệnh giúp nhân vật di chuyển?',
-                                    options: [
-                                        { key: 'A', text: 'Chuyển động (Motion)', correct: true },
-                                        { key: 'B', text: 'Hiển thị (Looks)', correct: false },
-                                        { key: 'C', text: 'Âm thanh (Sound)', correct: false },
-                                        { key: 'D', text: 'Sự kiện (Events)', correct: false }
+                        variants: [
+                            {
+                                code: 'A',
+                                c13: {
+                                    title: 'Câu 13: Ôn tập kĩ năng thực hành HK2 (2,0 điểm · Đề A)',
+                                    pointsPerQuestion: 0.5,
+                                    contextTitle: 'Câu hỏi mẫu HK2 (Giáo viên cập nhật theo Ma trận HK2):',
+                                    visualDiagram: '📌 Thay nội dung đề HK2 tại file thi/exam-config.js (mục terms.hk2)',
+                                    questions: [
+                                        {
+                                            id: 'hk2_k5_q1',
+                                            text: 'Trong Scratch, nhóm lệnh nào chứa các lệnh giúp nhân vật di chuyển?',
+                                            options: [
+                                                { key: 'A', text: 'Chuyển động (Motion)', correct: true },
+                                                { key: 'B', text: 'Hiển thị (Looks)', correct: false },
+                                                { key: 'C', text: 'Âm thanh (Sound)', correct: false },
+                                                { key: 'D', text: 'Sự kiện (Events)', correct: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 'hk2_k5_q2',
+                                            text: 'Cấu trúc rẽ nhánh dạng đủ trong lập trình có dạng nào?',
+                                            options: [
+                                                { key: 'A', text: 'Nếu <điều kiện> thì ... không thì ...', correct: true },
+                                                { key: 'B', text: 'Lặp lại 10 lần ...', correct: false },
+                                                { key: 'C', text: 'Thực hiện tuần tự từng bước', correct: false },
+                                                { key: 'D', text: 'Dừng lại tất cả', correct: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 'hk2_k5_q3',
+                                            text: 'Để bố trí văn bản chảy bao quanh hình ảnh gọn gàng trong Word, em chọn kiểu nào trong Layout Options?',
+                                            options: [
+                                                { key: 'A', text: 'Square', correct: true },
+                                                { key: 'B', text: 'In Line with Text', correct: false },
+                                                { key: 'C', text: 'Font Color', correct: false },
+                                                { key: 'D', text: 'Bold', correct: false }
+                                            ]
+                                        },
+                                        {
+                                            id: 'hk2_k5_q4',
+                                            text: 'Phím tắt nào giúp lưu cập nhật tệp đang làm việc trên máy tính?',
+                                            options: [
+                                                { key: 'A', text: 'Ctrl + S', correct: true },
+                                                { key: 'B', text: 'Ctrl + X', correct: false },
+                                                { key: 'C', text: 'Ctrl + F', correct: false },
+                                                { key: 'D', text: 'Alt + F4', correct: false }
+                                            ]
+                                        }
                                     ]
                                 },
-                                {
-                                    id: 'hk2_k5_q2',
-                                    text: 'Cấu trúc rẽ nhánh dạng đủ trong lập trình có dạng nào?',
-                                    options: [
-                                        { key: 'A', text: 'Nếu <điều kiện> thì ... không thì ...', correct: true },
-                                        { key: 'B', text: 'Lặp lại 10 lần ...', correct: false },
-                                        { key: 'C', text: 'Thực hiện tuần tự từng bước', correct: false },
-                                        { key: 'D', text: 'Dừng lại tất cả', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk2_k5_q3',
-                                    text: 'Để bố trí văn bản chảy bao quanh hình ảnh gọn gàng trong Word, em chọn kiểu nào trong Layout Options?',
-                                    options: [
-                                        { key: 'A', text: 'Square', correct: true },
-                                        { key: 'B', text: 'In Line with Text', correct: false },
-                                        { key: 'C', text: 'Font Color', correct: false },
-                                        { key: 'D', text: 'Bold', correct: false }
-                                    ]
-                                },
-                                {
-                                    id: 'hk2_k5_q4',
-                                    text: 'Phím tắt nào giúp lưu cập nhật tệp đang làm việc trên máy tính?',
-                                    options: [
-                                        { key: 'A', text: 'Ctrl + S', correct: true },
-                                        { key: 'B', text: 'Ctrl + X', correct: false },
-                                        { key: 'C', text: 'Ctrl + F', correct: false },
-                                        { key: 'D', text: 'Alt + F4', correct: false }
+                                c14: {
+                                    title: 'Câu 14: Thực hành Word HK2 (2,0 điểm · Đề A)',
+                                    totalPoints: 2.0,
+                                    imageTheme: 'tree',
+                                    promptHeading: 'ĐỀ BÀI HK2 — CÂU 14 THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG CẦN XÓA KHUNG NÀY',
+                                    promptLines: [
+                                        '1. Tiêu đề "KỈ NIỆM LỚP 5": bấm In đậm (B) và Căn giữa (Center).',
+                                        '2. Tiêu đề "KỈ NIỆM LỚP 5": chọn cỡ chữ từ 16 trở lên và đổi sang Màu đỏ.',
+                                        '3. Đoạn văn "Năm năm học dưới mái trường...": chọn cỡ chữ từ 14 trở lên.',
+                                        '4. Nháy vào hình ảnh → bấm Layout Options → chọn kiểu Square → Bấm Ctrl + S lưu bài!'
+                                    ],
+                                    starterDocx: {
+                                        title: 'KỈ NIỆM LỚP 5',
+                                        paragraphs: [
+                                            'Năm năm học dưới mái trường Tiểu học Trưng Vương là kỉ niệm thật đẹp của chúng em.',
+                                            'Chúng em luôn nhớ công ơn thầy cô và những giờ học Tin học thật vui.'
+                                        ]
+                                    },
+                                    rules: [
+                                        { id: 'hk2_k5_r1', name: 'Tiêu đề In đậm & Căn giữa', points: 0.5, type: 'paragraph_format', match: 'KI NIEM LOP 5', bold: true, align: 'center' },
+                                        { id: 'hk2_k5_r2', name: 'Tiêu đề Cỡ ≥ 16 & Màu đỏ', points: 0.5, type: 'paragraph_format', match: 'KI NIEM LOP 5', fontSize: { min: 16 }, color: 'RED' },
+                                        { id: 'hk2_k5_r3', name: 'Đoạn nội dung cỡ chữ ≥ 14', points: 0.5, type: 'paragraph_format', match: 'mai truong', fontSize: { min: 14 } },
+                                        { id: 'hk2_k5_r4', name: 'Bố trí hình ảnh kiểu Square', points: 0.5, type: 'image_wrap', expectedWrap: 'square' }
                                     ]
                                 }
-                            ]
-                        },
-                        c14: {
-                            title: 'Câu 14: Thực hành Word HK2 (2,0 điểm)',
-                            totalPoints: 2.0,
-                            promptHeading: 'ĐỀ BÀI HK2 — CÂU 14 THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG CẦN XÓA KHUNG NÀY',
-                            promptLines: [
-                                '1. Tiêu đề "KỈ NIỆM LỚP 5": bấm In đậm (B) và Căn giữa (Center).',
-                                '2. Tiêu đề "KỈ NIỆM LỚP 5": chọn cỡ chữ từ 16 trở lên và đổi sang Màu đỏ.',
-                                '3. Đoạn văn "Năm năm học dưới mái trường...": chọn cỡ chữ từ 14 trở lên.',
-                                '4. Nháy vào hình ảnh → bấm Layout Options → chọn kiểu Square → Bấm Ctrl + S lưu bài!'
-                            ],
-                            starterDocx: {
-                                title: 'KỈ NIỆM LỚP 5',
-                                paragraphs: [
-                                    'Năm năm học dưới mái trường Tiểu học Trưng Vương là kỉ niệm thật đẹp của chúng em.',
-                                    'Chúng em luôn nhớ công ơn thầy cô và những giờ học Tin học thật vui.'
-                                ]
-                            },
-                            rules: [
-                                { id: 'hk2_k5_r1', name: 'Tiêu đề In đậm & Căn giữa', points: 0.5, type: 'paragraph_format', match: 'KI NIEM LOP 5', bold: true, align: 'center' },
-                                { id: 'hk2_k5_r2', name: 'Tiêu đề Cỡ ≥ 16 & Màu đỏ', points: 0.5, type: 'paragraph_format', match: 'KI NIEM LOP 5', fontSize: { min: 16 }, color: 'RED' },
-                                { id: 'hk2_k5_r3', name: 'Đoạn nội dung cỡ chữ ≥ 14', points: 0.5, type: 'paragraph_format', match: 'mai truong', fontSize: { min: 14 } },
-                                { id: 'hk2_k5_r4', name: 'Bố trí hình ảnh kiểu Square', points: 0.5, type: 'image_wrap', expectedWrap: 'square' }
-                            ]
-                        }
+                            }
+                        ]
                     }
                 }
             }
@@ -495,41 +605,113 @@
         return Object.keys(EXAM_CONFIG.terms).map(k => EXAM_CONFIG.terms[k]);
     }
 
-    /* ================= SINH ẢNH MINH HỌA & PHÔI WORD / POWERPOINT CÓ SẴN ĐỀ BÀI ================= */
-    let _cachedTreePngBytes = null;
+    /**
+     * Lấy đúng mã đề (A / B / C) tất định theo STT học sinh:
+     * STT 1 -> A, STT 2 -> B, STT 3 -> C, STT 4 -> A...
+     */
+    function getVariantForStudent(termKey, gradeNum, stt) {
+        const term = getTerm(termKey);
+        const gObj = term.grades[Number(gradeNum)] || term.grades[5];
+        const list = Array.isArray(gObj.variants) && gObj.variants.length > 0 ? gObj.variants : null;
+        if (!list) {
+            return Object.assign({}, gObj, {
+                variantCode: 'A',
+                variantLabel: 'Đề A',
+                variantCount: 1
+            });
+        }
+        const safeStt = Math.max(1, Number(stt) || 1);
+        const picked = list[(safeStt - 1) % list.length];
+        return Object.assign({}, gObj, {
+            variantCode: picked.code || String.fromCharCode(65 + ((safeStt - 1) % list.length)),
+            variantLabel: 'Đề ' + (picked.code || 'A'),
+            variantCount: list.length,
+            c13: picked.c13,
+            c14: picked.c14
+        });
+    }
 
-    async function loadTreeSamplePngBytes() {
-        if (_cachedTreePngBytes) return _cachedTreePngBytes;
+    /* ================= SINH ẢNH MINH HỌA CANVAS THEO CHỦ ĐỀ (TREE / OCEAN / BOOKS) ================= */
+    const _cachedSamplePngs = {};
+
+    async function loadSamplePngBytes(theme = 'tree') {
+        const key = String(theme || 'tree');
+        if (_cachedSamplePngs[key]) return _cachedSamplePngs[key];
         try {
             const canvas = document.createElement('canvas');
             canvas.width = 280;
             canvas.height = 220;
             const ctx = canvas.getContext('2d');
             if (ctx) {
-                const sky = ctx.createLinearGradient(0, 0, 0, 175);
-                sky.addColorStop(0, '#bae6fd');
-                sky.addColorStop(1, '#f0f9ff');
-                ctx.fillStyle = sky;
-                ctx.fillRect(0, 0, 280, 220);
+                if (key === 'ocean') {
+                    // Biển xanh & Mặt trời (Bảo vệ môi trường)
+                    const sky = ctx.createLinearGradient(0, 0, 0, 130);
+                    sky.addColorStop(0, '#38bdf8');
+                    sky.addColorStop(1, '#e0f2fe');
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(0, 0, 280, 130);
 
-                ctx.fillStyle = '#4ade80';
-                ctx.fillRect(0, 165, 280, 55);
+                    ctx.beginPath();
+                    ctx.arc(220, 48, 26, 0, Math.PI * 2);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fill();
 
-                ctx.beginPath();
-                ctx.arc(232, 42, 22, 0, Math.PI * 2);
-                ctx.fillStyle = '#facc15';
-                ctx.fill();
-
-                ctx.fillStyle = '#92400e';
-                ctx.fillRect(126, 118, 28, 62);
-
-                ctx.fillStyle = '#15803d';
-                ctx.beginPath(); ctx.arc(140, 88, 44, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#16a34a';
-                ctx.beginPath(); ctx.arc(108, 102, 30, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.arc(172, 102, 30, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#22c55e';
-                ctx.beginPath(); ctx.arc(140, 68, 32, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#0284c7';
+                    ctx.fillRect(0, 126, 280, 94);
+                    ctx.fillStyle = '#38bdf8';
+                    for (let i = 0; i < 4; i++) {
+                        ctx.fillRect(24 + i * 62, 146 + (i % 2) * 16, 40, 6);
+                    }
+                    // Thuyền buồm nhỏ
+                    ctx.fillStyle = '#92400e';
+                    ctx.beginPath();
+                    ctx.moveTo(64, 138); ctx.lineTo(144, 138); ctx.lineTo(130, 156); ctx.lineTo(78, 156);
+                    ctx.closePath(); ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.moveTo(104, 80); ctx.lineTo(104, 134); ctx.lineTo(142, 134);
+                    ctx.closePath(); ctx.fill();
+                } else if (key === 'books') {
+                    // Kệ sách thư viện (Thư viện trường em)
+                    ctx.fillStyle = '#fef3c7';
+                    ctx.fillRect(0, 0, 280, 220);
+                    ctx.fillStyle = '#92400e';
+                    ctx.fillRect(24, 150, 232, 18);
+                    ctx.fillRect(24, 72, 232, 14);
+                    const colors = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f59e0b', '#06b6d4', '#ec4899'];
+                    for (let i = 0; i < 7; i++) {
+                        ctx.fillStyle = colors[i % colors.length];
+                        const h = 52 + (i % 3) * 10;
+                        ctx.fillRect(36 + i * 30, 150 - h, 24, h);
+                    }
+                    for (let i = 0; i < 6; i++) {
+                        ctx.fillStyle = colors[(i + 2) % colors.length];
+                        const h = 36 + (i % 2) * 10;
+                        ctx.fillRect(46 + i * 32, 72 - h, 24, h);
+                    }
+                } else {
+                    // Cây xanh quanh em
+                    const sky = ctx.createLinearGradient(0, 0, 0, 175);
+                    sky.addColorStop(0, '#bae6fd');
+                    sky.addColorStop(1, '#f0f9ff');
+                    ctx.fillStyle = sky;
+                    ctx.fillRect(0, 0, 280, 220);
+                    ctx.fillStyle = '#4ade80';
+                    ctx.fillRect(0, 165, 280, 55);
+                    ctx.beginPath();
+                    ctx.arc(232, 42, 22, 0, Math.PI * 2);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fill();
+                    ctx.fillStyle = '#92400e';
+                    ctx.fillRect(126, 118, 28, 62);
+                    ctx.fillStyle = '#15803d';
+                    ctx.beginPath(); ctx.arc(140, 88, 44, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#16a34a';
+                    ctx.beginPath(); ctx.arc(108, 102, 30, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(172, 102, 30, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#22c55e';
+                    ctx.beginPath(); ctx.arc(140, 68, 32, 0, Math.PI * 2); ctx.fill();
+                }
 
                 ctx.strokeStyle = '#cbd5e1';
                 ctx.lineWidth = 4;
@@ -537,8 +719,8 @@
 
                 const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
                 if (blob) {
-                    _cachedTreePngBytes = new Uint8Array(await blob.arrayBuffer());
-                    return _cachedTreePngBytes;
+                    _cachedSamplePngs[key] = new Uint8Array(await blob.arrayBuffer());
+                    return _cachedSamplePngs[key];
                 }
             }
         } catch (_) {}
@@ -558,15 +740,15 @@
             .replace(/'/g, '&apos;');
     }
 
-    async function buildGrade5StarterDocxBlob(termKey) {
+    async function buildGrade5StarterDocxBlob(termKey, stt) {
         const Core = window.OoxmlCore;
         if (!Core || !Core.SimpleZipBuilder) {
             throw new Error('Thiếu OoxmlCore.SimpleZipBuilder để sinh tệp Word mẫu.');
         }
-        const term = getTerm(termKey);
-        const c14 = term.grades[5].c14;
+        const exam = getVariantForStudent(termKey, 5, stt);
+        const c14 = exam.c14;
         const spec = c14.starterDocx;
-        const imgBytes = await loadTreeSamplePngBytes();
+        const imgBytes = await loadSamplePngBytes(c14.imageTheme || 'tree');
         const zip = new Core.SimpleZipBuilder();
 
         zip.addFile('[Content_Types].xml',
@@ -592,7 +774,6 @@
 
         zip.addFile('word/media/image1.png', imgBytes);
 
-        // Khung Đề Bài ngay đầu tệp Word (nền vàng nhạt; DocxGrader tự bỏ qua mọi đoạn trên dòng "BÀI LÀM CỦA HỌC SINH")
         const promptLinesXml = (c14.promptLines || []).map(line =>
 `    <w:p>
       <w:pPr>
@@ -699,19 +880,18 @@ ${bodyParasXml}
         });
     }
 
-    async function buildGrade4StarterPptxBlob(termKey) {
+    async function buildGrade4StarterPptxBlob(termKey, stt) {
         if (!window.PptxGrader || typeof window.PptxGrader.createPptxBlob !== 'function') {
             throw new Error('Thiếu PptxGrader để sinh tệp PowerPoint mẫu.');
         }
-        const term = getTerm(termKey);
-        const c14 = term.grades[4].c14;
+        const exam = getVariantForStudent(termKey, 4, stt);
+        const c14 = exam.c14;
 
-        // Trang 1: Đề bài (nền vàng kem dịu) | Trang 2: Trang làm bài của học sinh
         const slidesSpec = [
             {
                 title: c14.promptTitle || 'ĐỀ BÀI CÂU 14 (Bấm sang Trang 2 để làm)',
                 titleStyle: {
-                    fontSizePt: 26,
+                    fontSizePt: 25,
                     bold: true,
                     color: '1E3A8A',
                     fontName: 'Arial',
@@ -734,15 +914,16 @@ ${bodyParasXml}
         return await window.PptxGrader.createPptxBlob(slidesSpec, {});
     }
 
-    async function buildStarterBlobForGrade(grade, termKey) {
+    async function buildStarterBlobForGrade(grade, termKey, stt) {
         if (Number(grade) === 4) {
-            return await buildGrade4StarterPptxBlob(termKey);
+            return await buildGrade4StarterPptxBlob(termKey, stt);
         }
-        return await buildGrade5StarterDocxBlob(termKey);
+        return await buildGrade5StarterDocxBlob(termKey, stt);
     }
 
     EXAM_CONFIG.getTerm = getTerm;
     EXAM_CONFIG.listTerms = listTerms;
+    EXAM_CONFIG.getVariantForStudent = getVariantForStudent;
     EXAM_CONFIG.buildStarterBlobForGrade = buildStarterBlobForGrade;
 
     window.EXAM_CONFIG = EXAM_CONFIG;

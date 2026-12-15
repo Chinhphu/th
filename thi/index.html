@@ -1004,6 +1004,8 @@
             selectedFileMismatch: false,
             c14AutoScore: '',
             c14Detail: '',
+            turnStartedAt: 0,
+            c13FinishedAt: 0,
             isSubmitting: false
         };
 
@@ -1031,6 +1033,14 @@
 
         function pad2(n) {
             return Number(n) < 10 ? ('0' + Number(n)) : String(Number(n));
+        }
+
+        function formatDurationVi(totalSec) {
+            const s = Math.max(0, Math.round(Number(totalSec) || 0));
+            if (s < 60) return s + 's';
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return m + 'p' + (r < 10 ? ('0' + r) : r) + 's';
         }
 
         function shuffleArray(arr) {
@@ -1149,9 +1159,11 @@
             return CFG.getTerm(state.termKey);
         }
 
-        function getGradeExam(gradeNum) {
-            const term = getCurrentTerm();
-            return term.grades[Number(gradeNum)] || term.grades[5];
+        function getGradeExam(gradeNum, stt) {
+            const targetStt = (stt !== undefined && stt !== null)
+                ? Number(stt)
+                : (state.selectedStudent ? state.selectedStudent.stt : 1);
+            return CFG.getVariantForStudent(state.termKey, gradeNum, targetStt);
         }
 
         function inferGradeFromClass(classId, fallbackGrade) {
@@ -1373,6 +1385,8 @@
             state.c14Detail = '';
             state.starterDownloaded = false;
             state.starterSha256 = '';
+            state.turnStartedAt = Date.now();
+            state.c13FinishedAt = state.enableC13 ? 0 : Date.now();
 
             const exam = getGradeExam(state.grade);
             const cleanCls = state.classId.replace(/_/g, '-');
@@ -1465,16 +1479,21 @@
                 return `13.${idx + 1}:${ok ? 'Đ' : 'S'}(${ans ? ans.chosenText.slice(0, 22) : '-'})`;
             });
             const score = Math.round(correctCount * perQ * 100) / 100;
+            const c13EndMs = state.c13FinishedAt || Date.now();
+            const c13Sec = state.turnStartedAt ? Math.max(1, Math.round((c13EndMs - state.turnStartedAt) / 1000)) : 0;
+            const durPart = c13Sec ? ` · ${formatDurationVi(c13Sec)}` : '';
+            const vTag = exam.variantLabel ? `[${exam.variantLabel}${durPart}] ` : (c13Sec ? `[${formatDurationVi(c13Sec)}] ` : '');
             return {
                 score: score,
-                detail: `${correctCount}/${state.c13Shuffled.length} đúng | ${parts.join('; ')}`
+                c13Sec: c13Sec,
+                detail: `${vTag}${correctCount}/${state.c13Shuffled.length} đúng | ${parts.join('; ')}`
             };
         }
 
         /* ================= BƯỚC 2: CÂU 14 (TẢI PHÔI, KIỂM TRA & CHẤM NGẦM) ================= */
         function prepareC14Step(exam) {
             document.getElementById('c14Title').textContent = exam.c14.title;
-            document.getElementById('c14AppBadge').textContent = `${exam.appIcon} ${exam.appName} (.${exam.ext})`;
+            document.getElementById('c14AppBadge').textContent = `${exam.appIcon} ${exam.appName} (.${exam.ext}) · ${exam.variantLabel || 'Đề A'}`;
             const inlineApp = document.getElementById('c14AppNameInline');
             if (inlineApp) inlineApp.textContent = exam.appName;
 
@@ -1509,7 +1528,8 @@
                 btnDl.textContent = '⏳ Đang tạo tệp bài làm...';
             }
             try {
-                const blob = await CFG.buildStarterBlobForGrade(state.grade, state.termKey);
+                const stt = state.selectedStudent ? state.selectedStudent.stt : 1;
+                const blob = await CFG.buildStarterBlobForGrade(state.grade, state.termKey, stt);
                 const bytes = new Uint8Array(await blob.arrayBuffer());
                 state.starterSha256 = await sha256BytesHex(bytes);
 
@@ -1547,8 +1567,9 @@
             box.classList.remove('hidden');
         }
 
-        async function inspectAndGradeOfficeFile(file, gradeNum, expectedStarterSha) {
-            const exam = getGradeExam(gradeNum);
+        async function inspectAndGradeOfficeFile(file, gradeNum, expectedStarterSha, stt) {
+            const exam = getGradeExam(gradeNum, stt);
+            const vTag = exam.variantLabel ? `[${exam.variantLabel}] ` : '';
             const arrayBuf = await file.arrayBuffer();
             const bytes = new Uint8Array(arrayBuf);
             const fileSha = await sha256BytesHex(bytes);
@@ -1574,7 +1595,7 @@
                         notes.push(`${d.passed ? '✅' : '❌'} ${(exam.c14.rules[idx] && exam.c14.rules[idx].name) || ('Ý ' + (idx + 1))}`);
                     });
                     c14Score = Math.round(pts * 100) / 100;
-                    c14Detail = notes.join(' | ');
+                    c14Detail = vTag + notes.join(' | ');
 
                     // Nếu HS mở PowerPoint rồi bấm Save mà không đổi bất kỳ định dạng nào trên Trang làm bài
                     const workIdx = Number(exam.c14.workSlideIndex || 0);
@@ -1601,7 +1622,7 @@
                         notes.push(`${d.passed ? '✅' : '❌'} ${(exam.c14.rules[idx] && exam.c14.rules[idx].name) || ('Ý ' + (idx + 1))}`);
                     });
                     c14Score = Math.round(pts * 100) / 100;
-                    c14Detail = notes.join(' | ');
+                    c14Detail = vTag + notes.join(' | ');
 
                     // Kiểm tra chưa sửa trên Word (bỏ qua Khung Đề Bài phía trên dòng "BÀI LÀM CỦA HỌC SINH")
                     if (!isUnedited && res.passedCount === 0) {
@@ -1684,7 +1705,8 @@
             document.getElementById('dzSub').textContent = name;
 
             try {
-                const parsed = await inspectAndGradeOfficeFile(file, state.grade, state.starterSha256);
+                const stt = state.selectedStudent ? state.selectedStudent.stt : 1;
+                const parsed = await inspectAndGradeOfficeFile(file, state.grade, state.starterSha256, stt);
 
                 if (parsed.isUnedited) {
                     dz.className = 'dropzone error';
@@ -1839,6 +1861,19 @@
             submitBtn.textContent = '⏳ Đang gửi bài lên hệ thống...';
             openSubmittingOverlay('Đang đóng gói & gửi bài lên Google Drive');
 
+            const nowMs = Date.now();
+            const totalSec = state.turnStartedAt ? Math.max(1, Math.round((nowMs - state.turnStartedAt) / 1000)) : 0;
+            const c14StartMs = state.c13FinishedAt || state.turnStartedAt || nowMs;
+            const c14Sec = Math.max(1, Math.round((nowMs - c14StartMs) / 1000));
+            const timeSuffix = totalSec
+                ? ` · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)}`
+                : '';
+            const c14DetailWithTime = state.c14Detail
+                ? (state.c14Detail.startsWith('[')
+                    ? state.c14Detail.replace(']', timeSuffix + ']')
+                    : `[${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)}] ${state.c14Detail}`)
+                : (timeSuffix ? `[${timeSuffix.replace(/^ · /, '')}]` : '');
+
             const exam = getGradeExam(state.grade);
             const c13 = computeC13Result();
             const payload = await buildSignedPayload({
@@ -1848,7 +1883,7 @@
                 c13Score: c13.score,
                 c13Detail: c13.detail,
                 c14AutoScore: state.c14AutoScore,
-                c14Detail: state.c14Detail,
+                c14Detail: c14DetailWithTime,
                 fileName: state.selectedFile.name,
                 fileExt: exam.ext,
                 fileBase64: state.selectedFileBase64
@@ -1920,6 +1955,8 @@
             state.c14Detail = '';
             state.starterDownloaded = false;
             state.starterSha256 = '';
+            state.turnStartedAt = Date.now();
+            state.c13FinishedAt = state.enableC13 ? 0 : Date.now();
             state.searchQuery = '';
             document.getElementById('studentSearch').value = '';
             document.getElementById('examFileInput').value = '';
@@ -2029,7 +2066,7 @@
                 }
 
                 try {
-                    const parsed = await inspectAndGradeOfficeFile(file, info.grade, '');
+                    const parsed = await inspectAndGradeOfficeFile(file, info.grade, '', info.stt);
                     const pendingC13 = pendingMap[info.classId + '|' + info.stt];
                     const payload = await buildSignedPayload({
                         classId: info.classId,
@@ -2205,6 +2242,7 @@
 
             // Bước 1 -> Bước 2
             document.getElementById('btnNextToC14').onclick = () => {
+                state.c13FinishedAt = Date.now();
                 prepareC14Step(getGradeExam(state.grade));
                 setStep(2);
             };
