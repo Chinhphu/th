@@ -278,11 +278,6 @@
       border-left: 6px solid var(--k3-primary);
       box-shadow: 0 4px 14px rgba(67, 97, 238, 0.18);
     }
-    .tcard.resting {
-      background: #fffbeb;
-      border-color: #f59e0b;
-      border-style: dashed;
-    }
     .tcard-top {
       display: flex;
       align-items: center;
@@ -321,47 +316,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-top: 7px;
+      margin-top: 6px;
       padding-top: 6px;
       border-top: 1.5px dashed #cbd5e1;
     }
-    .hearts-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 1.16rem;
-    }
-    .heart-lost { filter: grayscale(1); opacity: 0.28; }
-    .shield-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #dbeafe;
-      border: 1.5px solid #3b82f6;
-      color: #1d4ed8;
-      font-size: 0.8rem;
+    .turn-tag {
+      font-size: 0.84rem;
       font-weight: 900;
-      white-space: nowrap;
+      color: var(--k3-primary);
     }
-    .shield-pill.empty {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
-      color: #94a3b8;
-    }
-    .resting-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: #fef3c7;
-      border: 1.5px solid #f59e0b;
-      color: #92400e;
-      font-size: 0.8rem;
-      font-weight: 900;
-      white-space: nowrap;
+    .turn-tag.idle {
+      color: #64748b;
+      font-weight: 700;
     }
     .side-tools {
       border-top: 2px dashed #cbd5e1;
@@ -570,9 +536,7 @@
       background: #fef2f2;
       animation: cardShake 0.4s ease;
     }
-    .team-pick-row.row-resting { border-style: dashed; border-color: #f59e0b; background: #fffbeb; }
     .team-pick-row.res-correct { border-color: #16a34a; background: #dcfce7; }
-    .team-pick-row.res-shield { border-color: #2563eb; background: #dbeafe; }
     .team-pick-row.res-wrong { border-color: #dc2626; background: #fee2e2; }
     .team-pick-label { font-size: 1.06rem; font-weight: 900; color: #0f172a; }
     .pick-btn-group { display: flex; gap: 6px; }
@@ -620,14 +584,14 @@
       font-weight: 800;
       line-height: 1.45;
     }
-    .shield-award-box {
+    .bonus-explain-box {
       margin-top: 12px;
       padding: 14px 18px;
       border-radius: 16px;
       border: 2.5px solid #3b82f6;
       background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
     }
-    .shield-award-box h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 900; color: #1d4ed8; }
+    .bonus-explain-box h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 900; color: #1d4ed8; }
     .team-target-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
     .team-target-pill {
       padding: 6px 13px;
@@ -904,16 +868,6 @@
       cursor: pointer;
     }
 
-    .rank-vital-badges {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 4px;
-      font-size: 0.94rem;
-      font-weight: 900;
-      color: #334155;
-    }
-
     .footer-nav {
       display: flex;
       justify-content: space-between;
@@ -989,31 +943,31 @@
 
           <div class="rules-grid">
             <div class="rule-card">
-              <div class="rule-icon">❤️❤️❤️</div>
+              <div class="rule-icon">🪙</div>
               <div class="rule-body">
-                <strong>3 Trái tim &amp; 1000 Xu khởi đầu</strong>
-                <span>Không bấm giờ để cả tổ bình tĩnh mở SGK đọc và suy nghĩ. Đúng → giữ nguyên ❤️ và nhận <strong>+100 Xu</strong>.</span>
+                <strong>1000 Xu khởi đầu · Không bấm giờ</strong>
+                <span>Mỗi tổ bắt đầu với <strong>1000 Xu</strong>. Không bấm giờ để cả tổ bình tĩnh mở SGK đọc và suy nghĩ kỹ.</span>
               </div>
             </div>
             <div class="rule-card">
-              <div class="rule-icon">🛡️</div>
+              <div class="rule-icon">✅</div>
               <div class="rule-body">
-                <strong>Khiên bảo vệ (Tối đa 1 🛡️/tổ)</strong>
-                <span>Giải thích đúng <em>vì sao nguy hiểm</em> khi thầy gọi → nhận <strong>1 Khiên 🛡️ (+50 Xu)</strong>, tự động đỡ 1 lần mất ❤️!</span>
+                <strong>Trả lời đúng → +100 Xu</strong>
+                <span>Nhận diện đúng nguy hiểm và biển báo ở cả 3 đợt thi đua giúp tổ tích lũy <strong>+100 Xu</strong> mỗi câu.</span>
               </div>
             </div>
             <div class="rule-card">
-              <div class="rule-icon">💔</div>
+              <div class="rule-icon">⭐</div>
               <div class="rule-body">
-                <strong>Sai hoặc mất trật tự</strong>
-                <span>Nếu có 🛡️ → tự động vỡ khiên (giữ ❤️). Nếu không có 🛡️ → mất <strong>1 ❤️ (-100 Xu)</strong>.</span>
+                <strong>Thưởng giải thích hay → +50 Xu</strong>
+                <span>Sau mỗi tranh Đợt 1, tổ có bạn giải thích rõ <em>vì sao nguy hiểm</em> sẽ được thưởng thêm <strong>+50 Xu</strong>!</span>
               </div>
             </div>
             <div class="rule-card">
-              <div class="rule-icon">💤</div>
+              <div class="rule-icon">🤫</div>
               <div class="rule-body">
-                <strong>Nghỉ dưỡng (Không bị loại!)</strong>
-                <span>Hết cả 3 ❤️ → Bạn Nhỏ nghỉ dưỡng <strong>1 lượt</strong> rồi tự hồi lại <strong>1 ❤️</strong> để chơi tiếp.</span>
+                <strong>Sai (-100 Xu) · Mất trật tự (-10%)</strong>
+                <span>Chọn sai đáp án trừ <strong>-100 Xu</strong>; tổ nói chuyện riêng hoặc mất trật tự sẽ bị phạt <strong>-10% Xu</strong>.</span>
               </div>
             </div>
           </div>
@@ -1076,17 +1030,17 @@
 
           <div id="d1AnswerReveal" class="answer-reveal-box" style="display:none;"></div>
 
-          <!-- CƠ HỘI NHẬN KHIÊN SAU MỖI TRANH -->
-          <div id="d1ShieldPanel" class="shield-award-box" style="display:none;">
-            <h3>🛡️ Cơ hội nhận Khiên: Mời 1 bạn giải thích vì sao tình huống này nguy hiểm!</h3>
+          <!-- THƯỞNG GIẢI THÍCH VÌ SAO NGUY HIỂM SAU MỖI TRANH -->
+          <div id="d1BonusPanel" class="bonus-explain-box" style="display:none;">
+            <h3>⭐ Thưởng điểm giải thích: Mời 1 bạn giải thích vì sao tình huống này nguy hiểm!</h3>
             <div class="caller-bar" style="margin-bottom:8px;">
-              <select id="d1ExplainSelect" aria-label="Chọn học sinh giải thích nhận khiên"></select>
+              <select id="d1ExplainSelect" aria-label="Chọn học sinh giải thích"></select>
               <button type="button" class="btn btn-gacha" onclick="rollGacha('d1ExplainSelect')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-              <button type="button" class="btn btn-success" onclick="awardRound1Shield('T')">🛡️ Giải thích đúng → Tặng Khiên (+50 Xu)</button>
-              <button type="button" class="btn btn-ghost" onclick="awardRound1Shield('H')">👏 Khen tham gia chia sẻ</button>
+              <button type="button" class="btn btn-success" onclick="awardRound1Bonus('T')">⭐ Giải thích đúng → Thưởng +50 Xu</button>
+              <button type="button" class="btn btn-ghost" onclick="awardRound1Bonus('H')">👏 Khen tham gia chia sẻ</button>
             </div>
-            <div class="team-target-pills" id="d1ShieldTeamPills"></div>
-            <div id="d1ShieldAwardedNote" style="font-weight:800;color:#15803d;"></div>
+            <div class="team-target-pills" id="d1BonusTeamPills"></div>
+            <div id="d1BonusAwardedNote" style="font-weight:800;color:#15803d;"></div>
           </div>
 
           <div class="footer-nav">
@@ -1109,7 +1063,7 @@
 
           <div class="holder-banner">
             <div class="holder-banner-main" id="d2HolderBanner">🔥 ĐANG GIỮ THẺ: Tổ 1</div>
-            <div style="font-size:0.92rem;font-weight:800;color:#9a3412;">Đúng → chỉ tay đẩy thẻ sang tổ chưa đủ lượt · Sai → mất 1 ❤️ &amp; chuyển vòng tròn</div>
+            <div style="font-size:0.92rem;font-weight:800;color:#9a3412;">Đúng (+100 Xu) → chỉ tay đẩy thẻ sang tổ chưa đủ lượt · Sai (-100 Xu) → chuyển vòng tròn</div>
           </div>
 
           <div class="d2-quota-bar" id="d2TurnQuotaBar"></div>
@@ -1353,11 +1307,9 @@
     };
     const LESSON_STORAGE_PREFIX = "bgtieu_hoc_cong-nghe_k3_tiet_15_";
 
-    const MAX_HEARTS = 3;
-    const MAX_SHIELDS = 1;
     const SCORE_CORRECT = 100;
     const SCORE_WRONG = 100;
-    const SCORE_SHIELD_BONUS = 50;
+    const SCORE_EXPLAIN_BONUS = 50;
 
     const state = {
       classId: '3_2',
@@ -1374,7 +1326,7 @@
       // Đợt 1: Hình 1 (a–g)
       d1Index: 0,
       d1Records: {},
-      d1ShieldTeamIdx: 0,
+      d1BonusTeamIdx: 0,
       // Đợt 2: 6 thẻ SGK + bù chia đều theo số tổ
       d2Index: 0,
       d2HolderIdx: 0,
@@ -1426,7 +1378,7 @@
           answeredMap: state.answeredMap,
           d1Index: state.d1Index,
           d1Records: state.d1Records,
-          d1ShieldTeamIdx: state.d1ShieldTeamIdx,
+          d1BonusTeamIdx: state.d1BonusTeamIdx,
           d2Index: state.d2Index,
           d2HolderIdx: state.d2HolderIdx,
           d2Records: state.d2Records,
@@ -1459,10 +1411,7 @@
       return {
         id: (t && t.id) || (idx + 1),
         name: (t && t.name) || `Tổ ${idx + 1}`,
-        score: Number.isFinite(Number(t && t.score)) ? Math.max(0, Number(t.score)) : state.startingScore,
-        hearts: Number.isFinite(Number(t && t.hearts)) ? Math.max(0, Math.min(MAX_HEARTS, Number(t.hearts))) : MAX_HEARTS,
-        shields: Number.isFinite(Number(t && t.shields)) ? Math.max(0, Math.min(MAX_SHIELDS, Number(t.shields))) : 0,
-        resting: Boolean(t && t.resting)
+        score: Number.isFinite(Number(t && t.score)) ? Math.max(0, Number(t.score)) : state.startingScore
       };
     }
 
@@ -1476,7 +1425,7 @@
 
       state.students = window.getClassStudents(state.classId, '3_2');
       state.teams = Array.from({ length: n }, (_, i) => normalizeTeam({
-        id: i + 1, name: `Tổ ${i + 1}`, score: state.startingScore, hearts: MAX_HEARTS, shields: 0, resting: false
+        id: i + 1, name: `Tổ ${i + 1}`, score: state.startingScore
       }, i));
       state.d3Count = getRecommendedRound3Count(n);
 
@@ -1521,13 +1470,13 @@
       }
       if (delta > 0) {
         state.teams.push(normalizeTeam({
-          id: next, name: `Tổ ${next}`, score: state.startingScore, hearts: MAX_HEARTS, shields: 0, resting: false
+          id: next, name: `Tổ ${next}`, score: state.startingScore
         }, next - 1));
       } else {
         state.teams.pop();
         if (state.activeTurn >= state.teams.length) state.activeTurn = 0;
         if (state.d2HolderIdx >= state.teams.length) state.d2HolderIdx = 0;
-        if (state.d1ShieldTeamIdx >= state.teams.length) state.d1ShieldTeamIdx = 0;
+        if (state.d1BonusTeamIdx >= state.teams.length) state.d1BonusTeamIdx = 0;
       }
       state.d3Count = getRecommendedRound3Count(state.teams.length);
       const d2Cards = getActiveRound2Cards();
@@ -1565,7 +1514,7 @@
           if (saved.answeredMap && typeof saved.answeredMap === 'object') state.answeredMap = saved.answeredMap;
           if (typeof saved.d1Index === 'number') state.d1Index = saved.d1Index;
           if (saved.d1Records && typeof saved.d1Records === 'object') state.d1Records = saved.d1Records;
-          if (typeof saved.d1ShieldTeamIdx === 'number') state.d1ShieldTeamIdx = saved.d1ShieldTeamIdx;
+          if (typeof saved.d1BonusTeamIdx === 'number') state.d1BonusTeamIdx = saved.d1BonusTeamIdx;
           if (typeof saved.d2Index === 'number') state.d2Index = saved.d2Index;
           if (typeof saved.d2HolderIdx === 'number') state.d2HolderIdx = Math.max(0, Math.min(state.teams.length - 1, saved.d2HolderIdx));
           if (saved.d2Records && typeof saved.d2Records === 'object') state.d2Records = saved.d2Records;
@@ -1660,58 +1609,7 @@
       saveState();
     }
 
-    /* ================= TRÁI TIM ❤️ · KHIÊN 🛡️ · NGHỈ DƯỠNG 💤 · XU ================= */
-    function renderHeartsMarkup(hearts) {
-      let html = '';
-      for (let i = 0; i < MAX_HEARTS; i++) {
-        html += i < hearts ? '<span>❤️</span>' : '<span class="heart-lost">❤️</span>';
-      }
-      return html;
-    }
-
-    function applyDamageToTeam(teamIdx) {
-      const team = state.teams[teamIdx];
-      if (!team) return { outcome: 'none', delta: 0, becameResting: false };
-      if (team.shields > 0) {
-        team.shields = 0;
-        return { outcome: 'shield', delta: 0, becameResting: false };
-      }
-      team.hearts = Math.max(0, team.hearts - 1);
-      team.score = Math.max(0, team.score - SCORE_WRONG);
-      let becameResting = false;
-      if (team.hearts === 0) {
-        team.resting = true;
-        becameResting = true;
-      }
-      return { outcome: becameResting ? 'wrong-rest' : 'wrong', delta: -SCORE_WRONG, becameResting };
-    }
-
-    function recoverRestingTeams(restingIndices) {
-      const recovered = [];
-      restingIndices.forEach(idx => {
-        const t = state.teams[idx];
-        if (t && t.resting) {
-          t.resting = false;
-          t.hearts = 1;
-          recovered.push(t.name);
-        }
-      });
-      if (recovered.length) {
-        window.showToast(`💚 Nghỉ dưỡng xong: ${recovered.join(', ')} đã hồi lại 1 ❤️!`, 'ok');
-      }
-      return recovered;
-    }
-
-    function findNextRoundRobinTeam(fromIdx) {
-      const n = state.teams.length;
-      if (!n) return 0;
-      for (let step = 1; step <= n; step++) {
-        const cand = (fromIdx + step) % n;
-        if (!state.teams[cand].resting) return cand;
-      }
-      return (fromIdx + 1) % n;
-    }
-
+    /* ================= TÍNH ĐIỂM XU THUẦN & CHUYỂN LƯỢT ================= */
     function getRound2QuotaInfo() {
       const cards = getActiveRound2Cards();
       const n = state.teams.length || 1;
@@ -1730,17 +1628,11 @@
       const n = state.teams.length;
       if (!n) return 0;
       const { quota, counts } = getRound2QuotaInfo();
-      // Ưu tiên 1: tổ kế tiếp chưa đủ lượt và không đang nghỉ dưỡng
-      for (let step = 1; step <= n; step++) {
-        const cand = (fromIdx + step) % n;
-        if (counts[cand] < quota && !state.teams[cand].resting) return cand;
-      }
-      // Ưu tiên 2: tổ kế tiếp chưa đủ lượt (kể cả vừa nghỉ)
       for (let step = 1; step <= n; step++) {
         const cand = (fromIdx + step) % n;
         if (counts[cand] < quota) return cand;
       }
-      return findNextRoundRobinTeam(fromIdx);
+      return (fromIdx + 1) % n;
     }
 
     function switchActiveTeam(idx) {
@@ -1753,8 +1645,6 @@
         if (!rec || !rec.answered) {
           if (counts[idx] >= quota) {
             window.showToast(`✅ ${state.teams[idx].name} đã trả lời đủ ${quota}/${quota} lượt ở Đợt 2! Hãy chọn tổ chưa đủ lượt.`, 'warn');
-          } else if (state.teams[idx].resting) {
-            window.showToast(`💤 ${state.teams[idx].name} đang nghỉ dưỡng 1 lượt, không thể giữ thẻ lúc này!`, 'warn');
           } else {
             state.d2HolderIdx = idx;
             renderRound2();
@@ -1762,8 +1652,8 @@
         }
       }
       if (state.currentSlide === 3) {
-        state.d1ShieldTeamIdx = idx;
-        renderRound1ShieldPills();
+        state.d1BonusTeamIdx = idx;
+        renderRound1BonusPills();
       }
       renderTeams();
       window.showToast(`🎯 Đã chuyển lượt sang ${state.teams[idx].name}!`, 'info');
@@ -1804,30 +1694,15 @@
       ev.stopPropagation();
       const team = state.teams[idx];
       if (!team) return;
-      if (team.resting) {
-        const deduct = Math.round(team.score * 0.1);
-        team.score = Math.max(0, team.score - deduct);
-        if (window.SFX && window.SFX.penalty) window.SFX.penalty();
-        window.showToast(`📢 [${team.name}] Đang nghỉ dưỡng mà còn ồn: -10% (-${deduct} Xu)! 🤫`, 'warn');
-      } else {
-        const res = applyDamageToTeam(idx);
-        if (res.outcome === 'shield') {
-          if (window.SFX && window.SFX.wrong) window.SFX.wrong();
-          window.showToast(`🛡️ [${team.name}] Mất trật tự → Khiên 🛡️ đã đỡ hộ 1 ❤️! 🤫`, 'warn');
-        } else {
-          if (typeof window.announcePointDeduction === 'function') {
-            window.announcePointDeduction(team.name, SCORE_WRONG, 'Xu');
-          } else if (window.SFX && window.SFX.penalty) {
-            window.SFX.penalty();
-          }
-          const extra = res.becameResting ? ' Hết 3 ❤️ → Nghỉ dưỡng 1 lượt!' : ` Còn ${team.hearts} ❤️!`;
-          window.showToast(`📢 [${team.name}] Mất trật tự: -1 ❤️ (-${SCORE_WRONG} Xu).${extra} 🤫`, 'warn');
-        }
+      const deduct = Math.round(team.score * 0.1);
+      team.score = Math.max(0, team.score - deduct);
+      if (typeof window.announcePointDeduction === 'function') {
+        window.announcePointDeduction(team.name, deduct, 'Xu');
+      } else if (window.SFX && window.SFX.penalty) {
+        window.SFX.penalty();
       }
+      window.showToast(`📢 [${team.name}] Mất trật tự: -10% (-${deduct} Xu), còn ${team.score} Xu! 🤫`, 'warn');
       renderTeams();
-      if (state.currentSlide === 3) renderRound1();
-      if (state.currentSlide === 4) renderRound2();
-      if (state.currentSlide === 5) renderRound3();
       saveState();
     }
 
@@ -1837,23 +1712,15 @@
       const highlightIdx = state.currentSlide === 4 ? state.d2HolderIdx : state.activeTurn;
       box.innerHTML = state.teams.map((t, idx) => {
         const isActive = idx === highlightIdx;
-        const statusBadge = t.resting
-          ? '<span class="resting-pill">💤 Nghỉ 1 lượt</span>'
-          : (t.shields > 0
-            ? '<span class="shield-pill">🛡️ 1 Khiên</span>'
-            : '<span class="shield-pill empty">🛡️ 0</span>');
         return `
-          <div class="tcard ${isActive ? 'active' : ''} ${t.resting ? 'resting' : ''}" onclick="switchActiveTeam(${idx})">
+          <div class="tcard ${isActive ? 'active' : ''}" onclick="switchActiveTeam(${idx})">
             <div class="tcard-top">
-              <div class="tcard-name">${t.resting ? '💤' : (isActive ? '🎯' : '🏠')} ${escHtml(t.name)}</div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span class="tcard-score" onclick="startInlineScoreEdit(${idx}, event)" title="Nhấp để sửa Xu trực tiếp">${t.score}</span>
-                <button type="button" class="btn-noise" onclick="applyNoisePenalty(${idx}, event)" title="Phạt mất trật tự: vỡ 🛡️ hoặc mất 1 ❤️ (-100 Xu)">🤫 -1❤️</button>
-              </div>
+              <div class="tcard-name">${isActive ? '🎯' : '🏠'} ${escHtml(t.name)}</div>
+              <span class="tcard-score" onclick="startInlineScoreEdit(${idx}, event)" title="Nhấp để sửa Xu trực tiếp">${t.score}</span>
             </div>
             <div class="tcard-bottom">
-              <div class="hearts-bar" title="${t.hearts}/${MAX_HEARTS} Trái tim">${renderHeartsMarkup(t.hearts)}</div>
-              ${statusBadge}
+              <span class="turn-tag ${isActive ? '' : 'idle'}">${isActive ? '👉 Đang tới lượt' : 'Bấm để chọn lượt'}</span>
+              <button type="button" class="btn-noise" onclick="applyNoisePenalty(${idx}, event)" title="Phạt mất trật tự trừ 10% Xu">🤫 -10%</button>
             </div>
           </div>`;
       }).join('');
@@ -1910,43 +1777,25 @@
       if (listEl) {
         listEl.innerHTML = state.teams.map((t, idx) => {
           const teamRes = rec.graded ? rec.results[idx] : null;
-          if (!rec.graded && t.resting) {
-            return `
-              <div class="team-pick-row row-resting">
-                <div class="team-pick-label">💤 ${escHtml(t.name)}</div>
-                <span class="resting-pill">Nghỉ 1 lượt → tự hồi 1 ❤️</span>
-              </div>`;
-          }
           let rowCls = '';
           let resHtml = '';
           if (teamRes) {
-            if (teamRes.status === 'resting-recovered') {
-              rowCls = 'row-resting';
-              resHtml = '<span class="pick-result-badge" style="background:#dcfce7;color:#166534;">💚 Hồi +1 ❤️</span>';
-            } else if (teamRes.status === 'correct') {
+            if (teamRes.status === 'correct') {
               rowCls = 'res-correct';
-              resHtml = `<span class="pick-result-badge" style="background:#16a34a;color:#fff;">✅ Đúng (${teamRes.pick}) +${SCORE_CORRECT}</span>`;
-            } else if (teamRes.status === 'shield') {
-              rowCls = 'res-shield';
-              resHtml = `<span class="pick-result-badge" style="background:#2563eb;color:#fff;">🛡️ Vỡ Khiên!</span>`;
-            } else if (teamRes.status === 'wrong-rest') {
-              rowCls = 'res-wrong';
-              resHtml = `<span class="pick-result-badge" style="background:#dc2626;color:#fff;">💔 -1❤️ · 💤 Nghỉ</span>`;
+              resHtml = `<span class="pick-result-badge" style="background:#16a34a;color:#fff;">✅ Đúng (${teamRes.pick}) +${SCORE_CORRECT} Xu</span>`;
             } else {
               rowCls = 'res-wrong';
-              resHtml = `<span class="pick-result-badge" style="background:#dc2626;color:#fff;">💔 Sai (${teamRes.pick}) -1❤️</span>`;
+              resHtml = `<span class="pick-result-badge" style="background:#dc2626;color:#fff;">❌ Sai (${teamRes.pick}) -${SCORE_WRONG} Xu</span>`;
             }
           }
           const pickedVal = rec.picks[idx];
-          const buttonsHtml = (teamRes && teamRes.status === 'resting-recovered')
-            ? ''
-            : `<div class="pick-btn-group">
-                ${choices.map(c => `
-                  <button type="button" class="pick-num-btn ${pickedVal === c.num ? 'selected' : ''}"
-                    ${rec.graded ? 'disabled' : ''}
-                    onclick="pickRound1Team(${idx}, ${c.num})">${c.num}</button>
-                `).join('')}
-               </div>`;
+          const buttonsHtml = `<div class="pick-btn-group">
+            ${choices.map(c => `
+              <button type="button" class="pick-num-btn ${pickedVal === c.num ? 'selected' : ''}"
+                ${rec.graded ? 'disabled' : ''}
+                onclick="pickRound1Team(${idx}, ${c.num})">${c.num}</button>
+            `).join('')}
+          </div>`;
           return `
             <div class="team-pick-row ${rowCls}" id="d1-row-${idx}">
               <div class="team-pick-label">${escHtml(t.name)}</div>
@@ -1972,12 +1821,12 @@
         }
       }
 
-      const shieldPanel = document.getElementById('d1ShieldPanel');
-      if (shieldPanel) {
-        shieldPanel.style.display = rec.graded ? 'block' : 'none';
+      const bonusPanel = document.getElementById('d1BonusPanel');
+      if (bonusPanel) {
+        bonusPanel.style.display = rec.graded ? 'block' : 'none';
         if (rec.graded) {
-          renderRound1ShieldPills();
-          const noteEl = document.getElementById('d1ShieldAwardedNote');
+          renderRound1BonusPills();
+          const noteEl = document.getElementById('d1BonusAwardedNote');
           if (noteEl) {
             noteEl.textContent = rec.explainLog
               ? `🏅 Đã ghi nhận: ${rec.explainLog.studentName} (${rec.explainLog.teamName}) — ${rec.explainLog.summary}`
@@ -1987,20 +1836,20 @@
       }
     }
 
-    function renderRound1ShieldPills() {
-      const box = document.getElementById('d1ShieldTeamPills');
+    function renderRound1BonusPills() {
+      const box = document.getElementById('d1BonusTeamPills');
       if (!box) return;
-      state.d1ShieldTeamIdx = Math.max(0, Math.min(state.teams.length - 1, state.d1ShieldTeamIdx));
+      state.d1BonusTeamIdx = Math.max(0, Math.min(state.teams.length - 1, state.d1BonusTeamIdx));
       box.innerHTML = '<span style="font-size:0.9rem;font-weight:900;color:#1e3a8a;">Tổ của bạn vừa giải thích:</span>' +
         state.teams.map((t, idx) => `
-          <button type="button" class="team-target-pill ${idx === state.d1ShieldTeamIdx ? 'active' : ''}"
-            onclick="selectD1ShieldTeam(${idx})">${escHtml(t.name)} ${t.shields > 0 ? '(đã có 🛡️)' : ''}</button>
+          <button type="button" class="team-target-pill ${idx === state.d1BonusTeamIdx ? 'active' : ''}"
+            onclick="selectD1BonusTeam(${idx})">${escHtml(t.name)}</button>
         `).join('');
     }
 
-    function selectD1ShieldTeam(idx) {
-      state.d1ShieldTeamIdx = idx;
-      renderRound1ShieldPills();
+    function selectD1BonusTeam(idx) {
+      state.d1BonusTeamIdx = idx;
+      renderRound1BonusPills();
     }
 
     function pickRound1Team(teamIdx, num) {
@@ -2022,7 +1871,7 @@
 
       const missing = [];
       state.teams.forEach((t, idx) => {
-        if (!t.resting && !rec.picks[idx]) missing.push(idx);
+        if (!rec.picks[idx]) missing.push(idx);
       });
       if (missing.length) {
         missing.forEach(idx => {
@@ -2037,66 +1886,52 @@
         return;
       }
 
-      const preResting = [];
       let anyCorrect = false;
       let anyWrong = false;
       rec.results = {};
 
       state.teams.forEach((t, idx) => {
-        if (t.resting) {
-          preResting.push(idx);
-          rec.results[idx] = { status: 'resting-recovered', pick: null, delta: 0 };
-          return;
-        }
         const pick = rec.picks[idx];
         if (pick === pic.correctNum) {
           t.score += SCORE_CORRECT;
           anyCorrect = true;
           rec.results[idx] = { status: 'correct', pick, delta: SCORE_CORRECT };
         } else {
+          t.score = Math.max(0, t.score - SCORE_WRONG);
           anyWrong = true;
-          const dmg = applyDamageToTeam(idx);
-          rec.results[idx] = { status: dmg.outcome, pick, delta: dmg.delta };
+          rec.results[idx] = { status: 'wrong', pick, delta: -SCORE_WRONG };
         }
       });
 
       rec.graded = true;
       state.answeredMap[pic.id] = { graded: true, correctNum: pic.correctNum };
 
-      recoverRestingTeams(preResting);
-
       if (window.SFX) {
         if (anyCorrect && !anyWrong && window.SFX.correct) window.SFX.correct();
         else if (anyWrong && window.SFX.wrong) window.SFX.wrong();
         else if (window.SFX.correct) window.SFX.correct();
       }
-      window.showToast(`🎯 Đã chốt ${pic.label}: ${pic.dangerText}! Mời 1 bạn giải thích nhận Khiên 🛡️!`, 'ok');
+      window.showToast(`🎯 Đã chốt ${pic.label}: ${pic.dangerText}! Mời 1 bạn giải thích để thưởng +${SCORE_EXPLAIN_BONUS} Xu!`, 'ok');
       renderTeams();
       renderRound1();
       saveState();
     }
 
-    function awardRound1Shield(tt27) {
+    function awardRound1Bonus(tt27) {
       const studentName = requirePickedStudent('d1ExplainSelect');
       if (!studentName) return;
       const pic = (window.ROUND1_PICTURES || [])[state.d1Index];
       if (!pic) return;
       const rec = getRound1Record(pic.id);
-      const team = state.teams[state.d1ShieldTeamIdx];
+      const team = state.teams[state.d1BonusTeamIdx];
       let delta = 0;
       let summary = 'Đã tham gia chia sẻ';
 
       if (tt27 === 'T' && team) {
-        delta = SCORE_SHIELD_BONUS;
-        team.score += SCORE_SHIELD_BONUS;
-        if (team.shields < MAX_SHIELDS) {
-          team.shields = MAX_SHIELDS;
-          summary = `Nhận 1 🛡️ (+${SCORE_SHIELD_BONUS} Xu)`;
-          window.showToast(`🛡️ Tuyệt vời! ${studentName} giúp ${team.name} nhận 1 Khiên 🛡️ (+${SCORE_SHIELD_BONUS} Xu)!`, 'ok');
-        } else {
-          summary = `Đã có sẵn 1 🛡️ · Thưởng +${SCORE_SHIELD_BONUS} Xu`;
-          window.showToast(`✅ ${studentName} giải thích đúng! ${team.name} đã có đủ 1 🛡️ (tối đa 1), tặng thưởng +${SCORE_SHIELD_BONUS} Xu!`, 'ok');
-        }
+        delta = SCORE_EXPLAIN_BONUS;
+        team.score += SCORE_EXPLAIN_BONUS;
+        summary = `Thưởng +${SCORE_EXPLAIN_BONUS} Xu`;
+        window.showToast(`⭐ Tuyệt vời! ${studentName} giải thích đúng — thưởng ${team.name} +${SCORE_EXPLAIN_BONUS} Xu!`, 'ok');
         if (window.SFX && window.SFX.correct) window.SFX.correct();
       } else {
         if (window.SFX && window.SFX.click) window.SFX.click();
@@ -2106,11 +1941,11 @@
       state.doneStudents = Array.from(new Set([...state.doneStudents, studentName]));
       state.logs.push({
         time: new Date().toLocaleTimeString('vi-VN'),
-        stage: 'Đợt 1 – Giải thích nhận Khiên',
+        stage: 'Đợt 1 – Giải thích nguy hiểm',
         teamName: team ? team.name : '',
         studentName,
         content: `${pic.label}: ${pic.situation}`,
-        result: tt27 === 'T' ? 'Giải thích đúng (Khiên 🛡️)' : 'Tham gia chia sẻ',
+        result: tt27 === 'T' ? 'Giải thích đúng (+50 Xu)' : 'Tham gia chia sẻ',
         deltaScore: delta,
         tt27
       });
@@ -2165,7 +2000,7 @@
           : `🔥 ĐỢT 2 · ${cards.length} THẺ SGK (MỖI TỔ ${quota} LƯỢT)`;
       }
 
-      if (!rec && state.teams[state.d2HolderIdx] && (state.teams[state.d2HolderIdx].resting || counts[state.d2HolderIdx] >= quota)) {
+      if (!rec && state.teams[state.d2HolderIdx] && counts[state.d2HolderIdx] >= quota) {
         state.d2HolderIdx = findNextRound2Team(state.d2HolderIdx);
       }
       const holderIdx = rec ? rec.holderIdx : state.d2HolderIdx;
@@ -2229,15 +2064,12 @@
           if (rec.correct) {
             const otherTargets = state.teams.map((t, idx) => ({ t, idx, used: counts[idx] || 0 })).filter(item => item.idx !== rec.holderIdx);
             const underQuotaOthers = otherTargets.filter(item => item.used < quota);
-            const playableUnderQuota = underQuotaOthers.filter(item => !item.t.resting);
-            const hasPlayableUnderQuota = playableUnderQuota.length > 0;
             resPanel.className = 'pass-card-panel';
 
             let pushButtonsHtml = '';
             if (isLastCard) {
               pushButtonsHtml = `<div class="pass-targets"><button type="button" class="btn btn-primary" onclick="goToSlide(5)">⚠️ Hoàn thành ${cards.length} thẻ · Sang Đợt 3 ▶</button></div>`;
             } else if (underQuotaOthers.length === 0) {
-              // Mọi tổ khác đều đã đủ số lượt tối đa — chỉ còn tổ hiện tại còn lượt
               pushButtonsHtml = `
                 <div style="margin-top:12px;font-weight:900;color:#0f172a;">✅ Các tổ khác đã trả lời đủ ${quota}/${quota} lượt!</div>
                 <div class="pass-targets">
@@ -2249,36 +2081,27 @@
                 <div class="pass-targets">
                   ${otherTargets.map(({ t, idx, used }) => {
                     const isFull = used >= quota;
-                    const isRestLock = !isFull && t.resting && hasPlayableUnderQuota;
-                    const locked = isFull || isRestLock;
                     const label = isFull
                       ? `✅ ${escHtml(t.name)} (Đủ ${used}/${quota} lượt)`
-                      : (isRestLock
-                        ? `💤 ${escHtml(t.name)} (Nghỉ dưỡng)`
-                        : `👉 Đẩy sang ${escHtml(t.name)} (${used}/${quota})`);
-                    return `<button type="button" class="btn ${locked ? '' : 'btn-warn'}" ${locked ? 'disabled' : ''} onclick="pushCardToTeam(${idx})">${label}</button>`;
+                      : `👉 Đẩy sang ${escHtml(t.name)} (${used}/${quota})`;
+                    return `<button type="button" class="btn ${isFull ? '' : 'btn-warn'}" ${isFull ? 'disabled' : ''} onclick="pushCardToTeam(${idx})">${label}</button>`;
                   }).join('')}
                 </div>`;
             }
 
             resPanel.innerHTML = `
               <div style="font-size:1.12rem;font-weight:900;color:#15803d;">
-                ✅ CHÍNH XÁC! ${escHtml(rec.studentName)} giúp ${escHtml(holderTeam.name)} né thành công (+${SCORE_CORRECT} Xu · giữ ❤️)!
+                ✅ CHÍNH XÁC! ${escHtml(rec.studentName)} giúp ${escHtml(holderTeam.name)} né thành công (+${SCORE_CORRECT} Xu)!
               </div>
               <div style="margin-top:6px;font-weight:700;color:#14532d;">${escHtml(card.explain)}</div>
               ${pushButtonsHtml}`;
           } else {
             const nextIdx = rec.autoNextIdx != null ? rec.autoNextIdx : findNextRound2Team(rec.holderIdx);
             const nextTeam = state.teams[nextIdx];
-            const dmgText = rec.outcome === 'shield'
-              ? `🛡️ ${holderTeam.name} có Khiên 🛡️ tự động đỡ đòn (giữ nguyên ❤️)!`
-              : (rec.outcome === 'wrong-rest'
-                ? `💔 ${holderTeam.name} mất 1 ❤️ (-${SCORE_WRONG} Xu) và hết tim → Nghỉ dưỡng 1 lượt!`
-                : `💔 ${holderTeam.name} mất 1 ❤️ (-${SCORE_WRONG} Xu)!`);
             resPanel.className = 'pass-card-panel wrong-panel';
             resPanel.innerHTML = `
               <div style="font-size:1.1rem;font-weight:900;color:#b91c1c;">
-                ❌ CHƯA ĐÚNG! Đáp án là ${escHtml(card.answerLabel)} · ${escHtml(dmgText)}
+                ❌ CHƯA ĐÚNG! Đáp án là ${escHtml(card.answerLabel)} · ${escHtml(holderTeam.name)} -${SCORE_WRONG} Xu!
               </div>
               <div style="margin-top:6px;font-weight:700;color:#7f1d1d;">${escHtml(card.explain)}</div>
               <div class="pass-targets">
@@ -2306,13 +2129,7 @@
       const team = state.teams[holderIdx];
       if (!team) return;
 
-      const otherResting = [];
-      state.teams.forEach((t, idx) => {
-        if (idx !== holderIdx && t.resting) otherResting.push(idx);
-      });
-
       const correct = chosenKey === card.correctKey;
-      let outcome = 'correct';
       let delta = 0;
 
       if (correct) {
@@ -2320,17 +2137,13 @@
         delta = SCORE_CORRECT;
         if (window.SFX && window.SFX.correct) window.SFX.correct();
       } else {
-        const dmg = applyDamageToTeam(holderIdx);
-        outcome = dmg.outcome;
-        delta = dmg.delta;
+        team.score = Math.max(0, team.score - SCORE_WRONG);
+        delta = -SCORE_WRONG;
         if (window.SFX) {
-          if (outcome === 'shield' && window.SFX.wrong) window.SFX.wrong();
+          if (window.SFX.wrong) window.SFX.wrong();
           else if (window.SFX.penalty) window.SFX.penalty();
-          else if (window.SFX.wrong) window.SFX.wrong();
         }
       }
-
-      recoverRestingTeams(otherResting);
 
       // Ghi nhận bản ghi trước để tính đúng số lượt đã trả lời của từng tổ khi tìm tổ tiếp theo
       state.d2Records[card.id] = {
@@ -2339,7 +2152,6 @@
         correct,
         holderIdx,
         studentName,
-        outcome,
         delta,
         autoNextIdx: null
       };
@@ -2354,7 +2166,7 @@
         teamName: team.name,
         studentName,
         content: `Thẻ ${card.no}: ${card.title}`,
-        result: correct ? 'Đúng (Né thành công)' : (outcome === 'shield' ? 'Sai (Khiên đỡ)' : 'Chưa đúng'),
+        result: correct ? 'Đúng (Né thành công)' : 'Chưa đúng',
         deltaScore: delta,
         tt27: correct ? 'T' : 'H'
       });
@@ -2463,43 +2275,25 @@
       if (listEl) {
         listEl.innerHTML = state.teams.map((t, idx) => {
           const teamRes = rec.graded ? rec.results[idx] : null;
-          if (!rec.graded && t.resting) {
-            return `
-              <div class="team-pick-row row-resting">
-                <div class="team-pick-label">💤 ${escHtml(t.name)}</div>
-                <span class="resting-pill">Nghỉ 1 lượt → tự hồi 1 ❤️</span>
-              </div>`;
-          }
           let rowCls = '';
           let resHtml = '';
           if (teamRes) {
-            if (teamRes.status === 'resting-recovered') {
-              rowCls = 'row-resting';
-              resHtml = '<span class="pick-result-badge" style="background:#dcfce7;color:#166534;">💚 Hồi +1 ❤️</span>';
-            } else if (teamRes.status === 'correct') {
+            if (teamRes.status === 'correct') {
               rowCls = 'res-correct';
-              resHtml = `<span class="pick-result-badge" style="background:#16a34a;color:#fff;">✅ Đúng (${teamRes.pick}) +${SCORE_CORRECT}</span>`;
-            } else if (teamRes.status === 'shield') {
-              rowCls = 'res-shield';
-              resHtml = `<span class="pick-result-badge" style="background:#2563eb;color:#fff;">🛡️ Vỡ Khiên!</span>`;
-            } else if (teamRes.status === 'wrong-rest') {
-              rowCls = 'res-wrong';
-              resHtml = `<span class="pick-result-badge" style="background:#dc2626;color:#fff;">💔 -1❤️ · 💤 Nghỉ</span>`;
+              resHtml = `<span class="pick-result-badge" style="background:#16a34a;color:#fff;">✅ Đúng (${teamRes.pick}) +${SCORE_CORRECT} Xu</span>`;
             } else {
               rowCls = 'res-wrong';
-              resHtml = `<span class="pick-result-badge" style="background:#dc2626;color:#fff;">💔 Sai (${teamRes.pick}) -1❤️</span>`;
+              resHtml = `<span class="pick-result-badge" style="background:#dc2626;color:#fff;">❌ Sai (${teamRes.pick}) -${SCORE_WRONG} Xu</span>`;
             }
           }
           const pickedVal = rec.picks[idx];
-          const buttonsHtml = (teamRes && teamRes.status === 'resting-recovered')
-            ? ''
-            : `<div class="pick-btn-group">
-                ${signs.map(s => `
-                  <button type="button" class="pick-num-btn ${pickedVal === s.num ? 'selected' : ''}"
-                    ${rec.graded ? 'disabled' : ''}
-                    onclick="pickRound3Team(${idx}, ${s.num})">${s.num}</button>
-                `).join('')}
-               </div>`;
+          const buttonsHtml = `<div class="pick-btn-group">
+            ${signs.map(s => `
+              <button type="button" class="pick-num-btn ${pickedVal === s.num ? 'selected' : ''}"
+                ${rec.graded ? 'disabled' : ''}
+                onclick="pickRound3Team(${idx}, ${s.num})">${s.num}</button>
+            `).join('')}
+          </div>`;
           return `
             <div class="team-pick-row ${rowCls}" id="d3-row-${idx}">
               <div class="team-pick-label">${escHtml(t.name)}</div>
@@ -2548,7 +2342,7 @@
 
       const missing = [];
       state.teams.forEach((t, idx) => {
-        if (!t.resting && !rec.picks[idx]) missing.push(idx);
+        if (!rec.picks[idx]) missing.push(idx);
       });
       if (missing.length) {
         missing.forEach(idx => {
@@ -2563,33 +2357,25 @@
         return;
       }
 
-      const preResting = [];
       let anyCorrect = false;
       let anyWrong = false;
       rec.results = {};
 
       state.teams.forEach((t, idx) => {
-        if (t.resting) {
-          preResting.push(idx);
-          rec.results[idx] = { status: 'resting-recovered', pick: null, delta: 0 };
-          return;
-        }
         const pick = rec.picks[idx];
         if (pick === item.correctNum) {
           t.score += SCORE_CORRECT;
           anyCorrect = true;
           rec.results[idx] = { status: 'correct', pick, delta: SCORE_CORRECT };
         } else {
+          t.score = Math.max(0, t.score - SCORE_WRONG);
           anyWrong = true;
-          const dmg = applyDamageToTeam(idx);
-          rec.results[idx] = { status: dmg.outcome, pick, delta: dmg.delta };
+          rec.results[idx] = { status: 'wrong', pick, delta: -SCORE_WRONG };
         }
       });
 
       rec.graded = true;
       state.answeredMap[item.id] = { graded: true, correctNum: item.correctNum };
-
-      recoverRestingTeams(preResting);
 
       if (window.SFX) {
         if (anyCorrect && !anyWrong && window.SFX.correct) window.SFX.correct();
@@ -2638,28 +2424,6 @@
       saveState();
     }
 
-    /* ================= BẢNG VÀNG ================= */
-    function decorateLeaderboardWithVitals() {
-      const listEl = document.getElementById('leaderboardList');
-      if (!listEl) return;
-      const teamByName = new Map(state.teams.map(t => [t.name, t]));
-      listEl.querySelectorAll('.rank-card').forEach(card => {
-        const nameEl = card.querySelector('.rank-team-name');
-        const midEl = card.querySelector('.rank-mid');
-        if (!nameEl || !midEl) return;
-        const team = teamByName.get(nameEl.textContent.trim());
-        if (!team) return;
-        const old = midEl.querySelector('.rank-vital-badges');
-        if (old) old.remove();
-        const badge = document.createElement('div');
-        badge.className = 'rank-vital-badges';
-        const shieldTxt = team.shields > 0 ? ' · 🛡️ 1 Khiên' : '';
-        const restTxt = team.resting ? ' · 💤 Đang nghỉ dưỡng' : '';
-        badge.innerHTML = `<span>${renderHeartsMarkup(team.hearts)} (${team.hearts}/${MAX_HEARTS} ❤️)${shieldTxt}${restTxt}</span>`;
-        midEl.appendChild(badge);
-      });
-    }
-
     /* ================= ĐIỀU HƯỚNG SLIDE & TIỆN ÍCH CHUNG ================= */
     function activateSlide(target) {
       const slides = document.querySelectorAll('.slide');
@@ -2678,7 +2442,6 @@
       if (reviewCtrl) {
         if (role === 'leaderboard') {
           reviewCtrl.renderLeaderboard();
-          decorateLeaderboardWithVitals();
         } else if (role === 'review') {
           reviewCtrl.renderReviewSlide();
         }
@@ -2721,19 +2484,14 @@
         classId: state.classId,
         lesson: LESSON_META.lesson
       });
-      const rankings = window.calculateRankings(state.teams).map(r => {
-        const team = state.teams.find(t => t.name === r.name);
-        return {
-          'Thứ Hạng': `Hạng ${r.rank}`,
-          'Huy Chương': r.csvMedal,
-          'Danh Hiệu': r.title,
-          'Tổ / Đội': r.name,
-          'Trái Tim': team ? `${team.hearts}/${MAX_HEARTS}` : '',
-          'Khiên': team ? team.shields : 0,
-          'Điểm Số': r.score,
-          'Đồng Hạng': r.isShared ? 'Có (Đồng điểm)' : 'Không'
-        };
-      });
+      const rankings = window.calculateRankings(state.teams).map(r => ({
+        'Thứ Hạng': `Hạng ${r.rank}`,
+        'Huy Chương': r.csvMedal,
+        'Danh Hiệu': r.title,
+        'Tổ / Đội': r.name,
+        'Điểm Số': r.score,
+        'Đồng Hạng': r.isShared ? 'Có (Đồng điểm)' : 'Không'
+      }));
       window.uploadCsvToDrive([{ title: 'PHẦN 1: BẢNG XẾP HẠNG TỔ', data: rankings }], fileName);
     }
 
