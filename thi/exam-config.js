@@ -14,19 +14,25 @@
 (function (window) {
     'use strict';
 
-    /* ================= CHUẨN HÓA TÊN THƯ MỤC THEO HỌ TÊN HỌC SINH ================= */
-    function formatStudentFolderToken(fullName) {
-        const clean = String(fullName || '')
+    /* ================= CHUẨN HÓA TÊN NGẮN HỌC SINH CHO THƯ MỤC (ƯU TIÊN TRƯỜNG `ten` CỦA DANH SÁCH LỚP) ================= */
+    function formatStudentFolderToken(shortName, fullName) {
+        const src = String(shortName || '').trim();
+        const normalize = (s) => String(s || '')
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')
             .replace(/đ/g, 'd')
             .replace(/Đ/g, 'D')
             .replace(/[^a-zA-Z0-9\s]/g, ' ')
             .trim();
-        if (!clean) return 'HoTen';
-        const parts = clean.split(/\s+/).filter(Boolean);
-        const joined = parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
-        return joined.slice(0, 22) || 'HoTen';
+
+        if (src) {
+            const parts = normalize(src).split(/\s+/).filter(Boolean);
+            const joined = parts.map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join('');
+            if (joined) return joined.slice(0, 18);
+        }
+        const fbParts = normalize(fullName).split(/\s+/).filter(Boolean);
+        const last = fbParts[fbParts.length - 1] || 'HoTen';
+        return last.charAt(0).toUpperCase() + last.slice(1).toLowerCase();
     }
 
     function applyToken(str, rootName) {
@@ -39,7 +45,7 @@
         const q2Id = `k4_${code}_q2`;
 
         function buildLiveTree(answersByQId, ctx) {
-            const hoTen = formatStudentFolderToken(ctx && ctx.studentName);
+            const hoTen = formatStudentFolderToken(ctx && ctx.studentShortName, ctx && ctx.studentName);
             const rootName = `${rootPrefix}_${hoTen}`;
             const a1 = answersByQId && answersByQId[q1Id] ? answersByQId[q1Id].effect : '';
             const a2 = answersByQId && answersByQId[q2Id] ? answersByQId[q2Id].effect : '';
@@ -49,22 +55,22 @@
 
             if (a1 === 'close') {
                 out.push({
-                    text: '   (Cửa sổ thư mục đang đóng — chưa thấy thư mục con)',
+                    text: ' (Cửa sổ thư mục đang đóng)',
                     highlight: lastQid === q1Id,
                     muted: true
                 });
                 if (a2 === 'copy_paste') {
-                    out.push({ text: ` ├── 📁 ${rootName} → 📁 ${dir1} → 📄 ${fileName}`, highlight: lastQid === q2Id, muted: false });
-                    out.push({ text: ` └── 📄 ${fileName}`, highlight: false, muted: false });
+                    out.push({ text: ` ├─ 📁 ${rootName} → 📁 ${dir1} → 📄 ${fileName}`, highlight: lastQid === q2Id, muted: false });
+                    out.push({ text: ` └─ 📄 ${fileName}`, highlight: false, muted: false });
                 } else if (a2 === 'cut_paste') {
-                    out.push({ text: ` ├── 📁 ${rootName} → 📁 ${dir1} → 📄 ${fileName}`, highlight: lastQid === q2Id, muted: false });
-                    out.push({ text: ` └── 📄 ${fileName} (đã di chuyển đi)`, highlight: lastQid === q2Id, muted: true });
+                    out.push({ text: ` ├─ 📁 ${rootName} → 📁 ${dir1} → 📄 ${fileName}`, highlight: lastQid === q2Id, muted: false });
+                    out.push({ text: ` └─ 📄 ${fileName} (đã di chuyển đi)`, highlight: lastQid === q2Id, muted: true });
                 } else if (a2 === 'delete_file') {
-                    out.push({ text: ` └── 📄 ${fileName} (đã xóa)`, highlight: lastQid === q2Id, muted: true });
+                    out.push({ text: ` └─ 📄 ${fileName} (đã xóa)`, highlight: lastQid === q2Id, muted: true });
                 } else if (a2 === 'rename_file') {
-                    out.push({ text: ` └── 📄 ${fileName.replace(/\.txt$/i, '')}_Moi.txt`, highlight: lastQid === q2Id, muted: false });
+                    out.push({ text: ` └─ 📄 ${fileName.replace(/\.txt$/i, '')}_Moi.txt`, highlight: lastQid === q2Id, muted: false });
                 } else {
-                    out.push({ text: ` └── 📄 ${fileName}`, highlight: false, muted: false });
+                    out.push({ text: ` └─ 📄 ${fileName}`, highlight: false, muted: false });
                 }
                 return { lines: out };
             }
@@ -75,15 +81,15 @@
                 ? `📁 ${rootName}_Moi`
                 : (a1 === 'delete' ? `🗑️ ${rootName} (đã xóa)` : `📁 ${rootName}`);
             out.push({
-                text: ` ├── ${rootLabel}`,
+                text: ` ├─ ${rootLabel}`,
                 highlight: lastQid === q1Id && (a1 === 'rename' || a1 === 'delete'),
                 muted: rootMuted
             });
 
             // Thư mục con có sẵn: dir1 (và tệp bên trong nếu Q2 sao chép/di chuyển vào)
             const hasDir2 = a1 === 'new_folder';
-            const dir1Branch = hasDir2 ? ' │    ├── ' : ' │    └── ';
-            const dir1SubPrefix = hasDir2 ? ' │    │    └── ' : ' │         └── ';
+            const dir1Branch = hasDir2 ? ' │  ├─ ' : ' │  └─ ';
+            const dir1SubPrefix = hasDir2 ? ' │  │  └─ ' : ' │     └─ ';
 
             out.push({
                 text: `${dir1Branch}📁 ${dir1}`,
@@ -94,15 +100,15 @@
             if (a2 === 'copy_paste' || a2 === 'cut_paste') {
                 out.push({
                     text: `${dir1SubPrefix}📄 ${fileName}`,
-                    highlight: lastQid === q2Id || a2 === 'copy_paste' || a2 === 'cut_paste',
+                    highlight: lastQid === q2Id,
                     muted: rootMuted
                 });
             }
 
             if (hasDir2) {
                 out.push({
-                    text: ` │    └── 📁 ${dir2}`,
-                    highlight: lastQid === q1Id || hasDir2,
+                    text: ` │  └─ 📁 ${dir2}`,
+                    highlight: lastQid === q1Id,
                     muted: false
                 });
             }
@@ -110,25 +116,25 @@
             // Tệp gốc GioiThieu.txt nằm ngoài ổ D:
             if (a2 === 'cut_paste') {
                 out.push({
-                    text: ` └── 📄 ${fileName} (đã di chuyển đi)`,
+                    text: ` └─ 📄 ${fileName} (đã di chuyển đi)`,
                     highlight: lastQid === q2Id,
                     muted: true
                 });
             } else if (a2 === 'delete_file') {
                 out.push({
-                    text: ` └── 🗑️ ${fileName} (đã xóa)`,
+                    text: ` └─ 🗑️ ${fileName} (đã xóa)`,
                     highlight: lastQid === q2Id,
                     muted: true
                 });
             } else if (a2 === 'rename_file') {
                 out.push({
-                    text: ` └── 📄 ${fileName.replace(/\.txt$/i, '')}_Moi.txt`,
+                    text: ` └─ 📄 ${fileName.replace(/\.txt$/i, '')}_Moi.txt`,
                     highlight: lastQid === q2Id,
                     muted: false
                 });
             } else {
                 out.push({
-                    text: ` └── 📄 ${fileName}`,
+                    text: ` └─ 📄 ${fileName}`,
                     highlight: false,
                     muted: false
                 });
@@ -142,19 +148,19 @@
             c13: {
                 title: 'Câu 13: Thao tác với tệp và thư mục (2,0 điểm)',
                 pointsPerQuestion: 1.0,
-                contextTitle: 'Cây thư mục thực hành trên ổ đĩa D:',
+                contextTitle: 'Cây thư mục trên ổ đĩa D:',
                 rootPrefix,
                 renderLiveTree: buildLiveTree,
                 visualDiagram: [
                     '💾 Ổ đĩa D:',
-                    ` ├── 📁 ${rootPrefix}_HoTen`,
-                    ` │    └── 📁 ${dir1}`,
-                    ` └── 📄 ${fileName}`
+                    ` ├─ 📁 ${rootPrefix}_HoTen`,
+                    ` │  └─ 📁 ${dir1}`,
+                    ` └─ 📄 ${fileName}`
                 ].join('\n'),
                 questions: [
                     {
                         id: q1Id,
-                        text: `Tạo thêm thư mục con ${dir2} bên trong {{ROOT}}, em chọn lệnh nào?`,
+                        text: `Để tạo thư mục mới ${dir2} trong {{ROOT}}, em chọn lệnh nào?`,
                         options: [
                             {
                                 key: 'A',
@@ -188,18 +194,18 @@
                     },
                     {
                         id: q2Id,
-                        text: `Sao chép tệp ${fileName} vào thư mục ${dir1} (giữ nguyên tệp gốc ở ổ D:), em chọn cặp lệnh nào?`,
+                        text: `Để sao chép tệp ${fileName} vào ${dir1} (vẫn giữ tệp gốc), em chọn lệnh nào?`,
                         options: [
                             {
                                 key: 'A',
-                                text: 'Copy → Paste (Ctrl + C, Ctrl + V)',
+                                text: 'Copy → Paste',
                                 effect: 'copy_paste',
                                 actionLog: `Sao chép ${fileName} vào ${dir1} (giữ nguyên tệp gốc)`,
                                 correct: true
                             },
                             {
                                 key: 'B',
-                                text: 'Cut → Paste (Ctrl + X, Ctrl + V)',
+                                text: 'Cut → Paste',
                                 effect: 'cut_paste',
                                 actionLog: `Di chuyển (Cut) ${fileName} vào ${dir1} (mất tệp gốc)`,
                                 correct: false
@@ -292,7 +298,7 @@
         const q2Id = `k5_${code}_q2`;
 
         function buildLiveTree(answersByQId, ctx) {
-            const hoTen = formatStudentFolderToken(ctx && ctx.studentName);
+            const hoTen = formatStudentFolderToken(ctx && ctx.studentShortName, ctx && ctx.studentName);
             const rootName = `${rootPrefix}_${hoTen}`;
             const a1 = answersByQId && answersByQId[q1Id] ? answersByQId[q1Id].effect : '';
             const a2 = answersByQId && answersByQId[q2Id] ? answersByQId[q2Id].effect : '';
@@ -330,31 +336,31 @@
 
             const out = [{ text: '💾 Ổ đĩa D:', highlight: false, muted: false }];
             const hasDriveExtras = driveExtras.length > 0;
-            const rootConn = hasDriveExtras ? ' ├── ' : ' └── ';
-            const rootPad = hasDriveExtras ? ' │    ' : '      ';
+            const rootConn = hasDriveExtras ? ' ├─ ' : ' └─ ';
+            const rootPad = hasDriveExtras ? ' │  ' : '    ';
 
             out.push({ text: `${rootConn}📁 ${rootName}`, highlight: false, muted: false });
 
             // Nhánh branchMain (có sẵn từ đầu)
             const hasRootSiblings = rootSiblings.length > 0;
-            const mainConn = hasRootSiblings ? '├── ' : '└── ';
-            const mainPad = hasRootSiblings ? '│    ' : '     ';
+            const mainConn = hasRootSiblings ? '├─ ' : '└─ ';
+            const mainPad = hasRootSiblings ? '│  ' : '   ';
             const mainLabel = a1 === 'rename_main'
                 ? `📁 ${branchSibling} (đổi từ ${branchMain})`
                 : `📁 ${branchMain}`;
 
             out.push({
                 text: `${rootPad}${mainConn}${mainLabel}`,
-                highlight: a1 === 'rename_main',
+                highlight: a1 === 'rename_main' && lastQid === q1Id,
                 muted: false
             });
 
             mainChildren.forEach((child, idx) => {
                 const isLast = idx === mainChildren.length - 1;
-                const conn = isLast ? '└── ' : '├── ';
+                const conn = isLast ? '└─ ' : '├─ ';
                 out.push({
                     text: `${rootPad}${mainPad}${conn}${child.label}`,
-                    highlight: true,
+                    highlight: lastQid === child.qid,
                     muted: false
                 });
             });
@@ -362,18 +368,18 @@
             // Các nhánh cấp 2 khác trong rootName
             rootSiblings.forEach((sib, sIdx) => {
                 const isLastSib = sIdx === rootSiblings.length - 1;
-                const sConn = isLastSib ? '└── ' : '├── ';
-                const sPad = isLastSib ? '     ' : '│    ';
+                const sConn = isLastSib ? '└─ ' : '├─ ';
+                const sPad = isLastSib ? '   ' : '│  ';
                 out.push({
                     text: `${rootPad}${sConn}${sib.label}`,
-                    highlight: sib.qid !== '' && (lastQid === sib.qid || sib.qid === q1Id || sib.qid === q2Id),
+                    highlight: sib.qid !== '' && lastQid === sib.qid,
                     muted: false
                 });
                 (sib.children || []).forEach((ch, cIdx) => {
                     const isLastCh = cIdx === sib.children.length - 1;
                     out.push({
-                        text: `${rootPad}${sPad}${isLastCh ? '└── ' : '├── '}${ch.label}`,
-                        highlight: true,
+                        text: `${rootPad}${sPad}${isLastCh ? '└─ ' : '├─ '}${ch.label}`,
+                        highlight: lastQid === ch.qid,
                         muted: false
                     });
                 });
@@ -383,8 +389,8 @@
             driveExtras.forEach((ext, idx) => {
                 const isLast = idx === driveExtras.length - 1;
                 out.push({
-                    text: ` ${isLast ? '└── ' : '├── '}${ext.label}`,
-                    highlight: true,
+                    text: ` ${isLast ? '└─ ' : '├─ '}${ext.label}`,
+                    highlight: lastQid === ext.qid,
                     muted: false
                 });
             });
@@ -395,45 +401,45 @@
         return {
             code,
             c13: {
-                title: 'Câu 13: Tạo cây thư mục 3 cấp (2,0 điểm)',
+                title: 'Câu 13: Cây thư mục (2,0 điểm)',
                 pointsPerQuestion: 1.0,
-                contextTitle: 'Cây thư mục thực hành trên ổ đĩa D:',
+                contextTitle: 'Cây thư mục trên ổ đĩa D:',
                 rootPrefix,
                 renderLiveTree: buildLiveTree,
                 visualDiagram: [
                     '💾 Ổ đĩa D:',
-                    ` └── 📁 ${rootPrefix}_HoTen`,
-                    `      └── 📁 ${branchMain}`
+                    ` └─ 📁 ${rootPrefix}_HoTen`,
+                    `    └─ 📁 ${branchMain}`
                 ].join('\n'),
                 questions: [
                     {
                         id: q1Id,
-                        text: `Tạo thư mục con ${branchSibling} nằm trong {{ROOT}} (cùng cấp với ${branchMain}), em mở nơi nào rồi bấm New folder?`,
+                        text: `Để tạo thư mục con ${branchSibling} nằm trong {{ROOT}}, em mở thư mục nào trước?`,
                         options: [
                             {
                                 key: 'A',
-                                text: 'Mở thư mục {{ROOT}}',
+                                text: '{{ROOT}}',
                                 effect: 'in_root',
                                 actionLog: `Tạo ${branchSibling} trong {{ROOT}} (cấp 2)`,
                                 correct: true
                             },
                             {
                                 key: 'B',
-                                text: `Mở thư mục ${branchMain}`,
+                                text: branchMain,
                                 effect: 'in_main',
                                 actionLog: `Tạo nhầm ${branchSibling} bên trong ${branchMain}`,
                                 correct: false
                             },
                             {
                                 key: 'C',
-                                text: 'Mở ngoài Ổ đĩa D:',
+                                text: 'Ổ đĩa D:',
                                 effect: 'in_drive',
                                 actionLog: `Tạo nhầm ${branchSibling} ngoài Ổ đĩa D:`,
                                 correct: false
                             },
                             {
                                 key: 'D',
-                                text: `Đổi tên ${branchMain} thành ${branchSibling}`,
+                                text: `Đổi tên ${branchMain}`,
                                 effect: 'rename_main',
                                 actionLog: `Đổi tên ${branchMain} thành ${branchSibling} (thiếu nhánh)`,
                                 correct: false
@@ -442,32 +448,32 @@
                     },
                     {
                         id: q2Id,
-                        text: `Tạo thư mục con ${branchChild} nằm bên trong ${branchMain}, em mở nơi nào rồi bấm New folder?`,
+                        text: `Để tạo thư mục con ${branchChild} nằm trong ${branchMain}, em mở thư mục nào trước?`,
                         options: [
                             {
                                 key: 'A',
-                                text: `Mở thư mục ${branchMain}`,
+                                text: branchMain,
                                 effect: 'in_main',
                                 actionLog: `Tạo ${branchChild} trong ${branchMain} (cấp 3)`,
                                 correct: true
                             },
                             {
                                 key: 'B',
-                                text: 'Mở thư mục {{ROOT}}',
+                                text: '{{ROOT}}',
                                 effect: 'in_root',
                                 actionLog: `Tạo nhầm ${branchChild} trong {{ROOT}} (lệch cấp)`,
                                 correct: false
                             },
                             {
                                 key: 'C',
-                                text: `Mở thư mục ${branchSibling}`,
+                                text: branchSibling,
                                 effect: 'in_sibling',
                                 actionLog: `Tạo nhầm ${branchChild} bên trong ${branchSibling}`,
                                 correct: false
                             },
                             {
                                 key: 'D',
-                                text: 'Mở ngoài Ổ đĩa D:',
+                                text: 'Ổ đĩa D:',
                                 effect: 'in_drive',
                                 actionLog: `Tạo nhầm ${branchChild} ngoài Ổ đĩa D:`,
                                 correct: false

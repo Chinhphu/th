@@ -12,7 +12,7 @@
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js"></script>
     <script src="../shared/js/pptx-grader.js"></script>
-    <script src="exam-config.js?v=20261216-tree"></script>
+    <script src="exam-config.js?v=20261216-tree4"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -297,10 +297,10 @@
             flex-shrink: 0;
         }
 
-        /* Câu 13: Sơ đồ ghim cố định (2 cột trên màn rộng, sticky trên đỉnh ở màn hẹp) */
+        /* Câu 13: Sơ đồ ghim cố định (2 cột rộng rãi tự co giãn, không thanh cuộn ngang) */
         .c13-layout {
             display: grid;
-            grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+            grid-template-columns: minmax(340px, 43%) minmax(0, 1fr);
             gap: 16px;
             align-items: start;
         }
@@ -316,9 +316,9 @@
             border: 2.5px solid #38bdf8;
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
         }
-        @media (max-width: 860px) {
+        @media (max-width: 900px) {
             .exam-wrap.wide-c13 {
-                max-width: 680px;
+                max-width: 720px;
             }
             .c13-layout {
                 grid-template-columns: 1fr;
@@ -326,57 +326,42 @@
             }
             .diagram-box {
                 top: 58px;
-                padding: 10px 14px;
+                padding: 12px 14px;
             }
             .diagram-pre {
                 font-size: 0.9rem;
-                line-height: 1.4;
+                line-height: 1.45;
             }
         }
         .diagram-label {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 800;
             color: #fcd34d;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
         .diagram-pre {
             margin: 0;
             font-family: Consolas, 'Courier New', monospace;
-            font-size: 0.96rem;
+            font-size: 0.93rem;
             line-height: 1.6;
-            white-space: pre;
-            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            overflow-x: hidden;
         }
         .tree-line {
             display: block;
             padding: 1px 6px;
             margin: 1px -6px;
             border-radius: 6px;
-            transition: background 0.2s ease, color 0.2s ease;
         }
         .tree-line.changed {
-            background: rgba(56, 189, 248, 0.24);
+            background: rgba(56, 189, 248, 0.16);
             color: #e0f2fe;
-            font-weight: 800;
-            animation: treeLineFlash 0.35s ease;
         }
         .tree-line.muted {
             color: #94a3b8;
             text-decoration: line-through;
             opacity: 0.72;
-        }
-        @keyframes treeLineFlash {
-            0% { background: rgba(56, 189, 248, 0.55); transform: translateX(3px); }
-            100% { background: rgba(56, 189, 248, 0.24); transform: translateX(0); }
-        }
-        .diagram-hint {
-            margin-top: 10px;
-            padding-top: 8px;
-            border-top: 1px dashed rgba(148, 163, 184, 0.35);
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #bae6fd;
-            line-height: 1.4;
         }
         .q-card {
             background: #f8fafc;
@@ -874,7 +859,6 @@
                 <div class="diagram-box" id="c13DiagramBox">
                     <div class="diagram-label" id="c13ContextTitle">Quan sát sơ đồ:</div>
                     <div class="diagram-pre" id="c13DiagramPre"></div>
-                    <div class="diagram-hint hidden" id="c13DiagramHint"></div>
                 </div>
 
                 <div>
@@ -1317,7 +1301,8 @@
             const raw = (window.SCHOOL_STUDENTS_2026_2027 && window.SCHOOL_STUDENTS_2026_2027[classId]) || [];
             state.students = raw.map((item, idx) => ({
                 stt: idx + 1,
-                name: typeof item === 'string' ? item : String(item.hoTen || item.name || ('Học sinh ' + (idx + 1))).trim()
+                name: typeof item === 'string' ? item : String(item.hoTen || item.name || ('Học sinh ' + (idx + 1))).trim(),
+                shortName: typeof item === 'string' ? '' : String(item.ten || '').trim()
             }));
         }
 
@@ -1481,8 +1466,9 @@
         function getStudentRootFolderName(exam) {
             const prefix = (exam && exam.c13 && exam.c13.rootPrefix) ? exam.c13.rootPrefix : '';
             if (!prefix) return '';
+            const st = state.selectedStudent;
             const token = typeof CFG.formatStudentFolderToken === 'function'
-                ? CFG.formatStudentFolderToken(state.selectedStudent && state.selectedStudent.name)
+                ? CFG.formatStudentFolderToken(st && st.shortName, st && st.name)
                 : 'HoTen';
             return `${prefix}_${token}`;
         }
@@ -1496,11 +1482,11 @@
 
         function updateC13LiveDiagram(exam, lastQid) {
             const preEl = document.getElementById('c13DiagramPre');
-            const hintEl = document.getElementById('c13DiagramHint');
             if (!preEl) return;
 
             if (exam && exam.c13 && typeof exam.c13.renderLiveTree === 'function') {
                 const res = exam.c13.renderLiveTree(state.c13Answers, {
+                    studentShortName: state.selectedStudent ? state.selectedStudent.shortName : '',
                     studentName: state.selectedStudent ? state.selectedStudent.name : '',
                     lastQid: lastQid || ''
                 });
@@ -1511,17 +1497,8 @@
                     if (item.muted) cls.push('muted');
                     return `<span class="${cls.join(' ')}">${esc(item.text)}</span>`;
                 }).join('');
-
-                if (hintEl) {
-                    const doneCount = Object.keys(state.c13Answers).length;
-                    hintEl.textContent = doneCount > 0
-                        ? '🔄 Cây thư mục đã cập nhật theo lựa chọn của em (có thể bấm lại để sửa).'
-                        : '💡 Chọn thao tác bên phải — cây thư mục bên trái sẽ thay đổi trực tiếp.';
-                    hintEl.classList.remove('hidden');
-                }
             } else {
                 preEl.textContent = (exam && exam.c13 && exam.c13.visualDiagram) ? exam.c13.visualDiagram : '';
-                if (hintEl) hintEl.classList.add('hidden');
             }
         }
 
@@ -1549,7 +1526,6 @@
         function renderC13Questions() {
             const wrap = document.getElementById('c13QuestionsWrap');
             const letters = ['A', 'B', 'C', 'D'];
-            const prefixLabel = state.c13IsLiveTree ? 'Thao tác' : 'Câu 13.';
 
             wrap.innerHTML = state.c13Shuffled.map((q, qIdx) => {
                 const chosen = state.c13Answers[q.id];
@@ -1563,10 +1539,9 @@
                     `;
                 }).join('');
 
-                const qLabel = state.c13IsLiveTree ? `${prefixLabel} ${qIdx + 1}:` : `Câu 13.${qIdx + 1}:`;
                 return `
                     <div class="q-card ${chosen ? 'answered' : ''}">
-                        <p class="q-text">${qLabel} ${esc(q.text)}</p>
+                        <p class="q-text">Câu 13.${qIdx + 1}: ${esc(q.text)}</p>
                         <div class="q-opts">${optsHtml}</div>
                     </div>
                 `;
@@ -1594,8 +1569,7 @@
 
             const total = state.c13Shuffled.length;
             const doneCount = Object.keys(state.c13Answers).length;
-            const unitLabel = state.c13IsLiveTree ? 'thao tác' : 'câu';
-            document.getElementById('c13ProgressBadge').textContent = `${doneCount}/${total} ${unitLabel}`;
+            document.getElementById('c13ProgressBadge').textContent = `${doneCount}/${total} câu`;
             document.getElementById('btnNextToC14').disabled = (doneCount < total);
         }
 
