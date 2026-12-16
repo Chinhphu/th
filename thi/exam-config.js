@@ -14,53 +14,211 @@
 (function (window) {
     'use strict';
 
-    /* ================= HÀM DỰNG NHANH MÃ ĐỀ TƯƠNG ĐƯƠNG (SIÊU GỌN ~2 PHÚT/EM) ================= */
-    function makeGrade4Variant({ code, rootDir, subDir, copyDir, fileName, actionType, slideTitle, lines }) {
-        const isMove = actionType === 'move';
-        const q2Text = isMove
-            ? `DI CHUYỂN ${fileName} sang ${copyDir} (${subDir} không còn tệp), em dùng lệnh nào?`
-            : `SAO CHÉP ${fileName} sang ${copyDir} (cả 2 nơi đều có tệp), em dùng lệnh nào?`;
-        const q2Opts = isMove
-            ? [
-                { key: 'A', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: true },
-                { key: 'B', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: false },
-                { key: 'C', text: 'Delete → Paste', correct: false },
-                { key: 'D', text: 'Rename → Paste', correct: false }
-            ]
-            : [
-                { key: 'A', text: 'Copy → Paste (Ctrl+C, Ctrl+V)', correct: true },
-                { key: 'B', text: 'Cut → Paste (Ctrl+X, Ctrl+V)', correct: false },
-                { key: 'C', text: 'Delete → Paste', correct: false },
-                { key: 'D', text: 'Rename → Paste', correct: false }
-            ];
+    /* ================= CHUẨN HÓA TÊN THƯ MỤC THEO HỌ TÊN HỌC SINH ================= */
+    function formatStudentFolderToken(fullName) {
+        const clean = String(fullName || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd')
+            .replace(/Đ/g, 'D')
+            .replace(/[^a-zA-Z0-9\s]/g, ' ')
+            .trim();
+        if (!clean) return 'HoTen';
+        const parts = clean.split(/\s+/).filter(Boolean);
+        const joined = parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+        return joined.slice(0, 22) || 'HoTen';
+    }
+
+    function applyToken(str, rootName) {
+        return String(str || '').replace(/\{\{ROOT\}\}/g, rootName);
+    }
+
+    /* ================= HÀM DỰNG NHANH MÃ ĐỀ TƯƠNG ĐƯƠNG (BÁM SÁT ĐỀ CƯƠNG HK1) ================= */
+    function makeGrade4Variant({ code, rootPrefix, dir1, dir2, fileName, slideTitle, lines }) {
+        const q1Id = `k4_${code}_q1`;
+        const q2Id = `k4_${code}_q2`;
+
+        function buildLiveTree(answersByQId, ctx) {
+            const hoTen = formatStudentFolderToken(ctx && ctx.studentName);
+            const rootName = `${rootPrefix}_${hoTen}`;
+            const a1 = answersByQId && answersByQId[q1Id] ? answersByQId[q1Id].effect : '';
+            const a2 = answersByQId && answersByQId[q2Id] ? answersByQId[q2Id].effect : '';
+            const lastQid = ctx && ctx.lastQid ? ctx.lastQid : '';
+
+            const out = [{ text: '💾 Ổ đĩa D:', highlight: false, muted: false }];
+
+            if (a1 === 'close') {
+                out.push({
+                    text: '   (Cửa sổ thư mục đang đóng — chưa thấy thư mục con)',
+                    highlight: lastQid === q1Id,
+                    muted: true
+                });
+                if (a2 === 'copy_paste') {
+                    out.push({ text: ` ├── 📁 ${rootName} → 📁 ${dir1} → 📄 ${fileName}`, highlight: lastQid === q2Id, muted: false });
+                    out.push({ text: ` └── 📄 ${fileName}`, highlight: false, muted: false });
+                } else if (a2 === 'cut_paste') {
+                    out.push({ text: ` ├── 📁 ${rootName} → 📁 ${dir1} → 📄 ${fileName}`, highlight: lastQid === q2Id, muted: false });
+                    out.push({ text: ` └── 📄 ${fileName} (đã di chuyển đi)`, highlight: lastQid === q2Id, muted: true });
+                } else if (a2 === 'delete_file') {
+                    out.push({ text: ` └── 📄 ${fileName} (đã xóa)`, highlight: lastQid === q2Id, muted: true });
+                } else if (a2 === 'rename_file') {
+                    out.push({ text: ` └── 📄 ${fileName.replace(/\.txt$/i, '')}_Moi.txt`, highlight: lastQid === q2Id, muted: false });
+                } else {
+                    out.push({ text: ` └── 📄 ${fileName}`, highlight: false, muted: false });
+                }
+                return { lines: out };
+            }
+
+            // Nhánh thư mục chính (rootName)
+            const rootMuted = a1 === 'delete';
+            const rootLabel = a1 === 'rename'
+                ? `📁 ${rootName}_Moi`
+                : (a1 === 'delete' ? `🗑️ ${rootName} (đã xóa)` : `📁 ${rootName}`);
+            out.push({
+                text: ` ├── ${rootLabel}`,
+                highlight: lastQid === q1Id && (a1 === 'rename' || a1 === 'delete'),
+                muted: rootMuted
+            });
+
+            // Thư mục con có sẵn: dir1 (và tệp bên trong nếu Q2 sao chép/di chuyển vào)
+            const hasDir2 = a1 === 'new_folder';
+            const dir1Branch = hasDir2 ? ' │    ├── ' : ' │    └── ';
+            const dir1SubPrefix = hasDir2 ? ' │    │    └── ' : ' │         └── ';
+
+            out.push({
+                text: `${dir1Branch}📁 ${dir1}`,
+                highlight: false,
+                muted: rootMuted
+            });
+
+            if (a2 === 'copy_paste' || a2 === 'cut_paste') {
+                out.push({
+                    text: `${dir1SubPrefix}📄 ${fileName}`,
+                    highlight: lastQid === q2Id || a2 === 'copy_paste' || a2 === 'cut_paste',
+                    muted: rootMuted
+                });
+            }
+
+            if (hasDir2) {
+                out.push({
+                    text: ` │    └── 📁 ${dir2}`,
+                    highlight: lastQid === q1Id || hasDir2,
+                    muted: false
+                });
+            }
+
+            // Tệp gốc GioiThieu.txt nằm ngoài ổ D:
+            if (a2 === 'cut_paste') {
+                out.push({
+                    text: ` └── 📄 ${fileName} (đã di chuyển đi)`,
+                    highlight: lastQid === q2Id,
+                    muted: true
+                });
+            } else if (a2 === 'delete_file') {
+                out.push({
+                    text: ` └── 🗑️ ${fileName} (đã xóa)`,
+                    highlight: lastQid === q2Id,
+                    muted: true
+                });
+            } else if (a2 === 'rename_file') {
+                out.push({
+                    text: ` └── 📄 ${fileName.replace(/\.txt$/i, '')}_Moi.txt`,
+                    highlight: lastQid === q2Id,
+                    muted: false
+                });
+            } else {
+                out.push({
+                    text: ` └── 📄 ${fileName}`,
+                    highlight: false,
+                    muted: false
+                });
+            }
+
+            return { lines: out };
+        }
 
         return {
             code,
             c13: {
                 title: 'Câu 13: Thao tác với tệp và thư mục (2,0 điểm)',
                 pointsPerQuestion: 1.0,
-                contextTitle: 'Quan sát cấu trúc thư mục dưới đây:',
+                contextTitle: 'Cây thư mục thực hành trên ổ đĩa D:',
+                rootPrefix,
+                renderLiveTree: buildLiveTree,
                 visualDiagram: [
-                    `📁 ${rootDir}`,
-                    ` ├── 📁 ${subDir}`,
-                    ` │    └── 📊 ${fileName}`,
-                    ` └── 📁 ${copyDir}`
+                    '💾 Ổ đĩa D:',
+                    ` ├── 📁 ${rootPrefix}_HoTen`,
+                    ` │    └── 📁 ${dir1}`,
+                    ` └── 📄 ${fileName}`
                 ].join('\n'),
                 questions: [
                     {
-                        id: `k4_${code}_q1`,
-                        text: `Tạo thư mục mới trong ${rootDir}, em chọn lệnh nào?`,
+                        id: q1Id,
+                        text: `Tạo thêm thư mục con ${dir2} bên trong {{ROOT}}, em chọn lệnh nào?`,
                         options: [
-                            { key: 'A', text: 'New folder', correct: true },
-                            { key: 'B', text: 'Delete', correct: false },
-                            { key: 'C', text: 'Rename', correct: false },
-                            { key: 'D', text: 'Close', correct: false }
+                            {
+                                key: 'A',
+                                text: 'New folder',
+                                effect: 'new_folder',
+                                actionLog: `Tạo thư mục ${dir2} trong {{ROOT}}`,
+                                correct: true
+                            },
+                            {
+                                key: 'B',
+                                text: 'Rename',
+                                effect: 'rename',
+                                actionLog: `Đổi tên {{ROOT}} (chưa tạo ${dir2})`,
+                                correct: false
+                            },
+                            {
+                                key: 'C',
+                                text: 'Delete',
+                                effect: 'delete',
+                                actionLog: `Xóa {{ROOT}} (chưa tạo ${dir2})`,
+                                correct: false
+                            },
+                            {
+                                key: 'D',
+                                text: 'Close',
+                                effect: 'close',
+                                actionLog: `Đóng cửa sổ (chưa tạo ${dir2})`,
+                                correct: false
+                            }
                         ]
                     },
                     {
-                        id: `k4_${code}_q2`,
-                        text: q2Text,
-                        options: q2Opts
+                        id: q2Id,
+                        text: `Sao chép tệp ${fileName} vào thư mục ${dir1} (giữ nguyên tệp gốc ở ổ D:), em chọn cặp lệnh nào?`,
+                        options: [
+                            {
+                                key: 'A',
+                                text: 'Copy → Paste (Ctrl + C, Ctrl + V)',
+                                effect: 'copy_paste',
+                                actionLog: `Sao chép ${fileName} vào ${dir1} (giữ nguyên tệp gốc)`,
+                                correct: true
+                            },
+                            {
+                                key: 'B',
+                                text: 'Cut → Paste (Ctrl + X, Ctrl + V)',
+                                effect: 'cut_paste',
+                                actionLog: `Di chuyển (Cut) ${fileName} vào ${dir1} (mất tệp gốc)`,
+                                correct: false
+                            },
+                            {
+                                key: 'C',
+                                text: 'Rename',
+                                effect: 'rename_file',
+                                actionLog: `Đổi tên ${fileName} ngoài ổ D: (chưa đưa vào ${dir1})`,
+                                correct: false
+                            },
+                            {
+                                key: 'D',
+                                text: 'Delete',
+                                effect: 'delete_file',
+                                actionLog: `Xóa ${fileName} (không sao chép vào ${dir1})`,
+                                correct: false
+                            }
+                        ]
                     }
                 ]
             },
@@ -76,7 +234,7 @@
                 workSlide: {
                     title: slideTitle,
                     titleStyle: {
-                        fontSizePt: 34,
+                        fontSizePt: 32,
                         bold: false,
                         color: '000000',
                         fontName: 'Arial',
@@ -84,7 +242,7 @@
                     },
                     lines: lines,
                     bodyStyle: {
-                        fontSizePt: 22,
+                        fontSizePt: 24,
                         bold: false,
                         color: '000000',
                         fontName: 'Arial',
@@ -129,39 +287,191 @@
         };
     }
 
-    function makeGrade5Variant({ code, rootDir, branch1, fileName, branch2, branch3, docTitle, titleMatch, colorCode, colorLabel, paragraphs, imageTheme }) {
+    function makeGrade5Variant({ code, rootPrefix, branchMain, branchSibling, branchChild, docTitle, titleMatch, colorCode, colorLabel, paragraphs, sourceNote, imageTheme }) {
+        const q1Id = `k5_${code}_q1`;
+        const q2Id = `k5_${code}_q2`;
+
+        function buildLiveTree(answersByQId, ctx) {
+            const hoTen = formatStudentFolderToken(ctx && ctx.studentName);
+            const rootName = `${rootPrefix}_${hoTen}`;
+            const a1 = answersByQId && answersByQId[q1Id] ? answersByQId[q1Id].effect : '';
+            const a2 = answersByQId && answersByQId[q2Id] ? answersByQId[q2Id].effect : '';
+            const lastQid = ctx && ctx.lastQid ? ctx.lastQid : '';
+
+            // Các mục nằm trực tiếp ngoài Ổ đĩa D: (ngang hàng rootName)
+            const driveExtras = [];
+            if (a1 === 'in_drive') driveExtras.push({ label: `📁 ${branchSibling}`, qid: q1Id });
+            if (a2 === 'in_drive') driveExtras.push({ label: `📁 ${branchChild}`, qid: q2Id });
+
+            // Các thư mục con bên trong branchMain
+            const mainChildren = [];
+            if (a1 === 'in_main') mainChildren.push({ label: `📁 ${branchSibling}`, qid: q1Id });
+            if (a2 === 'in_main') mainChildren.push({ label: `📁 ${branchChild}`, qid: q2Id });
+
+            // Các thư mục con cấp 2 nằm trực tiếp trong rootName (sau branchMain)
+            const rootSiblings = [];
+            if (a1 === 'in_root') {
+                rootSiblings.push({
+                    label: `📁 ${branchSibling}`,
+                    qid: q1Id,
+                    children: a2 === 'in_sibling' ? [{ label: `📁 ${branchChild}`, qid: q2Id }] : []
+                });
+            } else if (a2 === 'in_sibling') {
+                // Nếu học sinh chọn tạo branchChild trong branchSibling dù chưa tạo ở bước 1
+                rootSiblings.push({
+                    label: `📁 ${branchSibling}`,
+                    qid: '',
+                    children: [{ label: `📁 ${branchChild}`, qid: q2Id }]
+                });
+            }
+            if (a2 === 'in_root') {
+                rootSiblings.push({ label: `📁 ${branchChild}`, qid: q2Id, children: [] });
+            }
+
+            const out = [{ text: '💾 Ổ đĩa D:', highlight: false, muted: false }];
+            const hasDriveExtras = driveExtras.length > 0;
+            const rootConn = hasDriveExtras ? ' ├── ' : ' └── ';
+            const rootPad = hasDriveExtras ? ' │    ' : '      ';
+
+            out.push({ text: `${rootConn}📁 ${rootName}`, highlight: false, muted: false });
+
+            // Nhánh branchMain (có sẵn từ đầu)
+            const hasRootSiblings = rootSiblings.length > 0;
+            const mainConn = hasRootSiblings ? '├── ' : '└── ';
+            const mainPad = hasRootSiblings ? '│    ' : '     ';
+            const mainLabel = a1 === 'rename_main'
+                ? `📁 ${branchSibling} (đổi từ ${branchMain})`
+                : `📁 ${branchMain}`;
+
+            out.push({
+                text: `${rootPad}${mainConn}${mainLabel}`,
+                highlight: a1 === 'rename_main',
+                muted: false
+            });
+
+            mainChildren.forEach((child, idx) => {
+                const isLast = idx === mainChildren.length - 1;
+                const conn = isLast ? '└── ' : '├── ';
+                out.push({
+                    text: `${rootPad}${mainPad}${conn}${child.label}`,
+                    highlight: true,
+                    muted: false
+                });
+            });
+
+            // Các nhánh cấp 2 khác trong rootName
+            rootSiblings.forEach((sib, sIdx) => {
+                const isLastSib = sIdx === rootSiblings.length - 1;
+                const sConn = isLastSib ? '└── ' : '├── ';
+                const sPad = isLastSib ? '     ' : '│    ';
+                out.push({
+                    text: `${rootPad}${sConn}${sib.label}`,
+                    highlight: sib.qid !== '' && (lastQid === sib.qid || sib.qid === q1Id || sib.qid === q2Id),
+                    muted: false
+                });
+                (sib.children || []).forEach((ch, cIdx) => {
+                    const isLastCh = cIdx === sib.children.length - 1;
+                    out.push({
+                        text: `${rootPad}${sPad}${isLastCh ? '└── ' : '├── '}${ch.label}`,
+                        highlight: true,
+                        muted: false
+                    });
+                });
+            });
+
+            // Các thư mục bị tạo lạc ra ngoài Ổ đĩa D:
+            driveExtras.forEach((ext, idx) => {
+                const isLast = idx === driveExtras.length - 1;
+                out.push({
+                    text: ` ${isLast ? '└── ' : '├── '}${ext.label}`,
+                    highlight: true,
+                    muted: false
+                });
+            });
+
+            return { lines: out };
+        }
+
         return {
             code,
             c13: {
-                title: 'Câu 13: Cây thư mục (2,0 điểm)',
+                title: 'Câu 13: Tạo cây thư mục 3 cấp (2,0 điểm)',
                 pointsPerQuestion: 1.0,
-                contextTitle: 'Quan sát sơ đồ cây thư mục dưới đây:',
+                contextTitle: 'Cây thư mục thực hành trên ổ đĩa D:',
+                rootPrefix,
+                renderLiveTree: buildLiveTree,
                 visualDiagram: [
-                    `📁 ${rootDir}`,
-                    ` ├── 📁 ${branch1}`,
-                    ` │    └── 📝 ${fileName}`,
-                    ` ├── 📁 ${branch2}`,
-                    ` └── 📁 ${branch3}`
+                    '💾 Ổ đĩa D:',
+                    ` └── 📁 ${rootPrefix}_HoTen`,
+                    `      └── 📁 ${branchMain}`
                 ].join('\n'),
                 questions: [
                     {
-                        id: `k5_${code}_q1`,
-                        text: `Tạo thư mục con ${branch2} trong ${rootDir}, em mở thư mục nào trước?`,
+                        id: q1Id,
+                        text: `Tạo thư mục con ${branchSibling} nằm trong {{ROOT}} (cùng cấp với ${branchMain}), em mở nơi nào rồi bấm New folder?`,
                         options: [
-                            { key: 'A', text: rootDir, correct: true },
-                            { key: 'B', text: branch1, correct: false },
-                            { key: 'C', text: branch3, correct: false },
-                            { key: 'D', text: fileName, correct: false }
+                            {
+                                key: 'A',
+                                text: 'Mở thư mục {{ROOT}}',
+                                effect: 'in_root',
+                                actionLog: `Tạo ${branchSibling} trong {{ROOT}} (cấp 2)`,
+                                correct: true
+                            },
+                            {
+                                key: 'B',
+                                text: `Mở thư mục ${branchMain}`,
+                                effect: 'in_main',
+                                actionLog: `Tạo nhầm ${branchSibling} bên trong ${branchMain}`,
+                                correct: false
+                            },
+                            {
+                                key: 'C',
+                                text: 'Mở ngoài Ổ đĩa D:',
+                                effect: 'in_drive',
+                                actionLog: `Tạo nhầm ${branchSibling} ngoài Ổ đĩa D:`,
+                                correct: false
+                            },
+                            {
+                                key: 'D',
+                                text: `Đổi tên ${branchMain} thành ${branchSibling}`,
+                                effect: 'rename_main',
+                                actionLog: `Đổi tên ${branchMain} thành ${branchSibling} (thiếu nhánh)`,
+                                correct: false
+                            }
                         ]
                     },
                     {
-                        id: `k5_${code}_q2`,
-                        text: `Đường dẫn nào chỉ đúng vị trí tệp ${fileName}?`,
+                        id: q2Id,
+                        text: `Tạo thư mục con ${branchChild} nằm bên trong ${branchMain}, em mở nơi nào rồi bấm New folder?`,
                         options: [
-                            { key: 'A', text: `${rootDir} \\ ${branch1} \\ ${fileName}`, correct: true },
-                            { key: 'B', text: `${branch1} \\ ${rootDir} \\ ${fileName}`, correct: false },
-                            { key: 'C', text: `${rootDir} \\ ${branch2} \\ ${fileName}`, correct: false },
-                            { key: 'D', text: `${rootDir} \\ ${fileName}`, correct: false }
+                            {
+                                key: 'A',
+                                text: `Mở thư mục ${branchMain}`,
+                                effect: 'in_main',
+                                actionLog: `Tạo ${branchChild} trong ${branchMain} (cấp 3)`,
+                                correct: true
+                            },
+                            {
+                                key: 'B',
+                                text: 'Mở thư mục {{ROOT}}',
+                                effect: 'in_root',
+                                actionLog: `Tạo nhầm ${branchChild} trong {{ROOT}} (lệch cấp)`,
+                                correct: false
+                            },
+                            {
+                                key: 'C',
+                                text: `Mở thư mục ${branchSibling}`,
+                                effect: 'in_sibling',
+                                actionLog: `Tạo nhầm ${branchChild} bên trong ${branchSibling}`,
+                                correct: false
+                            },
+                            {
+                                key: 'D',
+                                text: 'Mở ngoài Ổ đĩa D:',
+                                effect: 'in_drive',
+                                actionLog: `Tạo nhầm ${branchChild} ngoài Ổ đĩa D:`,
+                                correct: false
+                            }
                         ]
                     }
                 ]
@@ -169,7 +479,7 @@
             c14: {
                 title: 'Câu 14: Thực hành soạn thảo văn bản Word (2,0 điểm)',
                 totalPoints: 2.0,
-                imageTheme: imageTheme || 'tree',
+                imageTheme: imageTheme || 'icecream',
                 promptHeading: 'CÂU 14 — THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG XÓA KHUNG NÀY',
                 promptLines: [
                     `1. Tiêu đề "${docTitle}": In đậm (B) và đổi sang ${colorLabel}.`,
@@ -177,7 +487,8 @@
                 ],
                 starterDocx: {
                     title: docTitle,
-                    paragraphs: paragraphs
+                    paragraphs: paragraphs,
+                    sourceNote: sourceNote || 'Nguồn: SGK Tin học 5, trang 30'
                 },
                 // 3 quy tắc chấm chi tiết (0,5 + 0,5 + 1,0 = 2,0 điểm)
                 rules: [
@@ -249,44 +560,41 @@
                         variants: [
                             makeGrade4Variant({
                                 code: 'A',
-                                rootDir: 'HocTap',
-                                subDir: 'BaiTrinhChieu',
-                                copyDir: 'BanSao',
-                                fileName: 'QueHuong.pptx',
-                                actionType: 'copy',
-                                slideTitle: 'QUÊ HƯƠNG EM',
+                                rootPrefix: 'L4',
+                                dir1: 'HocTap',
+                                dir2: 'GiaiTri',
+                                fileName: 'GioiThieu.txt',
+                                slideTitle: 'BẢO VỆ MÔI TRƯỜNG',
                                 lines: [
-                                    'Trường Tiểu học Trưng Vương thân yêu',
-                                    'Cánh đồng lúa xanh mát trải dài',
-                                    'Con người hiền hòa và mến khách'
+                                    'Bỏ rác đúng nơi quy định ở trường và ở nhà',
+                                    'Tắt điện, khóa vòi nước khi không sử dụng',
+                                    'Trồng và chăm sóc thêm nhiều cây xanh quanh em'
                                 ]
                             }),
                             makeGrade4Variant({
                                 code: 'B',
-                                rootDir: 'DuAnLop4',
-                                subDir: 'TrinhChieu',
-                                copyDir: 'LuuTru',
-                                fileName: 'MaiTruong.pptx',
-                                actionType: 'move',
-                                slideTitle: 'MÁI TRƯỜNG CỦA EM',
+                                rootPrefix: 'OnTap4',
+                                dir1: 'TinHoc',
+                                dir2: 'Toan',
+                                fileName: 'GioiThieu.txt',
+                                slideTitle: 'AN TOÀN KHI DÙNG MÁY TÍNH',
                                 lines: [
-                                    'Sân trường rộng rãi có nhiều hàng cây xanh',
-                                    'Thầy cô tận tâm hướng dẫn chúng em mỗi ngày',
-                                    'Bạn bè đoàn kết cùng nhau thi đua học tốt'
+                                    'Ngồi đúng tư thế và giữ khoảng cách hợp lí với màn hình',
+                                    'Không tự ý cắm hoặc rút phích điện khi tay đang ướt',
+                                    'Không mở liên kết lạ và hỏi ý kiến người lớn khi cần'
                                 ]
                             }),
                             makeGrade4Variant({
                                 code: 'C',
-                                rootDir: 'TaiLieu',
-                                subDir: 'SanPham',
-                                copyDir: 'Nhom4',
-                                fileName: 'NgayTet.pptx',
-                                actionType: 'copy',
-                                slideTitle: 'NGÀY TẾT QUÊ EM',
+                                rootPrefix: 'OnTap4',
+                                dir1: 'VanBan',
+                                dir2: 'HinhAnh',
+                                fileName: 'GioiThieu.txt',
+                                slideTitle: 'GIỮ GÌN TRƯỜNG LỚP SẠCH ĐẸP',
                                 lines: [
-                                    'Hoa mai vàng nở rộ trước hiên nhà',
-                                    'Cả gia đình quây quần gói bánh tét ngày xuân',
-                                    'Trẻ em háo hức chúc Tết ông bà và người thân'
+                                    'Trực nhật quét dọn lớp học sạch sẽ mỗi ngày',
+                                    'Không vẽ bậy lên bàn ghế và tường lớp học',
+                                    'Chăm sóc bồn hoa và nhặt lá rụng trên sân trường'
                                 ]
                             })
                         ]
@@ -301,59 +609,53 @@
                         variants: [
                             makeGrade5Variant({
                                 code: 'A',
-                                rootDir: 'HocTap',
-                                branch1: 'TinHoc',
-                                fileName: 'BaiThi.docx',
-                                branch2: 'Toan',
-                                branch3: 'TiengViet',
-                                docTitle: 'CÂY XANH QUANH EM',
-                                titleMatch: 'CAY XANH QUANH EM',
-                                colorCode: 'RED',
-                                colorLabel: 'Màu đỏ',
-                                bodyMatch: 'mang lai bong mat',
-                                bodyPreview: 'Cây xanh mang lại',
-                                imageTheme: 'tree',
+                                rootPrefix: 'L5',
+                                branchMain: 'HocTap',
+                                branchSibling: 'GiaiTri',
+                                branchChild: 'TinHoc',
+                                docTitle: 'MÓN KEM EM YÊU THÍCH',
+                                titleMatch: 'MON KEM EM YEU THICH',
+                                colorCode: 'BLUE',
+                                colorLabel: 'Màu xanh dương',
+                                imageTheme: 'icecream',
+                                sourceNote: 'Nguồn: SGK Tin học 5, trang 30',
                                 paragraphs: [
-                                    'Cây xanh mang lại bóng mát và giúp không khí quanh trường luôn trong lành.',
-                                    'Chúng em cùng nhau tưới nước, nhặt lá rụng để giữ sân trường xanh, sạch, đẹp.'
+                                    'Vào những ngày hè nắng nóng, em rất thích thưởng thức một que kem mát lạnh.',
+                                    'Món kem có vị ngọt dịu, thơm mùi trái cây tươi nên ăn vào cảm thấy rất sảng khoái.'
                                 ]
                             }),
                             makeGrade5Variant({
                                 code: 'B',
-                                rootDir: 'TuSach',
-                                branch1: 'TruyenTranh',
-                                fileName: 'Doraemon.docx',
-                                branch2: 'KhoaHoc',
-                                branch3: 'LichSu',
-                                docTitle: 'BẢO VỆ MÔI TRƯỜNG',
-                                titleMatch: 'BAO VE MOI TRUONG',
-                                colorCode: 'BLUE',
-                                colorLabel: 'Màu xanh dương',
-                                bodyMatch: 'bo rac dung noi',
-                                bodyPreview: 'Mỗi học sinh hãy',
-                                imageTheme: 'ocean',
+                                rootPrefix: 'OnTap5',
+                                branchMain: 'VanBan',
+                                branchSibling: 'HinhAnh',
+                                branchChild: 'BaiTap',
+                                docTitle: 'GIỚI THIỆU MÓN TRÁNG MIỆNG',
+                                titleMatch: 'GIOI THIEU MON TRANG MIENG',
+                                colorCode: 'RED',
+                                colorLabel: 'Màu đỏ',
+                                imageTheme: 'icecream',
+                                sourceNote: 'Nguồn: SGK Tin học 5, trang 30',
                                 paragraphs: [
-                                    'Mỗi học sinh hãy bỏ rác đúng nơi quy định và hạn chế sử dụng túi ni lông.',
-                                    'Giữ gìn môi trường sạch đẹp giúp cuộc sống quanh ta luôn khỏe mạnh và tươi vui.'
+                                    'Kem trái cây là món tráng miệng thơm ngon và rất được các bạn nhỏ yêu thích.',
+                                    'Tự làm kem tại nhà cùng gia đình vừa an toàn vệ sinh lại vừa thật vui.'
                                 ]
                             }),
                             makeGrade5Variant({
                                 code: 'C',
-                                rootDir: 'HoatDong',
-                                branch1: 'TheThao',
-                                fileName: 'BongDa.docx',
-                                branch2: 'AmNhac',
-                                branch3: 'MyThuat',
-                                docTitle: 'THƯ VIỆN TRƯỜNG EM',
-                                titleMatch: 'THU VIEN TRUONG EM',
-                                colorCode: 'PURPLE',
-                                colorLabel: 'Màu tím',
-                                bodyMatch: 'nhieu cuon sach hay',
-                                bodyPreview: 'Thư viện có rất',
-                                imageTheme: 'books',
+                                rootPrefix: 'OnTap5',
+                                branchMain: 'BaiTap',
+                                branchSibling: 'Sach',
+                                branchChild: 'TinHoc',
+                                docTitle: 'MÓN ĂN EM THÍCH',
+                                titleMatch: 'MON AN EM THICH',
+                                colorCode: 'BLUE',
+                                colorLabel: 'Màu xanh dương',
+                                imageTheme: 'icecream',
+                                sourceNote: 'Nguồn: SGK Tin học 5, trang 30',
                                 paragraphs: [
-                                    'Thư viện có rất nhiều cuốn sách hay về khoa học, lịch sử và thế giới tự nhiên.',
-                                    'Vào giờ ra chơi, chúng em thường ghé đọc sách và giữ gìn trang sách thật cẩn thận.'
+                                    'Trong các món ăn vặt mùa hè, em thích nhất là kem dưa hấu mát rượi.',
+                                    'Chỉ cần vài nguyên liệu đơn giản là chúng em đã có ngay que kem đẹp mắt và bổ dưỡng.'
                                 ]
                             })
                         ]
@@ -586,19 +888,49 @@
         });
     }
 
-    /* ================= SINH ẢNH MINH HỌA CANVAS THEO CHỦ ĐỀ (TREE / OCEAN / BOOKS) ================= */
+    /* ================= SINH / NẠP ẢNH MINH HỌA THEO CHỦ ĐỀ (ICECREAM / TREE / OCEAN / BOOKS) ================= */
     const _cachedSamplePngs = {};
 
-    async function loadSamplePngBytes(theme = 'tree') {
-        const key = String(theme || 'tree');
+    async function loadSamplePngBytes(theme = 'icecream') {
+        const key = String(theme || 'icecream');
         if (_cachedSamplePngs[key]) return _cachedSamplePngs[key];
+
+        // Ưu tiên nạp ảnh que-kem.png chuẩn SGK từ DocxGrader (đã kèm fallback Base64 offline)
+        if (key === 'icecream' && window.DocxGrader && typeof window.DocxGrader.loadIceCreamBytes === 'function') {
+            try {
+                const iceBytes = await window.DocxGrader.loadIceCreamBytes();
+                if (iceBytes && iceBytes.length > 100) {
+                    _cachedSamplePngs[key] = iceBytes;
+                    return iceBytes;
+                }
+            } catch (_) {}
+        }
+
         try {
             const canvas = document.createElement('canvas');
-            canvas.width = 280;
-            canvas.height = 220;
+            canvas.width = key === 'icecream' ? 180 : 280;
+            canvas.height = key === 'icecream' ? 360 : 220;
             const ctx = canvas.getContext('2d');
             if (ctx) {
-                if (key === 'ocean') {
+                if (key === 'icecream') {
+                    // Fallback que kem dưa hấu vẽ Canvas nếu DocxGrader chưa sẵn sàng
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.fillRect(0, 0, 180, 360);
+                    ctx.fillStyle = '#d97706';
+                    ctx.fillRect(78, 220, 24, 110);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.beginPath();
+                    ctx.roundRect ? ctx.roundRect(38, 36, 104, 150, [48, 48, 12, 12]) : ctx.fillRect(38, 36, 104, 150);
+                    ctx.fill();
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.fillRect(38, 182, 104, 16);
+                    ctx.fillStyle = '#16a34a';
+                    ctx.fillRect(38, 198, 104, 28);
+                    ctx.fillStyle = '#1e293b';
+                    [[66, 90], [112, 84], [90, 125], [68, 152], [114, 146]].forEach(([x, y]) => {
+                        ctx.beginPath(); ctx.ellipse(x, y, 5, 8, 0.3, 0, Math.PI * 2); ctx.fill();
+                    });
+                } else if (key === 'ocean') {
                     // Biển xanh & Mặt trời (Bảo vệ môi trường)
                     const sky = ctx.createLinearGradient(0, 0, 0, 130);
                     sky.addColorStop(0, '#38bdf8');
@@ -670,7 +1002,7 @@
 
                 ctx.strokeStyle = '#cbd5e1';
                 ctx.lineWidth = 4;
-                ctx.strokeRect(2, 2, 276, 216);
+                ctx.strokeRect(2, 2, canvas.width - 4, canvas.height - 4);
 
                 const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
                 if (blob) {
@@ -703,7 +1035,11 @@
         const exam = getVariantForStudent(termKey, 5, stt);
         const c14 = exam.c14;
         const spec = c14.starterDocx;
-        const imgBytes = await loadSamplePngBytes(c14.imageTheme || 'tree');
+        const imgTheme = c14.imageTheme || 'icecream';
+        const imgBytes = await loadSamplePngBytes(imgTheme);
+        // Tỉ lệ khung ảnh: que-kem.png dạng dọc (~1:2.1), các ảnh cảnh ngang (~1.27:1)
+        const imgCx = imgTheme === 'icecream' ? 960000 : 1828800;
+        const imgCy = imgTheme === 'icecream' ? 2011000 : 1436914;
         const zip = new Core.SimpleZipBuilder();
 
         zip.addFile('[Content_Types].xml',
@@ -769,7 +1105,7 @@ ${promptLinesXml}
       <w:r>
         <w:drawing>
           <wp:inline distT="0" distB="0" distL="0" distR="0">
-            <wp:extent cx="1828800" cy="1436914"/>
+            <wp:extent cx="${imgCx}" cy="${imgCy}"/>
             <wp:docPr id="1" name="HinhMinhHoa"/>
             <wp:cNvGraphicFramePr>
               <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
@@ -786,7 +1122,7 @@ ${promptLinesXml}
                     <a:stretch><a:fillRect/></a:stretch>
                   </pic:blipFill>
                   <pic:spPr>
-                    <a:xfrm><a:off x="0" y="0"/><a:ext cx="1828800" cy="1436914"/></a:xfrm>
+                    <a:xfrm><a:off x="0" y="0"/><a:ext cx="${imgCx}" cy="${imgCy}"/></a:xfrm>
                     <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
                   </pic:spPr>
                 </pic:pic>
@@ -797,13 +1133,22 @@ ${promptLinesXml}
       </w:r>` : '';
 
             return `    <w:p>
-      <w:pPr><w:jc w:val="left"/></w:pPr>${imgDrawing}
+      <w:pPr><w:jc w:val="left"/><w:spacing w:after="80"/></w:pPr>${imgDrawing}
       <w:r>
-        <w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/><w:color w:val="000000"/></w:rPr>
+        <w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="26"/><w:szCs w:val="26"/><w:color w:val="000000"/></w:rPr>
         <w:t xml:space="preserve">${xmlEsc(text)}</w:t>
       </w:r>
     </w:p>`;
         }).join('\n');
+
+        const sourceNoteXml = spec.sourceNote ? `
+    <w:p>
+      <w:pPr><w:jc w:val="right"/><w:spacing w:before="80" w:after="40"/></w:pPr>
+      <w:r>
+        <w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:i/><w:sz w:val="22"/><w:szCs w:val="22"/><w:color w:val="475569"/></w:rPr>
+        <w:t>${xmlEsc(spec.sourceNote)}</w:t>
+      </w:r>
+    </w:p>` : '';
 
         zip.addFile('word/document.xml',
 `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -815,13 +1160,13 @@ ${promptLinesXml}
   <w:body>
 ${promptBlockXml}
     <w:p>
-      <w:pPr><w:jc w:val="left"/></w:pPr>
+      <w:pPr><w:jc w:val="left"/><w:spacing w:before="60" w:after="100"/></w:pPr>
       <w:r>
-        <w:rPr><w:sz w:val="24"/><w:szCs w:val="24"/><w:color w:val="000000"/></w:rPr>
+        <w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="32"/><w:szCs w:val="32"/><w:color w:val="000000"/></w:rPr>
         <w:t>${xmlEsc(spec.title)}</w:t>
       </w:r>
     </w:p>
-${bodyParasXml}
+${bodyParasXml}${sourceNoteXml}
     <w:sectPr>
       <w:pgSz w:w="11906" w:h="16838"/>
       <w:pgMar w:top="1080" w:right="1180" w:bottom="1080" w:left="1180"/>
@@ -880,6 +1225,8 @@ ${bodyParasXml}
     EXAM_CONFIG.listTerms = listTerms;
     EXAM_CONFIG.getVariantForStudent = getVariantForStudent;
     EXAM_CONFIG.buildStarterBlobForGrade = buildStarterBlobForGrade;
+    EXAM_CONFIG.formatStudentFolderToken = formatStudentFolderToken;
+    EXAM_CONFIG.applyToken = applyToken;
 
     window.EXAM_CONFIG = EXAM_CONFIG;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -12,7 +12,7 @@
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js"></script>
     <script src="../shared/js/pptx-grader.js"></script>
-    <script src="exam-config.js"></script>
+    <script src="exam-config.js?v=20261216-tree"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -342,10 +342,41 @@
         .diagram-pre {
             margin: 0;
             font-family: Consolas, 'Courier New', monospace;
-            font-size: 1rem;
-            line-height: 1.55;
+            font-size: 0.96rem;
+            line-height: 1.6;
             white-space: pre;
             overflow-x: auto;
+        }
+        .tree-line {
+            display: block;
+            padding: 1px 6px;
+            margin: 1px -6px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .tree-line.changed {
+            background: rgba(56, 189, 248, 0.24);
+            color: #e0f2fe;
+            font-weight: 800;
+            animation: treeLineFlash 0.35s ease;
+        }
+        .tree-line.muted {
+            color: #94a3b8;
+            text-decoration: line-through;
+            opacity: 0.72;
+        }
+        @keyframes treeLineFlash {
+            0% { background: rgba(56, 189, 248, 0.55); transform: translateX(3px); }
+            100% { background: rgba(56, 189, 248, 0.24); transform: translateX(0); }
+        }
+        .diagram-hint {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.35);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #bae6fd;
+            line-height: 1.4;
         }
         .q-card {
             background: #f8fafc;
@@ -842,7 +873,8 @@
             <div class="c13-layout">
                 <div class="diagram-box" id="c13DiagramBox">
                     <div class="diagram-label" id="c13ContextTitle">Quan sát sơ đồ:</div>
-                    <pre class="diagram-pre" id="c13DiagramPre"></pre>
+                    <div class="diagram-pre" id="c13DiagramPre"></div>
+                    <div class="diagram-hint hidden" id="c13DiagramHint"></div>
                 </div>
 
                 <div>
@@ -1445,26 +1477,79 @@
             }
         }
 
-        /* ================= BƯỚC 1: CÂU 13 (XÁO ĐÁP ÁN, ẨN ĐÚNG/SAI) ================= */
+        /* ================= BƯỚC 1: CÂU 13 (MÔ PHỎNG CÂY THƯ MỤC TRỰC TIẾP, ẨN ĐÚNG/SAI) ================= */
+        function getStudentRootFolderName(exam) {
+            const prefix = (exam && exam.c13 && exam.c13.rootPrefix) ? exam.c13.rootPrefix : '';
+            if (!prefix) return '';
+            const token = typeof CFG.formatStudentFolderToken === 'function'
+                ? CFG.formatStudentFolderToken(state.selectedStudent && state.selectedStudent.name)
+                : 'HoTen';
+            return `${prefix}_${token}`;
+        }
+
+        function resolveC13Text(str, rootName) {
+            if (!rootName) return String(str || '');
+            return typeof CFG.applyToken === 'function'
+                ? CFG.applyToken(str, rootName)
+                : String(str || '').replace(/\{\{ROOT\}\}/g, rootName);
+        }
+
+        function updateC13LiveDiagram(exam, lastQid) {
+            const preEl = document.getElementById('c13DiagramPre');
+            const hintEl = document.getElementById('c13DiagramHint');
+            if (!preEl) return;
+
+            if (exam && exam.c13 && typeof exam.c13.renderLiveTree === 'function') {
+                const res = exam.c13.renderLiveTree(state.c13Answers, {
+                    studentName: state.selectedStudent ? state.selectedStudent.name : '',
+                    lastQid: lastQid || ''
+                });
+                const lines = (res && Array.isArray(res.lines)) ? res.lines : [];
+                preEl.innerHTML = lines.map(item => {
+                    const cls = ['tree-line'];
+                    if (item.highlight) cls.push('changed');
+                    if (item.muted) cls.push('muted');
+                    return `<span class="${cls.join(' ')}">${esc(item.text)}</span>`;
+                }).join('');
+
+                if (hintEl) {
+                    const doneCount = Object.keys(state.c13Answers).length;
+                    hintEl.textContent = doneCount > 0
+                        ? '🔄 Cây thư mục đã cập nhật theo lựa chọn của em (có thể bấm lại để sửa).'
+                        : '💡 Chọn thao tác bên phải — cây thư mục bên trái sẽ thay đổi trực tiếp.';
+                    hintEl.classList.remove('hidden');
+                }
+            } else {
+                preEl.textContent = (exam && exam.c13 && exam.c13.visualDiagram) ? exam.c13.visualDiagram : '';
+                if (hintEl) hintEl.classList.add('hidden');
+            }
+        }
+
         function prepareC13Step(exam) {
+            const rootName = getStudentRootFolderName(exam);
             document.getElementById('c13Title').textContent = exam.c13.title;
             document.getElementById('c13ContextTitle').textContent = exam.c13.contextTitle;
-            document.getElementById('c13DiagramPre').textContent = exam.c13.visualDiagram;
 
-            // Xáo trộn thứ tự đáp án A/B/C/D cho mỗi lượt học sinh
+            // Xáo trộn thứ tự đáp án A/B/C/D cho mỗi lượt học sinh & thay tên thư mục cá nhân hóa
             state.c13Shuffled = exam.c13.questions.map(q => ({
                 id: q.id,
-                text: q.text,
-                options: shuffleArray(q.options)
+                text: resolveC13Text(q.text, rootName),
+                options: shuffleArray(q.options).map(opt => Object.assign({}, opt, {
+                    text: resolveC13Text(opt.text, rootName),
+                    actionLog: opt.actionLog ? resolveC13Text(opt.actionLog, rootName) : ''
+                }))
             }));
             state.c13Answers = {};
+            state.c13IsLiveTree = !!(exam && exam.c13 && typeof exam.c13.renderLiveTree === 'function');
 
+            updateC13LiveDiagram(exam, '');
             renderC13Questions();
         }
 
         function renderC13Questions() {
             const wrap = document.getElementById('c13QuestionsWrap');
             const letters = ['A', 'B', 'C', 'D'];
+            const prefixLabel = state.c13IsLiveTree ? 'Thao tác' : 'Câu 13.';
 
             wrap.innerHTML = state.c13Shuffled.map((q, qIdx) => {
                 const chosen = state.c13Answers[q.id];
@@ -1478,9 +1563,10 @@
                     `;
                 }).join('');
 
+                const qLabel = state.c13IsLiveTree ? `${prefixLabel} ${qIdx + 1}:` : `Câu 13.${qIdx + 1}:`;
                 return `
                     <div class="q-card ${chosen ? 'answered' : ''}">
-                        <p class="q-text">Câu 13.${qIdx + 1}: ${esc(q.text)}</p>
+                        <p class="q-text">${qLabel} ${esc(q.text)}</p>
                         <div class="q-opts">${optsHtml}</div>
                     </div>
                 `;
@@ -1497,15 +1583,19 @@
                         optionIdx: oIdx,
                         chosenLabel: letters[oIdx] || String(oIdx + 1),
                         chosenText: opt.text,
+                        effect: opt.effect || '',
+                        actionLog: opt.actionLog || '',
                         correct: !!opt.correct
                     };
+                    updateC13LiveDiagram(getGradeExam(state.grade), qId);
                     renderC13Questions();
                 };
             });
 
             const total = state.c13Shuffled.length;
             const doneCount = Object.keys(state.c13Answers).length;
-            document.getElementById('c13ProgressBadge').textContent = `${doneCount}/${total} câu`;
+            const unitLabel = state.c13IsLiveTree ? 'thao tác' : 'câu';
+            document.getElementById('c13ProgressBadge').textContent = `${doneCount}/${total} ${unitLabel}`;
             document.getElementById('btnNextToC14').disabled = (doneCount < total);
         }
 
@@ -1516,10 +1606,19 @@
             const exam = getGradeExam(state.grade);
             const perQ = Number(exam.c13.pointsPerQuestion) || 0.5;
             let correctCount = 0;
+            const hasActionLogs = state.c13Shuffled.some(q => {
+                const ans = state.c13Answers[q.id];
+                return !!(ans && ans.actionLog);
+            });
+
             const parts = state.c13Shuffled.map((q, idx) => {
                 const ans = state.c13Answers[q.id];
                 const ok = !!(ans && ans.correct);
                 if (ok) correctCount++;
+                if (hasActionLogs) {
+                    const desc = (ans && ans.actionLog) ? ans.actionLog : (ans ? ans.chosenText : 'Chưa thực hiện');
+                    return `${ok ? '✓' : '✗'} ${desc}`;
+                }
                 return `13.${idx + 1}:${ok ? 'Đ' : 'S'}(${ans ? ans.chosenText.slice(0, 22) : '-'})`;
             });
             const score = Math.round(correctCount * perQ * 100) / 100;
@@ -1527,10 +1626,11 @@
             const c13Sec = state.turnStartedAt ? Math.max(1, Math.round((c13EndMs - state.turnStartedAt) / 1000)) : 0;
             const durPart = c13Sec ? ` · ${formatDurationVi(c13Sec)}` : '';
             const vTag = exam.variantLabel ? `[${exam.variantLabel}${durPart}] ` : (c13Sec ? `[${formatDurationVi(c13Sec)}] ` : '');
+            const summaryUnit = hasActionLogs ? 'thao tác đạt' : 'đúng';
             return {
                 score: score,
                 c13Sec: c13Sec,
-                detail: `${vTag}${correctCount}/${state.c13Shuffled.length} đúng | ${parts.join('; ')}`
+                detail: `${vTag}${correctCount}/${state.c13Shuffled.length} ${summaryUnit} | ${parts.join('; ')}`
             };
         }
 
