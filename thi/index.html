@@ -12,7 +12,7 @@
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js"></script>
     <script src="../shared/js/pptx-grader.js"></script>
-    <script src="exam-config.js?v=20261216-tree4"></script>
+    <script src="exam-config.js?v=20261217-o2010"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -296,6 +296,40 @@
             font-size: 0.95rem;
             flex-shrink: 0;
         }
+        .st-extra-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #f59e0b;
+            border-radius: 6px;
+            padding: 0 5px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+        .walkin-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1.5px dashed #cbd5e1;
+            text-align: center;
+        }
+        .btn-walkin {
+            background: #fffbeb;
+            color: #92400e;
+            border: 2px dashed #f59e0b;
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-walkin:hover {
+            background: #fef3c7;
+            border-color: #d97706;
+        }
 
         /* Câu 13: Sơ đồ ghim cố định (2 cột rộng rãi tự co giãn, không thanh cuộn ngang) */
         .c13-layout {
@@ -486,6 +520,48 @@
             font-weight: 700;
             color: #334155;
             line-height: 1.45;
+        }
+        .enable-edit-callout {
+            margin: 10px 0 10px;
+            padding: 11px 13px;
+            border-radius: 14px;
+            background: #fef9c3;
+            border: 2.5px solid #eab308;
+            color: #713f12;
+            font-size: 0.9rem;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+        .yellow-bar-chip {
+            display: inline-block;
+            background: #facc15;
+            color: #1e293b;
+            border: 2px solid #ca8a04;
+            border-radius: 8px;
+            padding: 1px 8px;
+            font-weight: 900;
+            font-size: 0.86rem;
+        }
+        .quick-tips-box {
+            margin: 0 0 14px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background: #f0f9ff;
+            border: 2px solid #38bdf8;
+            color: #0c4a6e;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.55;
+        }
+        .quick-tips-box ul {
+            margin: 5px 0 0;
+            padding-left: 18px;
+        }
+        .quick-tips-box li {
+            margin-bottom: 4px;
+        }
+        .quick-tips-box li:last-child {
+            margin-bottom: 0;
         }
         .kbd-chip {
             display: inline-block;
@@ -846,6 +922,11 @@
             <div id="weekFilterRow" class="filter-row"></div>
             <input type="text" id="studentSearch" class="search-input" placeholder="🔍 Gõ số thứ tự (VD: 12) hoặc tên để tìm nhanh...">
             <div id="studentGrid" class="student-grid"></div>
+            <div class="walkin-footer">
+                <button type="button" id="btnOpenWalkInModal" class="btn-walkin">
+                    ➕ Em là học sinh mới chuyển tới (chưa có tên trong danh sách)?
+                </button>
+            </div>
         </section>
 
         <!-- ==================== BƯỚC 1: CÂU 13 (TRẮC NGHIỆM TÌNH HUỐNG) ==================== -->
@@ -895,9 +976,10 @@
                     Tải lại tệp nếu lỡ xóa
                 </button>
             </div>
-            <div class="guide-note">
-                Mở mục <span class="kbd-chip">Downloads (Tải xuống)</span> → mở tệp mang tên em → bấm thanh vàng <span class="kbd-chip">Enable Editing</span> (nếu có) → đọc đề bên trong tệp và làm bài → bấm <span class="kbd-chip">Ctrl + S</span> để lưu!
+            <div class="enable-edit-callout">
+                🟨 <b>QUAN TRỌNG KHI MỞ TỆP:</b> Nếu thấy thanh màu vàng trên đầu, em bấm ngay nút <span class="yellow-bar-chip">Enable Editing</span> để mở khóa nút bấm!
             </div>
+            <div class="quick-tips-box" id="c14QuickTipsBox"></div>
 
             <!-- 2.2 Khung chọn / kéo thả tệp nộp -->
             <div id="fileDropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn tệp bài làm để nộp">
@@ -955,6 +1037,33 @@
                 <div class="progress-bar-anim"></div>
             </div>
             <div class="submitting-hint">⏳ Em chờ một chút nhé, đừng tắt hay tải lại trang web!</div>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM HỌC SINH MỚI CHUYỂN TỚI (CHƯA CÓ TRONG DANH SÁCH LỚP) -->
+    <div id="walkInModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div style="text-align:center;font-size:2.1rem;">🆕</div>
+            <h3 style="margin:6px 0 6px;text-align:center;font-size:1.18rem;font-weight:900;color:#14213d;">
+                Thêm học sinh mới chuyển tới
+            </h3>
+            <div style="text-align:center;font-size:0.86rem;font-weight:700;color:#475569;margin-bottom:10px;">
+                Chỉ dùng khi đã tìm hết danh sách lớp mà chưa có tên em (nhờ Thầy/Cô xem giúp).
+            </div>
+
+            <label class="field-label" for="walkInNameInput">Họ và tên đầy đủ (gõ có dấu tiếng Việt):</label>
+            <input type="text" id="walkInNameInput" class="field-input" placeholder="VD: Nguyễn Minh Khang" autocomplete="off">
+
+            <label class="field-label" for="walkInSttInput">Số thứ tự (hệ thống tự gợi ý nối tiếp cuối lớp):</label>
+            <input type="number" id="walkInSttInput" class="field-input" min="1" max="199">
+
+            <div id="walkInDupWarn" class="alert-box warn hidden" style="margin-top:10px;margin-bottom:0;font-size:0.86rem;"></div>
+            <div id="walkInErr" style="color:#dc2626;font-size:0.85rem;font-weight:800;margin-top:8px;min-height:18px;"></div>
+
+            <div class="modal-actions">
+                <button type="button" id="btnWalkInCancel" class="btn-secondary">↩️ Quay lại</button>
+                <button type="button" id="btnWalkInConfirm" class="btn-success">✅ Thêm &amp; Vào thi</button>
+            </div>
         </div>
     </div>
 
@@ -1036,6 +1145,7 @@
         const LS_GAS_URL = 'bgtieu_hoc_examhub_gas_url_v1';
         const LS_PENDING_C13 = 'bgtieu_hoc_examhub_pending_c13_v1';
         const LS_SUBMITTED_CACHE = 'bgtieu_hoc_examhub_submitted_cache_v1';
+        const LS_EXTRA_STUDENTS = 'bgtieu_hoc_examhub_extra_students_v1';
         const SS_CLASS_KEY = 'bgtieu_hoc_examhub_class_v1';
         const SS_FILTER_KEY = 'bgtieu_hoc_examhub_filter_v1';
         const SS_ENABLE_C13 = 'bgtieu_hoc_examhub_enable_c13_v1';
@@ -1297,13 +1407,54 @@
             sel.value = state.classId;
         }
 
+        function loadExtraStudentsForClass(classId) {
+            try {
+                const all = JSON.parse(localStorage.getItem(LS_EXTRA_STUDENTS) || '{}');
+                const arr = all[classId];
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) { return []; }
+        }
+
+        function saveExtraStudentForClass(classId, stRec) {
+            try {
+                const all = JSON.parse(localStorage.getItem(LS_EXTRA_STUDENTS) || '{}');
+                const arr = Array.isArray(all[classId]) ? all[classId] : [];
+                const idx = arr.findIndex(x => Number(x.stt) === Number(stRec.stt));
+                const clean = { stt: Number(stRec.stt), name: String(stRec.name || '').trim(), isExtra: true };
+                if (idx >= 0) arr[idx] = clean;
+                else arr.push(clean);
+                arr.sort((a, b) => a.stt - b.stt);
+                all[classId] = arr;
+                localStorage.setItem(LS_EXTRA_STUDENTS, JSON.stringify(all));
+            } catch (_) {}
+        }
+
+        function mergeWalkInStudents(extras) {
+            if (!Array.isArray(extras) || extras.length === 0) return;
+            const byStt = new Map(state.students.map(s => [Number(s.stt), s]));
+            let changed = false;
+            extras.forEach(item => {
+                const stt = Number(item && item.stt) || 0;
+                const name = String((item && (item.name || item.studentName)) || '').trim();
+                if (stt > 0 && name && !byStt.has(stt)) {
+                    const rec = { stt, name, shortName: '', isExtra: true };
+                    state.students.push(rec);
+                    byStt.set(stt, rec);
+                    changed = true;
+                }
+            });
+            if (changed) state.students.sort((a, b) => a.stt - b.stt);
+        }
+
         function loadStudentsForClass(classId) {
             const raw = (window.SCHOOL_STUDENTS_2026_2027 && window.SCHOOL_STUDENTS_2026_2027[classId]) || [];
             state.students = raw.map((item, idx) => ({
                 stt: idx + 1,
                 name: typeof item === 'string' ? item : String(item.hoTen || item.name || ('Học sinh ' + (idx + 1))).trim(),
-                shortName: typeof item === 'string' ? '' : String(item.ten || '').trim()
+                shortName: typeof item === 'string' ? '' : String(item.ten || '').trim(),
+                isExtra: false
             }));
+            mergeWalkInStudents(loadExtraStudentsForClass(classId));
         }
 
         async function fetchClassSubmittedStatus(classId) {
@@ -1320,12 +1471,17 @@
                 const json = await res.json();
                 if (json && json.status === 'success' && Array.isArray(json.submitted)) {
                     const merged = Object.assign({}, loadLocalSubmittedCache(classId));
+                    const serverWalkIns = [];
                     json.submitted.forEach(item => {
                         merged[String(item.stt)] = {
                             displayTime: item.displayTime || '',
                             submitCount: item.submitCount || 1
                         };
+                        if (item.stt && item.studentName) {
+                            serverWalkIns.push({ stt: Number(item.stt), name: item.studentName });
+                        }
                     });
+                    mergeWalkInStudents(serverWalkIns);
                     state.submittedMap = merged;
                     renderWeekFilters();
                     renderStudentGrid();
@@ -1380,7 +1536,7 @@
                 return `
                     <button type="button" class="student-btn ${done ? 'submitted' : ''}" data-stt="${s.stt}">
                         <span class="st-num">${pad2(s.stt)}</span>
-                        <span class="st-name">${esc(s.name)}</span>
+                        <span class="st-name">${esc(s.name)}${s.isExtra ? '<span class="st-extra-tag">Mới</span>' : ''}</span>
                         ${done ? '<span class="st-done-mark" title="Đã nộp bài">✅</span>' : ''}
                     </button>
                 `;
@@ -1434,6 +1590,93 @@
         function closeConfirmModal() {
             document.getElementById('confirmModal').classList.remove('open');
             state.pendingConfirmStudent = null;
+        }
+
+        function getNextSuggestedWalkInStt() {
+            let maxStt = state.students.reduce((m, s) => Math.max(m, Number(s.stt) || 0), 0);
+            Object.keys(state.submittedMap || {}).forEach(k => {
+                const n = Number(k) || 0;
+                if (n > maxStt) maxStt = n;
+            });
+            return maxStt + 1;
+        }
+
+        function checkWalkInDuplicateHint() {
+            const rawName = String(document.getElementById('walkInNameInput').value || '').trim();
+            const warnEl = document.getElementById('walkInDupWarn');
+            if (!rawName || rawName.length < 2) {
+                warnEl.classList.add('hidden');
+                warnEl.innerHTML = '';
+                return;
+            }
+            const norm = s => sanitizeFileSegment(s).toLowerCase();
+            const qNorm = norm(rawName);
+            const matches = state.students.filter(s => {
+                const sNorm = norm(s.name).replace(/_?\d+$/, '');
+                return sNorm === qNorm || s.name.trim().toLowerCase() === rawName.toLowerCase();
+            });
+            if (matches.length > 0) {
+                const items = matches.map(m =>
+                    `<button type="button" class="btn-secondary" data-pick-stt="${m.stt}" style="margin-top:6px;min-height:38px;padding:6px 10px;font-size:0.86rem;">👉 Chọn bạn có sẵn: ${pad2(m.stt)} – ${esc(m.name)}</button>`
+                ).join('');
+                warnEl.innerHTML =
+                    `⚠️ <b>Trong danh sách lớp đã có bạn tên giống vậy!</b> Nếu đúng là em, hãy bấm nút bên dưới cho khỏi bị trùng. Chỉ bấm "Thêm &amp; Vào thi" nếu em là <b>học sinh khác trùng tên</b>.${items}`;
+                warnEl.classList.remove('hidden');
+                warnEl.querySelectorAll('[data-pick-stt]').forEach(btn => {
+                    btn.onclick = () => {
+                        const found = state.students.find(x => x.stt === Number(btn.dataset.pickStt));
+                        closeWalkInModal();
+                        if (found) openConfirmModal(found);
+                    };
+                });
+            } else {
+                warnEl.classList.add('hidden');
+                warnEl.innerHTML = '';
+            }
+        }
+
+        function openWalkInModal() {
+            document.getElementById('walkInNameInput').value = '';
+            document.getElementById('walkInSttInput').value = String(getNextSuggestedWalkInStt());
+            document.getElementById('walkInErr').textContent = '';
+            document.getElementById('walkInDupWarn').classList.add('hidden');
+            document.getElementById('walkInModal').classList.add('open');
+            setTimeout(() => document.getElementById('walkInNameInput').focus(), 60);
+        }
+
+        function closeWalkInModal() {
+            document.getElementById('walkInModal').classList.remove('open');
+        }
+
+        function confirmWalkInStudent() {
+            const nameRaw = String(document.getElementById('walkInNameInput').value || '').trim().replace(/\s+/g, ' ');
+            const sttVal = parseInt(document.getElementById('walkInSttInput').value, 10);
+            const errEl = document.getElementById('walkInErr');
+            errEl.textContent = '';
+
+            if (nameRaw.length < 3 || !/\s/.test(nameRaw)) {
+                errEl.textContent = '⚠️ Vui lòng nhập đầy đủ Họ và Tên (ít nhất 2 từ, VD: Nguyễn Minh Khang)!';
+                return;
+            }
+            if (!Number.isInteger(sttVal) || sttVal < 1 || sttVal > 199) {
+                errEl.textContent = '⚠️ Số thứ tự không hợp lệ (nhập số từ 1 đến 199).';
+                return;
+            }
+            const conflict = state.students.find(s => Number(s.stt) === sttVal);
+            if (conflict) {
+                errEl.textContent = `⚠️ STT ${pad2(sttVal)} đã là của bạn "${conflict.name}". Hãy đổi sang STT ${pad2(getNextSuggestedWalkInStt())}!`;
+                document.getElementById('walkInSttInput').value = String(getNextSuggestedWalkInStt());
+                return;
+            }
+
+            const newSt = { stt: sttVal, name: nameRaw, shortName: '', isExtra: true };
+            state.students.push(newSt);
+            state.students.sort((a, b) => a.stt - b.stt);
+            saveExtraStudentForClass(state.classId, newSt);
+            closeWalkInModal();
+            renderWeekFilters();
+            renderStudentGrid();
+            openConfirmModal(newSt);
         }
 
         function startStudentTurn(student) {
@@ -1639,6 +1882,27 @@
             const inlineApp = document.getElementById('c14AppNameInline');
             if (inlineApp) inlineApp.textContent = exam.appName;
 
+            const tipsBox = document.getElementById('c14QuickTipsBox');
+            if (tipsBox) {
+                if (Number(state.grade) === 4) {
+                    tipsBox.innerHTML =
+                        '<b>💡 Mẹo làm PowerPoint cực nhanh (không cần kéo chuột bôi đen):</b>' +
+                        '<ul>' +
+                        '<li>Mở tệp ở <b>Downloads</b> → bấm sang <b>Trang 2</b> ở cột bên trái.</li>' +
+                        '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào dòng chữ → bấm <span class="kbd-chip">Ctrl + A</span> → rồi bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>' +
+                        '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi chọn tệp bên dưới để nộp!</li>' +
+                        '</ul>';
+                } else {
+                    tipsBox.innerHTML =
+                        '<b>💡 Mẹo làm Word cực nhanh (dùng được mọi bản Office 2010–365):</b>' +
+                        '<ul>' +
+                        '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b> dòng tiêu đề) → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
+                        '<li><b>Đặt ảnh kiểu Square:</b> Nháy vào ảnh → mở thẻ <b>Format / Picture Format</b> trên cùng → <b>Wrap Text</b> → chọn <b>Square</b> (hoặc bấm nút nổi góc ảnh → Square).</li>' +
+                        '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi chọn tệp bên dưới để nộp!</li>' +
+                        '</ul>';
+                }
+            }
+
             const btnDl = document.getElementById('btnDownloadStarter');
             btnDl.disabled = false;
             btnDl.innerHTML = `📥 Tải tệp đề &amp; bài làm (${esc(state.starterFileName)})`;
@@ -1730,6 +1994,7 @@
 
             // 2. Kiểm tra nộp nhầm tệp phôi chưa sửa (quên Ctrl + S)
             let isUnedited = Boolean(expectedStarterSha && fileSha === expectedStarterSha);
+            let editedWrongSlide = false;
 
             // 3. Chấm gợi ý tự động C14 trong try/catch (fail-open: không bao giờ chặn nộp vì lỗi grader)
             let c14Score = '';
@@ -1741,23 +2006,36 @@
                     const notes = [];
                     (res.details || []).forEach((d, idx) => {
                         const rPts = Number((exam.c14.rules[idx] && exam.c14.rules[idx].points) || 0.5);
-                        if (d.passed) pts += rPts;
-                        notes.push(`${d.passed ? '✅' : '❌'} ${(exam.c14.rules[idx] && exam.c14.rules[idx].name) || ('Ý ' + (idx + 1))}`);
+                        const factor = (typeof d.scoreFactor === 'number') ? d.scoreFactor : (d.passed ? 1 : 0);
+                        pts += rPts * factor;
+                        const icon = factor >= 1 ? '✅' : (factor > 0 ? '🟡' : '❌');
+                        const baseName = (exam.c14.rules[idx] && exam.c14.rules[idx].name) || ('Ý ' + (idx + 1));
+                        const noteSuffix = d.note ? ` (${d.note})` : '';
+                        notes.push(`${icon} ${baseName}${noteSuffix}`);
                     });
                     c14Score = Math.round(pts * 100) / 100;
                     c14Detail = vTag + notes.join(' | ');
 
                     // Nếu HS mở PowerPoint rồi bấm Save mà không đổi bất kỳ định dạng nào trên Trang làm bài
                     const workIdx = Number(exam.c14.workSlideIndex || 0);
-                    if (!isUnedited && res.passedCount === 0 && res.slideCount <= (workIdx + 1)) {
+                    if (!isUnedited && res.passedCount === 0 && res.slideCount > 0) {
                         const doc = await window.PptxGrader.loadDocument(file);
-                        const sl = doc.slides && (doc.slides[workIdx] || doc.slides[0]);
+                        const sl = doc.slides && (doc.slides[workIdx] || doc.slides[doc.slides.length - 1]);
                         if (sl) {
                             const hasAnyColor = sl.paragraphs.some(p => p.hasNonBlackColor);
                             const hasAnyBold = sl.paragraphs.some(p => p.anyBold || p.bold);
+                            const hasAnyItalic = sl.paragraphs.some(p => p.anyItalic || p.italic);
+                            const hasAnyUnderline = sl.paragraphs.some(p => p.anyUnderline || p.underline);
                             const hasAnyBullet = sl.paragraphs.some(p => p.hasBullet);
-                            if (!hasAnyColor && !hasAnyBold && !hasAnyBullet) {
-                                isUnedited = true;
+                            if (!hasAnyColor && !hasAnyBold && !hasAnyItalic && !hasAnyUnderline && !hasAnyBullet) {
+                                // Kiểm tra xem HS có lỡ sửa nhầm trên Trang 1 (Trang đề bài) không
+                                const promptSl = (workIdx > 0 && doc.slides.length > 1) ? doc.slides[0] : null;
+                                const touchedPrompt = promptSl && promptSl.paragraphs.some(p => p.hasBullet || p.anyItalic || p.anyUnderline);
+                                if (touchedPrompt) {
+                                    editedWrongSlide = true;
+                                } else {
+                                    isUnedited = true;
+                                }
                             }
                         }
                     }
@@ -1767,8 +2045,12 @@
                     const notes = [];
                     (res.details || []).forEach((d, idx) => {
                         const rPts = Number((exam.c14.rules[idx] && exam.c14.rules[idx].points) || 0.5);
-                        if (d.passed) pts += rPts;
-                        notes.push(`${d.passed ? '✅' : '❌'} ${(exam.c14.rules[idx] && exam.c14.rules[idx].name) || ('Ý ' + (idx + 1))}`);
+                        const factor = (typeof d.scoreFactor === 'number') ? d.scoreFactor : (d.passed ? 1 : 0);
+                        pts += rPts * factor;
+                        const icon = factor >= 1 ? '✅' : (factor > 0 ? '🟡' : '❌');
+                        const baseName = (exam.c14.rules[idx] && exam.c14.rules[idx].name) || ('Ý ' + (idx + 1));
+                        const noteSuffix = d.note ? ` (${d.note})` : '';
+                        notes.push(`${icon} ${baseName}${noteSuffix}`);
                     });
                     c14Score = Math.round(pts * 100) / 100;
                     c14Detail = vTag + notes.join(' | ');
@@ -1781,11 +2063,13 @@
                         const workParas = (mIdx !== -1 && mIdx < doc.paragraphs.length - 1)
                             ? doc.paragraphs.slice(mIdx + 1)
                             : (doc.paragraphs || []);
-                        const p0 = workParas[0];
-                        const p1 = workParas[1];
-                        const unchangedTitle = p0 && !p0.bold && p0.align === 'left' && (p0.fontSize || 12) <= 12.5 && p0.colorGroup === 'BLACK';
-                        const unchangedBody = !p1 || ((p1.fontSize || 11) <= 11.5 && !p1.bold && !p1.italic);
-                        if (unchangedTitle && unchangedBody && !doc.hasSquareWrap && !doc.hasTightWrap && !doc.hasTopAndBottomWrap) {
+                        const nonEmptyWork = workParas.filter(p => p.text && p.text.trim().length > 0);
+                        const p0 = nonEmptyWork[0];
+                        const p1 = nonEmptyWork[1];
+                        const unchangedTitle = p0 && !p0.bold && !p0.italic && !p0.underline && p0.align === 'left' && (p0.fontSize || 16) <= 16.5 && p0.colorGroup === 'BLACK';
+                        const unchangedBody = !p1 || (!p1.bold && !p1.italic && !p1.underline && p1.colorGroup === 'BLACK' && (p1.fontSize || 13) <= 13.5);
+                        const hasAnyWrap = Boolean(doc.hasWrapAnchor || doc.hasSquareWrap || doc.hasTightWrap || doc.hasThroughWrap || doc.hasTopAndBottomWrap);
+                        if (unchangedTitle && unchangedBody && !hasAnyWrap) {
                             isUnedited = true;
                         }
                     }
@@ -1798,6 +2082,7 @@
                 bytes,
                 base64: uint8ToBase64(bytes),
                 isUnedited,
+                editedWrongSlide,
                 c14Score,
                 c14Detail
             };
@@ -1857,17 +2142,26 @@
                 const stt = state.selectedStudent ? state.selectedStudent.stt : 1;
                 const parsed = await inspectAndGradeOfficeFile(file, state.grade, state.starterSha256, stt);
 
+                if (parsed.editedWrongSlide) {
+                    dz.className = 'dropzone error';
+                    document.getElementById('dzIcon').textContent = '📑';
+                    document.getElementById('dzTitle').textContent = 'Em đang sửa nhầm ở Trang 1 — Hãy bấm sang Trang 2!';
+                    document.getElementById('dzSub').textContent = 'Làm bài trên Trang 2, bấm Ctrl + S rồi chọn lại tệp nhé!';
+                    setFileAlert('danger', `⚠️ <b>Trang 2 (Trang làm bài)</b> trong tệp <b>${esc(name)}</b> vẫn chưa được chỉnh sửa! Có vẻ em đang sửa nhầm trên Trang 1 (Trang đề bài).<br>Hãy mở lại <b>PowerPoint</b> → bấm sang <b>Trang 2</b> ở cột trái để định dạng → bấm <span class="kbd-chip">Ctrl + S</span> rồi chọn lại tệp nhé!`);
+                    return;
+                }
+
                 if (parsed.isUnedited) {
                     dz.className = 'dropzone error';
                     document.getElementById('dzIcon').textContent = '💾';
                     document.getElementById('dzTitle').textContent = 'Tệp chưa có thay đổi — Em nhớ bấm Ctrl + S!';
                     document.getElementById('dzSub').textContent = 'Bấm chọn lại tệp sau khi đã lưu bài';
-                    setFileAlert('danger', `⚠️ Tệp <b>${esc(name)}</b> vẫn y nguyên như tệp gốc chưa sửa!<br>Em hãy quay lại <b>${exam.appName}</b>, bấm <span class="kbd-chip">Ctrl + S</span> để lưu bài rồi chọn lại tệp nhé!`);
+                    setFileAlert('danger', `⚠️ Tệp <b>${esc(name)}</b> vẫn y nguyên như tệp gốc chưa sửa!<br>Em hãy quay lại <b>${exam.appName}</b>, kiểm tra đã bấm thanh vàng <b>Enable Editing</b>, chỉnh định dạng xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi chọn lại tệp nhé!`);
                     return;
                 }
 
                 // Kiểm tra cảnh báo nộp nhầm bài bạn ca trước (dựa vào tiền tố STT_ ở đầu tên tệp)
-                const sttPrefixMatch = name.match(/^(\d{1,2})_/);
+                const sttPrefixMatch = name.match(/^(\d{1,3})_/);
                 if (sttPrefixMatch && state.selectedStudent) {
                     const fileStt = Number(sttPrefixMatch[1]);
                     if (fileStt !== state.selectedStudent.stt) {
@@ -2041,14 +2335,19 @@
 
             try {
                 const result = await postExamPayloadWithRetry(payload, 3, updateSubmittingStatus);
+                const finalStt = (result && Number(result.stt) > 0) ? Number(result.stt) : state.selectedStudent.stt;
+                if (finalStt !== state.selectedStudent.stt) {
+                    state.selectedStudent.stt = finalStt;
+                    if (state.selectedStudent.isExtra) saveExtraStudentForClass(state.classId, state.selectedStudent);
+                }
                 removePendingC13Record(state.classId, state.selectedStudent.stt);
 
                 const subInfo = {
                     displayTime: result.displayTime || '',
                     submitCount: result.submitCount || 1
                 };
-                state.submittedMap[String(state.selectedStudent.stt)] = subInfo;
-                markLocalSubmitted(state.classId, state.selectedStudent.stt, subInfo);
+                state.submittedMap[String(finalStt)] = subInfo;
+                markLocalSubmitted(state.classId, finalStt, subInfo);
 
                 // Hiện màn hình thành công — TUYỆT ĐỐI ẨN ĐIỂM AUTO-GRADE VỚI HỌC SINH
                 document.getElementById('doneEmoji').textContent = '🎉';
@@ -2250,11 +2549,14 @@
         }
 
         function parseStudentFromBatchFilename(fileName) {
-            // Khớp dạng: 05_Nguyen_Van_A_5-1.docx hoặc 05_Nguyen_Van_A_5_1.pptx
-            const base = String(fileName || '').replace(/\.(docx|pptx)$/i, '');
+            // Khớp dạng: 05_Nguyen_Van_A_5-1.docx, 05_Nguyen_Van_A_5-1 (1).docx hoặc 05_Nguyen_Van_A_5_1.pptx
+            const base = String(fileName || '')
+                .replace(/\.(docx|pptx)$/i, '')
+                .replace(/\s*\(\d+\)\s*$/, '')
+                .trim();
             const clsMatch = base.match(/([1-5])[-_](\d{1,2})$/);
             const classId = clsMatch ? `${clsMatch[1]}_${clsMatch[2]}` : state.classId;
-            const sttMatch = base.match(/^(\d{1,2})_/);
+            const sttMatch = base.match(/^(\d{1,3})_/);
             const stt = sttMatch ? Number(sttMatch[1]) : 0;
 
             const roster = (window.SCHOOL_STUDENTS_2026_2027 && window.SCHOOL_STUDENTS_2026_2027[classId]) || [];
@@ -2263,9 +2565,13 @@
                 const rec = roster[stt - 1];
                 studentName = typeof rec === 'string' ? rec : String(rec.hoTen || rec.name || '');
             }
+            if (!studentName && stt > 0) {
+                const extraRec = loadExtraStudentsForClass(classId).find(x => Number(x.stt) === stt);
+                if (extraRec && extraRec.name) studentName = extraRec.name;
+            }
             if (!studentName) {
                 // Lấy từ tên file nếu không khớp danh sách
-                studentName = base.replace(/^\d{1,2}_/, '').replace(/_[1-5][-_]\d{1,2}$/, '').replace(/_/g, ' ').trim();
+                studentName = base.replace(/^\d{1,3}_/, '').replace(/_[1-5][-_]\d{1,2}$/, '').replace(/_/g, ' ').trim();
             }
             return { classId, stt, studentName, grade: inferGradeFromClass(classId) };
         }
@@ -2306,10 +2612,11 @@
                 try {
                     const parsed = await inspectAndGradeOfficeFile(file, info.grade, '', info.stt);
                     const pendingC13 = pendingMap[info.classId + '|' + info.stt];
+                    const resolvedName = (pendingC13 && pendingC13.studentName) ? pendingC13.studentName : info.studentName;
                     const payload = await buildSignedPayload({
                         classId: info.classId,
                         stt: info.stt,
-                        studentName: info.studentName,
+                        studentName: resolvedName,
                         c13Score: pendingC13 ? pendingC13.c13Score : '',
                         c13Detail: pendingC13 ? pendingC13.c13Detail : '',
                         c14AutoScore: parsed.c14Score,
@@ -2382,7 +2689,15 @@
 
         function bindEvents() {
             document.getElementById('classSelect').addEventListener('change', (e) => {
-                switchClass(e.target.value);
+                const nextCls = e.target.value;
+                if (state.selectedStudent && document.getElementById('step3').classList.contains('hidden')) {
+                    const ok = window.confirm(`Em ${state.selectedStudent.name} đang làm bài! Đổi lớp sẽ hủy lượt đang làm. Chắc chắn đổi lớp?`);
+                    if (!ok) {
+                        e.target.value = state.classId;
+                        return;
+                    }
+                }
+                switchClass(nextCls);
             });
 
             document.getElementById('studentSearch').addEventListener('input', (e) => {
@@ -2396,7 +2711,12 @@
             };
 
             document.getElementById('btnQuickSetGas').onclick = () => openTeacherModal('settings');
-            document.getElementById('btnOpenTeacherModal').onclick = () => openTeacherModal('settings');
+            document.getElementById('btnOpenTeacherModal').onclick = () => {
+                if (state.selectedStudent && document.getElementById('step3').classList.contains('hidden')) {
+                    if (!window.confirm('Đây là mục Cài đặt của Giáo viên. Em có chắc muốn mở không?')) return;
+                }
+                openTeacherModal('settings');
+            };
             document.getElementById('btnCloseTeacherModal').onclick = () => {
                 document.getElementById('teacherModal').classList.remove('open');
             };
@@ -2468,6 +2788,15 @@
                 if (e.target.files && e.target.files.length > 0) {
                     runBatchUpload(e.target.files);
                 }
+            });
+
+            // Modal thêm học sinh mới chuyển tới
+            document.getElementById('btnOpenWalkInModal').onclick = openWalkInModal;
+            document.getElementById('btnWalkInCancel').onclick = closeWalkInModal;
+            document.getElementById('btnWalkInConfirm').onclick = confirmWalkInStudent;
+            document.getElementById('walkInNameInput').addEventListener('input', checkWalkInDuplicateHint);
+            document.getElementById('walkInNameInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); confirmWalkInStudent(); }
             });
 
             // Modal xác nhận tên

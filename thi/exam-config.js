@@ -232,10 +232,12 @@
                 title: 'Câu 14: Thực hành PowerPoint (2,0 điểm)',
                 totalPoints: 2.0,
                 workSlideIndex: 1,
-                promptTitle: 'CÂU 14 — THỰC HÀNH POWERPOINT (Bấm sang Trang 2 để làm)',
+                promptTitle: 'CÂU 14 — THỰC HÀNH POWERPOINT (Bấm sang TRANG 2 để làm)',
                 promptLines: [
-                    `1. Tiêu đề "${slideTitle}": In đậm (B) và đổi màu chữ khác đen.`,
-                    '2. Nội dung 3 dòng: Bật gạch đầu dòng (Bullets) → Bấm Ctrl + S lưu bài!'
+                    '1. Bấm chọn TRANG 2 ở cột bên trái để làm bài.',
+                    `2. Tiêu đề "${slideTitle}": Nháy vào chữ → bấm Ctrl + A → bấm B (In đậm) và đổi màu chữ nổi bật.`,
+                    '3. Nội dung 3 dòng: Nháy vào chữ → bấm Ctrl + A → bấm nút Bullets (Gạch đầu dòng).',
+                    '4. Xong bấm Ctrl + S lưu bài rồi quay lại trang web nộp!'
                 ],
                 workSlide: {
                     title: slideTitle,
@@ -258,7 +260,7 @@
                     bgHex: 'FFFFFF',
                     hasImage: false
                 },
-                // 3 quy tắc chấm chi tiết (0,5 + 0,5 + 1,0 = 2,0 điểm) để ghi nhận công bằng từng phần nhỏ
+                // 3 quy tắc chấm chi tiết (0,5 + 0,5 + 1,0 = 2,0 điểm) — nới nhẹ: biết format là có điểm
                 rules: [
                     {
                         id: `k4_${code}_title_bold`,
@@ -266,8 +268,10 @@
                         points: 0.5,
                         type: 'slide_para_format',
                         slideIndex: 1,
+                        fallbackToLastSlide: true,
                         target: 'title',
-                        requireBold: true
+                        requireBold: true,
+                        allowPartialFormat: true
                     },
                     {
                         id: `k4_${code}_title_color`,
@@ -275,6 +279,7 @@
                         points: 0.5,
                         type: 'slide_para_format',
                         slideIndex: 1,
+                        fallbackToLastSlide: true,
                         target: 'title',
                         requireNonBlackColor: true
                     },
@@ -284,9 +289,11 @@
                         points: 1.0,
                         type: 'slide_para_format',
                         slideIndex: 1,
+                        fallbackToLastSlide: true,
                         target: 'body',
                         requireBullet: true,
-                        minMatchedParas: 2
+                        minMatchedParas: 2,
+                        partialMinMatchedParas: 1
                     }
                 ]
             }
@@ -488,15 +495,16 @@
                 imageTheme: imageTheme || 'icecream',
                 promptHeading: 'CÂU 14 — THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG XÓA KHUNG NÀY',
                 promptLines: [
-                    `1. Tiêu đề "${docTitle}": In đậm (B) và đổi sang ${colorLabel}.`,
-                    '2. Hình ảnh: Bấm Layout Options → chọn Square → Bấm Ctrl + S lưu bài!'
+                    `1. Tiêu đề "${docTitle}": Nháy 3 lần liên tiếp vào tiêu đề (để chọn cả dòng) → bấm B (In đậm) và đổi sang ${colorLabel}.`,
+                    '2. Hình ảnh: Nháy vào ảnh → mở thẻ Format / Picture Format trên cùng → Wrap Text → Square (hoặc nút nổi góc ảnh → Square).',
+                    '3. Xong bấm Ctrl + S lưu bài rồi quay lại trang web nộp!'
                 ],
                 starterDocx: {
                     title: docTitle,
                     paragraphs: paragraphs,
                     sourceNote: sourceNote || 'Nguồn: SGK Tin học 5, trang 30'
                 },
-                // 3 quy tắc chấm chi tiết (0,5 + 0,5 + 1,0 = 2,0 điểm)
+                // 3 quy tắc chấm chi tiết (0,5 + 0,5 + 1,0 = 2,0 điểm) — nới nhẹ: biết format là có điểm
                 rules: [
                     {
                         id: `k5_${code}_title_bold`,
@@ -512,14 +520,16 @@
                         points: 0.5,
                         type: 'paragraph_format',
                         match: titleMatch,
-                        color: colorCode
+                        color: colorCode,
+                        acceptAnyNonBlackColor: true
                     },
                     {
                         id: `k5_${code}_img_square`,
                         name: 'Bố trí hình ảnh kiểu Square',
                         points: 1.0,
                         type: 'image_wrap',
-                        expectedWrap: 'square'
+                        expectedWrap: 'square',
+                        lenientWrap: true
                     }
                 ]
             }

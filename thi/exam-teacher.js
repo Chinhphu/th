@@ -314,6 +314,33 @@
                 color: #1d4ed8;
                 margin-bottom: 14px;
             }
+            .tv-tip-card {
+                background: #fef9c3;
+                border: 2.5px solid #eab308;
+                border-radius: 16px;
+                padding: 13px 15px;
+                margin-top: 12px;
+                color: #713f12;
+                font-size: 0.98rem;
+                font-weight: 800;
+                line-height: 1.52;
+            }
+            .tv-tip-title {
+                font-size: 1.04rem;
+                font-weight: 900;
+                color: #854d0e;
+                margin-bottom: 6px;
+            }
+            .tv-tip-list {
+                margin: 0;
+                padding-left: 20px;
+            }
+            .tv-tip-list li {
+                margin-bottom: 5px;
+            }
+            .tv-tip-list li:last-child {
+                margin-bottom: 0;
+            }
 
             /* Thanh lọc & Lưới STT Live */
             .stat-pills {
@@ -536,8 +563,19 @@
                         <div class="step-card">
                             <span class="step-num">3</span>
                             <div class="step-body">
-                                <b>Câu 14:</b> Bấm <b>Tải tệp đề</b> → Mở ở <span class="kbd-big">Downloads</span> → Đọc đề ngay trong <b>${esc(gradeExam.appName)}</b> và làm bài → Bấm <span class="kbd-big">Ctrl + S</span> → Chọn tệp <b>NỘP BÀI</b> → Bấm <b>🔄 Lượt bạn tiếp theo</b> rồi về chỗ!
+                                <b>Câu 14:</b> Bấm <b>Tải tệp đề</b> → Mở ở <span class="kbd-big">Downloads</span> → Bấm thanh vàng <span class="kbd-big">Enable Editing</span> → Làm bài trong <b>${esc(gradeExam.appName)}</b> → Bấm <span class="kbd-big">Ctrl + S</span> → Chọn tệp <b>NỘP BÀI</b> → Bấm <b>🔄 Lượt bạn tiếp theo</b>!
                             </div>
+                        </div>
+
+                        <div class="tv-tip-card">
+                            <div class="tv-tip-title">💡 Mẹo không cần kéo chuột bôi đen (dùng được mọi bản Office):</div>
+                            <ul class="tv-tip-list">
+                                ${grade === 4
+                                    ? '<li>Bấm sang <b>Trang 2</b> ở cột bên trái.</li>' +
+                                      '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào chữ → bấm <span class="kbd-big">Ctrl + A</span> → bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>'
+                                    : '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b>) → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
+                                      '<li><b>Đặt ảnh Square:</b> Nháy vào ảnh → thẻ <b>Format / Picture Format</b> trên cùng → <b>Wrap Text</b> → <b>Square</b> (hoặc nút nổi góc ảnh nếu có).</li>'}
+                            </ul>
                         </div>
                     </section>
 
@@ -631,7 +669,7 @@
                     <div class="live-tile ${sub ? 'done' : ''}">
                         <span class="tile-stt">${pad2(s.stt)}</span>
                         <div class="tile-info">
-                            <div class="tile-name">${esc(s.name)}</div>
+                            <div class="tile-name">${esc(s.name)}${s.isExtra ? ' <span style="font-size:0.75rem;color:#b45309;font-weight:900;">(Mới)</span>' : ''}</div>
                             <div class="tile-sub">${sub ? ('✅ Đã nộp · ' + esc(sub.displayTime || 'Xong')) : '⏳ Chưa nộp'}</div>
                         </div>
                     </div>
@@ -648,9 +686,20 @@
                 const json = await res.json();
                 if (json && json.status === 'success' && Array.isArray(json.submitted)) {
                     const nextMap = {};
+                    const existingStts = new Set(state.students.map(s => Number(s.stt)));
+                    let addedWalkIn = false;
                     json.submitted.forEach(it => {
-                        nextMap[String(it.stt)] = { displayTime: it.displayTime || '', submitCount: it.submitCount || 1 };
+                        const sNum = Number(it.stt) || 0;
+                        nextMap[String(sNum)] = { displayTime: it.displayTime || '', submitCount: it.submitCount || 1 };
+                        if (sNum > 0 && !existingStts.has(sNum) && it.studentName) {
+                            state.students.push({ stt: sNum, name: String(it.studentName).trim(), isExtra: true });
+                            existingStts.add(sNum);
+                            addedWalkIn = true;
+                        }
                     });
+                    if (addedWalkIn) {
+                        state.students.sort((a, b) => a.stt - b.stt);
+                    }
                     state.submittedMap = nextMap;
                     renderFilterBar();
                     renderLiveGrid();

@@ -51,13 +51,17 @@
             const mediaFiles = this.zipReader ? this.zipReader.getFileNames().filter(f => f.startsWith('word/media/')) : [];
             this.hasImages = (allDrawings.length > 0) || (mediaFiles.length > 0) || (this.rawXml.indexOf('<w:drawing') !== -1) || (this.rawXml.indexOf('<wp:inline') !== -1) || (this.rawXml.indexOf('<wp:anchor') !== -1);
 
-            // Check Square Wrap
+            // Check Square / Tight / Through / TopAndBottom Wrap & Anchor (DrawingML + VML Word 2007/2010)
             const wrapSquares = this.getElementsByTagNames(['wp:wrapSquare', 'wrapSquare']);
-            this.hasSquareWrap = (wrapSquares.length > 0) || (this.rawXml.indexOf('wrapSquare') !== -1);
+            this.hasSquareWrap = (wrapSquares.length > 0) || (this.rawXml.indexOf('wrapSquare') !== -1) || /wrap[^>]*type=["']square["']/i.test(this.rawXml);
             const wrapTights = this.getElementsByTagNames(['wp:wrapTight', 'wrapTight']);
-            this.hasTightWrap = (wrapTights.length > 0) || (this.rawXml.indexOf('wrapTight') !== -1);
+            this.hasTightWrap = (wrapTights.length > 0) || (this.rawXml.indexOf('wrapTight') !== -1) || /wrap[^>]*type=["']tight["']/i.test(this.rawXml);
+            const wrapThroughs = this.getElementsByTagNames(['wp:wrapThrough', 'wrapThrough']);
+            this.hasThroughWrap = (wrapThroughs.length > 0) || (this.rawXml.indexOf('wrapThrough') !== -1) || /wrap[^>]*type=["']through["']/i.test(this.rawXml);
             const wrapTopAndBottoms = this.getElementsByTagNames(['wp:wrapTopAndBottom', 'wrapTopAndBottom']);
-            this.hasTopAndBottomWrap = (wrapTopAndBottoms.length > 0) || (this.rawXml.indexOf('wrapTopAndBottom') !== -1);
+            this.hasTopAndBottomWrap = (wrapTopAndBottoms.length > 0) || (this.rawXml.indexOf('wrapTopAndBottom') !== -1) || /wrap[^>]*type=["']topAndBottom["']/i.test(this.rawXml);
+            const anchors = this.getElementsByTagNames(['wp:anchor', 'anchor']);
+            this.hasWrapAnchor = (anchors.length > 0) || (this.rawXml.indexOf('<wp:anchor') !== -1) || this.hasSquareWrap || this.hasTightWrap || this.hasThroughWrap || this.hasTopAndBottomWrap;
 
             // Check Picture Border: <a:ln> must actually have a visible fill/width (ignore empty <a:ln><a:noFill/></a:ln>)
             const lnElements = this.getElementsByTagNames(['a:ln', 'ln']);
@@ -397,7 +401,9 @@
                 const ruleId = rule.id || `rule_${idx + 1}`;
                 const ruleName = rule.name || rule.title || `Quy tắc ${idx + 1}`;
                 let isPass = false;
+                let scoreFactor = null;
                 let message = '';
+                let extraNote = '';
 
                 switch (rule.type) {
                     case 'paragraph_format': {
@@ -499,15 +505,26 @@
                             }
 
                             // 5. Color group check (RED, BLUE, PURPLE, GREEN, ORANGE, BLACK)
-                            if (rule.color) {
-                                const expectedColor = String(rule.color).toUpperCase();
+                            if (rule.color || rule.acceptAnyNonBlackColor || Array.isArray(rule.allowedColors)) {
                                 const allColorGroups = [
                                     targetP.colorGroup,
                                     ...targetP.runs.filter(r => r.colorGroup && r.text && r.text.trim().length > 0).map(r => r.colorGroup)
                                 ].filter(Boolean);
-                                const isColorMatch = allColorGroups.some(cg => cg === expectedColor);
-                                if (!isColorMatch) {
-                                    pErrors.push(`Màu chữ là ${targetP.colorGroup || 'mặc định'} (Yêu cầu: Màu ${expectedColor})`);
+                                const nonBlackGroups = allColorGroups.filter(cg => cg && cg !== 'BLACK' && cg !== 'WHITE' && cg !== 'GRAY');
+                                const expectedColor = rule.color ? String(rule.color).toUpperCase() : '';
+                                const allowedList = Array.isArray(rule.allowedColors)
+                                    ? rule.allowedColors.map(c => String(c).toUpperCase())
+                                    : (expectedColor ? [expectedColor] : []);
+                                const exactMatch = allowedList.length > 0 && allColorGroups.some(cg => allowedList.includes(cg));
+
+                                if (rule.acceptAnyNonBlackColor) {
+                                    if (nonBlackGroups.length === 0) {
+                                        pErrors.push(`Chưa đổi màu chữ nổi bật (đang là màu ${targetP.colorGroup || 'đen'})`);
+                                    } else if (expectedColor && !exactMatch) {
+                                        extraNote = `chọn ${nonBlackGroups[0]}`;
+                                    }
+                                } else if (allowedList.length > 0 && !exactMatch) {
+                                    pErrors.push(`Màu chữ là ${targetP.colorGroup || 'mặc định'} (Yêu cầu: Màu ${allowedList.join('/')})`);
                                 }
                             }
 
@@ -621,10 +638,23 @@
                         if (expectedWrap === 'square') {
                             if (doc.hasSquareWrap) {
                                 isPass = true;
+                                scoreFactor = 1;
                                 message = 'Hình ảnh đã được thiết lập bố cục bao quanh Square chính xác!';
+                            } else if (rule.lenientWrap && (doc.hasTightWrap || doc.hasThroughWrap || doc.hasTopAndBottomWrap)) {
+                                const picked = doc.hasTightWrap ? 'Tight' : (doc.hasThroughWrap ? 'Through' : 'Top and Bottom');
+                                isPass = true;
+                                scoreFactor = 1;
+                                extraNote = `chọn ${picked}`;
+                                message = `Đã dùng Wrap Text bao quanh ảnh (${picked}, sát kiểu Square)!`;
+                            } else if (rule.lenientWrap && doc.hasWrapAnchor) {
+                                isPass = true;
+                                scoreFactor = 0.5;
+                                extraNote = 'Wrap Text khác Square (0,5đ)';
+                                message = 'Đã đổi bố trí ảnh (Wrap Text) thoát khỏi In Line, chưa chọn đúng Square (ghi nhận nửa điểm).';
                             } else {
                                 isPass = false;
-                                message = 'Chưa chọn Layout Options → Square (Văn bản chưa chảy bao quanh vuông vức)!';
+                                scoreFactor = 0;
+                                message = 'Chưa chọn Format → Wrap Text → Square (Văn bản chưa chảy bao quanh ảnh)!';
                             }
                         } else if (expectedWrap === 'tight') {
                             if (doc.hasTightWrap) {
@@ -795,12 +825,15 @@
                         message = `Loại quy tắc không xác định: ${rule.type}`;
                 }
 
+                const finalFactor = (scoreFactor !== null) ? scoreFactor : (isPass ? 1 : 0);
                 if (isPass) passedCount++;
                 details.push({
                     id: ruleId,
                     name: ruleName,
                     type: rule.type,
                     passed: isPass,
+                    scoreFactor: finalFactor,
+                    note: extraNote,
                     message: message
                 });
             });

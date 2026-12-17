@@ -1149,13 +1149,19 @@ ${slideRelsEntries}
 
             if (rule.type === 'slide_para_format') {
                 const idx = Number(rule.slideIndex) || 0;
-                const pageNo = idx + 1;
-                const slide = doc.slides[idx];
+                let resolvedIdx = idx;
+                let slide = doc.slides[resolvedIdx];
+                if (!slide && rule.fallbackToLastSlide && doc.slides.length > 0) {
+                    resolvedIdx = doc.slides.length - 1;
+                    slide = doc.slides[resolvedIdx];
+                }
+                const pageNo = resolvedIdx + 1;
                 if (!slide) {
                     return {
                         ...base,
                         passed: false,
-                        message: `${rule.name}: Chưa thấy Trang ${pageNo} trong tệp PowerPoint!`
+                        scoreFactor: 0,
+                        message: `${rule.name}: Chưa thấy Trang ${idx + 1} trong tệp PowerPoint!`
                     };
                 }
                 const paras = PptxGraderEngine.pickTargetParagraphs(slide, rule);
@@ -1163,6 +1169,7 @@ ${slideRelsEntries}
                     return {
                         ...base,
                         passed: false,
+                        scoreFactor: 0,
                         message: `${rule.name}: Không tìm thấy dòng chữ cần định dạng ở Trang ${pageNo}.`
                     };
                 }
@@ -1176,14 +1183,17 @@ ${slideRelsEntries}
                     if (rule.maxSizePt && effSize > rule.maxSizePt) {
                         errs.push(`cỡ chữ đang là ${Math.round(effSize)} (cần từ ${rule.maxSizePt} trở xuống)`);
                     }
-                    if (rule.requireBold === true && !p.bold) {
-                        errs.push('chưa bật In đậm (B)');
+                    if (rule.requireBold === true) {
+                        const boldOk = rule.allowPartialFormat ? (p.bold || p.anyBold) : p.bold;
+                        if (!boldOk) errs.push('chưa bật In đậm (B)');
                     }
-                    if (rule.requireItalic === true && !p.italic) {
-                        errs.push('chưa bật In nghiêng (I)');
+                    if (rule.requireItalic === true) {
+                        const italicOk = rule.allowPartialFormat ? (p.italic || p.anyItalic) : p.italic;
+                        if (!italicOk) errs.push('chưa bật In nghiêng (I)');
                     }
-                    if (rule.requireUnderline === true && !p.underline) {
-                        errs.push('chưa bật Gạch chân (U)');
+                    if (rule.requireUnderline === true) {
+                        const ulOk = rule.allowPartialFormat ? (p.underline || p.anyUnderline) : p.underline;
+                        if (!ulOk) errs.push('chưa bật Gạch chân (U)');
                     }
                     if (Array.isArray(rule.allowedColorGroups) && rule.allowedColorGroups.length > 0) {
                         const okColor = p.colorGroups.some(g => rule.allowedColorGroups.includes(g));
@@ -1213,11 +1223,27 @@ ${slideRelsEntries}
                 const evaluated = paras.map(p => ({ p, errs: checkOnePara(p) }));
                 const passedParas = evaluated.filter(x => x.errs.length === 0);
                 const minMatched = Number(rule.minMatchedParas) || 1;
+                const partialMin = Number(rule.partialMinMatchedParas) || 0;
+                const fallbackNote = (resolvedIdx !== idx) ? 'đã xóa trang đề' : '';
                 if (passedParas.length >= minMatched) {
+                    const countNote = (rule.requireBullet && paras.length > 1) ? `${passedParas.length}/${paras.length} dòng` : '';
+                    const note = [countNote, fallbackNote].filter(Boolean).join(', ');
                     return {
                         ...base,
                         passed: true,
+                        scoreFactor: 1,
+                        note,
                         message: `${rule.name}: Đạt chuẩn (${passedParas.length}/${paras.length} dòng ở Trang ${pageNo})!`
+                    };
+                }
+                if (partialMin > 0 && passedParas.length >= partialMin) {
+                    const note = [`mới ${passedParas.length}/${paras.length} dòng`, fallbackNote].filter(Boolean).join(', ');
+                    return {
+                        ...base,
+                        passed: true,
+                        scoreFactor: 0.5,
+                        note,
+                        message: `${rule.name}: Đạt một phần (${passedParas.length}/${paras.length} dòng ở Trang ${pageNo}, ghi nhận nửa điểm).`
                     };
                 }
                 const firstFail = evaluated.find(x => x.errs.length > 0);
@@ -1225,6 +1251,8 @@ ${slideRelsEntries}
                 return {
                     ...base,
                     passed: false,
+                    scoreFactor: 0,
+                    note: fallbackNote,
                     message: `${rule.name}: Trang ${pageNo} ${firstFail ? firstFail.errs.join(', ') : 'chưa đạt định dạng'}${extraNeed}.`
                 };
             }

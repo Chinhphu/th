@@ -211,7 +211,11 @@ function handleSubmitExam(data) {
   try {
     var sheet = getOrCreateClassSheet(examId, classId);
     var cleanClsDisplay = String(classId).replace(/_/g, '/');
-    var existingRow = findStudentRowIndex(sheet, stt, studentName);
+    var rowLookup = resolveStudentRowSafely(sheet, stt, studentName);
+    var existingRow = rowLookup.rowIndex;
+    if (rowLookup.assignedStt && rowLookup.assignedStt !== stt) {
+      stt = rowLookup.assignedStt;
+    }
 
     var prevCount = 0;
     var prevC13Teacher = '';
@@ -432,19 +436,67 @@ function applyScoreValidation(sheet, rowIndex, useSemi) {
   } catch (_) {}
 }
 
+function normalizeNameForCompare(name) {
+  return String(name || '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
 function findStudentRowIndex(sheet, stt, studentName) {
   var lastRow = sheet.getLastRow();
   if (lastRow <= 1) return -1;
   var vals = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
-  var targetNorm = String(studentName || '').trim().toLowerCase();
+  var targetNorm = normalizeNameForCompare(studentName);
+  // Ưu tiên khớp đúng CẢ STT và Họ tên (tránh ghi đè khi 2 HS trùng tên hoặc 2 HS mới trùng STT)
   for (var i = 0; i < vals.length; i++) {
     var rStt = Number(vals[i][0]) || 0;
-    var rName = String(vals[i][1] || '').trim().toLowerCase();
-    if ((stt > 0 && rStt === stt) || (targetNorm && rName === targetNorm)) {
+    var rName = normalizeNameForCompare(vals[i][1]);
+    if (stt > 0 && rStt === stt && (!targetNorm || !rName || rName === targetNorm)) {
       return i + 2;
     }
   }
+  // Chỉ fallback theo tên khi không có STT hợp lệ
+  if (stt <= 0 && targetNorm) {
+    for (var j = 0; j < vals.length; j++) {
+      if (normalizeNameForCompare(vals[j][1]) === targetNorm) {
+        return j + 2;
+      }
+    }
+  }
   return -1;
+}
+
+/**
+ * Tìm dòng an toàn chống ghi đè:
+ *  - Nếu đúng cả STT + Họ tên -> cập nhật dòng cũ (HS nộp lại).
+ *  - Nếu trùng STT nhưng KHÁC Họ tên (VD 2 HS mới chuyển tới ở 2 máy khác nhau cùng tự gán STT 46)
+ *    -> KHÔNG ghi đè, tự động cấp STT mới = maxStt + 1 để ghi thêm dòng mới!
+ */
+function resolveStudentRowSafely(sheet, stt, studentName) {
+  var lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return { rowIndex: -1, assignedStt: stt };
+  var vals = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+  var targetNorm = normalizeNameForCompare(studentName);
+  var maxStt = 0;
+  var sttCollisionOtherName = false;
+
+  for (var i = 0; i < vals.length; i++) {
+    var rStt = Number(vals[i][0]) || 0;
+    var rName = normalizeNameForCompare(vals[i][1]);
+    if (rStt > maxStt) maxStt = rStt;
+    if (stt > 0 && rStt === stt) {
+      if (!targetNorm || !rName || rName === targetNorm) {
+        return { rowIndex: i + 2, assignedStt: stt };
+      }
+      sttCollisionOtherName = true;
+    }
+  }
+
+  if (sttCollisionOtherName) {
+    return { rowIndex: -1, assignedStt: Math.max(maxStt + 1, stt + 1) };
+  }
+  return { rowIndex: -1, assignedStt: stt };
 }
 
 function getOrCreateExamRootFolder() {
