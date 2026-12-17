@@ -231,13 +231,12 @@
             c14: {
                 title: 'Câu 14: Thực hành PowerPoint (2,0 điểm)',
                 totalPoints: 2.0,
-                workSlideIndex: 1,
-                promptTitle: 'CÂU 14 — THỰC HÀNH POWERPOINT (Bấm sang TRANG 2 để làm)',
+                workSlideIndex: 0,
+                promptTitle: 'ĐỀ BÀI CÂU 14 — LÀM BÀI NGAY Ở TRANG 1',
                 promptLines: [
-                    '1. Bấm chọn TRANG 2 ở cột bên trái để làm bài.',
-                    `2. Tiêu đề "${slideTitle}": Nháy vào chữ → bấm Ctrl + A → bấm B (In đậm) và đổi màu chữ nổi bật.`,
-                    '3. Nội dung 3 dòng: Nháy vào chữ → bấm Ctrl + A → bấm nút Bullets (Gạch đầu dòng).',
-                    '4. Xong bấm Ctrl + S lưu bài rồi quay lại trang web nộp!'
+                    `1. Tiêu đề "${slideTitle}": Nháy vào chữ → bấm Ctrl + A → bấm B (In đậm) và đổi màu chữ nổi bật.`,
+                    '2. Nội dung 3 dòng: Nháy vào chữ → bấm Ctrl + A → bấm nút Bullets (Gạch đầu dòng).',
+                    '3. Xong bấm Ctrl + S lưu bài rồi quay lại trang web bấm NỘP BÀI!'
                 ],
                 workSlide: {
                     title: slideTitle,
@@ -260,15 +259,15 @@
                     bgHex: 'FFFFFF',
                     hasImage: false
                 },
-                // 3 quy tắc chấm chi tiết (0,5 + 0,5 + 1,0 = 2,0 điểm) — nới nhẹ: biết format là có điểm
+                // 3 quy tắc chấm chi tiết trên Trang 1 (0,5 + 0,5 + 1,0 = 2,0 điểm) — nới nhẹ: biết format là có điểm
                 rules: [
                     {
                         id: `k4_${code}_title_bold`,
                         name: 'Tiêu đề In đậm (B)',
                         points: 0.5,
                         type: 'slide_para_format',
-                        slideIndex: 1,
-                        fallbackToLastSlide: true,
+                        slideIndex: 0,
+                        fallbackToLastSlide: false,
                         target: 'title',
                         requireBold: true,
                         allowPartialFormat: true
@@ -278,8 +277,8 @@
                         name: 'Tiêu đề đổi màu nổi bật',
                         points: 0.5,
                         type: 'slide_para_format',
-                        slideIndex: 1,
-                        fallbackToLastSlide: true,
+                        slideIndex: 0,
+                        fallbackToLastSlide: false,
                         target: 'title',
                         requireNonBlackColor: true
                     },
@@ -288,8 +287,8 @@
                         name: 'Nội dung có Gạch đầu dòng (Bullets)',
                         points: 1.0,
                         type: 'slide_para_format',
-                        slideIndex: 1,
-                        fallbackToLastSlide: true,
+                        slideIndex: 0,
+                        fallbackToLastSlide: false,
                         target: 'body',
                         requireBullet: true,
                         minMatchedParas: 2,
@@ -1203,30 +1202,30 @@ ${bodyParasXml}${sourceNoteXml}
         const exam = getVariantForStudent(termKey, 4, stt);
         const c14 = exam.c14;
 
-        const slidesSpec = [
-            {
-                title: c14.promptTitle || 'ĐỀ BÀI CÂU 14 (Bấm sang Trang 2 để làm)',
-                titleStyle: {
-                    fontSizePt: 25,
-                    bold: true,
-                    color: '1E3A8A',
-                    fontName: 'Arial',
-                    align: 'ctr'
-                },
-                lines: c14.promptLines || [],
-                bodyStyle: {
-                    fontSizePt: 19,
-                    bold: false,
-                    color: '1E293B',
-                    fontName: 'Arial',
-                    align: 'l',
-                    bullet: false
-                },
-                bgHex: 'FFFBEB',
-                hasImage: false
+        const promptSlide = {
+            title: c14.promptTitle || 'ĐỀ BÀI CÂU 14',
+            titleStyle: {
+                fontSizePt: 25,
+                bold: true,
+                color: '1E3A8A',
+                fontName: 'Arial',
+                align: 'ctr'
             },
-            c14.workSlide
-        ];
+            lines: c14.promptLines || [],
+            bodyStyle: {
+                fontSizePt: 19,
+                bold: false,
+                color: '1E293B',
+                fontName: 'Arial',
+                align: 'l',
+                bullet: false
+            },
+            bgHex: 'FFFBEB',
+            hasImage: false
+        };
+        const slidesSpec = (Number(c14.workSlideIndex) === 0)
+            ? [c14.workSlide, promptSlide]
+            : [promptSlide, c14.workSlide];
         return await window.PptxGrader.createPptxBlob(slidesSpec, {});
     }
 

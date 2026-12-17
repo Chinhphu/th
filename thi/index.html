@@ -12,7 +12,7 @@
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js"></script>
     <script src="../shared/js/pptx-grader.js"></script>
-    <script src="exam-config.js?v=20261217-o2010"></script>
+    <script src="exam-config.js?v=20261218-v2"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -973,6 +973,102 @@
             from { opacity: 0; transform: translateY(-4px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        .tb-icon-btn.folder-on {
+            background: #15803d;
+            border-color: #86efac;
+            color: #ffffff;
+        }
+        .tb-icon-btn.folder-wait {
+            background: #b45309;
+            border-color: #fcd34d;
+            color: #ffffff;
+        }
+        .c14-prompt-card {
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 14px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #1e293b;
+            line-height: 1.48;
+        }
+        .c14-prompt-card-title {
+            font-weight: 900;
+            color: #92400e;
+            margin-bottom: 5px;
+            font-size: 0.92rem;
+        }
+        .c14-prompt-card ul {
+            margin: 0;
+            padding-left: 18px;
+            font-weight: 700;
+        }
+        .c14-prompt-card li {
+            margin: 3px 0;
+        }
+        .phase-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 13px;
+            padding: 9px 12px;
+            margin-bottom: 10px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #166534;
+        }
+        .phase-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .mini-link-btn {
+            background: transparent;
+            color: #1d4ed8;
+            font-size: 0.83rem;
+            font-weight: 800;
+            text-decoration: underline;
+            padding: 2px 4px;
+        }
+        .compact-remind-strip {
+            background: #fef9c3;
+            border: 2px solid #eab308;
+            border-radius: 13px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #713f12;
+            line-height: 1.5;
+        }
+        .folder-auto-panel {
+            background: #f0fdf4;
+            border: 2.5px solid #22c55e;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .folder-auto-hint {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #166534;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .gv-folder-box {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+        }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -986,6 +1082,9 @@
             <span id="activeStudentPill" class="tb-student-pill hidden"></span>
         </div>
         <div class="tb-right">
+            <button type="button" id="btnFolderQuick" class="tb-icon-btn hidden" title="Gắn thư mục thi để HS nộp bài 1 chạm (không mở hộp thoại Downloads)">
+                📁 Gắn thư mục
+            </button>
             <button type="button" id="btnRefreshStatus" class="tb-icon-btn" title="Cập nhật danh sách đã nộp">🔄</button>
             <button type="button" id="btnOpenTeacherModal" class="tb-icon-btn" title="Cài đặt & Đẩy hàng loạt (Giáo viên)">
                 ⚙️ GV <span id="pendingBadge" class="tb-pending-dot hidden">0</span>
@@ -1057,61 +1156,93 @@
                 ⏰ <b>Đã hơi lâu rồi</b> — em làm tới đâu nhớ bấm <span class="kbd-chip">Ctrl + S</span> lưu bài và nộp tới đó nhé!
             </div>
 
-            <div class="alert-box warn" id="c14EmbeddedNotice" style="margin-bottom:14px;">
-                📄 <b>Đề bài Câu 14 đã ghi sẵn ngay bên trong tệp tải về!</b><br>
-                Em bấm nút tải bên dưới → mở tệp trong <b>Downloads</b> → đọc đề và làm ngay trong <b id="c14AppNameInline">Word</b> (không cần chuyển qua lại trang web) → xong bấm <span class="kbd-chip">Ctrl + S</span> rồi nộp lại ở đây.
+            <!-- Tóm tắt đề bài Câu 14 ngắn gọn (3 dòng — xem nhanh khi chia đôi màn hình) -->
+            <div class="c14-prompt-card" id="c14PromptCard">
+                <div class="c14-prompt-card-title" id="c14PromptCardTitle">📋 Yêu cầu Câu 14 (cũng có sẵn bên trong tệp tải về):</div>
+                <ul id="c14PromptCardList"></ul>
             </div>
 
-            <!-- 2.1 Tải tệp phôi mang sẵn STT_HoTen & Đề bài -->
-            <button type="button" id="btnDownloadStarter" class="btn-primary">
-                📥 Tải tệp đề &amp; bài làm về máy
-            </button>
-            <div style="text-align:right;">
-                <button type="button" id="btnRedownloadStarter" class="redownload-link hidden">
-                    Tải lại tệp nếu lỡ xóa
+            <!-- PHA 2A: CHƯA TẢI TỆP — CHỈ HIỆN 1 NÚT TO DUY NHẤT -->
+            <div id="c14PhaseDownload">
+                <button type="button" id="btnDownloadStarter" class="btn-primary" style="min-height:60px;font-size:1.08rem;">
+                    📥 BƯỚC 1: TẢI TỆP LÀM BÀI
                 </button>
-            </div>
-            <div class="enable-edit-callout">
-                🟨 <b>QUAN TRỌNG KHI MỞ TỆP:</b> Nếu thấy thanh màu vàng trên đầu, em bấm ngay nút <span class="yellow-bar-chip">Enable Editing</span> để mở khóa nút bấm!
-            </div>
-            <div class="quick-tips-box" id="c14QuickTipsBox"></div>
-
-            <!-- 2.2 Khung chọn / kéo thả tệp nộp -->
-            <div id="fileDropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn tệp bài làm để nộp">
-                <div class="dz-icon" id="dzIcon">📂</div>
-                <div class="dz-title" id="dzTitle">Bấm vào đây để chọn tệp bài làm trong Downloads</div>
-                <div class="dz-sub" id="dzSub">Lưu bài bằng Ctrl + S trước khi chọn tệp nhé!</div>
-                <input type="file" id="examFileInput" class="hidden">
-            </div>
-
-            <div id="fileFeedbackBox" class="alert-box hidden"></div>
-
-            <!-- Cảnh báo chọn nhầm tên bạn ca trước (có nút xác nhận nếu cố ý) -->
-            <div id="mismatchWarnBox" class="alert-box warn hidden">
-                <div id="mismatchWarnText"></div>
-                <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer;">
-                    <input type="checkbox" id="chkAllowMismatch">
-                    <span>Em chắc chắn đây là bài làm của em (chỉ bị khác tên tệp)</span>
-                </label>
-            </div>
-
-            <!-- Cảnh báo mềm phát hiện lỡ xóa mất hình / chữ (có nút tải lại phôi & ô xác nhận nếu hết giờ) -->
-            <div id="deletedContentWarnBox" class="alert-box warn hidden">
-                <div id="deletedContentWarnText"></div>
-                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                    <button type="button" id="btnWarnRedownload" class="btn-secondary" style="width:auto;min-height:36px;padding:6px 12px;font-size:0.84rem;">
-                        📥 Tải lại tệp phôi mới để làm lại
+                <div style="text-align:center;margin-top:8px;">
+                    <button type="button" id="btnSkipToSubmitPhase" class="mini-link-btn" style="color:#64748b;">
+                        Đã tải sẵn tệp rồi? Chuyển thẳng sang bước Nộp bài ➔
                     </button>
                 </div>
-                <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer;">
-                    <input type="checkbox" id="chkAllowDeleted">
-                    <span>Em đã báo Thầy/Cô và vẫn muốn nộp tệp này</span>
-                </label>
             </div>
 
-            <button type="button" id="btnSubmitExam" class="btn-success" disabled>
-                ✅ NỘP BÀI THI
-            </button>
+            <!-- PHA 2B: ĐÃ TẢI TỆP — ĐẨY KHUNG NỘP BÀI LÊN GIỮA MÀN HÌNH (0 CUỘN TRANG) -->
+            <div id="c14PhaseSubmit" class="hidden">
+                <div class="phase-bar">
+                    <span id="c14DownloadedLabel">✅ Đã tải tệp bài làm</span>
+                    <div class="phase-bar-actions">
+                        <button type="button" id="btnToggleQuickTips" class="mini-link-btn">💡 Mẹo nhanh</button>
+                        <button type="button" id="btnRedownloadStarter" class="mini-link-btn">📥 Tải lại</button>
+                    </div>
+                </div>
+
+                <div class="compact-remind-strip" id="c14CompactRemind">
+                    🟨 Mở tệp bấm <span class="yellow-bar-chip">Enable Editing</span> → Làm xong bấm <span class="kbd-chip">Ctrl + S</span> · Lỡ xóa bấm <span class="kbd-chip">↶</span> góc trên trái!
+                </div>
+                <div class="quick-tips-box hidden" id="c14QuickTipsBox"></div>
+
+                <!-- CHẾ ĐỘ 1 CHẠM KHI GV ĐÃ GẮN THƯ MỤC THI -->
+                <div id="folderAutoSubmitPanel" class="folder-auto-panel hidden">
+                    <div class="folder-auto-hint" id="folderAutoHint">
+                        📁 Mở tệp trong thư mục đã gắn → làm bài xong bấm <span class="kbd-chip">Ctrl + S</span> → bấm nút xanh bên dưới để nộp ngay!
+                    </div>
+                    <button type="button" id="btnFolderAutoSubmit" class="btn-success" style="min-height:62px;font-size:1.12rem;">
+                        ✅ BƯỚC 2: ĐÃ LƯU (Ctrl + S) — NỘP BÀI NGAY
+                    </button>
+                    <div style="margin-top:8px;">
+                        <button type="button" id="btnShowManualDropzone" class="mini-link-btn" style="color:#475569;">
+                            📂 Hoặc chọn tệp thủ công...
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CHẾ ĐỘ CHỌN TỆP THỦ CÔNG (MẶC ĐỊNH DOWNLOADS HOẶC DỰ PHÒNG) -->
+                <div id="manualDropzoneArea">
+                    <div id="fileDropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn tệp bài làm để nộp">
+                        <div class="dz-icon" id="dzIcon">📂</div>
+                        <div class="dz-title" id="dzTitle">Bấm vào đây để chọn tệp bài làm trong Downloads</div>
+                        <div class="dz-sub" id="dzSub">Lưu bài bằng Ctrl + S trước khi chọn tệp nhé!</div>
+                        <input type="file" id="examFileInput" class="hidden">
+                    </div>
+                </div>
+
+                <div id="fileFeedbackBox" class="alert-box hidden"></div>
+
+                <!-- Cảnh báo chọn nhầm tên bạn ca trước (có nút xác nhận nếu cố ý) -->
+                <div id="mismatchWarnBox" class="alert-box warn hidden">
+                    <div id="mismatchWarnText"></div>
+                    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer;">
+                        <input type="checkbox" id="chkAllowMismatch">
+                        <span>Em chắc chắn đây là bài làm của em (chỉ bị khác tên tệp)</span>
+                    </label>
+                </div>
+
+                <!-- Cảnh báo mềm phát hiện lỡ xóa mất hình / chữ (có nút tải lại phôi & ô xác nhận nếu hết giờ) -->
+                <div id="deletedContentWarnBox" class="alert-box warn hidden">
+                    <div id="deletedContentWarnText"></div>
+                    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                        <button type="button" id="btnWarnRedownload" class="btn-secondary" style="width:auto;min-height:36px;padding:6px 12px;font-size:0.84rem;">
+                            📥 Tải lại tệp phôi mới để làm lại
+                        </button>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer;">
+                        <input type="checkbox" id="chkAllowDeleted">
+                        <span>Em đã báo Thầy/Cô và vẫn muốn nộp tệp này</span>
+                    </label>
+                </div>
+
+                <button type="button" id="btnSubmitExam" class="btn-success" disabled>
+                    ✅ NỘP BÀI THI
+                </button>
+            </div>
 
             <div class="skip-c14-wrap">
                 <button type="button" id="btnOpenSupportModal" class="btn-skip-c14" title="Tùy chọn dành riêng cho Giáo viên (Hỗ trợ TT27 / Kiểm tra bổ sung / Hết giờ)">
@@ -1287,6 +1418,25 @@
                     <span>Bật Câu 13 (2 câu trắc nghiệm tình huống trước khi nộp file)</span>
                 </label>
 
+                <div class="gv-folder-box" id="gvFolderBox">
+                    <div style="font-weight:900;font-size:0.9rem;color:#14213d;margin-bottom:4px;">📁 Thư mục thi 1 chạm (Chrome / Edge — tùy chọn)</div>
+                    <div id="gvFolderStatus" style="font-size:0.83rem;font-weight:700;color:#475569;margin-bottom:8px;">
+                        Chưa gắn — đang dùng thư mục Downloads mặc định.
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" id="btnPickExamFolder" class="btn-primary" style="flex:1;min-height:40px;font-size:0.88rem;">
+                            📁 Chọn thư mục thi
+                        </button>
+                        <button type="button" id="btnClearExamFolder" class="btn-secondary hidden" style="width:auto;min-height:40px;padding:6px 12px;font-size:0.86rem;">
+                            ✖ Bỏ gắn
+                        </button>
+                    </div>
+                    <label style="display:flex;align-items:flex-start;gap:8px;margin-top:9px;font-weight:700;font-size:0.82rem;color:#334155;cursor:pointer;">
+                        <input type="checkbox" id="chkFolderBrowserDl" style="margin-top:2px;">
+                        <span>Trình duyệt đã đặt thư mục tải mặc định = thư mục này (tải hiện bong bóng mở nhanh 1 click; tắt = web tự ghi thẳng vào thư mục đã gắn)</span>
+                    </label>
+                </div>
+
                 <label class="field-label" for="bookmarkUrlBox">Link nhanh giữ sẵn Lớp & Tuần (để ghim trên 10 máy / 2 laptop):</label>
                 <input type="text" id="bookmarkUrlBox" class="field-input" readonly onclick="this.select()">
             </div>
@@ -1321,6 +1471,7 @@
         const LS_PENDING_C13 = 'bgtieu_hoc_examhub_pending_c13_v1';
         const LS_SUBMITTED_CACHE = 'bgtieu_hoc_examhub_submitted_cache_v1';
         const LS_EXTRA_STUDENTS = 'bgtieu_hoc_examhub_extra_students_v1';
+        const LS_FOLDER_BROWSER_DL = 'bgtieu_hoc_examhub_folder_browser_dl_v1';
         const SS_CLASS_KEY = 'bgtieu_hoc_examhub_class_v1';
         const SS_FILTER_KEY = 'bgtieu_hoc_examhub_filter_v1';
         const SS_ENABLE_C13 = 'bgtieu_hoc_examhub_enable_c13_v1';
@@ -1351,6 +1502,10 @@
             c14AutoScore: '',
             c14Detail: '',
             c14SupportMode: '', // '' | 'guided' (Nấc 1, trần 1.0) | 'retake' (Nấc 2, trần 1.5)
+            folderHandle: null,
+            folderGranted: false,
+            folderUseBrowserDownload: false,
+            forceManualDropzone: false,
             turnStartedAt: 0,
             c13FinishedAt: 0,
             isSubmitting: false
@@ -1518,6 +1673,289 @@
             const g = m ? Number(m[1]) : 0;
             if (g === 4 || g === 5) return g;
             return (Number(fallbackGrade) === 4) ? 4 : 5;
+        }
+
+        /* ================= GẮN THƯ MỤC THI 1 CHẠM (FILE SYSTEM ACCESS API — KHÔNG HARDCODE) ================= */
+        const supportsFolderApi = typeof window.showDirectoryPicker === 'function';
+
+        function openFolderIdb() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
+                const req = indexedDB.open('ExamHubFolderDB_v1', 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains('handles')) db.createObjectStore('handles');
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveFolderHandleToIdb(handle) {
+            try {
+                const db = await openFolderIdb();
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction('handles', 'readwrite');
+                    const store = tx.objectStore('handles');
+                    if (handle) store.put(handle, 'examDir');
+                    else store.delete('examDir');
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            } catch (_) {}
+        }
+
+        async function loadFolderHandleFromIdb() {
+            try {
+                const db = await openFolderIdb();
+                return await new Promise((resolve) => {
+                    const tx = db.transaction('handles', 'readonly');
+                    const req = tx.objectStore('handles').get('examDir');
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function isFolderModeActive() {
+            return Boolean(supportsFolderApi && state.folderHandle && state.folderGranted);
+        }
+
+        function updateFolderUi() {
+            const topBtn = document.getElementById('btnFolderQuick');
+            const gvBox = document.getElementById('gvFolderBox');
+            const gvStatus = document.getElementById('gvFolderStatus');
+            const clearBtn = document.getElementById('btnClearExamFolder');
+            const chkDl = document.getElementById('chkFolderBrowserDl');
+
+            if (chkDl) chkDl.checked = !!state.folderUseBrowserDownload;
+
+            if (!supportsFolderApi) {
+                if (topBtn) topBtn.classList.add('hidden');
+                if (gvBox) gvBox.classList.add('hidden');
+                refreshC14PhaseUi();
+                return;
+            }
+
+            if (topBtn) {
+                topBtn.classList.remove('hidden', 'folder-on', 'folder-wait');
+                if (state.folderHandle && state.folderGranted) {
+                    topBtn.classList.add('folder-on');
+                    topBtn.textContent = `🟢 📁 ${state.folderHandle.name}`;
+                    topBtn.title = `Đang gắn thư mục "${state.folderHandle.name}" — HS nộp bài 1 chạm`;
+                } else if (state.folderHandle && !state.folderGranted) {
+                    topBtn.classList.add('folder-wait');
+                    topBtn.textContent = `🔓 📁 ${state.folderHandle.name}`;
+                    topBtn.title = `Bấm để cấp lại quyền cho thư mục "${state.folderHandle.name}"`;
+                } else {
+                    topBtn.textContent = '📁 Gắn thư mục';
+                    topBtn.title = 'Gắn 1 thư mục riêng (VD Downloads\\BaiThi hoặc D:\\BaiThi) để HS nộp bài 1 chạm';
+                }
+            }
+
+            if (gvStatus) {
+                if (state.folderHandle && state.folderGranted) {
+                    gvStatus.style.color = '#15803d';
+                    gvStatus.textContent = `🟢 Đang gắn thư mục: "${state.folderHandle.name}" — HS nộp bài chỉ cần bấm 1 nút xanh!`;
+                } else if (state.folderHandle && !state.folderGranted) {
+                    gvStatus.style.color = '#b45309';
+                    gvStatus.textContent = `🔓 Đã nhớ thư mục "${state.folderHandle.name}" — bấm "Chọn thư mục thi" hoặc nút trên thanh đỉnh để bật lại quyền.`;
+                } else {
+                    gvStatus.style.color = '#475569';
+                    gvStatus.textContent = 'Chưa gắn — đang dùng thư mục Downloads mặc định (an toàn cho mọi trình duyệt).';
+                }
+            }
+            if (clearBtn) clearBtn.classList.toggle('hidden', !state.folderHandle);
+            refreshC14PhaseUi();
+        }
+
+        async function restoreSavedFolderHandle() {
+            if (!supportsFolderApi) { updateFolderUi(); return; }
+            try {
+                state.folderUseBrowserDownload = localStorage.getItem(LS_FOLDER_BROWSER_DL) === '1';
+            } catch (_) {}
+            const saved = await loadFolderHandleFromIdb();
+            if (saved) {
+                state.folderHandle = saved;
+                try {
+                    const perm = await saved.queryPermission({ mode: 'readwrite' });
+                    state.folderGranted = (perm === 'granted');
+                } catch (_) {
+                    state.folderGranted = false;
+                }
+            }
+            updateFolderUi();
+        }
+
+        async function ensureFolderPermission(handle, interactive = true) {
+            if (!handle) return false;
+            try {
+                let perm = await handle.queryPermission({ mode: 'readwrite' });
+                if (perm === 'granted') return true;
+                if (interactive) {
+                    perm = await handle.requestPermission({ mode: 'readwrite' });
+                    return perm === 'granted';
+                }
+            } catch (_) {}
+            return false;
+        }
+
+        async function pickExamFolderInteractive() {
+            if (!supportsFolderApi) {
+                window.showToast('⚠️ Trình duyệt này chưa hỗ trợ gắn thư mục — tiếp tục dùng Downloads bình thường!', 'warn');
+                return;
+            }
+            try {
+                // Nếu đã nhớ thư mục cũ mà chỉ thiếu quyền thì xin lại quyền nhanh trong 1 click
+                if (state.folderHandle && !state.folderGranted) {
+                    const ok = await ensureFolderPermission(state.folderHandle, true);
+                    if (ok) {
+                        state.folderGranted = true;
+                        updateFolderUi();
+                        window.showToast(`🟢 Đã kết nối lại thư mục "${state.folderHandle.name}"!`, 'ok');
+                        return;
+                    }
+                }
+                const picked = await window.showDirectoryPicker({ mode: 'readwrite' });
+                const granted = await ensureFolderPermission(picked, true);
+                if (!granted) {
+                    window.showToast('⚠️ Chưa được cấp quyền đọc/ghi cho thư mục này.', 'warn');
+                    return;
+                }
+                state.folderHandle = picked;
+                state.folderGranted = true;
+                await saveFolderHandleToIdb(picked);
+                updateFolderUi();
+                window.showToast(`🟢 Đã gắn thư mục "${picked.name}" — HS nộp bài 1 chạm!`, 'ok');
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+                window.showToast('⚠️ Không chọn được thư mục này (lưu ý: chọn thư mục con như Downloads\\BaiThi hoặc D:\\BaiThi, không chọn thư mục gốc Downloads).', 'warn');
+            }
+        }
+
+        async function clearExamFolder() {
+            state.folderHandle = null;
+            state.folderGranted = false;
+            await saveFolderHandleToIdb(null);
+            updateFolderUi();
+            window.showToast('ℹ️ Đã bỏ gắn thư mục — quay về chế độ Downloads mặc định.', 'info');
+        }
+
+        function refreshC14PhaseUi() {
+            const phaseDl = document.getElementById('c14PhaseDownload');
+            const phaseSub = document.getElementById('c14PhaseSubmit');
+            const folderPanel = document.getElementById('folderAutoSubmitPanel');
+            const manualArea = document.getElementById('manualDropzoneArea');
+            const submitBtn = document.getElementById('btnSubmitExam');
+            const btnDl = document.getElementById('btnDownloadStarter');
+            const dlLabel = document.getElementById('c14DownloadedLabel');
+            const folderHint = document.getElementById('folderAutoHint');
+
+            if (!phaseDl || !phaseSub) return;
+
+            const activeFolder = isFolderModeActive();
+            if (btnDl && !state.starterDownloaded) {
+                btnDl.disabled = false;
+                btnDl.innerHTML = activeFolder
+                    ? (state.folderUseBrowserDownload
+                        ? `📥 BƯỚC 1: TẢI BÀI LÀM (${esc(state.starterFileName)})`
+                        : `📥 BƯỚC 1: TẠO BÀI LÀM VÀO THƯ MỤC "${esc(state.folderHandle.name)}"`)
+                    : `📥 BƯỚC 1: TẢI TỆP LÀM BÀI (${esc(state.starterFileName)})`;
+            }
+
+            phaseDl.classList.toggle('hidden', !!state.starterDownloaded);
+            phaseSub.classList.toggle('hidden', !state.starterDownloaded);
+
+            if (dlLabel) {
+                dlLabel.textContent = activeFolder && !state.folderUseBrowserDownload
+                    ? `✅ Đã tạo trong "${state.folderHandle.name}": ${state.starterFileName}`
+                    : `✅ Đã tải: ${state.starterFileName}`;
+            }
+
+            const showAutoPanel = activeFolder && !state.forceManualDropzone;
+            if (folderPanel) folderPanel.classList.toggle('hidden', !showAutoPanel);
+            if (folderHint && activeFolder) {
+                folderHint.innerHTML = state.folderUseBrowserDownload
+                    ? `📁 Mở tệp vừa tải (góc trên phải) → làm bài xong bấm <span class="kbd-chip">Ctrl + S</span> → bấm nút xanh bên dưới để nộp ngay!`
+                    : `📁 Mở tệp <code>${esc(state.starterFileName)}</code> trong thư mục <b>${esc(state.folderHandle.name)}</b> → làm xong bấm <span class="kbd-chip">Ctrl + S</span> → bấm nút xanh bên dưới!`;
+            }
+            if (manualArea) manualArea.classList.toggle('hidden', showAutoPanel);
+            if (submitBtn) {
+                // Ở chế độ 1 chạm: ẩn nút NỘP thường trừ khi đang cần xác nhận cảnh báo (hoặc đã mở chọn thủ công)
+                const needManualConfirmBtn = Boolean(state.selectedFile && (state.selectedFileDeletedWarn || state.selectedFileMismatch));
+                submitBtn.classList.toggle('hidden', showAutoPanel && !needManualConfirmBtn);
+            }
+        }
+
+        async function autoReadAndSubmitFromFolder() {
+            if (state.isSubmitting || !state.selectedStudent) return;
+            if (!isFolderModeActive()) {
+                window.showToast('⚠️ Chưa gắn thư mục thi — hãy chọn tệp thủ công!', 'warn');
+                state.forceManualDropzone = true;
+                refreshC14PhaseUi();
+                return;
+            }
+            const okPerm = await ensureFolderPermission(state.folderHandle, true);
+            if (!okPerm) {
+                state.folderGranted = false;
+                updateFolderUi();
+                window.showToast('⚠️ Quyền đọc thư mục đã hết — bấm nút thư mục trên thanh đỉnh để bật lại.', 'warn');
+                return;
+            }
+
+            const exam = getGradeExam(state.grade);
+            const btn = document.getElementById('btnFolderAutoSubmit');
+            const origText = btn ? btn.textContent : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = `⏳ Đang tìm bài của em trong "${state.folderHandle.name}"...`;
+            }
+
+            try {
+                const targetStt = Number(state.selectedStudent.stt);
+                const exactLower = String(state.starterFileName || '').toLowerCase();
+                const extSuffix = '.' + String(exam.ext || '').toLowerCase();
+                const candidates = [];
+
+                for await (const [entryName, handle] of state.folderHandle.entries()) {
+                    if (!handle || handle.kind !== 'file') continue;
+                    const cleanName = String(entryName || '').trim();
+                    if (!cleanName || cleanName.startsWith('~$')) continue;
+                    if (!cleanName.toLowerCase().endsWith(extSuffix)) continue;
+
+                    const isExact = cleanName.toLowerCase() === exactLower;
+                    const sttMatch = cleanName.match(/^(\d{1,3})_/);
+                    const matchesStt = Boolean(sttMatch && Number(sttMatch[1]) === targetStt);
+                    if (!isExact && !matchesStt) continue;
+
+                    try {
+                        const f = await handle.getFile();
+                        candidates.push({ file: f, isExact, lastModified: Number(f.lastModified) || 0 });
+                    } catch (_) {}
+                }
+
+                if (candidates.length === 0) {
+                    setFileAlert('danger',
+                        `⚠️ Chưa thấy tệp của em (<b>${esc(state.starterFileName)}</b>) trong thư mục <b>${esc(state.folderHandle.name)}</b>!<br>` +
+                        `Em kiểm tra lại xem đã mở đúng tệp và bấm <span class="kbd-chip">Ctrl + S</span> chưa (hoặc bấm <b>Hoặc chọn tệp thủ công...</b> bên dưới).`);
+                    return;
+                }
+
+                // Ưu tiên tệp mới sửa nhất (tự nhận cả bản tải lại có đuôi (1) nếu em làm trên bản mới)
+                candidates.sort((a, b) => (b.lastModified - a.lastModified) || (Number(b.isExact) - Number(a.isExact)));
+                const best = candidates[0].file;
+
+                await handleSelectedExamFile(best, { autoSubmitOnClean: true });
+            } catch (err) {
+                setFileAlert('danger', '⚠️ Không đọc được thư mục bài thi (' + esc(err && err.message || err) + '). Em hãy bấm chọn tệp thủ công bên dưới!');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = origText || '✅ BƯỚC 2: ĐÃ LƯU (Ctrl + S) — NỘP BÀI NGAY';
+                }
+            }
         }
 
         /* ================= LƯU TẠM OFFLINE (DỰ PHÒNG CHO 2 LAPTOP 5G) ================= */
@@ -1866,6 +2304,7 @@
             state.c14AutoScore = '';
             state.c14Detail = '';
             state.c14SupportMode = '';
+            state.forceManualDropzone = false;
             state.starterDownloaded = false;
             state.starterSha256 = '';
             state.turnStartedAt = Date.now();
@@ -2058,19 +2497,30 @@
         function prepareC14Step(exam) {
             document.getElementById('c14Title').textContent = exam.c14.title;
             document.getElementById('c14AppBadge').textContent = `${exam.appIcon} ${exam.appName} (.${exam.ext})`;
-            const inlineApp = document.getElementById('c14AppNameInline');
-            if (inlineApp) inlineApp.textContent = exam.appName;
+
+            const promptTitleEl = document.getElementById('c14PromptCardTitle');
+            const promptListEl = document.getElementById('c14PromptCardList');
+            if (promptTitleEl) {
+                promptTitleEl.textContent = Number(state.grade) === 4
+                    ? '📋 Yêu cầu Câu 14 (Làm ngay trên Trang 1 PowerPoint):'
+                    : '📋 Yêu cầu Câu 14 (Làm ngay bên dưới dòng ngăn cách trong Word):';
+            }
+            if (promptListEl) {
+                const lines = (exam.c14 && Array.isArray(exam.c14.promptLines)) ? exam.c14.promptLines : [];
+                promptListEl.innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join('');
+            }
 
             const tipsBox = document.getElementById('c14QuickTipsBox');
             if (tipsBox) {
+                tipsBox.classList.add('hidden');
                 if (Number(state.grade) === 4) {
                     tipsBox.innerHTML =
                         '<b>💡 Mẹo làm PowerPoint cực nhanh (không cần kéo chuột bôi đen):</b>' +
                         '<ul>' +
-                        '<li>Mở tệp ở <b>Downloads</b> → bấm sang <b>Trang 2</b> ở cột bên trái.</li>' +
+                        '<li>Mở tệp lên là <b>làm ngay trên Trang 1</b> (không cần chuyển trang).</li>' +
                         '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào dòng chữ → bấm <span class="kbd-chip">Ctrl + A</span> → <b>nhấc tay khỏi bàn phím</b> → bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>' +
                         '<li><b>Lỡ xóa mất chữ?</b> Đừng bấm lưu! Bấm ngay mũi tên quay ngược <span class="kbd-chip">↶</span> ở góc trên cùng bên trái (hoặc <span class="kbd-chip">Ctrl + Z</span>).</li>' +
-                        '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi chọn tệp bên dưới để nộp!</li>' +
+                        '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi bấm <b>NỘP BÀI</b>!</li>' +
                         '</ul>';
                 } else {
                     tipsBox.innerHTML =
@@ -2079,22 +2529,19 @@
                         '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b>) → <b>nhấc tay khỏi bàn phím</b> → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
                         '<li><b>Đặt ảnh kiểu Square:</b> Nháy vào ảnh → mở thẻ <b>Format / Picture Format</b> trên cùng → <b>Wrap Text</b> → chọn <b>Square</b> (hoặc bấm nút nổi góc ảnh → Square).</li>' +
                         '<li><b>Lỡ xóa mất chữ hoặc hình que kem?</b> Đừng bấm lưu! Bấm ngay mũi tên quay ngược <span class="kbd-chip">↶</span> ở góc trên cùng bên trái (hoặc <span class="kbd-chip">Ctrl + Z</span>).</li>' +
-                        '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi chọn tệp bên dưới để nộp!</li>' +
+                        '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi bấm <b>NỘP BÀI</b>!</li>' +
                         '</ul>';
                 }
             }
-
-            const btnDl = document.getElementById('btnDownloadStarter');
-            btnDl.disabled = false;
-            btnDl.innerHTML = `📥 Tải tệp đề &amp; bài làm (${esc(state.starterFileName)})`;
-            document.getElementById('btnRedownloadStarter').classList.add('hidden');
 
             const fileInput = document.getElementById('examFileInput');
             fileInput.value = '';
             fileInput.accept = '.' + exam.ext;
 
+            state.forceManualDropzone = false;
             updateSupportTriggerUi();
             resetFileDropzoneUi();
+            refreshC14PhaseUi();
             document.getElementById('btnSubmitExam').disabled = true;
             startSoftNudgeTimer();
         }
@@ -2232,7 +2679,7 @@
 
         async function triggerStarterDownload(isRedownload = false) {
             const btnDl = document.getElementById('btnDownloadStarter');
-            if (!isRedownload) {
+            if (!isRedownload && btnDl) {
                 btnDl.disabled = true;
                 btnDl.textContent = '⏳ Đang tạo tệp bài làm...';
             }
@@ -2242,29 +2689,72 @@
                 const bytes = new Uint8Array(await blob.arrayBuffer());
                 state.starterSha256 = await sha256BytesHex(bytes);
 
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = state.starterFileName;
-                document.body.appendChild(a);
-                a.click();
-                setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 800);
+                let wroteDirectToFolder = false;
+                let writtenName = state.starterFileName;
+
+                if (isFolderModeActive() && !state.folderUseBrowserDownload) {
+                    const okPerm = await ensureFolderPermission(state.folderHandle, true);
+                    if (okPerm) {
+                        const writeNamedFile = async (fName) => {
+                            const fh = await state.folderHandle.getFileHandle(fName, { create: true });
+                            const writable = await fh.createWritable();
+                            await writable.write(bytes);
+                            await writable.close();
+                        };
+                        try {
+                            await writeNamedFile(state.starterFileName);
+                            wroteDirectToFolder = true;
+                        } catch (lockErr) {
+                            // Nếu tệp cũ đang mở khóa (lúc tải lại phôi mới), tạo bản đánh số (2)..(9)
+                            const dotIdx = state.starterFileName.lastIndexOf('.');
+                            const base = dotIdx > 0 ? state.starterFileName.slice(0, dotIdx) : state.starterFileName;
+                            const ext = dotIdx > 0 ? state.starterFileName.slice(dotIdx) : '';
+                            for (let n = 2; n <= 9; n++) {
+                                try {
+                                    const alt = `${base} (${n})${ext}`;
+                                    await writeNamedFile(alt);
+                                    writtenName = alt;
+                                    wroteDirectToFolder = true;
+                                    break;
+                                } catch (_) {}
+                            }
+                        }
+                    } else {
+                        state.folderGranted = false;
+                        updateFolderUi();
+                    }
+                }
+
+                if (!wroteDirectToFolder) {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = state.starterFileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 800);
+                }
 
                 state.starterDownloaded = true;
-                if (!isRedownload) {
-                    // Khóa 4 giây chống bấm đúp tải trùng (1), (2)
-                    btnDl.textContent = '✅ Đã tải vào Downloads (đợi 4 giây...)';
-                    setTimeout(() => {
-                        btnDl.textContent = `✅ Đã tải: ${state.starterFileName}`;
-                        btnDl.disabled = true;
-                        document.getElementById('btnRedownloadStarter').classList.remove('hidden');
-                    }, 4000);
+                refreshC14PhaseUi();
+                const dlLabel = document.getElementById('c14DownloadedLabel');
+                if (dlLabel && wroteDirectToFolder) {
+                    dlLabel.textContent = `✅ Đã tạo trong "${state.folderHandle.name}": ${writtenName}`;
+                }
+                if (isRedownload) {
+                    window.showToast(wroteDirectToFolder
+                        ? `📥 Đã tạo lại tệp ${writtenName} trong "${state.folderHandle.name}"!`
+                        : '📥 Đã tải lại tệp mới vào Downloads!', 'info');
                 } else {
-                    window.showToast('📥 Đã tải lại tệp vào Downloads!', 'info');
+                    window.showToast(wroteDirectToFolder
+                        ? `✅ Đã tạo tệp trong thư mục "${state.folderHandle.name}"!`
+                        : '✅ Đã tải tệp! Bấm mở ở góc trên phải hoặc trong Downloads.', 'ok');
                 }
             } catch (err) {
-                btnDl.disabled = false;
-                btnDl.textContent = `📥 Tải tệp bài làm (${state.starterFileName})`;
+                if (btnDl) {
+                    btnDl.disabled = false;
+                    btnDl.textContent = `📥 BƯỚC 1: TẢI TỆP LÀM BÀI (${state.starterFileName})`;
+                }
                 window.showToast('❌ Lỗi tạo tệp mẫu: ' + err.message, 'error');
             }
         }
@@ -2333,8 +2823,9 @@
                         const hasAnyUnderline = sl.paragraphs.some(p => p.anyUnderline || p.underline);
                         const hasAnyBullet = sl.paragraphs.some(p => p.hasBullet);
                         if (!hasAnyColor && !hasAnyBold && !hasAnyItalic && !hasAnyUnderline && !hasAnyBullet) {
-                            // Kiểm tra xem HS có lỡ sửa nhầm trên Trang 1 (Trang đề bài) không
-                            const promptSl = (workIdx > 0 && doc.slides.length > 1) ? doc.slides[0] : null;
+                            // Kiểm tra xem HS có lỡ sửa nhầm sang trang Đề bài (Trang 2 nếu làm ở Trang 1, hoặc Trang 1 nếu làm ở Trang 2)
+                            const promptIdx = (workIdx === 0) ? 1 : 0;
+                            const promptSl = (doc.slides.length > 1) ? doc.slides[promptIdx] : null;
                             const touchedPrompt = promptSl && promptSl.paragraphs.some(p => p.hasBullet || p.anyItalic || p.anyUnderline);
                             if (touchedPrompt) {
                                 editedWrongSlide = true;
@@ -2403,8 +2894,9 @@
             };
         }
 
-        async function handleSelectedExamFile(file) {
+        async function handleSelectedExamFile(file, opts = {}) {
             if (!file) return;
+            const autoSubmitOnClean = Boolean(opts && opts.autoSubmitOnClean);
             const exam = getGradeExam(state.grade);
             const dz = document.getElementById('fileDropzone');
             const submitBtn = document.getElementById('btnSubmitExam');
@@ -2463,11 +2955,13 @@
                 const parsed = await inspectAndGradeOfficeFile(file, state.grade, state.starterSha256, stt);
 
                 if (parsed.editedWrongSlide) {
+                    const workPage = Number(exam.c14 && exam.c14.workSlideIndex) === 0 ? 1 : 2;
+                    const promptPage = workPage === 1 ? 2 : 1;
                     dz.className = 'dropzone error';
                     document.getElementById('dzIcon').textContent = '📑';
-                    document.getElementById('dzTitle').textContent = 'Em đang sửa nhầm ở Trang 1 — Hãy bấm sang Trang 2!';
-                    document.getElementById('dzSub').textContent = 'Làm bài trên Trang 2, bấm Ctrl + S rồi chọn lại tệp nhé!';
-                    setFileAlert('danger', `⚠️ <b>Trang 2 (Trang làm bài)</b> trong tệp <b>${esc(name)}</b> vẫn chưa được chỉnh sửa! Có vẻ em đang sửa nhầm trên Trang 1 (Trang đề bài).<br>Hãy mở lại <b>PowerPoint</b> → bấm sang <b>Trang 2</b> ở cột trái để định dạng → bấm <span class="kbd-chip">Ctrl + S</span> rồi chọn lại tệp nhé!`);
+                    document.getElementById('dzTitle').textContent = `Em đang sửa nhầm ở Trang ${promptPage} — Hãy làm trên Trang ${workPage}!`;
+                    document.getElementById('dzSub').textContent = `Làm bài trên Trang ${workPage}, bấm Ctrl + S rồi nộp lại nhé!`;
+                    setFileAlert('danger', `⚠️ <b>Trang ${workPage} (Trang làm bài)</b> trong tệp <b>${esc(name)}</b> vẫn chưa được chỉnh sửa! Có vẻ em đang sửa nhầm trên Trang ${promptPage} (Trang đề bài).<br>Hãy mở lại <b>PowerPoint</b> → bấm sang <b>Trang ${workPage}</b> để định dạng → bấm <span class="kbd-chip">Ctrl + S</span> rồi nộp lại nhé!`);
                     return;
                 }
 
@@ -2476,7 +2970,7 @@
                     document.getElementById('dzIcon').textContent = '💾';
                     document.getElementById('dzTitle').textContent = 'Tệp chưa có thay đổi — Em nhớ bấm Ctrl + S!';
                     document.getElementById('dzSub').textContent = 'Bấm chọn lại tệp sau khi đã lưu bài';
-                    setFileAlert('danger', `⚠️ Tệp <b>${esc(name)}</b> vẫn y nguyên như tệp gốc chưa sửa!<br>Em hãy quay lại <b>${exam.appName}</b>, kiểm tra đã bấm thanh vàng <b>Enable Editing</b>, chỉnh định dạng xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi chọn lại tệp nhé!`);
+                    setFileAlert('danger', `⚠️ Tệp <b>${esc(name)}</b> vẫn y nguyên như tệp gốc chưa sửa!<br>Em hãy quay lại <b>${exam.appName}</b>, kiểm tra đã bấm thanh vàng <b>Enable Editing</b>, chỉnh định dạng xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi bấm nộp lại nhé!`);
                     return;
                 }
 
@@ -2517,13 +3011,25 @@
                     setFileAlert('ok', '✅ Tệp hợp lệ và sẵn sàng nộp! Em hãy bấm nút xanh <b>NỘP BÀI THI</b> bên dưới.');
                 }
 
+                refreshC14PhaseUi();
                 updateSubmitButtonState();
+
+                if (autoSubmitOnClean && canSubmitSelectedFile()) {
+                    await submitCurrentStudentExam();
+                }
             } catch (err) {
                 dz.className = 'dropzone error';
                 document.getElementById('dzIcon').textContent = '❌';
-                document.getElementById('dzTitle').textContent = 'Không đọc được tệp này';
-                document.getElementById('dzSub').textContent = 'Hãy bấm chọn lại tệp khác';
-                setFileAlert('danger', '⚠️ Tệp không đúng cấu trúc ' + exam.appName + ' hoặc bị hỏng (' + esc(err.message) + ').');
+                const isLocked = err && (err.name === 'NotReadableError' || /lock|permission|readable/i.test(String(err.message || '')));
+                if (isLocked) {
+                    document.getElementById('dzTitle').textContent = `${exam.appName} đang mở khóa tệp này`;
+                    document.getElementById('dzSub').textContent = `Đóng ${exam.appName} rồi bấm nộp lại nhé!`;
+                    setFileAlert('danger', `⚠️ Tệp <b>${esc(name)}</b> đang bị <b>${exam.appName}</b> khóa chưa cho đọc!<br>Em bấm nút <b>✖</b> đóng <b>${exam.appName}</b> lại (nhớ chọn <b>Save</b> nếu máy hỏi) rồi bấm nút nộp lại nhé!`);
+                } else {
+                    document.getElementById('dzTitle').textContent = 'Không đọc được tệp này';
+                    document.getElementById('dzSub').textContent = 'Hãy bấm chọn lại tệp khác';
+                    setFileAlert('danger', '⚠️ Tệp không đúng cấu trúc ' + exam.appName + ' hoặc bị hỏng (' + esc(err.message) + ').');
+                }
             }
         }
 
@@ -2871,6 +3377,7 @@
             state.c14AutoScore = '';
             state.c14Detail = '';
             state.c14SupportMode = '';
+            state.forceManualDropzone = false;
             state.starterDownloaded = false;
             state.starterSha256 = '';
             state.turnStartedAt = 0;
@@ -3282,9 +3789,35 @@
                 setStep(2);
             };
 
-            // Tải tệp phôi
+            // Tải tệp phôi & chuyển pha 2A <-> 2B + chế độ thư mục 1 chạm
             document.getElementById('btnDownloadStarter').onclick = () => triggerStarterDownload(false);
             document.getElementById('btnRedownloadStarter').onclick = () => triggerStarterDownload(true);
+            document.getElementById('btnSkipToSubmitPhase').onclick = () => {
+                state.starterDownloaded = true;
+                refreshC14PhaseUi();
+            };
+            document.getElementById('btnToggleQuickTips').onclick = () => {
+                const box = document.getElementById('c14QuickTipsBox');
+                if (box) box.classList.toggle('hidden');
+            };
+            document.getElementById('btnFolderAutoSubmit').onclick = autoReadAndSubmitFromFolder;
+            document.getElementById('btnShowManualDropzone').onclick = () => {
+                state.forceManualDropzone = true;
+                refreshC14PhaseUi();
+            };
+            document.getElementById('btnFolderQuick').onclick = () => {
+                if (state.selectedStudent && document.getElementById('step3').classList.contains('hidden')) {
+                    if (!window.confirm('Đây là nút gắn thư mục dành cho Giáo viên. Tiếp tục?')) return;
+                }
+                pickExamFolderInteractive();
+            };
+            document.getElementById('btnPickExamFolder').onclick = pickExamFolderInteractive;
+            document.getElementById('btnClearExamFolder').onclick = clearExamFolder;
+            document.getElementById('chkFolderBrowserDl').addEventListener('change', (e) => {
+                state.folderUseBrowserDownload = !!e.target.checked;
+                try { localStorage.setItem(LS_FOLDER_BROWSER_DL, state.folderUseBrowserDownload ? '1' : '0'); } catch (_) {}
+                refreshC14PhaseUi();
+            });
 
             // Dropzone chọn tệp
             const dz = document.getElementById('fileDropzone');
@@ -3377,6 +3910,7 @@
 
             renderClassDropdown();
             bindEvents();
+            restoreSavedFolderHandle();
             refreshGasBanner();
             updatePendingBadge();
             syncTermUi();
