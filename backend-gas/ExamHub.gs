@@ -140,6 +140,10 @@ function handleSubmitExam(data) {
     ? '' : roundHalf(Number(data.c13Score));
   var c14AutoScore = (data.c14AutoScore === '' || data.c14AutoScore === null || data.c14AutoScore === undefined)
     ? '' : roundHalf(Number(data.c14AutoScore));
+  var hasIncomingC14Teacher = (data.c14TeacherScore !== '' && data.c14TeacherScore !== null && data.c14TeacherScore !== undefined);
+  var incomingC14Teacher = hasIncomingC14Teacher ? roundHalf(Number(data.c14TeacherScore)) : '';
+  var clearPrevTeacherC14 = Boolean(data.clearPrevTeacherC14);
+  var supportMode = String(data.supportMode || '').trim().toLowerCase();
   var c13Detail = String(data.c13Detail || '').trim().slice(0, 1500);
   var c14Detail = String(data.c14Detail || '').trim().slice(0, 1500);
   var fileBase64 = String(data.fileBase64 || '').trim();
@@ -256,6 +260,19 @@ function handleSubmitExam(data) {
     var finalLinkUrl = driveUrl || prevDriveLinkUrl;
 
     var statusText = driveFileId ? 'Đã nộp' : (prevFileName ? 'Đã nộp (Cập nhật C13)' : 'Chỉ có C13');
+    if (supportMode === 'guided' && driveFileId) {
+      statusText = 'Đã nộp (GV gợi mở)';
+    } else if (supportMode === 'retake' && driveFileId) {
+      statusText = 'KT bổ sung lần 2';
+    } else if (supportMode === 'oral') {
+      statusText = 'Nhận diện trực tiếp';
+    } else if (supportMode === 'timeout') {
+      statusText = prevFileName ? 'Hết giờ (Cập nhật C13)' : 'Hết giờ (Chỉ C13)';
+    }
+
+    var finalC14Teacher = hasIncomingC14Teacher
+      ? incomingC14Teacher
+      : (clearPrevTeacherC14 ? '' : prevC14Teacher);
 
     var rowValues = [
       stt,
@@ -267,7 +284,7 @@ function handleSubmitExam(data) {
       finalC13Auto,
       c14AutoScore,
       prevC13Teacher,
-      prevC14Teacher,
+      finalC14Teacher,
       '', // Cột K (Tổng TH) sẽ được ghi công thức chuẩn theo locale bên dưới
       linkText,
       savedFileName || prevFileName,

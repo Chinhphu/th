@@ -863,6 +863,101 @@
             border-color: #f59e0b;
             background: #fffbeb;
         }
+        .btn-skip-c14.armed {
+            color: #1d4ed8;
+            border-color: #3b82f6;
+            border-style: solid;
+            background: #eff6ff;
+        }
+        .support-section-title {
+            font-size: 0.84rem;
+            font-weight: 900;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin: 12px 0 8px;
+        }
+        .support-mode-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .support-mode-btn {
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            color: #0f172a;
+            transition: border-color 0.12s ease, background 0.12s ease;
+        }
+        .support-mode-btn:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .support-mode-btn.active {
+            border-color: #2563eb;
+            background: #dbeafe;
+        }
+        .support-mode-head {
+            font-size: 0.93rem;
+            font-weight: 900;
+            color: #14213d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .support-mode-desc {
+            font-size: 0.81rem;
+            font-weight: 700;
+            color: #475569;
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+        .oral-btn-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        .btn-oral-action {
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: #fffbeb;
+            border: 2px solid #fcd34d;
+            color: #78350f;
+            font-size: 0.88rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .btn-oral-action:hover {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+        .btn-oral-action.timeout {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+        .btn-oral-action.timeout:hover {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+        .oral-score-pill {
+            background: #ffffff;
+            border: 1.5px solid currentColor;
+            border-radius: 999px;
+            padding: 2px 9px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
         .nudge-banner {
             background: #fffbeb;
             border: 2.5px solid #f59e0b;
@@ -1005,8 +1100,8 @@
             </button>
 
             <div class="skip-c14-wrap">
-                <button type="button" id="btnSkipC14Submit" class="btn-skip-c14" title="Dành cho Giáo viên khi hết giờ hoặc học sinh không làm được Câu 14">
-                    ⏭️ Hết giờ / Chưa làm được Câu 14 — Chỉ nộp Câu 13 (GV)
+                <button type="button" id="btnOpenSupportModal" class="btn-skip-c14" title="Tùy chọn dành riêng cho Giáo viên (Hỗ trợ TT27 / Kiểm tra bổ sung / Hết giờ)">
+                    🛡️ Tùy chọn GV (Hỗ trợ / Bổ sung / Hết giờ)
                 </button>
             </div>
         </section>
@@ -1063,6 +1158,69 @@
             <div class="modal-actions">
                 <button type="button" id="btnWalkInCancel" class="btn-secondary">↩️ Quay lại</button>
                 <button type="button" id="btnWalkInConfirm" class="btn-success">✅ Thêm &amp; Vào thi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TÙY CHỌN GIÁO VIÊN KHI NỘP BÀI CÂU 14 (3 NẤC THÔNG TƯ 27) -->
+    <div id="supportModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:500px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;font-size:1.12rem;font-weight:900;color:#14213d;">🛡️ Tùy chọn Giáo viên (TT27 · Câu 14)</h3>
+                <button type="button" id="btnCloseSupportModal" class="btn-secondary" style="width:auto;min-height:36px;padding:6px 12px;font-size:0.84rem;">✖ Đóng</button>
+            </div>
+            <div id="supportStudentHeader" style="font-size:0.88rem;font-weight:800;color:#334155;margin-bottom:6px;"></div>
+            <div id="supportRetakeHint" class="alert-box warn hidden" style="margin-bottom:8px;font-size:0.84rem;padding:8px 10px;">
+                📌 Học sinh này đã có lượt nộp trước đó — gợi ý chọn <b>Nấc 2 (KT bổ sung lần 2)</b> nếu đang kiểm tra lại.
+            </div>
+
+            <div class="support-section-title">A. Chế độ áp dụng khi nộp tệp Câu 14</div>
+            <div class="support-mode-list">
+                <button type="button" class="support-mode-btn active" data-support-mode="">
+                    <div class="support-mode-head">
+                        <span>✅ Bình thường (Tự lực 100%)</span>
+                        <span class="oral-score-pill" style="color:#15803d;">Tối đa 2,0đ</span>
+                    </div>
+                    <div class="support-mode-desc">Mặc định — giữ nguyên điểm máy chấm tự động ở cột Auto.</div>
+                </button>
+
+                <button type="button" class="support-mode-btn" data-support-mode="guided">
+                    <div class="support-mode-head">
+                        <span>🟢 Nấc 1: Có GV gợi mở thao tác</span>
+                        <span class="oral-score-pill" style="color:#1d4ed8;">Trần 1,0đ</span>
+                    </div>
+                    <div class="support-mode-desc">HS tự thao tác &amp; nộp tệp thật; giữ điểm gốc ở cột Auto, tự chốt tối đa <b>1,0đ</b> (0,5đ giữ nguyên) ở cột GV chốt + ghi chú TT27.</div>
+                </button>
+
+                <button type="button" class="support-mode-btn" data-support-mode="retake">
+                    <div class="support-mode-head">
+                        <span>🔵 Nấc 2: Kiểm tra bổ sung lần 2</span>
+                        <span class="oral-score-pill" style="color:#6d28d9;">Trần 1,5đ</span>
+                    </div>
+                    <div class="support-mode-desc">Đã hướng dẫn lại &amp; tự làm lại tệp mới; giữ tệp cũ trong lịch sử Drive, tự chốt tối đa <b>1,5đ</b> ở cột GV chốt + ghi chú TT27.</div>
+                </button>
+            </div>
+
+            <div id="supportQuickSubmitWrap" class="hidden" style="margin-top:10px;">
+                <button type="button" id="btnSupportApplyAndSubmit" class="btn-success" style="min-height:46px;font-size:0.98rem;">
+                    ✅ Áp dụng chế độ trên &amp; NỘP BÀI NGAY
+                </button>
+            </div>
+
+            <div class="support-section-title" style="margin-top:14px;">B. Nấc 3 — Không nộp tệp Câu 14 (Gửi ngay &amp; đổi lượt)</div>
+            <div class="oral-btn-grid">
+                <button type="button" class="btn-oral-action" data-oral-mode="oral" data-oral-score="1">
+                    <span>👆 Nhận diện được <b>2 nút lệnh</b> trực tiếp trên màn hình</span>
+                    <span class="oral-score-pill">1,0đ</span>
+                </button>
+                <button type="button" class="btn-oral-action" data-oral-mode="oral" data-oral-score="0.5">
+                    <span>👆 Nhận diện được <b>1 nút lệnh</b> trực tiếp trên màn hình</span>
+                    <span class="oral-score-pill">0,5đ</span>
+                </button>
+                <button type="button" class="btn-oral-action timeout" id="btnOralTimeout" data-oral-mode="timeout" data-oral-score="0">
+                    <span>⏭️ Hết giờ / Chưa làm được Câu 14 (Chỉ nộp Câu 13)</span>
+                    <span class="oral-score-pill">0,0đ</span>
+                </button>
             </div>
         </div>
     </div>
@@ -1131,6 +1289,9 @@
                 <button type="button" id="btnPickBatchFiles" class="btn-primary" style="min-height:46px;font-size:0.95rem;">
                     📂 Chọn nhiều tệp bài làm để đẩy lên Drive
                 </button>
+                <button type="button" id="btnSyncPendingNoFile" class="btn-secondary hidden" style="margin-top:8px;min-height:42px;font-size:0.9rem;">
+                    📤 Đẩy bù các lượt không có tệp (Nấc 3 / Hết giờ)
+                </button>
 
                 <div id="batchLog" class="batch-log hidden"></div>
             </div>
@@ -1174,6 +1335,7 @@
             selectedFileMismatch: false,
             c14AutoScore: '',
             c14Detail: '',
+            c14SupportMode: '', // '' | 'guided' (Nấc 1, trần 1.0) | 'retake' (Nấc 2, trần 1.5)
             turnStartedAt: 0,
             c13FinishedAt: 0,
             isSubmitting: false
@@ -1687,6 +1849,7 @@
             state.selectedFileMismatch = false;
             state.c14AutoScore = '';
             state.c14Detail = '';
+            state.c14SupportMode = '';
             state.starterDownloaded = false;
             state.starterSha256 = '';
             state.turnStartedAt = Date.now();
@@ -1912,16 +2075,116 @@
             fileInput.value = '';
             fileInput.accept = '.' + exam.ext;
 
-            const skipBtn = document.getElementById('btnSkipC14Submit');
-            if (skipBtn) {
-                skipBtn.textContent = state.enableC13
-                    ? '⏭️ Hết giờ / Chưa làm được Câu 14 — Chỉ nộp Câu 13 (GV)'
-                    : '⏭️ Hết giờ / Bỏ qua em này → Lượt bạn tiếp theo (GV)';
-            }
-
+            updateSupportTriggerUi();
             resetFileDropzoneUi();
             document.getElementById('btnSubmitExam').disabled = true;
             startSoftNudgeTimer();
+        }
+
+        function updateSupportTriggerUi() {
+            const btn = document.getElementById('btnOpenSupportModal');
+            if (!btn) return;
+            if (state.c14SupportMode === 'guided') {
+                btn.classList.add('armed');
+                btn.textContent = '🛡️ Chế độ GV: Nấc 1 đang bật · Bấm để đổi';
+            } else if (state.c14SupportMode === 'retake') {
+                btn.classList.add('armed');
+                btn.textContent = '🛡️ Chế độ GV: Nấc 2 đang bật · Bấm để đổi';
+            } else {
+                btn.classList.remove('armed');
+                btn.textContent = '🛡️ Tùy chọn GV (Hỗ trợ / Bổ sung / Hết giờ)';
+            }
+        }
+
+        function resolveC14SupportAdjustment(rawScore, detailText, supportMode) {
+            const mode = String(supportMode || '').trim().toLowerCase();
+            const hasRaw = rawScore !== '' && rawScore !== null && rawScore !== undefined && !Number.isNaN(Number(rawScore));
+            const rawNum = hasRaw ? Math.round(Number(rawScore) * 100) / 100 : '';
+
+            const attachNote = (base, tag, tt27Note) => {
+                let out = String(base || '').trim();
+                if (out.startsWith('[')) {
+                    out = out.replace(']', ` · ${tag}]`);
+                } else {
+                    out = `[${tag}]` + (out ? (' ' + out) : '');
+                }
+                return `${out} | ${tt27Note}`;
+            };
+
+            if (mode === 'guided') {
+                const capped = hasRaw ? Math.min(1.0, rawNum) : '';
+                const tag = hasRaw
+                    ? `GV gợi mở · Trần 1đ (Gốc: ${rawNum}đ → Chốt: ${capped}đ)`
+                    : 'GV gợi mở · Trần 1đ';
+                return {
+                    supportMode: 'guided',
+                    c14AutoScore: rawNum,
+                    c14TeacherScore: capped,
+                    clearPrevTeacherC14: !hasRaw,
+                    c14Detail: attachNote(detailText, tag, 'Ghi chú TT27: HS thực hiện được khi có GV gợi mở.')
+                };
+            }
+
+            if (mode === 'retake') {
+                const capped = hasRaw ? Math.min(1.5, rawNum) : '';
+                const tag = hasRaw
+                    ? `KT bổ sung lần 2 · Trần 1,5đ (Gốc: ${rawNum}đ → Chốt: ${capped}đ)`
+                    : 'KT bổ sung lần 2 · Trần 1,5đ';
+                return {
+                    supportMode: 'retake',
+                    c14AutoScore: rawNum,
+                    c14TeacherScore: capped,
+                    clearPrevTeacherC14: !hasRaw,
+                    c14Detail: attachNote(detailText, tag, 'Ghi chú TT27: Đã hướng dẫn lại – Kiểm tra bổ sung lần 2.')
+                };
+            }
+
+            return {
+                supportMode: '',
+                c14AutoScore: rawNum,
+                c14TeacherScore: '',
+                clearPrevTeacherC14: false,
+                c14Detail: String(detailText || '')
+            };
+        }
+
+        function refreshSupportModalUi() {
+            document.querySelectorAll('#supportModal .support-mode-btn').forEach(btn => {
+                btn.classList.toggle('active', (btn.dataset.supportMode || '') === (state.c14SupportMode || ''));
+            });
+            const quickWrap = document.getElementById('supportQuickSubmitWrap');
+            if (quickWrap) {
+                const canQuickSubmit = Boolean(state.selectedFile && (!state.selectedFileMismatch || document.getElementById('chkAllowMismatch').checked));
+                quickWrap.classList.toggle('hidden', !canQuickSubmit);
+            }
+        }
+
+        function openSupportModal() {
+            if (!state.selectedStudent) return;
+            const hdr = document.getElementById('supportStudentHeader');
+            if (hdr) {
+                hdr.textContent = `Học sinh: ${pad2(state.selectedStudent.stt)} – ${state.selectedStudent.name} (Lớp ${state.classId.replace(/_/g, '/')})`;
+            }
+            const already = !!state.submittedMap[String(state.selectedStudent.stt)];
+            const retakeHint = document.getElementById('supportRetakeHint');
+            if (retakeHint) retakeHint.classList.toggle('hidden', !already);
+
+            const timeoutBtn = document.getElementById('btnOralTimeout');
+            if (timeoutBtn) {
+                const lbl = timeoutBtn.querySelector('span:first-child');
+                if (lbl) {
+                    lbl.textContent = state.enableC13
+                        ? '⏭️ Hết giờ / Chưa làm được Câu 14 (Chỉ nộp Câu 13)'
+                        : '⏭️ Hết giờ / Bỏ qua em này → Lượt bạn tiếp theo';
+                }
+            }
+
+            refreshSupportModalUi();
+            document.getElementById('supportModal').classList.add('open');
+        }
+
+        function closeSupportModal() {
+            document.getElementById('supportModal').classList.remove('open');
         }
 
         function resetFileDropzoneUi() {
@@ -2274,7 +2537,13 @@
             throw lastErr || new Error('Không thể kết nối máy chủ.');
         }
 
-        async function buildSignedPayload({ classId, stt, studentName, c13Score, c13Detail, c14AutoScore, c14Detail, fileName, fileExt, fileBase64 }) {
+        async function buildSignedPayload({
+            classId, stt, studentName,
+            c13Score, c13Detail,
+            c14AutoScore, c14TeacherScore = '', c14Detail,
+            supportMode = '', clearPrevTeacherC14 = false,
+            fileName, fileExt, fileBase64
+        }) {
             const examId = getCurrentTerm().id;
             const signStr = `EXAM_SUBMIT|${examId}|${classId}|${stt}|${studentName}|${String(c13Score)}|${CFG.SECRET_SALT}`;
             const signature = await sha256Hex(signStr);
@@ -2287,7 +2556,10 @@
                 c13Score,
                 c13Detail,
                 c14AutoScore,
+                c14TeacherScore,
                 c14Detail,
+                supportMode,
+                clearPrevTeacherC14: !!clearPrevTeacherC14,
                 fileName,
                 fileExt,
                 fileBase64,
@@ -2297,6 +2569,7 @@
 
         async function submitCurrentStudentExam() {
             if (state.isSubmitting || !state.selectedStudent || !state.selectedFile) return;
+            closeSupportModal();
             clearSoftNudgeTimer();
             state.isSubmitting = true;
 
@@ -2318,6 +2591,8 @@
                     : `[${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)}] ${state.c14Detail}`)
                 : (timeSuffix ? `[${timeSuffix.replace(/^ · /, '')}]` : '');
 
+            const adjusted = resolveC14SupportAdjustment(state.c14AutoScore, c14DetailWithTime, state.c14SupportMode);
+
             const exam = getGradeExam(state.grade);
             const c13 = computeC13Result();
             const payload = await buildSignedPayload({
@@ -2326,8 +2601,11 @@
                 studentName: state.selectedStudent.name,
                 c13Score: c13.score,
                 c13Detail: c13.detail,
-                c14AutoScore: state.c14AutoScore,
-                c14Detail: c14DetailWithTime,
+                c14AutoScore: adjusted.c14AutoScore,
+                c14TeacherScore: adjusted.c14TeacherScore,
+                c14Detail: adjusted.c14Detail,
+                supportMode: adjusted.supportMode,
+                clearPrevTeacherC14: adjusted.clearPrevTeacherC14,
                 fileName: state.selectedFile.name,
                 fileExt: exam.ext,
                 fileBase64: state.selectedFileBase64
@@ -2349,7 +2627,7 @@
                 state.submittedMap[String(finalStt)] = subInfo;
                 markLocalSubmitted(state.classId, finalStt, subInfo);
 
-                // Hiện màn hình thành công — TUYỆT ĐỐI ẨN ĐIỂM AUTO-GRADE VỚI HỌC SINH
+                // Hiện màn hình thành công — TUYỆT ĐỐI ẨN ĐIỂM & NHÃN HỖ TRỢ VỚI HỌC SINH
                 document.getElementById('doneEmoji').textContent = '🎉';
                 const titleEl = document.getElementById('doneTitle');
                 titleEl.textContent = 'ĐÃ NỘP BÀI THÀNH CÔNG!';
@@ -2363,13 +2641,14 @@
                 `;
                 setStep(3);
             } catch (err) {
-                // Dự phòng khi rớt 5G trên 2 laptop: lưu tạm C13 vào localStorage, file C14 đã nằm sẵn trong Downloads
+                // Dự phòng khi rớt 5G trên 2 laptop: lưu tạm C13 + chế độ hỗ trợ TT27 vào localStorage, file C14 đã nằm sẵn trong Downloads
                 savePendingC13Record(state.classId, state.selectedStudent.stt, {
                     classId: state.classId,
                     stt: state.selectedStudent.stt,
                     studentName: state.selectedStudent.name,
                     c13Score: c13.score,
                     c13Detail: c13.detail,
+                    supportMode: state.c14SupportMode || '',
                     expectedFileName: state.starterFileName
                 });
 
@@ -2392,24 +2671,37 @@
             }
         }
 
-        async function submitC13OnlyEscapeHatch() {
+        async function submitNoFileByTeacher(mode, oralScore) {
             if (state.isSubmitting || !state.selectedStudent) return;
-            if (!state.enableC13) {
+            const isOral = mode === 'oral';
+            const scoreNum = isOral ? (Number(oralScore) || 0) : 0;
+
+            if (!isOral && !state.enableC13) {
                 if (window.confirm(`Bỏ qua lượt của ${state.selectedStudent.name} để chuyển sang bạn tiếp theo?`)) {
+                    closeSupportModal();
                     resetForNextStudent();
                 }
                 return;
             }
-            const okConfirm = window.confirm(
-                `Xác nhận HẾT GIỜ / CHƯA LÀM ĐƯỢC CÂU 14 cho học sinh:\n` +
-                `${pad2(state.selectedStudent.stt)} – ${state.selectedStudent.name}\n\n` +
-                `Hệ thống sẽ gửi ngay kết quả Câu 13 (Câu 14 ghi nhận 0 điểm, không gửi tệp) và chuyển sang bạn tiếp theo.`
-            );
-            if (!okConfirm) return;
 
+            const confirmMsg = isOral
+                ? `Xác nhận NẤC 3 — NHẬN DIỆN TRỰC TIẾP cho học sinh:\n` +
+                  `${pad2(state.selectedStudent.stt)} – ${state.selectedStudent.name}\n\n` +
+                  `• Điểm C14 (Auto): 0đ (không có tệp)\n` +
+                  `• Điểm C14 (GV chốt): ${String(scoreNum).replace('.', ',')}đ\n` +
+                  `• Kèm kết quả Câu 13 & ghi chú TT27 lên Google Sheets.`
+                : `Xác nhận HẾT GIỜ / CHƯA LÀM ĐƯỢC CÂU 14 cho học sinh:\n` +
+                  `${pad2(state.selectedStudent.stt)} – ${state.selectedStudent.name}\n\n` +
+                  `Hệ thống sẽ gửi ngay kết quả Câu 13 (Câu 14 ghi nhận 0 điểm, không gửi tệp) và chuyển sang bạn tiếp theo.`;
+
+            if (!window.confirm(confirmMsg)) return;
+
+            closeSupportModal();
             clearSoftNudgeTimer();
             state.isSubmitting = true;
-            openSubmittingOverlay('Đang ghi nhận kết quả Câu 13 lên Google Sheets');
+            openSubmittingOverlay(isOral
+                ? 'Đang ghi nhận điểm nhận diện trực tiếp lên Google Sheets'
+                : 'Đang ghi nhận kết quả Câu 13 lên Google Sheets');
 
             const nowMs = Date.now();
             const totalSec = state.turnStartedAt ? Math.max(1, Math.round((nowMs - state.turnStartedAt) / 1000)) : 0;
@@ -2418,7 +2710,10 @@
             const exam = getGradeExam(state.grade);
             const c13 = computeC13Result();
             const vLabel = exam.variantLabel || 'Đề A';
-            const c14Note = `[${vLabel} · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)}] Hết giờ / Chưa làm được Câu 14 (GV chốt)`;
+            const btnCountLabel = scoreNum >= 1 ? '2 nút lệnh' : '1 nút lệnh';
+            const c14Note = isOral
+                ? `[${vLabel} · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)} · Nhận diện trực tiếp: ${scoreNum}đ] Ghi chú TT27: Hạn chế thao tác chuột, có nhận diện được ${btnCountLabel} trực tiếp trên màn hình.`
+                : `[${vLabel} · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)}] Hết giờ / Chưa làm được Câu 14 (GV chốt).`;
 
             const payload = await buildSignedPayload({
                 classId: state.classId,
@@ -2427,7 +2722,10 @@
                 c13Score: c13.score,
                 c13Detail: c13.detail,
                 c14AutoScore: 0,
+                c14TeacherScore: scoreNum,
                 c14Detail: c14Note,
+                supportMode: isOral ? 'oral' : 'timeout',
+                clearPrevTeacherC14: false,
                 fileName: '',
                 fileExt: '',
                 fileBase64: ''
@@ -2435,14 +2733,20 @@
 
             try {
                 const result = await postExamPayloadWithRetry(payload, 3, updateSubmittingStatus);
+                const finalStt = (result && Number(result.stt) > 0) ? Number(result.stt) : state.selectedStudent.stt;
+                if (finalStt !== state.selectedStudent.stt) {
+                    state.selectedStudent.stt = finalStt;
+                    if (state.selectedStudent.isExtra) saveExtraStudentForClass(state.classId, state.selectedStudent);
+                }
                 removePendingC13Record(state.classId, state.selectedStudent.stt);
                 const subInfo = {
                     displayTime: result.displayTime || '',
                     submitCount: result.submitCount || 1
                 };
-                state.submittedMap[String(state.selectedStudent.stt)] = subInfo;
-                markLocalSubmitted(state.classId, state.selectedStudent.stt, subInfo);
+                state.submittedMap[String(finalStt)] = subInfo;
+                markLocalSubmitted(state.classId, finalStt, subInfo);
 
+                // Màn hình hoàn tất trung tính, không hiện nhãn nhạy cảm trước học sinh
                 document.getElementById('doneEmoji').textContent = '✅';
                 const titleEl = document.getElementById('doneTitle');
                 titleEl.textContent = 'ĐÃ GHI NHẬN BÀI LÀM!';
@@ -2450,7 +2754,7 @@
                 document.getElementById('doneMeta').innerHTML = `
                     <div><b>Học sinh:</b> ${pad2(state.selectedStudent.stt)} – ${esc(state.selectedStudent.name)}</div>
                     <div><b>Lớp:</b> ${esc(state.classId.replace(/_/g, '/'))}</div>
-                    <div><b>Trạng thái:</b> Đã ghi nhận phần Câu 13 (chưa nộp tệp Câu 14)</div>
+                    <div><b>Trạng thái:</b> Đã ghi nhận kết quả bài thi</div>
                     <div><b>Thời gian:</b> ${esc(result.displayTime || 'Vừa xong')}</div>
                     <div style="margin-top:8px;color:#15803d;">Em nhẹ nhàng về chỗ để bạn tiếp theo lên thi nhé!</div>
                 `;
@@ -2462,15 +2766,19 @@
                     studentName: state.selectedStudent.name,
                     c13Score: c13.score,
                     c13Detail: c13.detail,
+                    supportMode: isOral ? 'oral' : 'timeout',
+                    c14TeacherScore: scoreNum,
+                    c14Detail: c14Note,
+                    noFile: true,
                     expectedFileName: state.starterFileName
                 });
                 document.getElementById('doneEmoji').textContent = '💾';
                 const titleEl = document.getElementById('doneTitle');
-                titleEl.textContent = 'ĐÃ LƯU TẠM KẾT QUẢ CÂU 13!';
+                titleEl.textContent = 'ĐÃ LƯU TẠM KẾT QUẢ BÀI LÀM!';
                 titleEl.classList.add('offline');
                 document.getElementById('doneMeta').innerHTML = `
                     <div><b>Học sinh:</b> ${pad2(state.selectedStudent.stt)} – ${esc(state.selectedStudent.name)}</div>
-                    <div style="margin-top:6px;">✅ Kết quả Câu 13 đã lưu tạm trên máy này. Bấm <b>Lượt bạn tiếp theo</b> cho khỏi kẹt ca thi!</div>
+                    <div style="margin-top:6px;">✅ Kết quả đã lưu tạm trên máy này. Bấm <b>Lượt bạn tiếp theo</b> cho khỏi kẹt ca thi!</div>
                 `;
                 setStep(3);
             } finally {
@@ -2490,6 +2798,7 @@
             state.selectedFileMismatch = false;
             state.c14AutoScore = '';
             state.c14Detail = '';
+            state.c14SupportMode = '';
             state.starterDownloaded = false;
             state.starterSha256 = '';
             state.turnStartedAt = 0;
@@ -2497,6 +2806,7 @@
             state.searchQuery = '';
             document.getElementById('studentSearch').value = '';
             document.getElementById('examFileInput').value = '';
+            updateSupportTriggerUi();
 
             renderWeekFilters();
             renderStudentGrid();
@@ -2536,13 +2846,29 @@
             const map = loadPendingC13Map();
             const keys = Object.keys(map);
             const box = document.getElementById('pendingListBox');
+            const noFileBtn = document.getElementById('btnSyncPendingNoFile');
             if (keys.length === 0) {
                 box.classList.add('hidden');
+                if (noFileBtn) noFileBtn.classList.add('hidden');
                 return;
+            }
+            const noFileKeys = keys.filter(k => map[k] && map[k].noFile);
+            if (noFileBtn) {
+                noFileBtn.classList.toggle('hidden', noFileKeys.length === 0);
+                if (noFileKeys.length > 0) {
+                    noFileBtn.textContent = `📤 Đẩy bù ${noFileKeys.length} lượt không có tệp (Nấc 3 / Hết giờ)`;
+                }
             }
             const lines = keys.map(k => {
                 const r = map[k];
-                return `• Lớp ${esc(String(r.classId).replace(/_/g, '/'))} · ${pad2(r.stt)} ${esc(r.studentName)} (C13: ${r.c13Score !== '' ? r.c13Score + 'đ' : 'trống'})`;
+                const modeLabel = r.supportMode === 'guided'
+                    ? ' · Nấc 1 (GV gợi mở)'
+                    : (r.supportMode === 'retake'
+                        ? ' · Nấc 2 (KT bổ sung)'
+                        : (r.supportMode === 'oral'
+                            ? ` · Nấc 3 (Nhận diện ${r.c14TeacherScore}đ)`
+                            : (r.supportMode === 'timeout' ? ' · Hết giờ' : '')));
+                return `• Lớp ${esc(String(r.classId).replace(/_/g, '/'))} · ${pad2(r.stt)} ${esc(r.studentName)} (C13: ${r.c13Score !== '' ? r.c13Score + 'đ' : 'trống'}${modeLabel})`;
             });
             box.innerHTML = `<b>📌 Đang có ${keys.length} lượt lưu tạm Câu 13 trên máy này:</b><br>${lines.join('<br>')}`;
             box.classList.remove('hidden');
@@ -2613,14 +2939,21 @@
                     const parsed = await inspectAndGradeOfficeFile(file, info.grade, '', info.stt);
                     const pendingC13 = pendingMap[info.classId + '|' + info.stt];
                     const resolvedName = (pendingC13 && pendingC13.studentName) ? pendingC13.studentName : info.studentName;
+                    const pendingMode = (pendingC13 && (pendingC13.supportMode === 'guided' || pendingC13.supportMode === 'retake'))
+                        ? pendingC13.supportMode
+                        : '';
+                    const adjusted = resolveC14SupportAdjustment(parsed.c14Score, parsed.c14Detail, pendingMode);
                     const payload = await buildSignedPayload({
                         classId: info.classId,
                         stt: info.stt,
                         studentName: resolvedName,
                         c13Score: pendingC13 ? pendingC13.c13Score : '',
                         c13Detail: pendingC13 ? pendingC13.c13Detail : '',
-                        c14AutoScore: parsed.c14Score,
-                        c14Detail: parsed.c14Detail,
+                        c14AutoScore: adjusted.c14AutoScore,
+                        c14TeacherScore: adjusted.c14TeacherScore,
+                        c14Detail: adjusted.c14Detail,
+                        supportMode: adjusted.supportMode,
+                        clearPrevTeacherC14: adjusted.clearPrevTeacherC14,
                         fileName: file.name,
                         fileExt: ext,
                         fileBase64: parsed.base64
@@ -2633,7 +2966,8 @@
                         state.submittedMap[String(info.stt)] = { displayTime: 'Batch', submitCount: 1 };
                     }
                     rowDiv.style.color = '#15803d';
-                    rowDiv.textContent = `[${i + 1}/${files.length}] ✅ Lớp ${info.classId.replace(/_/g, '/')} · ${pad2(info.stt)} ${info.studentName} (C14 Auto: ${parsed.c14Score !== '' ? parsed.c14Score + 'đ' : '-'})`;
+                    const capTxt = adjusted.c14TeacherScore !== '' ? `, GV chốt: ${adjusted.c14TeacherScore}đ` : '';
+                    rowDiv.textContent = `[${i + 1}/${files.length}] ✅ Lớp ${info.classId.replace(/_/g, '/')} · ${pad2(info.stt)} ${resolvedName} (C14 Auto: ${parsed.c14Score !== '' ? parsed.c14Score + 'đ' : '-'}${capTxt})`;
                     okCount++;
                 } catch (err) {
                     rowDiv.style.color = '#dc2626';
@@ -2647,6 +2981,67 @@
             summary.style.borderTop = '1.5px solid #cbd5e1';
             summary.style.paddingTop = '6px';
             summary.innerHTML = `<b>Hoàn tất:</b> ✅ ${okCount} thành công · ❌ ${failCount} lỗi.`;
+            logEl.appendChild(summary);
+            renderPendingListInModal();
+            renderWeekFilters();
+            renderStudentGrid();
+        }
+
+        async function syncPendingNoFileRecords() {
+            const logEl = document.getElementById('batchLog');
+            logEl.classList.remove('hidden');
+            if (!getGasUrl()) {
+                logEl.innerHTML = '<div style="color:#dc2626;">❌ Chưa gắn link ExamHub.gs trong tab Cài đặt!</div>';
+                return;
+            }
+            const pendingMap = loadPendingC13Map();
+            const entries = Object.values(pendingMap).filter(r => r && r.noFile);
+            if (entries.length === 0) return;
+
+            logEl.innerHTML = `<div>⏳ Đang đẩy bù ${entries.length} lượt không có tệp...</div>`;
+            let okCount = 0;
+            let failCount = 0;
+            for (let i = 0; i < entries.length; i++) {
+                const r = entries[i];
+                const rowDiv = document.createElement('div');
+                rowDiv.textContent = `[${i + 1}/${entries.length}] ⏳ Lớp ${String(r.classId).replace(/_/g, '/')} · ${pad2(r.stt)} ${r.studentName}...`;
+                logEl.appendChild(rowDiv);
+                try {
+                    const payload = await buildSignedPayload({
+                        classId: r.classId,
+                        stt: r.stt,
+                        studentName: r.studentName,
+                        c13Score: r.c13Score !== undefined ? r.c13Score : '',
+                        c13Detail: r.c13Detail || '',
+                        c14AutoScore: 0,
+                        c14TeacherScore: r.c14TeacherScore !== undefined ? r.c14TeacherScore : 0,
+                        c14Detail: r.c14Detail || '',
+                        supportMode: r.supportMode || 'timeout',
+                        clearPrevTeacherC14: false,
+                        fileName: '',
+                        fileExt: '',
+                        fileBase64: ''
+                    });
+                    await postExamPayloadWithRetry(payload, 3);
+                    removePendingC13Record(r.classId, r.stt);
+                    markLocalSubmitted(r.classId, r.stt, { displayTime: 'Batch', submitCount: 1 });
+                    if (r.classId === state.classId) {
+                        state.submittedMap[String(r.stt)] = { displayTime: 'Batch', submitCount: 1 };
+                    }
+                    rowDiv.style.color = '#15803d';
+                    rowDiv.textContent = `[${i + 1}/${entries.length}] ✅ Lớp ${String(r.classId).replace(/_/g, '/')} · ${pad2(r.stt)} ${r.studentName} (C14 GV chốt: ${r.c14TeacherScore || 0}đ)`;
+                    okCount++;
+                } catch (err) {
+                    rowDiv.style.color = '#dc2626';
+                    rowDiv.textContent = `[${i + 1}/${entries.length}] ❌ ${r.studentName}: ${err.message}`;
+                    failCount++;
+                }
+            }
+            const summary = document.createElement('div');
+            summary.style.marginTop = '8px';
+            summary.style.borderTop = '1.5px solid #cbd5e1';
+            summary.style.paddingTop = '6px';
+            summary.innerHTML = `<b>Hoàn tất đẩy bù không tệp:</b> ✅ ${okCount} thành công · ❌ ${failCount} lỗi.`;
             logEl.appendChild(summary);
             renderPendingListInModal();
             renderWeekFilters();
@@ -2789,6 +3184,7 @@
                     runBatchUpload(e.target.files);
                 }
             });
+            document.getElementById('btnSyncPendingNoFile').onclick = syncPendingNoFileRecords;
 
             // Modal thêm học sinh mới chuyển tới
             document.getElementById('btnOpenWalkInModal').onclick = openWalkInModal;
@@ -2856,7 +3252,21 @@
             });
 
             document.getElementById('btnSubmitExam').onclick = submitCurrentStudentExam;
-            document.getElementById('btnSkipC14Submit').onclick = submitC13OnlyEscapeHatch;
+            document.getElementById('btnOpenSupportModal').onclick = openSupportModal;
+            document.getElementById('btnCloseSupportModal').onclick = closeSupportModal;
+            document.querySelectorAll('#supportModal .support-mode-btn').forEach(btn => {
+                btn.onclick = () => {
+                    state.c14SupportMode = btn.dataset.supportMode || '';
+                    updateSupportTriggerUi();
+                    refreshSupportModalUi();
+                };
+            });
+            document.getElementById('btnSupportApplyAndSubmit').onclick = submitCurrentStudentExam;
+            document.querySelectorAll('#supportModal .btn-oral-action').forEach(btn => {
+                btn.onclick = () => {
+                    submitNoFileByTeacher(btn.dataset.oralMode || 'timeout', Number(btn.dataset.oralScore || 0));
+                };
+            });
             document.getElementById('btnNextStudent').onclick = resetForNextStudent;
         }
 
