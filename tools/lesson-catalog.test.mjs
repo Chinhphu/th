@@ -47,7 +47,13 @@ test('Tin học giữ các khóa, lớp và mã cũ; bổ sung K3_T15, K4_T15 v�
     assert.equal(catalog.isTvOnly('K3_T15'), true);
     assert.equal(catalog.findByKey('K4_T14').path, 'khoi-4/tiet-14');
     assert.equal(catalog.findByKey('K4_T15').path, 'khoi-4/tiet-15');
+    assert.match(catalog.findByKey('K4_T15').title, /Ôn tập kiểm tra cuối Học kì I/);
+    assert.equal(catalog.findByKey('K4_T15').type, 'quiz');
     assert.equal(catalog.findByKey('K4_T16').path, 'khoi-4/tiet-16');
+    assert.match(catalog.findByKey('K4_T16').title, /Bài 9.*Hiệu ứng chuyển trang/);
+    assert.equal(catalog.findByKey('K4_T16').type, 'pptx');
+    assert.equal(catalog.findByKey('K5_T15').path, 'khoi-5/tiet-15');
+    assert.match(catalog.findByKey('K5_T15').title, /Ôn tập kiểm tra cuối Học kì I/);
     assert.equal(catalog.findByPath('khoi-4/tiet-14/index.html').key, 'K4_T14');
     assert.equal(catalog.findByCode('414').key, 'K4_T14');
     assert.equal(catalog.isTvOnly('K3_T14'), true);

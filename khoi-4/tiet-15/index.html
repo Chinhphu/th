@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 9: Hiệu ứng chuyển trang | Tin học 4</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+    <title>Tin học 4 – Tiết 15: Ôn tập kiểm tra cuối Học kì I</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
 
     <link rel="stylesheet" href="../../shared/css/fonts.css">
     <link rel="stylesheet" href="../../shared/css/core.css">
@@ -14,8 +14,6 @@
     <script src="../../shared/js/core.js"></script>
     <script src="../../shared/js/sfx.js"></script>
     <script src="../../shared/js/confetti.js"></script>
-    <script src="../../shared/js/ooxml-core.js"></script>
-    <script src="../../shared/js/pptx-grader.js"></script>
     <script src="../../shared/js/team-hub.js"></script>
     <script src="../../shared/js/review-export.js"></script>
     <script src="quests.js"></script>
@@ -31,44 +29,32 @@
             --k4-muted: #475569;
         }
 
-        *, *::before, *::after { box-sizing: border-box; }
-        body {
+        *, *::before, *::after {
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+            user-select: none;
+        }
+        input, textarea, select { user-select: text; }
+
+        html, body {
             margin: 0;
+            padding: 0;
+            width: 100%;
             min-height: 100vh;
-            overflow-x: hidden;
-            overflow-y: auto;
-            font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
             background: var(--k4-bg);
             color: var(--k4-navy);
+            overflow-x: hidden;
+            overflow-y: auto;
             font-size: 18px;
         }
-        button, input, select, textarea { font-family: inherit; }
-        button { cursor: pointer; touch-action: manipulation; }
-        button:disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+        button { cursor: pointer; border: 0; touch-action: manipulation; }
+        button:disabled { opacity: 0.48; cursor: not-allowed; pointer-events: none; }
 
-        .btn-hamburger-toggle {
-            position: fixed;
-            top: 12px;
-            left: 12px;
-            width: 46px;
-            height: 46px;
-            border-radius: 10px;
-            background: var(--k4-navy);
-            color: #ffd84d;
-            border: 2px solid #334155;
-            font-size: 22px;
-            font-weight: 900;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 100020;
-            box-shadow: 0 4px 12px rgba(20,33,61,.3);
-        }
-
+        /* ================= SETUP SCREEN ================= */
         #setup-screen {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 15% 15%, #fff7ed 0%, #f4efe6 55%, #e2e8f0 100%);
+            background: radial-gradient(circle at 20% 20%, #0f172a 0%, #14213d 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -77,34 +63,38 @@
             overflow-y: auto;
         }
         .setup-card {
-            background: #fff;
-            border: 4px solid var(--k4-navy);
+            background: #ffffff;
+            border: 4px solid #f59e0b;
             border-radius: 26px;
-            padding: 32px 36px;
+            padding: 26px 34px;
             width: 100%;
-            max-width: 650px;
-            box-shadow: 0 18px 44px rgba(20,33,61,.16);
+            max-width: 630px;
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
             text-align: center;
         }
         .setup-badge {
             display: inline-block;
-            background: #fff7ed;
-            color: var(--k4-orange);
-            border: 2px solid #fdba74;
-            padding: 6px 18px;
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #f59e0b;
+            padding: 6px 16px;
             border-radius: 999px;
             font-weight: 900;
-            margin-bottom: 12px;
+            font-size: 0.94rem;
+            margin-bottom: 10px;
         }
         .setup-card h1 {
             margin: 0 0 8px;
-            font-size: clamp(1.75rem, 2.9vw, 2.3rem);
+            font-size: clamp(1.7rem, 2.7vw, 2.2rem);
+            color: var(--k4-navy);
+            font-weight: 900;
             line-height: 1.25;
         }
         .setup-sub {
+            margin: 0 0 16px;
             color: var(--k4-muted);
             font-weight: 700;
-            margin: 0 0 18px;
+            font-size: 0.98rem;
         }
         .setup-row {
             display: flex;
@@ -114,637 +104,495 @@
             background: #f8fafc;
             border: 2px solid #cbd5e1;
             border-radius: 15px;
-            padding: 12px 16px;
-            margin-bottom: 12px;
+            padding: 10px 16px;
+            margin-bottom: 10px;
+            text-align: left;
         }
-        .setup-row label { font-weight: 900; }
+        .setup-row label { font-weight: 800; font-size: 1.02rem; color: var(--k4-navy); }
         .setup-row select, .setup-row input {
-            min-width: 210px;
-            padding: 9px 12px;
-            border: 2px solid #94a3b8;
+            padding: 8px 14px;
             border-radius: 12px;
-            background: #fff;
+            border: 2px solid #94a3b8;
             font-weight: 800;
+            font-size: 1.02rem;
+            color: var(--k4-navy);
+            background: #ffffff;
+            min-width: 195px;
         }
         .btn-start-lesson {
-            width: 100%;
-            min-height: 58px;
             margin-top: 8px;
-            border: 0;
+            width: 100%;
+            padding: 14px 24px;
             border-radius: 16px;
-            background: linear-gradient(135deg, var(--k4-navy), #1e3a8a);
-            color: #ffd84d;
-            font-size: 1.3rem;
+            background: linear-gradient(135deg, #ea580c, #d97706);
+            color: #ffffff;
+            font-size: 1.25rem;
             font-weight: 900;
-            box-shadow: 0 6px 0 #091124;
+            box-shadow: 0 6px 0 #9a3412;
         }
 
+        /* ================= APP SHELL ================= */
         #app-shell {
             display: none;
             width: 100%;
-            max-width: 1920px;
-            margin: 0 auto;
-            padding: 12px 16px 140px;
-            grid-template-columns: minmax(0, 1fr) 355px;
-            gap: 16px;
-            align-items: start;
+            min-height: 100vh;
+            padding: 12px;
+            gap: 14px;
+            align-items: flex-start;
         }
-        #app-shell.active { display: grid; }
-        #app-shell.sidebar-hidden { grid-template-columns: minmax(0, 1fr); }
-        #app-shell.sidebar-hidden .side-panel { display: none; }
-        .main-stage { min-width: 0; }
+        #app-shell.active {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+        }
+        #app-shell.sidebar-hidden {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        #app-shell.sidebar-hidden .side-panel {
+            display: none;
+        }
 
-        .top-nav {
-            min-height: 58px;
+        .main-stage {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .top-bar {
             background: var(--k4-navy);
-            border-radius: 16px;
-            padding: 8px 12px 8px 54px;
-            margin-bottom: 12px;
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 10px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             flex-wrap: wrap;
-            gap: 6px 10px;
+            box-shadow: 0 8px 20px rgba(20, 33, 61, 0.2);
         }
-        .top-lesson-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .class-pill {
-            background: #1e293b;
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-hamburger {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.14);
             color: #ffd84d;
-            border: 1.5px solid #475569;
-            border-radius: 999px;
-            padding: 5px 12px;
+            font-size: 1.15rem;
             font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
-        .top-title { color: #fff; font-weight: 900; }
-        .nav-tabs { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-        .nav-tab {
-            border: 1.5px solid #475569;
-            border-radius: 9px;
-            background: #1e293b;
-            color: #e2e8f0;
-            padding: 8px 11px;
-            font-size: .88rem;
+        .class-pill {
+            background: rgba(255, 216, 77, 0.2);
+            color: #ffd84d;
+            border: 1.5px solid rgba(255, 216, 77, 0.5);
+            padding: 4px 12px;
+            border-radius: 999px;
             font-weight: 900;
+            font-size: 0.92rem;
+        }
+        .top-title {
+            font-weight: 900;
+            font-size: 1.04rem;
+        }
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .nav-tab {
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            font-weight: 800;
+            font-size: 0.88rem;
         }
         .nav-tab.active {
             background: #ffd84d;
             color: var(--k4-navy);
-            border-color: #ffd84d;
-            transform: translateY(-1px);
+            font-weight: 900;
         }
 
         .slide-view { display: none; }
         .slide-view.active { display: block; }
+
         .stage-card {
-            background: #fff;
-            border: 3px solid #e2e8f0;
+            background: #ffffff;
+            border: 3px solid #dbe3ee;
             border-radius: 22px;
-            padding: 22px 24px 18px;
-            min-height: 620px;
-            box-shadow: 0 8px 24px rgba(15,23,42,.08);
-        }
-        .slide-title {
-            margin: 8px 0 14px;
-            text-align: center;
-            font-size: clamp(2rem, 3vw, 3.15rem);
-            line-height: 1.12;
-            font-weight: 900;
-            color: var(--k4-navy);
-        }
-        .lead-text {
-            text-align: center;
-            color: var(--k4-muted);
-            font-size: 1.22rem;
-            line-height: 1.5;
-            font-weight: 750;
-            margin: 0 0 14px;
+            padding: 22px 26px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
         }
         .sgk-badge {
             display: inline-block;
-            background: #ecfeff;
-            color: #0e7490;
-            border: 2px solid #67e8f9;
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #f59e0b;
             border-radius: 999px;
             padding: 5px 14px;
-            font-size: .9rem;
             font-weight: 900;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
         }
-
-        .compare-slides {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin: 12px 0;
-        }
-        .slide-sample {
-            border-radius: 16px;
-            border: 3px solid #cbd5e1;
-            background: #fff;
-            padding: 12px;
-        }
-        .slide-sample.effect { border-color: #38bdf8; background: #f0f9ff; }
-        .slide-sample-label { font-weight: 900; text-align: center; color: #334155; margin-bottom: 8px; }
-        .mini-slide {
-            position: relative;
-            aspect-ratio: 16 / 9;
-            border: 2px solid #94a3b8;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #fff 0%, #f8fafc 70%, #dbeafe 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+        .slide-title {
+            margin: 0 0 14px;
+            font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+            font-weight: 900;
+            color: var(--k4-navy);
             text-align: center;
-            overflow: hidden;
-            font-weight: 900;
         }
-        .mini-slide.effect { animation: effectCurtain 2.4s ease-in-out infinite alternate; }
-        @keyframes effectCurtain {
-            0% { clip-path: inset(0 100% 0 0); }
-            28%,100% { clip-path: inset(0 0 0 0); }
-        }
-        .mini-title { font-size: clamp(1.15rem, 2vw, 1.65rem); color: #2563eb; }
-        .mini-body { font-size: 1rem; color: #475569; margin-top: 8px; }
 
+        /* ================= STUDENT BAR & GACHA ================= */
         .student-bar {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
             background: #f8fafc;
-            border: 2.5px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 9px 12px;
-            margin: 12px 0;
-        }
-        .student-bar-label { font-weight: 900; }
-        .student-select {
-            min-width: 210px;
-            max-width: 280px;
-            padding: 8px 10px;
-            border: 2px solid #94a3b8;
-            border-radius: 10px;
-            font-weight: 800;
-        }
-        .student-select.needs-student {
-            border-color: #dc2626;
-            box-shadow: 0 0 0 4px rgba(220,38,38,.18);
-            animation: shake .35s ease;
-        }
-        @keyframes shake {
-            20% { transform: translateX(-5px); }
-            40% { transform: translateX(5px); }
-            60% { transform: translateX(-3px); }
-            80% { transform: translateX(3px); }
-        }
-        .btn-gacha {
-            min-width: 48px;
-            height: 48px;
-            border: 2px solid #f59e0b;
-            border-radius: 12px;
-            background: #fef3c7;
-            font-size: 1.55rem;
-            box-shadow: 0 4px 0 #d97706;
-        }
-        .btn-gacha:active { transform: translateY(3px); box-shadow: 0 1px 0 #d97706; }
-        .btn-eval {
-            min-height: 48px;
-            border-radius: 12px;
-            padding: 8px 14px;
-            font-weight: 900;
-        }
-        .btn-eval.ok { background: #dcfce7; color: #166534; border: 2px solid #22c55e; }
-        .btn-eval.warn { background: #fff7ed; color: #9a3412; border: 2px solid #fb923c; }
-
-        .rev {
-            border: 3px dashed #94a3b8;
-            border-radius: 16px;
-            background: #f8fafc;
-            padding: 14px 16px;
-            text-align: center;
-            font-weight: 900;
-            cursor: pointer;
-        }
-        .rev.open {
-            border-style: solid;
-            border-color: #22c55e;
-            background: #dcfce7;
-            color: #166534;
-        }
-        .rev-answer { display: none; }
-        .rev.open .rev-placeholder { display: none; }
-        .rev.open .rev-answer { display: block; }
-
-        .notebook.clean {
-            position: relative;
-            width: min(920px, 92%);
-            min-height: 440px;
-            margin: 24px auto;
-            background: #fff;
             border: 2px solid #cbd5e1;
             border-radius: 14px;
-            padding: 46px 42px;
-            text-align: left;
-            box-shadow: 0 8px 24px rgba(15,23,42,.08);
+            padding: 10px 14px;
+            margin-bottom: 14px;
         }
-        .nb-date {
-            color: #64748b;
-            font-size: clamp(1.15rem, 1.7vw, 1.55rem);
-            font-weight: 800;
-            margin-bottom: 10px;
-        }
-        .nb-subject {
-            color: #2563eb;
-            font-size: clamp(1.25rem, 2vw, 1.65rem);
-            font-weight: 900;
-            margin-bottom: 8px;
-        }
-        .nb-title {
-            color: #991b1b;
-            font-size: clamp(1.85rem, 3vw, 2.65rem);
-            line-height: 1.22;
-            font-weight: 900;
-            margin: 8px 0 18px;
-        }
-        .nb-content {
-            font-size: clamp(1.35rem, 2vw, 1.7rem);
-            line-height: 1.5;
-            font-weight: 850;
-            color: #1e293b;
-        }
-        .btn-fs-toggle, .btn-fs-close {
-            position: absolute;
-            top: 18px;
-            right: 20px;
-            width: 48px;
-            height: 48px;
-            border: 2px solid #94a3b8;
+        .student-bar-label { font-weight: 900; color: var(--k4-navy); }
+        .student-select {
+            flex: 1;
+            min-width: 220px;
+            padding: 8px 12px;
             border-radius: 10px;
-            background: #fff;
-            font-size: 22px;
-            font-weight: 900;
+            border: 2px solid #94a3b8;
+            font-weight: 800;
+            font-size: 1rem;
+            background: #ffffff;
+            color: var(--k4-navy);
         }
-        .btn-fs-close { display: none !important; }
-        .notebook-fullscreen {
-            position: fixed !important;
-            inset: 0;
-            width: 100vw !important;
-            height: 100vh;
-            z-index: 999999;
-            max-width: none;
-            margin: 0;
-            border: 0;
-            border-radius: 0;
-            padding: 100px 40px 60px;
-            overflow-y: auto;
-        }
-        .notebook-fullscreen .btn-fs-toggle { display: none !important; }
-        .notebook-fullscreen .btn-fs-close { display: inline-flex !important; }
-
-        .footer-nav {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 16px;
-        }
-        .btn-nav-step {
-            min-height: 48px;
-            border: 0;
+        .btn-gacha {
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
-            background: #2563eb;
-            color: #fff;
-            padding: 10px 18px;
-            font-weight: 900;
-            box-shadow: 0 4px 0 #1e40af;
-        }
-        .btn-nav-step.secondary { background: #e2e8f0; color: #0f172a; box-shadow: 0 4px 0 #94a3b8; }
-
-        .explore-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        .explore-panel, .tf-panel {
-            border: 3px solid #cbd5e1;
-            border-radius: 18px;
-            background: #f8fafc;
-            padding: 16px;
-        }
-        .ribbon-preview {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 10px;
-            align-items: stretch;
-        }
-        .ribbon-tab {
-            background: #2563eb;
-            color: #fff;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.22rem;
-            font-weight: 900;
-        }
-        .effect-options {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        .effect-option {
-            min-height: 72px;
-            border: 2px solid #93c5fd;
-            border-radius: 12px;
-            background: #eff6ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-weight: 900;
-        }
-        .step-cards {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        .step-card {
-            border: 2.5px solid #fdba74;
-            border-radius: 14px;
-            background: #fff7ed;
-            padding: 12px;
-        }
-        .step-no {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: #ea580c;
-            color: #fff;
+            background: #fef3c7;
+            border: 2.5px solid #f59e0b;
+            font-size: 1.45rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-weight: 900;
-            margin-bottom: 7px;
         }
-        .step-card strong { display: block; font-size: 1.08rem; margin-bottom: 4px; }
 
-        .tf-row {
-            display: grid;
-            grid-template-columns: 52px 1fr 120px;
-            gap: 8px;
-            align-items: center;
-            background: #fff;
-            border: 2px solid #cbd5e1;
-            border-radius: 12px;
-            padding: 8px;
-            margin-top: 8px;
+        /* ================= SLIDE 1: WARMUP ================= */
+        .hook-box {
+            background: #fffbeb;
+            border: 3px solid #f59e0b;
+            border-radius: 20px;
+            padding: 22px 24px;
+            text-align: center;
+            margin-bottom: 16px;
         }
-        .tf-letter {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: #14213d;
-            color: #ffd84d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .hook-q {
+            font-size: clamp(1.3rem, 2.1vw, 1.75rem);
             font-weight: 900;
+            color: var(--k4-navy);
+            line-height: 1.4;
+            margin: 0 0 16px;
         }
-        .tf-text { font-weight: 800; line-height: 1.35; }
-        .tf-actions { display: flex; gap: 6px; justify-content: flex-end; }
-        .tf-btn {
-            min-height: 42px;
-            min-width: 54px;
-            border: 2px solid #94a3b8;
-            border-radius: 9px;
-            background: #fff;
-            font-weight: 900;
-        }
-        .tf-row.correct { border-color: #22c55e; background: #dcfce7; }
-        .tf-row.wrong { border-color: #ef4444; background: #fee2e2; }
-        .tf-explain {
-            grid-column: 2 / 4;
-            color: #475569;
-            font-weight: 800;
+        .hook-answer {
             display: none;
+            margin-top: 14px;
+            background: #dcfce7;
+            border: 2.5px solid #16a34a;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #14532d;
+            line-height: 1.5;
         }
-        .tf-row.correct .tf-explain, .tf-row.wrong .tf-explain { display: block; }
+        .hook-answer.open { display: block; }
+        .action-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-        .practice-head {
+        /* ================= SLIDE 3: TV PARALLEL QUIZ ================= */
+        .set-switcher {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
-        .practice-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-        .practice-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 14px;
-            align-items: start;
-        }
-        .practice-left, .practice-right {
-            border: 2.5px solid #cbd5e1;
-            border-radius: 16px;
-            background: #f8fafc;
-            padding: 12px;
-        }
-        .demo-banner {
-            background: #eff6ff;
-            border: 2.5px solid #38bdf8;
-            border-radius: 12px;
-            padding: 10px 12px;
-            margin-bottom: 10px;
-            color: #075985;
-            font-weight: 900;
-        }
-        .mini-slide-stack { display: grid; gap: 8px; }
-        .mini-slide-card {
-            border: 2px solid #cbd5e1;
+        .set-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+        .set-btn {
+            padding: 7px 14px;
             border-radius: 10px;
-            background: #fff;
-            padding: 8px;
-            text-align: center;
+            background: #e2e8f0;
+            color: #1e293b;
             font-weight: 900;
+            font-size: 0.9rem;
         }
-        .mini-slide-card span {
-            display: block;
-            color: #64748b;
-            font-size: .82rem;
+        .set-btn.active {
+            background: var(--k4-navy);
+            color: #ffd84d;
         }
-        .relay-list { margin: 8px 0 0; padding-left: 20px; line-height: 1.55; font-weight: 800; }
-        .practice-checklist { display: grid; gap: 8px; }
-        .practice-check {
+        .q-strip {
             display: grid;
-            grid-template-columns: 44px 1fr;
-            gap: 8px;
-            align-items: start;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .q-pill {
+            padding: 8px 4px;
+            border-radius: 10px;
             border: 2px solid #cbd5e1;
-            border-radius: 12px;
-            background: #fff;
-            padding: 10px;
-        }
-        .practice-check .no {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #ea580c;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: #f8fafc;
+            color: #334155;
             font-weight: 900;
+            font-size: 0.95rem;
         }
-        .practice-check.pass { border-color: #22c55e; background: #dcfce7; }
-        .practice-check.fail { border-color: #ef4444; background: #fee2e2; }
-        .dropzone-card {
-            border: 3px dashed #2563eb;
-            border-radius: 16px;
-            background: #eff6ff;
-            min-height: 120px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            margin-top: 10px;
-            padding: 12px;
-            cursor: pointer;
+        .q-pill.active {
+            background: var(--k4-navy);
+            color: #ffd84d;
+            border-color: var(--k4-navy);
         }
-        .dropzone-card.dragover { background: #dbeafe; border-color: #1d4ed8; }
-        .grader-report {
-            display: none;
-            margin-top: 10px;
+        .q-pill.done {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .q-pill.active.done {
+            background: #15803d;
+            color: #ffffff;
+            border-color: #14532d;
+        }
+
+        .q-stage-box {
+            border: 2.5px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 18px 20px;
+            background: #ffffff;
+        }
+        .q-text {
+            font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.4;
+            margin: 0 0 14px;
+        }
+        .q-opts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .q-opt-card {
             border: 2.5px solid #cbd5e1;
             border-radius: 14px;
-            background: #fff;
-            padding: 10px 12px;
-        }
-        .grader-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            border-radius: 8px;
-            padding: 7px 8px;
-            margin-top: 6px;
-            font-weight: 800;
-        }
-        .grader-row.pass { background: #dcfce7; color: #166534; }
-        .grader-row.fail { background: #fee2e2; color: #991b1b; }
-
-        .summary-card-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin: 12px 0 16px;
-        }
-        .summary-card {
-            min-height: 190px;
-            border: 3px solid #cbd5e1;
-            border-top-width: 8px;
-            border-radius: 18px;
-            background: #fff;
-            padding: 16px;
-            text-align: center;
-            cursor: pointer;
-        }
-        .summary-card .sc-badge {
-            display: inline-block;
-            border-radius: 999px;
-            padding: 5px 12px;
-            font-weight: 900;
-            margin-bottom: 10px;
-        }
-        .summary-card .sc-title { font-size: 1.55rem; font-weight: 900; margin-bottom: 8px; }
-        .summary-card .sc-desc { display: none; font-size: 1.05rem; line-height: 1.45; font-weight: 800; color: #475569; }
-        .summary-card.revealed .sc-desc { display: block; }
-        .summary-card.revealed { border-style: solid; background: #f8fafc; }
-
-        .consolidation-box {
-            border: 3px solid #cbd5e1;
-            border-radius: 16px;
+            padding: 12px 15px;
             background: #f8fafc;
-            padding: 14px;
+            font-weight: 800;
+            font-size: 1.06rem;
+            line-height: 1.4;
+            color: #0f172a;
         }
-        .consolidation-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-        .consolidation-tab {
-            min-width: 48px;
-            min-height: 42px;
+        .q-opt-card.correct {
+            border-color: #16a34a;
+            background: #dcfce7;
+            color: #14532d;
+        }
+        .team-vote-panel {
+            background: #f8fafc;
             border: 2px solid #cbd5e1;
-            border-radius: 10px;
-            background: #fff;
-            font-weight: 900;
-        }
-        .consolidation-tab.active { background: #14213d; color: #ffd84d; }
-        .consolidation-tab.done { background: #16a34a; color: #fff; }
-        .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-        .quiz-choice {
-            min-height: 58px;
-            border: 2.5px solid #94a3b8;
-            border-radius: 12px;
-            background: #fff;
-            font-size: 1.05rem;
-            font-weight: 900;
-        }
-        .quiz-choice.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
-        .quiz-choice.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-
-        #winnerBanner {
-            text-align: center;
-            min-height: 60px;
+            border-radius: 14px;
+            padding: 12px 14px;
             margin-bottom: 12px;
-            border-radius: 18px;
-            background: #fff7ed;
-            border: 3px solid #f59e0b;
-            color: #9a3412;
+        }
+        .team-vote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .team-vote-row {
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 10px 16px;
-            font-size: clamp(1.45rem, 2.2vw, 2.15rem);
+            justify-content: space-between;
+            gap: 8px;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 7px 10px;
             font-weight: 900;
         }
-        .rankings-box {
-            width: 100%;
-            max-width: 920px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin: 10px auto 20px;
+        .team-vote-row.ok { border-color: #16a34a; background: #dcfce7; }
+        .team-vote-row.bad { border-color: #dc2626; background: #fee2e2; }
+        .vote-btns { display: flex; gap: 4px; }
+        .vote-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 900;
+            font-size: 0.92rem;
+        }
+        .vote-btn.picked {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .q-explain-box {
+            background: #ecfdf5;
+            border: 2px solid #16a34a;
+            border-radius: 12px;
+            padding: 11px 14px;
+            color: #14532d;
+            font-weight: 800;
+            font-size: 1rem;
+            margin-top: 10px;
         }
 
+        /* ================= SLIDE 4: LAB LIVE HUB ================= */
+        .lab-hero {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+            border: 3px solid #93c5fd;
+            border-radius: 20px;
+            padding: 20px 22px;
+            margin-bottom: 14px;
+        }
+        .lab-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 14px 0 10px;
+        }
+        .scale-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .scale-chip {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+        .scale-chip b {
+            display: block;
+            font-size: 1.08rem;
+            color: var(--k4-blue);
+        }
+
+        /* ================= BUTTONS & FOOTER ================= */
+        .btn-nav-step {
+            padding: 11px 20px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1rem;
+            box-shadow: 0 4px 0 #1e3a8a;
+        }
+        .btn-nav-step.green {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            box-shadow: 0 4px 0 #14532d;
+        }
+        .btn-nav-step.amber {
+            background: linear-gradient(135deg, #ea580c, #d97706);
+            box-shadow: 0 4px 0 #9a3412;
+        }
+        .btn-nav-step.secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+            box-shadow: 0 4px 0 #cbd5e1;
+        }
+        .footer-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        /* ================= SLIDE 5: SUMMARY CARDS ================= */
+        .summary-card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 14px 0;
+        }
+        .summary-card {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-top: 6px solid #2563eb;
+            border-radius: 18px;
+            padding: 18px 16px;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.15s ease;
+        }
+        .summary-card:hover { transform: translateY(-2px); }
+        .summary-card .sc-desc { display: none; margin-top: 10px; font-size: 1rem; font-weight: 700; line-height: 1.5; color: #1e293b; }
+        .summary-card.revealed .sc-desc { display: block; }
+        .summary-card .sc-hint { margin-top: 10px; font-size: 0.9rem; font-weight: 800; color: #64748b; }
+        .summary-card.revealed .sc-hint { display: none; }
+
+        /* ================= SLIDE 6: LEADERBOARD BANNER ================= */
+        .winner-banner {
+            background: #fffbeb;
+            border: 3px solid #f59e0b;
+            border-radius: 18px;
+            padding: 14px 18px;
+            text-align: center;
+            font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+            font-weight: 900;
+            color: #9a3412;
+            margin-bottom: 14px;
+        }
+
+        /* ================= SIDEBAR ================= */
         .side-panel {
             position: sticky;
             top: 12px;
-            min-height: 480px;
             max-height: calc(100vh - 24px);
             overflow-y: auto;
-            background: #fff;
+            background: #ffffff;
             border: 3px solid #dbe3ee;
             border-radius: 20px;
             padding: 14px;
-            box-shadow: 0 10px 28px rgba(15,23,42,.12);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
         }
         .side-title {
             display: flex;
             justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
             border-bottom: 2px solid #e2e8f0;
-            padding: 4px 2px 10px;
-            font-size: 1.12rem;
+            padding-bottom: 10px;
+            font-size: 1.08rem;
             font-weight: 900;
         }
         .team-count-ctrl { display: flex; gap: 8px; margin: 10px 0; }
         .btn-mini-ctrl {
             flex: 1;
-            min-height: 42px;
+            padding: 8px 6px;
             border: 2px solid #cbd5e1;
             border-radius: 10px;
             background: #f8fafc;
             font-weight: 900;
+            font-size: 0.88rem;
         }
         .tcard {
             border: 2.5px solid #cbd5e1;
@@ -756,117 +604,108 @@
         }
         .tcard.active { border-color: #f59e0b; background: #fffbeb; }
         .tcard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .tcard-name { font-size: 1.18rem; font-weight: 900; }
-        .turn-pill {
-            display: inline-block;
-            margin-top: 4px;
-            background: #fef3c7;
-            color: #92400e;
-            border-radius: 999px;
-            padding: 2px 8px;
-            font-size: .78rem;
-            font-weight: 900;
-        }
+        .tcard-name { font-size: 1.12rem; font-weight: 900; }
         .tcard-score {
-            min-width: 72px;
-            text-align: right;
-            color: #14213d;
-            font-size: 1.55rem;
+            font-size: 1.35rem;
             font-weight: 900;
+            color: var(--k4-navy);
+            padding: 2px 6px;
+            border-radius: 8px;
             cursor: text;
         }
+        .tcard-score:hover { background: #e2e8f0; }
         .tcard-score-input {
-            width: 92px;
-            border: 2px solid #2563eb;
-            border-radius: 8px;
-            padding: 4px 6px;
-            font-size: 1.25rem;
+            width: 84px;
+            font-size: 1.15rem;
             font-weight: 900;
             text-align: right;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            padding: 2px 6px;
         }
-        .tcard-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
-        .btn-noise {
-            border: 2px solid #fca5a5;
-            border-radius: 9px;
+        .tcard-sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #64748b;
+        }
+        .btn-pen {
+            padding: 4px 9px;
+            border-radius: 8px;
             background: #fee2e2;
+            border: 1.5px solid #fca5a5;
             color: #b91c1c;
-            padding: 6px 9px;
             font-weight: 900;
+            font-size: 0.82rem;
         }
-        .side-tools { display: grid; gap: 8px; margin-top: 10px; }
-        .btn-side-tool {
-            min-height: 48px;
-            border-radius: 11px;
-            padding: 8px 12px;
+        .side-foot-btn {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
             font-weight: 900;
+            font-size: 0.92rem;
+            margin-top: 8px;
         }
 
+        /* ================= GACHA MODAL ================= */
         .modal-backdrop {
-            display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15,23,42,.72);
-            z-index: 99998;
+            background: rgba(15, 23, 42, 0.74);
+            display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 18px;
+            z-index: 9500;
         }
         .modal-backdrop.open { display: flex; }
         .gacha-box {
-            width: 100%;
-            max-width: 600px;
-            background: #fff;
+            background: #ffffff;
             border: 5px solid #f59e0b;
-            border-radius: 24px;
-            padding: 24px;
+            border-radius: 26px;
+            padding: 28px 32px;
+            width: 100%;
+            max-width: 560px;
             text-align: center;
-            box-shadow: 0 24px 60px rgba(0,0,0,.42);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
         }
         .gacha-name {
-            min-height: 110px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(2.2rem, 5vw, 4.2rem);
+            font-size: clamp(2rem, 4vw, 3rem);
             font-weight: 900;
-            color: #14213d;
+            color: var(--k4-navy);
+            margin: 16px 0;
+            padding: 16px;
+            border-radius: 18px;
+            background: #fef3c7;
+            border: 3px dashed #f59e0b;
         }
 
-        .review-filter-btn {
-            min-height: 42px;
-            border: 2px solid #cbd5e1;
-            border-radius: 999px;
-            background: #fff;
-            color: #334155;
-            padding: 7px 14px;
-            font-weight: 900;
-        }
-        .review-filter-btn.active { background: #14213d; color: #ffd84d; border-color: #14213d; }
-        #reviewStudentStats { margin: 10px 0; }
-        #reviewSearchInput {
-            min-width: 210px;
-            padding: 8px 12px;
-            border: 2px solid #cbd5e1;
-            border-radius: 10px;
-            font-weight: 700;
+        @media (max-width: 1020px) {
+            #app-shell.active { grid-template-columns: minmax(0, 1fr); }
+            .side-panel { position: static; max-height: none; }
+            .q-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .q-opts-grid, .summary-card-grid { grid-template-columns: 1fr; }
+            .scale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
     </style>
 </head>
 <body>
-    <button id="btn-hamburger" class="btn-hamburger-toggle" type="button" onclick="toggleSidebar()" title="Hiện / thu gọn bảng điểm">◀</button>
-
+    <!-- SETUP SCREEN -->
     <div id="setup-screen">
         <div class="setup-card">
-            <div class="setup-badge">TIN HỌC KHỐI 4 · TUẦN 15</div>
-            <h1>✨ BÀI 9: HIỆU ỨNG CHUYỂN TRANG</h1>
-            <p class="setup-sub">Khám phá Transitions · Thực hành PowerPoint · Chốt kiến thức</p>
+            <div class="setup-badge">🏆 TIN HỌC LỚP 4 • TIẾT 15</div>
+            <h1>Ôn Tập Kiểm Tra Cuối Học Kì I</h1>
+            <p class="setup-sub">Trắc nghiệm lý thuyết Bài 1 → Bài 9 · Hỗ trợ Phòng máy (1–10 em/máy) &amp; TV</p>
 
             <div class="setup-row">
-                <label for="classSel">Lớp giảng dạy:</label>
+                <label for="classSel">Chọn lớp đang dạy:</label>
                 <select id="classSel"></select>
             </div>
             <div class="setup-row">
-                <label for="teamCountSel">Số tổ thi đua:</label>
+                <label for="teamCountSel">Số tổ thi đua (2 – 6 tổ):</label>
                 <select id="teamCountSel">
                     <option value="2">2 Tổ</option>
                     <option value="3">3 Tổ</option>
@@ -876,201 +715,140 @@
                 </select>
             </div>
             <div class="setup-row">
-                <label for="startScoreInput">Điểm khởi đầu:</label>
-                <input id="startScoreInput" type="number" min="0" step="50" value="1000">
+                <label for="startScoreInput">Điểm sàn khởi đầu (Xu):</label>
+                <input id="startScoreInput" type="number" min="0" step="100" value="1000">
             </div>
 
-            <button class="btn-start-lesson" type="button" onclick="startLesson()">VÀO TIẾT HỌC 🚀</button>
+            <button type="button" class="btn-start-lesson" onclick="startLesson()">VÀO TIẾT ÔN TẬP 🚀</button>
         </div>
     </div>
 
+    <!-- MAIN APP SHELL -->
     <div id="app-shell">
         <main class="main-stage">
-            <div class="top-nav">
-                <div class="top-lesson-meta">
+            <header class="top-bar top-nav">
+                <div class="top-left">
+                    <button type="button" class="btn-hamburger" id="btn-hamburger" onclick="toggleSidebar()" title="Thu gọn / Hiện bảng điểm tổ">◀</button>
                     <span class="class-pill" id="activeClassBadge">Lớp 4/1</span>
-                    <span class="top-title">Bài 9: Hiệu ứng chuyển trang</span>
+                    <span class="top-title">🏆 Tiết 15: Ôn tập kiểm tra cuối Học kì I</span>
                 </div>
-                <div class="nav-tabs">
-                    <button class="nav-tab active" data-slide="1" type="button" onclick="goSlide(1)">1. Khởi động</button>
-                    <button class="nav-tab" data-slide="2" type="button" onclick="goSlide(2)">2. Ghi bài</button>
-                    <button class="nav-tab" data-slide="3" type="button" onclick="goSlide(3)">3. Khám phá</button>
-                    <button class="nav-tab" data-slide="4" type="button" onclick="goSlide(4)">4. Thực hành</button>
-                    <button class="nav-tab" data-slide="5" type="button" onclick="goSlide(5)">5. Chốt bài</button>
-                    <button class="nav-tab" data-slide="6" type="button" onclick="goSlide(6)">6. Bảng vàng</button>
-                    <button class="nav-tab" data-slide="7" type="button" onclick="goSlide(7)">7. Chốt sổ</button>
-                </div>
-            </div>
+                <nav class="nav-tabs" aria-label="Điều hướng slide">
+                    <button type="button" class="nav-tab active" data-slide="1" onclick="goSlide(1)">1. Khởi động</button>
+                    <button type="button" class="nav-tab" data-slide="2" onclick="goSlide(2)">2. Ghi bài</button>
+                    <button type="button" class="nav-tab" data-slide="3" onclick="goSlide(3)">3. Ôn trên TV</button>
+                    <button type="button" class="nav-tab" data-slide="4" onclick="goSlide(4)">4. Phòng máy Live</button>
+                    <button type="button" class="nav-tab" data-slide="5" onclick="goSlide(5)">5. Chốt bài</button>
+                    <button type="button" class="nav-tab" data-slide="6" onclick="goSlide(6)">6. Bảng vàng</button>
+                    <button type="button" class="nav-tab" data-slide="7" onclick="goSlide(7)">7. Chốt sổ</button>
+                </nav>
+            </header>
 
             <!-- SLIDE 1: KHỞI ĐỘNG -->
             <section class="slide-view active" id="slide-1">
                 <div class="stage-card">
-                    <div class="sgk-badge">Khởi động · 5 phút · So sánh hai bài trình chiếu</div>
-                    <h2 class="slide-title">Hai bài giống nhau, cách chuyển trang khác nhau?</h2>
-                    <p class="lead-text">Quan sát hai bài trên màn hình. Bài nào thu hút hơn? Hiệu ứng chuyển trang tạo nên điểm khác biệt gì?</p>
-
-                    <div class="compare-slides">
-                        <div class="slide-sample">
-                            <div class="slide-sample-label">Bản 1 · Chưa có hiệu ứng</div>
-                            <div class="mini-slide">
-                                <div class="mini-title">Gia đình em</div>
-                                <div class="mini-body">Ba - Mẹ - Em</div>
-                            </div>
-                        </div>
-                        <div class="slide-sample effect">
-                            <div class="slide-sample-label">Bản 2 · Có hiệu ứng chuyển trang</div>
-                            <div class="mini-slide effect">
-                                <div class="mini-title">Gia đình em</div>
-                                <div class="mini-body">Ba - Mẹ - Em</div>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="sgk-badge">Khởi động · 3 phút</div>
+                    <h2 class="slide-title">Chuẩn Bị Cho Bài Kiểm Tra Cuối Học Kì I</h2>
 
                     <div class="student-bar">
-                        <span class="student-bar-label">🙋 Phát biểu:</span>
+                        <span class="student-bar-label">🙋 Học sinh phát biểu:</span>
                         <select class="student-select" id="sel-warmup"></select>
-                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-warmup', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                        <button class="btn-eval ok" type="button" onclick="recordFreeTalk('sel-warmup', 'Khởi động: So sánh hiệu ứng chuyển trang', 'T')">ĐÚNG (Mức T)</button>
-                        <button class="btn-eval warn" type="button" onclick="recordFreeTalk('sel-warmup', 'Khởi động: So sánh hiệu ứng chuyển trang', 'H')">CẦN GỢI Ý (Mức H)</button>
+                        <button type="button" class="btn-gacha" onclick="openGacha('sel-warmup')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
                     </div>
 
-                    <div class="rev" id="warmupReveal" onclick="revealWarmup()">
-                        <div class="rev-placeholder">🔒 Chọn tên học sinh rồi mở chốt dẫn vào bài</div>
-                        <div class="rev-answer">💡 Hiệu ứng chuyển trang làm bài thuyết trình sinh động, hấp dẫn và thu hút người xem hơn.</div>
+                    <div class="hook-box">
+                        <p class="hook-q" id="warmupQuestion"></p>
+                        <div class="action-row">
+                            <button type="button" class="btn-nav-step" onclick="revealWarmup()">💡 Xem gợi ý trả lời</button>
+                            <button type="button" class="btn-nav-step green" onclick="recordWarmup(true)">✅ Ghi nhận đúng</button>
+                            <button type="button" class="btn-nav-step secondary" onclick="recordWarmup(false)">💬 Cần bổ sung</button>
+                        </div>
+                        <div class="hook-answer" id="warmupAnswer"></div>
                     </div>
 
                     <div class="footer-nav">
                         <span></span>
-                        <button class="btn-nav-step" type="button" onclick="goSlide(2)">Sang trang Ghi bài ▶</button>
+                        <button type="button" class="btn-nav-step" onclick="goSlide(2)">Sang trang Ghi bài ▶</button>
                     </div>
                 </div>
             </section>
 
             <!-- SLIDE 2: GHI BÀI -->
             <section class="slide-view" id="slide-2">
-                <div class="stage-card" style="text-align:center;">
+                <div class="stage-card">
                     <div class="notebook clean" id="notebook-slide-2">
-                        <button type="button" class="btn-fs-toggle" onclick="toggleNotebookFullscreen()" title="Chế độ toàn màn hình chép bài">⛶</button>
-                        <button type="button" class="btn-fs-close" onclick="toggleNotebookFullscreen()" title="Thu nhỏ (Esc)">✖</button>
+                        <button type="button" class="btn-fs-toggle" onclick="window.toggleNotebookFullscreen('#notebook-slide-2')" title="Chế độ toàn màn hình chép bài">⛶</button>
+                        <button type="button" class="btn-fs-close" onclick="window.toggleNotebookFullscreen('#notebook-slide-2')" title="Thu nhỏ (Esc)">✖</button>
                         <div class="nb-date currentDateDisplay">Thứ ..., ngày ... tháng ... năm 2026</div>
                         <div class="nb-subject">Tin học</div>
-                        <div class="nb-title">BÀI 9: HIỆU ỨNG CHUYỂN TRANG</div>
-                        <div class="nb-content">Hiệu ứng chuyển trang làm bài thuyết trình sinh động, hấp dẫn hơn. → Chọn trang chiếu → vào <strong>Transitions</strong> → nhóm <strong>Transition to This Slide</strong> → chọn kiểu hiệu ứng.</div>
+                        <div class="nb-title">ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I</div>
                     </div>
 
                     <div class="footer-nav">
-                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(1)">◀ Quay lại Khởi động</button>
-                        <button class="btn-nav-step" type="button" onclick="goSlide(3)">Cất vở &amp; Khám phá ▶</button>
+                        <button type="button" class="btn-nav-step secondary" onclick="goSlide(1)">◀ Về Khởi động</button>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button type="button" class="btn-nav-step" onclick="goSlide(3)">Ôn trắc nghiệm trên TV ▶</button>
+                            <button type="button" class="btn-nav-step green" onclick="goSlide(4)">Vào Phòng máy Live 💻 ▶</button>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 3: KHÁM PHÁ -->
+            <!-- SLIDE 3: TRẮC NGHIỆM SONG SONG TRÊN TV -->
             <section class="slide-view" id="slide-3">
                 <div class="stage-card">
-                    <div class="sgk-badge">📖 Hình 35 - Trang 39 - 40 SGK · Quy trình 2 bước</div>
-                    <h2 class="slide-title">Chọn Trang Chiếu → Chọn Kiểu Hiệu Ứng</h2>
-
-                    <div class="explore-grid">
-                        <div class="explore-panel">
-                            <div class="ribbon-preview">
-                                <div class="ribbon-tab">Transitions</div>
-                                <div class="effect-options">
-                                    <div class="effect-option">Fade</div>
-                                    <div class="effect-option">Push</div>
-                                    <div class="effect-option">Curtains</div>
-                                </div>
-                            </div>
-                            <div class="step-cards" style="margin-top:12px;">
-                                <div class="step-card">
-                                    <span class="step-no">1</span>
-                                    <strong>Chọn trang chiếu</strong>
-                                    Nháy chọn trang cần gắn hiệu ứng.
-                                </div>
-                                <div class="step-card">
-                                    <span class="step-no">2</span>
-                                    <strong>Chọn hiệu ứng</strong>
-                                    Chọn 1 kiểu trong nhóm Transition to This Slide.
-                                </div>
-                            </div>
+                    <div class="set-switcher">
+                        <div class="set-btns" id="tvSetButtons">
+                            <button type="button" class="set-btn active" data-set="1" onclick="switchTvSet(1)">Đề 1</button>
+                            <button type="button" class="set-btn" data-set="2" onclick="switchTvSet(2)">Đề 2</button>
+                            <button type="button" class="set-btn" data-set="3" onclick="switchTvSet(3)">Đề 3</button>
+                            <button type="button" class="set-btn" data-set="4" onclick="switchTvSet(4)">Đề 4</button>
+                            <button type="button" class="set-btn" data-set="5" onclick="switchTvSet(5)">Đề 5</button>
+                            <button type="button" class="set-btn" data-set="6" onclick="switchTvSet(6)">Đề 6</button>
+                            <button type="button" class="set-btn" data-set="7" onclick="switchTvSet(7)">Đề 7</button>
+                            <button type="button" class="set-btn" data-set="8" onclick="switchTvSet(8)">Đề 8</button>
+                            <button type="button" class="set-btn" data-set="9" onclick="switchTvSet(9)">Đề 9</button>
+                            <button type="button" class="set-btn" data-set="random" onclick="switchTvSet('random')">🔀 Trộn ngẫu nhiên</button>
                         </div>
-
-                        <div class="tf-panel">
-                            <div style="font-weight:900;font-size:1.08rem;">Câu Đúng/Sai - SGK trang 40</div>
-                            <div class="student-bar" style="margin:8px 0;">
-                                <span class="student-bar-label">🙋 Học sinh:</span>
-                                <select class="student-select" id="sel-tf"></select>
-                                <button class="btn-gacha" type="button" onclick="openGachaModal('sel-tf', false)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                            </div>
-                            <div id="tfRows"></div>
-                        </div>
+                        <span style="font-weight:800;color:#475569;font-size:0.94rem;">🖐️ Giơ 1–2–3–4 ngón tay tương ứng A–B–C–D · Kho 108 câu (12 câu/đề)</span>
                     </div>
 
+                    <div class="q-strip" id="tvQuestionStrip"></div>
+
+                    <div class="q-stage-box" id="tvQuestionStage"></div>
+
                     <div class="footer-nav">
-                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(2)">◀ Xem lại Ghi bài</button>
-                        <button class="btn-nav-step" type="button" onclick="goSlide(4)">Vào Thực hành ▶</button>
+                        <button type="button" class="btn-nav-step secondary" onclick="goSlide(2)">◀ Xem lại Ghi bài</button>
+                        <button type="button" class="btn-nav-step green" onclick="goSlide(4)">Sang Phòng máy Live 💻 ▶</button>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 4: THỰC HÀNH -->
+            <!-- SLIDE 4: PHÒNG MÁY LIVE (1 -> 10 EM / MÁY) -->
             <section class="slide-view" id="slide-4">
                 <div class="stage-card">
-                    <div class="practice-head">
-                        <div>
-                            <div class="sgk-badge" id="practiceBadge">Thực hành PowerPoint · 15 phút</div>
-                            <h2 class="slide-title" id="practiceHeading" style="margin:8px 0 0;text-align:left;font-size:clamp(1.75rem,2.6vw,2.5rem);">✨ Tạo Hiệu Ứng Cho Bài “Gia đình em”</h2>
+                    <div class="sgk-badge">💻 Thi đua Phòng máy · Kho 108 câu ngẫu nhiên (30 – 60 câu/lượt)</div>
+                    <h2 class="slide-title" style="text-align:left;">Phòng Máy Làm Trắc Nghiệm &amp; Tổng Hợp Điểm Tổ</h2>
+
+                    <div class="lab-hero">
+                        <div style="font-weight:900;font-size:1.1rem;color:#14213d;">
+                            Học sinh mở <b>Cổng HS (/vao/)</b> → chọn <b>Tổ</b> và chạm chọn tên các bạn ngồi chung máy (tối đa <b>10 em/máy</b>).
                         </div>
-                        <div class="practice-actions">
-                            <button class="nav-tab" id="practiceDemoToggle" type="button" onclick="togglePracticeDemo()" style="display:none;">👁️ Làm mẫu: BẬT</button>
-                            <button class="nav-tab" id="liveBoardBtn" type="button" onclick="openLiveBoard()" style="display:none;">📡 Bảng Đua Live</button>
-                        </div>
-                    </div>
-
-                    <div class="demo-banner" id="practiceDemoBanner">🎬 Lượt Thầy làm mẫu: thao tác thử trên tệp .pptx, không cộng điểm tổ.</div>
-
-                    <div class="student-bar" id="practiceStudentBar" style="display:none;">
-                        <span class="student-bar-label">🧑 Học sinh đại diện:</span>
-                        <select class="student-select" id="sel-practice"></select>
-                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-practice', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                    </div>
-
-                    <div class="practice-grid">
-                        <div class="practice-left">
-                            <div style="font-weight:900;margin-bottom:8px;">📊 Tệp bài làm có sẵn 3 trang</div>
-                            <div class="mini-slide-stack">
-                                <div class="mini-slide-card">Trang 1 · Gia đình em <span>Tình thương ở mỗi thành viên</span></div>
-                                <div class="mini-slide-card">Trang 2 · Thành viên <span>Bố - Mẹ - Em</span></div>
-                                <div class="mini-slide-card">Trang 3 · Em yêu gia đình <span>Giúp đỡ nhau - Chia sẻ niềm vui</span></div>
-                            </div>
-                            <div id="relayPanel" style="display:none;">
-                                <div style="font-weight:900;margin-top:10px;">Tiếp sức 4 tổ trên máy Thầy:</div>
-                                <ol class="relay-list" id="relayList"></ol>
-                            </div>
+                        <div style="font-weight:700;color:#334155;margin-top:6px;line-height:1.5;">
+                            Hệ thống bốc ngẫu nhiên từ <b>kho 108 câu chuẩn Ma trận</b> (xáo câu &amp; đáp án riêng từng máy, ưu tiên câu mới mỗi lượt), tự luân phiên tên bạn cầm chuột, cho phép <b>làm đi làm lại nhiều lượt và tự động lấy kết quả cao nhất</b> (thang <b>1000 Xu</b>) để cộng về Tổ xếp hạng Nhất – Nhì – Ba.
                         </div>
 
-                        <div class="practice-right">
-                            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                                <button class="btn-nav-step" id="downloadStarterBtn" type="button" onclick="downloadStarterPptx()">📊 Tải tệp PowerPoint về máy</button>
-                                <span style="align-self:center;font-weight:900;color:#92400e;">🎁 +200 Xu</span>
-                            </div>
-                            <div style="font-size:.94rem;font-weight:800;color:#334155;margin-bottom:8px;">
-                                Tải xong → mở mục Downloads (Tải xuống) → bấm <strong>Enable Editing</strong> nếu máy hỏi.
-                            </div>
-                            <div class="practice-checklist" id="practiceChecklist"></div>
-                            <div class="dropzone-card" id="practiceDropzone">
-                                <input type="file" accept=".pptx" style="display:none;">
-                                <div style="font-size:2rem;">📥</div>
-                                <div style="font-size:1.12rem;font-weight:900;color:#1d4ed8;">Lưu tệp rồi thả .pptx vào đây để kiểm tra</div>
-                                <div style="font-size:.92rem;font-weight:800;color:#475569;margin-top:5px;">Trong PowerPoint bấm Lưu 💾 hoặc Ctrl + S, rồi chọn tệp trong Downloads (Tải xuống).</div>
-                            </div>
-                            <div class="grader-report" id="practiceReport"></div>
+                        <div class="lab-actions">
+                            <button type="button" class="btn-nav-step" id="btnOpenLabPortal" onclick="openLabRoom()">📡 Mở Cổng HS (/vao/)</button>
+                            <button type="button" class="btn-nav-step green" onclick="openLiveBoard()">📊 Bảng Đua Live &amp; Nạp Điểm Tổ</button>
+                            <button type="button" class="btn-nav-step amber" onclick="goSlide(6)">🏆 Xem Bảng Vàng Tổ</button>
                         </div>
+
+                        <div class="scale-grid" id="scaleInfoGrid"></div>
                     </div>
 
                     <div class="footer-nav">
-                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(3)">◀ Về Khám phá</button>
-                        <button class="btn-nav-step" type="button" onclick="goSlide(5)">Chốt kiến thức 5 phút cuối ▶</button>
+                        <button type="button" class="btn-nav-step secondary" onclick="goSlide(3)">◀ Về Ôn trên TV</button>
+                        <button type="button" class="btn-nav-step" onclick="goSlide(5)">Chốt kiến thức 5 phút cuối ▶</button>
                     </div>
                 </div>
             </section>
@@ -1078,102 +856,110 @@
             <!-- SLIDE 5: CHỐT KIẾN THỨC -->
             <section class="slide-view" id="slide-5">
                 <div class="stage-card">
-                    <div class="sgk-badge">Chốt kiến thức · 5 phút cuối · Học sinh nhớ trước - Giáo viên chốt sau</div>
-                    <h2 class="slide-title">Em ghi nhớ 3 ý nào về hiệu ứng chuyển trang?</h2>
+                    <div class="sgk-badge">Chốt kiến thức · 5 phút cuối</div>
+                    <h2 class="slide-title">3 Nhóm Kiến Thức Quan Trọng Cần Nhớ</h2>
+
+                    <div class="student-bar">
+                        <span class="student-bar-label">🙋 Học sinh nhắc lại:</span>
+                        <select class="student-select" id="sel-summary"></select>
+                        <button type="button" class="btn-gacha" onclick="openGacha('sel-summary')" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                    </div>
 
                     <div class="summary-card-grid" id="summaryCards"></div>
 
-                    <div class="consolidation-box">
-                        <div class="student-bar" style="margin:0 0 10px;">
-                            <span class="student-bar-label">🙋 Trả lời chốt bài:</span>
-                            <select class="student-select" id="sel-summary"></select>
-                            <button class="btn-gacha" type="button" onclick="openGachaModal('sel-summary', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                        </div>
-                        <div class="consolidation-tabs" id="consolidationTabs"></div>
-                        <div id="consolidationQuiz"></div>
-                    </div>
-
                     <div class="footer-nav">
-                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(4)">◀ Quay lại Thực hành</button>
-                        <button class="btn-nav-step" type="button" onclick="goSlide(6)">🏆 Xem Bảng Vàng Vinh Danh ▶</button>
+                        <button type="button" class="btn-nav-step secondary" onclick="goSlide(4)">◀ Về Phòng máy Live</button>
+                        <button type="button" class="btn-nav-step amber" onclick="goSlide(6)">🏆 Sang Bảng Vàng ▶</button>
                     </div>
                 </div>
             </section>
 
             <!-- SLIDE 6: BẢNG VÀNG -->
             <section class="slide-view" id="slide-6">
-                <div class="stage-card" style="text-align:center;">
-                    <div id="winnerBanner"></div>
-                    <div id="leaderboardList" class="rankings-box"></div>
+                <div class="stage-card">
+                    <div class="winner-banner" id="leaderboardBanner">🏆 BẢNG VÀNG VINH DANH CÁC TỔ 🏆</div>
+                    <div class="rankings-box" id="leaderboardList"></div>
+
                     <div class="footer-nav" style="justify-content:center;">
-                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(5)">◀ Quay lại Chốt bài</button>
-                        <button class="btn-nav-step" id="btn-slide6-review" type="button" onclick="goSlide(7)">📋 Rà soát TT27 &amp; Chốt sổ ▶</button>
-                        <button class="btn-nav-step" id="btn-slide6-export" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="exportLessonCsv()">📥 Xuất CSV &amp; Lưu Drive</button>
+                        <button type="button" class="btn-nav-step secondary" onclick="goSlide(5)">◀ Quay lại Chốt bài</button>
+                        <button type="button" class="btn-nav-step" onclick="goSlide(7)">📋 Rà soát &amp; Chốt sổ ▶</button>
+                        <button type="button" class="btn-nav-step green" id="btn-slide6-export" onclick="exportLessonCsv()">📥 Xuất CSV Báo Cáo &amp; Lưu Drive</button>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 7: RÀ SOÁT -->
+            <!-- SLIDE 7: RÀ SOÁT & CHỐT SỔ CSV -->
             <section class="slide-view" id="slide-7">
                 <div class="stage-card">
-                    <h2 class="slide-title">📋 Rà Soát TT27 / SMAS</h2>
-                    <div id="reviewTeamsGrid"></div>
-                    <div id="reviewStudentStats"></div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
-                        <input id="reviewSearchInput" type="text" placeholder="🔍 Tìm tên học sinh..." oninput="renderReviewSlide()">
-                        <button type="button" class="review-filter-btn active" data-rfilter="all" onclick="setReviewFilter('all')">Tất cả</button>
-                        <button type="button" class="review-filter-btn" data-rfilter="active" onclick="setReviewFilter('active')">Đã tham gia</button>
-                        <button type="button" class="review-filter-btn" data-rfilter="idle" onclick="setReviewFilter('idle')">Chưa tham gia</button>
+                    <div class="review-panel">
+                        <div class="review-panel-head">
+                            <h3>🛡️ Chỉnh sửa nhanh điểm các Tổ</h3>
+                        </div>
+                        <div id="reviewTeamsGrid" class="review-teams-grid"></div>
                     </div>
-                    <table style="width:100%;border-collapse:collapse;">
-                        <tbody id="reviewStudentsTbody"></tbody>
-                    </table>
+
+                    <div class="review-panel">
+                        <div class="review-panel-head">
+                            <h3>📋 Rà soát đánh giá học sinh &amp; Nhận xét SMAS</h3>
+                            <span class="review-stats-pill" id="reviewStudentStats">0/0 em</span>
+                        </div>
+                        <div class="review-toolbar">
+                            <input id="reviewSearchInput" class="review-search" type="text" placeholder="🔍 Tìm tên học sinh hoặc tổ..." oninput="renderReviewSlide()">
+                            <button type="button" class="review-filter-btn active" data-rfilter="all" onclick="setReviewFilter('all')">Tất cả</button>
+                            <button type="button" class="review-filter-btn" data-rfilter="active" onclick="setReviewFilter('active')">Đã tham gia</button>
+                            <button type="button" class="review-filter-btn" data-rfilter="idle" onclick="setReviewFilter('idle')">Chưa tham gia</button>
+                        </div>
+                        <div class="review-table-wrap">
+                            <table class="review-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:50px;">STT</th>
+                                        <th>Học sinh</th>
+                                        <th style="width:76px;text-align:center;">Lượt</th>
+                                        <th style="width:170px;">Mức đạt</th>
+                                        <th>Nhận xét SMAS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reviewStudentsTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
                     <div class="footer-nav">
-                        <button class="btn-nav-step secondary" type="button" onclick="goSlide(6)">◀ Quay lại Bảng vàng</button>
-                        <button class="btn-nav-step" type="button" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="exportLessonCsv()">📥 Xuất CSV Chuẩn SMAS</button>
+                        <button type="button" class="btn-nav-step secondary" onclick="goSlide(6)">◀ Về Bảng vàng</button>
+                        <button type="button" class="btn-nav-step green" onclick="exportLessonCsv()">📥 Xuất CSV Báo Cáo &amp; Lưu Drive</button>
                     </div>
                 </div>
             </section>
         </main>
 
-        <aside class="side-panel" id="sidebarPanel">
+        <!-- SIDEBAR -->
+        <aside class="side-panel">
             <div class="side-title">
                 <span>🏆 Bảng Điểm Tổ</span>
-                <span style="font-size:.82rem;color:#64748b;">Bấm tổ để đổi lượt</span>
+                <span style="font-size:0.78rem;color:#64748b;">Bấm tổ đổi lượt</span>
             </div>
-            <div class="team-count-ctrl" id="teamCountCtrl">
-                <button class="btn-mini-ctrl" type="button" onclick="changeTeamCount(-1)">[- Bớt Tổ]</button>
-                <button class="btn-mini-ctrl" type="button" onclick="changeTeamCount(1)">[+ Thêm Tổ]</button>
+            <div class="team-count-ctrl">
+                <button type="button" class="btn-mini-ctrl" onclick="adjustTeamCount(-1)">[- Bớt Tổ]</button>
+                <button type="button" class="btn-mini-ctrl" onclick="adjustTeamCount(1)">[+ Thêm Tổ]</button>
             </div>
-            <div id="teamCardsContainer"></div>
-            <div class="side-tools">
-                <button class="btn-side-tool" type="button" style="background:#f1f5f9;color:#14213d;border:2px solid #cbd5e1;" onclick="openAddStudentModal()">➕ Thêm Học Sinh Vãng Lai</button>
-                <button class="btn-side-tool" type="button" style="background:#fef3c7;color:#92400e;border:2px solid #fcd34d;" onclick="goSlide(6)">🏆 Tổng Kết &amp; Xuất CSV</button>
-                <button class="btn-side-tool" type="button" style="background:#fee2e2;color:#b91c1c;border:2px solid #fca5a5;" onclick="resetLessonSession()">🔄 Dạy Lớp Mới</button>
-            </div>
+            <div id="teamsSidebarList"></div>
+
+            <button type="button" class="side-foot-btn" style="background:#eff6ff;color:#1d4ed8;border:2px solid #93c5fd;" onclick="addGuestStudent()">+ Thêm Học Sinh Vãng Lai</button>
+            <button type="button" class="side-foot-btn" style="background:#fef3c7;color:#92400e;border:2px solid #f59e0b;" onclick="goSlide(6)">🏆 Tổng Kết &amp; Xuất CSV</button>
+            <button type="button" class="side-foot-btn" style="background:#fee2e2;color:#b91c1c;border:2px solid #fca5a5;" onclick="resetNewClass()">🔄 Dạy Lớp Mới</button>
         </aside>
     </div>
 
-    <div class="modal-backdrop" id="gachaModal" onclick="if(event.target===this)closeGachaModal()">
+    <!-- GACHA MODAL -->
+    <div class="modal-backdrop" id="gachaModal" onclick="if(event.target===this) closeGacha()">
         <div class="gacha-box">
-            <div style="font-size:1.25rem;font-weight:900;color:#b45309;">🎲 BỐC THĂM NGẪU NHIÊN HỌC SINH</div>
-            <div class="gacha-name" id="gachaDisplayName">Đang quay...</div>
-            <div style="font-size:1.02rem;font-weight:800;color:#475569;margin-bottom:16px;">Gacha lướt qua bạn nào không ảnh hưởng đến lượt; giáo viên có thể quay tiếp.</div>
-            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-                <button class="btn-gacha" type="button" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                <button class="btn-nav-step" type="button" onclick="confirmGachaStudent()">Chốt tên</button>
-                <button class="btn-nav-step secondary" type="button" onclick="closeGachaModal()">Đóng</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal-backdrop" id="addStudentModal" onclick="if(event.target===this)closeAddStudentModal()">
-        <div class="gacha-box" style="max-width:520px;border-color:#14213d;">
-            <h3 style="margin:0 0 10px;">➕ Thêm Học Sinh Vào Danh Sách</h3>
-            <textarea id="addStudentInput" rows="5" placeholder="Nhập tên học sinh, mỗi em một dòng..." style="width:100%;padding:12px;border-radius:14px;border:2px solid #94a3b8;font-weight:700;margin-bottom:12px;"></textarea>
-            <div style="display:flex;justify-content:center;gap:10px;">
-                <button class="btn-nav-step" type="button" onclick="saveNewStudents()">Lưu danh sách</button>
-                <button class="btn-nav-step secondary" type="button" onclick="closeAddStudentModal()">Đóng</button>
+            <div style="font-weight:900;font-size:1.25rem;color:#92400e;">🎲 GỌI TÊN NGẪU NHIÊN</div>
+            <div class="gacha-name" id="gachaDisplayName">...</div>
+            <div class="action-row">
+                <button type="button" class="btn-nav-step amber" onclick="spinGachaAgain()" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
+                <button type="button" class="btn-nav-step green" onclick="confirmGacha()">✅ Chốt bạn này</button>
+                <button type="button" class="btn-nav-step secondary" onclick="closeGacha()">Đóng</button>
             </div>
         </div>
     </div>
@@ -1182,255 +968,210 @@
         (function () {
             'use strict';
 
+            const GRADE = 4;
+            const LESSON_NO = 15;
             const LESSON_KEY = 'K4_T15';
-            const GRADE = '4';
-            const LESSON_NO = '15';
             const STORAGE_PREFIX = 'bgtieu_hoc_k4_tiet_15_';
             const QDATA = window.QUESTS_DATA || {};
-            const GRADER = window.Bai9T1Grader;
-            const MILESTONE = (QDATA.pptxMilestones || [])[0] || null;
+            const QUIZ = window.K4T15Quiz;
+            const LETTERS = ['A', 'B', 'C', 'D'];
+
+            let reviewCtrl = null;
+            let gachaTargetSelectId = '';
+            let gachaCurrentPick = '';
+            let gachaTimer = null;
 
             let state = {
                 classId: '4_1',
                 startingScore: 1000,
                 teams: [],
+                activeTeamIdx: 0,
                 students: [],
                 doneStudents: [],
+                studentTeamMap: {},
                 logs: [],
                 studentOverrides: {},
-                studentTeamMap: {},
-                manualOffsetByStation: {},
-                appliedLiveByClient: {},
-                appliedLiveByTeam: {},
-                activeTeamIdx: 0,
                 currentSlide: 1,
                 sidebarHidden: false,
-                tvDemo: true,
-                practiceResult: null,
-                practiceAwardedRuleIds: [],
-                trueFalseAnswers: {},
-                summaryRevealed: [false, false, false],
-                summaryQuizResults: {},
-                activeSummaryQuizIdx: 0,
-                started: false
+                warmupRevealed: false,
+                tvSetNo: 1,
+                tvRandomSeed: 'tv_rnd_1',
+                tvQuestionIdx: 0,
+                tvVotes: {},     // { "1_0": { teamIdx: optIdx } }
+                tvLocked: {},    // { "1_0": true }
+                summaryRevealed: {},
+                appliedLiveByTeam: {},
+                appliedLiveByClient: {},
+                manualOffsetByStation: {}
             };
 
-            let sessionManager = null;
-            let reviewCtrl = null;
-            let editingTeamIdx = null;
-            let gachaTargetSelectId = '';
-            let gachaTimer = null;
-            let gachaPickedName = '';
-
-            function esc(value) {
-                return String(value == null ? '' : value)
+            function esc(str) {
+                return String(str == null ? '' : str)
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;');
+                    .replace(/>/g, '&gt;');
             }
 
-            function getTeamHubRole() {
-                return window.TeamHub && typeof window.TeamHub.getRole === 'function'
-                    ? window.TeamHub.getRole()
-                    : 'legacy';
-            }
-            function isTeamStationMode() { return getTeamHubRole() === 'team'; }
-            function isLabTeacher() { return getTeamHubRole() === 'teacher'; }
-            function isPracticeDemoActive() {
-                if (isLabTeacher()) {
-                    return !!(window.TeamHub && typeof window.TeamHub.isPracticeDemoActive === 'function'
-                        ? window.TeamHub.isPracticeDemoActive()
-                        : true);
-                }
-                return !!state.tvDemo;
-            }
-
-            function formatClassDisplay(classId) {
-                return `Lớp ${String(classId || '4_1').replace('_', '/')}`;
-            }
-
-            function buildStorageKey(classId) {
+            function getStorageKey(clsId) {
                 if (window.TeamHub && typeof window.TeamHub.buildStorageKey === 'function') {
-                    return window.TeamHub.buildStorageKey(STORAGE_PREFIX, classId);
+                    return window.TeamHub.buildStorageKey(STORAGE_PREFIX, clsId || state.classId);
                 }
-                return `${STORAGE_PREFIX}${String(classId || '4_1').replace('_', '-')}_state`;
-            }
-
-            function initTeams(count, startingScore) {
-                const n = Math.max(2, Math.min(6, Number(count) || 4));
-                const score = Math.max(0, Number(startingScore) || window.STARTING_SCORE || 1000);
-                return Array.from({ length: n }, (_, idx) => ({
-                    id: idx + 1,
-                    name: `Tổ ${idx + 1}`,
-                    score
-                }));
-            }
-
-            function getActiveTeam() {
-                return state.teams[state.activeTeamIdx] || state.teams[0] || { id: 1, name: 'Tổ 1', score: 1000 };
-            }
-
-            async function loadStudentsForClass(classId) {
-                try {
-                    const list = await window.loadLessonStudents(classId, '../../assets/data/');
-                    if (Array.isArray(list) && list.length > 0) {
-                        return list.map(student => student.displayName || student.name);
-                    }
-                } catch (_) {}
-                const fallback = window.getClassStudents ? window.getClassStudents(classId, '4_1') : [];
-                return fallback.length > 0
-                    ? fallback
-                    : Array.from({ length: 10 }, (_, idx) => `Học sinh ${idx + 1}`);
-            }
-
-            function initSetupClassPicker() {
-                const classSelect = document.getElementById('classSel');
-                if (classSelect && typeof window.renderAllClassOptions === 'function') {
-                    classSelect.innerHTML = window.renderAllClassOptions('4_1');
-                    classSelect.value = '4_1';
-                    classSelect.dataset.allClassesEnhanced = 'true';
-                }
-                if (window.TeamHub && typeof window.TeamHub.mountSetup === 'function') {
-                    window.TeamHub.mountSetup({
-                        lessonKey: LESSON_KEY,
-                        subjectId: 'tin-hoc',
-                        lessonTitle: 'Tin học 4 · Bài 9: Hiệu ứng chuyển trang',
-                        storagePrefix: STORAGE_PREFIX,
-                        hasStudentPage: true
-                    });
-                }
-                bindPracticeDropzone();
-            }
-
-            function populateAllStudentSelects() {
-                const options = ['<option value="">-- Chọn học sinh --</option>']
-                    .concat(state.students.map(name => `<option value="${esc(name)}">${esc(name)}</option>`))
-                    .join('');
-                document.querySelectorAll('.student-select').forEach(select => {
-                    const oldValue = select.value;
-                    select.innerHTML = options;
-                    if (oldValue && state.students.includes(oldValue)) select.value = oldValue;
-                });
+                return `${STORAGE_PREFIX}${clsId || state.classId}_state`;
             }
 
             function saveState() {
-                if (sessionManager) sessionManager.save(state);
-                if (window.TeamHub && typeof window.TeamHub.refreshProgress === 'function') {
-                    window.TeamHub.refreshProgress();
+                try {
+                    localStorage.setItem(getStorageKey(state.classId), JSON.stringify(state));
+                } catch (e) {}
+            }
+
+            function loadSavedState(clsId) {
+                try {
+                    const raw = localStorage.getItem(getStorageKey(clsId));
+                    if (!raw) return null;
+                    return JSON.parse(raw);
+                } catch (e) {
+                    return null;
                 }
             }
 
-            function logEvent(stage, teamName, studentName, content, result, deltaScore = 0, tt27 = '') {
-                state.logs.push({
-                    time: new Date().toLocaleString('vi-VN'),
-                    stage,
-                    teamName,
-                    studentName,
-                    content,
-                    result,
-                    deltaScore,
-                    tt27
-                });
-                if (studentName) {
-                    state.studentTeamMap[studentName] = teamName;
-                }
-                saveState();
+            function getClassList() {
+                const db = window.SCHOOL_STUDENTS_2026_2027 || {};
+                const keys = Object.keys(db).filter(k => k.startsWith('4_'));
+                return keys.length ? keys.sort() : ['4_1', '4_2', '4_3', '4_4'];
+            }
+
+            function getStudentsForClass(clsId) {
+                const db = window.SCHOOL_STUDENTS_2026_2027 || {};
+                const raw = Array.isArray(db[clsId]) ? db[clsId] : [];
+                return raw.map(item => (typeof item === 'string' ? item : (item.hoTen || item.name || ''))).filter(Boolean);
+            }
+
+            function formatClassDisplay(clsId) {
+                return 'Lớp ' + String(clsId || '4_1').replace('_', '/');
+            }
+
+            function buildDefaultTeams(count, baseScore) {
+                const n = Math.max(2, Math.min(6, Number(count) || 4));
+                const score = Math.max(0, Number(baseScore) || 1000);
+                return Array.from({ length: n }, (_, i) => ({ id: i + 1, name: `Tổ ${i + 1}`, score }));
             }
 
             function markStudentDone(name, teamName) {
                 if (!name) return;
                 if (!state.doneStudents.includes(name)) state.doneStudents.push(name);
                 if (teamName) state.studentTeamMap[name] = teamName;
-                saveState();
             }
 
-            function requireNamedStudent(selectId, actionText) {
-                if (typeof window.requireStudent === 'function') {
-                    const ok = window.requireStudent(selectId, actionText);
-                    if (!ok) {
-                        const select = document.getElementById(selectId);
-                        if (select) {
-                            select.classList.remove('needs-student');
-                            void select.offsetWidth;
-                            select.classList.add('needs-student');
-                        }
-                    }
-                    return ok;
-                }
-                const select = document.getElementById(selectId);
-                const value = select ? select.value : '';
-                if (!value) {
-                    if (typeof window.showToast === 'function') {
-                        window.showToast('⚠️ Vui lòng chọn hoặc bấm 🎲 gọi tên học sinh trước!', 'warn');
-                    }
-                    if (select) {
-                        select.classList.remove('needs-student');
-                        void select.offsetWidth;
-                        select.classList.add('needs-student');
-                    }
-                    return false;
-                }
-                return true;
+            function logEvent(activity, teamName, studentName, detail, result, delta, tt27) {
+                state.logs.push({
+                    time: new Date().toLocaleTimeString('vi-VN'),
+                    activity,
+                    teamName: teamName || '',
+                    studentName: studentName || '',
+                    detail: detail || '',
+                    result: result || '',
+                    delta: Number(delta) || 0,
+                    tt27: tt27 || 'T'
+                });
             }
 
-            window.startLesson = async function () {
+            function populateSelect(selId) {
+                const sel = document.getElementById(selId);
+                if (!sel) return;
+                const prev = sel.value;
+                const doneSet = new Set(state.doneStudents || []);
+                const waiting = state.students.filter(s => !doneSet.has(s));
+                const done = state.students.filter(s => doneSet.has(s));
+
+                let html = '<option value="">-- Chọn học sinh (hoặc bấm 🎲) --</option>';
+                if (waiting.length) {
+                    html += `<optgroup label="⏳ Chưa gọi (${waiting.length})">${waiting.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</optgroup>`;
+                }
+                if (done.length) {
+                    html += `<optgroup label="✅ Đã tham gia (${done.length})">${done.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</optgroup>`;
+                }
+                sel.innerHTML = html;
+                if (prev && state.students.includes(prev)) sel.value = prev;
+            }
+
+            function populateAllStudentSelects() {
+                ['sel-warmup', 'sel-summary'].forEach(populateSelect);
+            }
+
+            function requireStudent(selId, actionText) {
+                const sel = document.getElementById(selId);
+                if (!sel || !sel.value) {
+                    if (sel) {
+                        sel.classList.remove('select-highlight-error');
+                        void sel.offsetWidth;
+                        sel.classList.add('select-highlight-error');
+                        setTimeout(() => sel.classList.remove('select-highlight-error'), 1400);
+                    }
+                    window.showToast(`⚠️ Vui lòng chọn hoặc bấm 🎲 gọi tên học sinh trước khi ${actionText}!`, 'warn');
+                    return '';
+                }
+                return sel.value;
+            }
+
+            // ================= SETUP & INIT =================
+            function initSetup() {
+                const classSel = document.getElementById('classSel');
+                const classes = getClassList();
+                const params = new URLSearchParams(window.location.search);
+                const preCls = params.get('class') || classes[0] || '4_1';
+                if (typeof window.renderAllClassOptions === 'function') {
+                    classSel.innerHTML = window.renderAllClassOptions(preCls);
+                    classSel.value = preCls;
+                    classSel.dataset.allClassesEnhanced = 'true';
+                } else {
+                    classSel.innerHTML = classes.map(c => `<option value="${esc(c)}" ${c === preCls ? 'selected' : ''}>${esc(formatClassDisplay(c))}</option>`).join('');
+                }
+                if (window.TeamHub && typeof window.TeamHub.mountSetup === 'function') {
+                    window.TeamHub.mountSetup({
+                        lessonKey: LESSON_KEY,
+                        subjectId: 'tin-hoc',
+                        lessonTitle: 'Tin học 4 · Tiết 15: Ôn tập kiểm tra cuối Học kì I',
+                        storagePrefix: STORAGE_PREFIX,
+                        hasStudentPage: true
+                    });
+                }
+            }
+
+            window.startLesson = function () {
                 if (window.TeamHub && typeof window.TeamHub.readSetupProfile === 'function') {
                     const profileCheck = window.TeamHub.readSetupProfile();
                     if (profileCheck && !profileCheck.valid) return;
                 }
 
-                const classId = document.getElementById('classSel').value || '4_1';
-                const stationMode = isTeamStationMode();
-                const stationProfile = window.TeamHub && typeof window.TeamHub.getStationProfile === 'function'
-                    ? window.TeamHub.getStationProfile()
-                    : null;
-                const teamCount = stationMode ? 1 : (Number(document.getElementById('teamCountSel').value) || 4);
-                const startingScore = stationMode ? 0 : Math.max(0, Number(document.getElementById('startScoreInput').value) || 1000);
+                const clsId = document.getElementById('classSel').value || '4_1';
+                const teamCount = Number(document.getElementById('teamCountSel').value) || 4;
+                const startScore = Math.max(0, Number(document.getElementById('startScoreInput').value) || 1000);
 
-                state.classId = classId;
-                state.startingScore = startingScore;
-                state.teams = stationMode && stationProfile
-                    ? [{ id: 1, name: stationProfile.stationName || 'Nhóm học sinh', score: 0 }]
-                    : initTeams(teamCount, startingScore);
-                state.activeTeamIdx = 0;
-
-                sessionManager = window.createSessionStateManager({
-                    storageKey: buildStorageKey(classId),
-                    defaultState: state,
-                    autoRestoreMsg: `⚡ Đã tự động khôi phục dữ liệu phiên trước của ${formatClassDisplay(classId)}!`
-                });
-
-                const restored = sessionManager.restore();
-                if (restored && restored.started) {
-                    state = Object.assign({}, state, restored);
-                    state.manualOffsetByStation = state.manualOffsetByStation || {};
-                    state.appliedLiveByClient = state.appliedLiveByClient || {};
-                    state.appliedLiveByTeam = state.appliedLiveByTeam || {};
-                    state.studentTeamMap = state.studentTeamMap || {};
-                    state.trueFalseAnswers = state.trueFalseAnswers || {};
-                    state.summaryQuizResults = state.summaryQuizResults || {};
-                    state.practiceAwardedRuleIds = state.practiceAwardedRuleIds || [];
+                const saved = loadSavedState(clsId);
+                if (saved && Array.isArray(saved.teams) && saved.teams.length >= 2) {
+                    state = Object.assign(state, saved);
+                    if (!Array.isArray(state.students) || !state.students.length) {
+                        state.students = getStudentsForClass(clsId);
+                    }
                 } else {
-                    state.students = stationMode && stationProfile && Array.from(stationProfile.members || []).length > 0
-                        ? [...stationProfile.members]
-                        : await loadStudentsForClass(classId);
-                    state.started = true;
-                    saveState();
+                    state.classId = clsId;
+                    state.startingScore = startScore;
+                    state.teams = buildDefaultTeams(teamCount, startScore);
+                    state.students = getStudentsForClass(clsId);
                 }
 
                 document.getElementById('setup-screen').style.display = 'none';
                 document.getElementById('app-shell').classList.add('active');
-                document.getElementById('btn-hamburger').style.display = 'inline-flex';
                 document.getElementById('activeClassBadge').textContent = formatClassDisplay(state.classId);
 
+                if (window.updateVietnameseDate) window.updateVietnameseDate();
                 populateAllStudentSelects();
                 renderTeamsSidebar();
                 renderWarmup();
-                renderTrueFalse();
-                renderPracticeChecklist();
+                renderTvQuiz();
+                renderScaleInfo();
                 renderSummary();
-                bindPracticeDropzone();
 
                 reviewCtrl = window.ReviewExport.createController({
                     subjectId: 'tin-hoc',
@@ -1439,17 +1180,17 @@
                     getState: () => state,
                     saveState,
                     renderTeamsSidebar,
-                    onNotify: (msg, type) => window.showToast ? window.showToast(msg, type) : console.log(msg),
-                    isTeamStationMode,
+                    onNotify: (msg, type) => window.showToast(msg, type),
+                    isTeamStationMode: () => false,
                     getDefaultSmasForTt27: tt27 => {
-                        if (tt27 === 'T') return 'Nhận biết tốt hiệu ứng chuyển trang, thực hiện đúng quy trình và tương tác tích cực.';
-                        if (tt27 === 'H') return 'Hoàn thành nhiệm vụ nhưng cần nhớ rõ dải lệnh Transitions và nhóm Transition to This Slide.';
-                        if (tt27 === 'C') return 'Cần rèn thêm thao tác chọn trang chiếu, gắn hiệu ứng và kiểm tra bằng phím F5.';
-                        return 'Có tham gia hoạt động học tập tại lớp.';
+                        if (tt27 === 'T') return 'Nắm vững kiến thức Học kì I (Bài 1–9), làm bài trắc nghiệm ôn tập chính xác và tích cực.';
+                        if (tt27 === 'H') return 'Hoàn thành nội dung ôn tập Học kì I, cần ôn kỹ thêm cách chọn từ khóa và bản quyền phần mềm.';
+                        if (tt27 === 'C') return 'Cần ôn tập lại kiến thức cơ bản Bài 1–9 trước kì kiểm tra cuối Học kì I.';
+                        return 'Có tham gia hoạt động ôn tập tại lớp.';
                     },
                     csvSections: {
                         rankTitle: 'BẢNG XẾP HẠNG CÁC TỔ',
-                        logTitle: 'NHẬT KÝ BÀI 9 - HIỆU ỨNG CHUYỂN TRANG',
+                        logTitle: 'NHẬT KÝ TIẾT 15 - ÔN TẬP KIỂM TRA CUỐI HỌC KÌ I',
                         studentTitle: 'ĐÁNH GIÁ HỌC SINH THEO THÔNG TƯ 27 & SMAS'
                     }
                 });
@@ -1459,691 +1200,456 @@
                         lessonKey: LESSON_KEY,
                         subjectId: 'tin-hoc',
                         lessonPath: 'khoi-4/tiet-15',
-                        lessonTitle: 'Tin học 4 · Bài 9: Hiệu ứng chuyển trang',
+                        lessonTitle: 'Tin học 4 · Tiết 15: Ôn tập kiểm tra cuối Học kì I',
                         classId: state.classId,
                         storagePrefix: STORAGE_PREFIX,
                         hasStudentPage: true,
-                        activityType: 'office_file',
-                        onDemoModeChanged: renderPracticePanel,
-                        studentShell: {
-                            layout: 'split-screen',
-                            hideSelectors: ['#slide-1', '#slide-2', '#slide-5', '#slide-6', '#slide-7']
-                        },
-                        getStageItems: getPracticeStageItems,
-                        getTotalScore: getPracticeTotalScore,
-                        getSummaryMetric: () => {
-                            const items = getPracticeStageItems();
-                            const passed = items.filter(item => item.pass).length;
-                            return `${passed}/${items.length} ý PPTX ✅ (${getPracticeTotalScore()} Xu)`;
-                        },
-                        onApplySubmissions: items => applyLiveSubmissions(items)
+                        activityType: 'quiz',
+                        onApplySubmissions: (items, opts) => applyLiveSubmissions(items, opts)
                     });
                 }
 
-                window.updateVietnameseDate();
-                goSlide(1, true);
-            };
-
-            window.toggleSidebar = function () {
-                state.sidebarHidden = !state.sidebarHidden;
-                const shell = document.getElementById('app-shell');
-                const button = document.getElementById('btn-hamburger');
-                if (state.sidebarHidden) {
-                    shell.classList.add('sidebar-hidden');
-                    button.textContent = '☰';
-                    button.title = 'Hiện bảng điểm tổ';
-                } else {
-                    shell.classList.remove('sidebar-hidden');
-                    button.textContent = '◀';
-                    button.title = 'Thu gọn bảng điểm tổ';
-                }
+                goSlide(state.currentSlide || 1, true);
                 saveState();
             };
-
-            window.goSlide = function (slideNumber, skipSave) {
-                let slide = Math.max(1, Math.min(7, Number(slideNumber) || 1));
-                if (isTeamStationMode() && slide >= 6) slide = 5;
-                state.currentSlide = slide;
-
-                document.querySelectorAll('.slide-view').forEach(view => view.classList.remove('active'));
-                const target = document.getElementById(`slide-${slide}`);
-                if (target) target.classList.add('active');
-                document.querySelectorAll('.nav-tab').forEach(tab => {
-                    tab.classList.toggle('active', Number(tab.dataset.slide) === slide);
-                });
-
-                if (slide === 4) renderPracticePanel();
-                if (slide === 5) renderSummary();
-                if (slide === 6 || slide === 7) {
-                    if (slide === 6 && reviewCtrl) reviewCtrl.renderLeaderboard();
-                    if (slide === 7 && reviewCtrl) reviewCtrl.renderReviewSlide();
-                }
-                if (!skipSave) saveState();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            };
-
-            window.renderTeamsSidebar = function () {
-                const container = document.getElementById('teamCardsContainer');
-                if (!container) return;
-                container.innerHTML = state.teams.map((team, idx) => {
-                    const active = idx === state.activeTeamIdx;
-                    const scoreMarkup = editingTeamIdx === idx
-                        ? `<input id="score-input-${idx}" class="tcard-score-input" type="number" min="0" value="${team.score}" onclick="event.stopPropagation()" onkeydown="handleScoreKey(event,${idx})" onblur="commitInlineScoreEdit(${idx},this.value)">`
-                        : `<div class="tcard-score" onclick="startInlineScoreEdit(event,${idx})" title="Nhấp để sửa điểm">${team.score}</div>`;
-                    return `
-                        <div class="tcard ${active ? 'active' : ''}" onclick="switchTeamTurn(${idx})">
-                            <div class="tcard-top">
-                                <div>
-                                    <div class="tcard-name">${active ? '🎯' : '🚩'} ${esc(team.name)}</div>
-                                    ${active ? '<span class="turn-pill">👉 ĐANG TỚI LƯỢT</span>' : ''}
-                                </div>
-                                ${scoreMarkup}
-                            </div>
-                            <div class="tcard-bottom">
-                                <span style="font-size:.86rem;font-weight:800;color:#64748b;">Xu năng lượng</span>
-                                <button class="btn-noise" type="button" onclick="applyNoisePenalty(event,${idx})">🤫 -10%</button>
-                            </div>
-                        </div>`;
-                }).join('');
-
-                const countCtrl = document.getElementById('teamCountCtrl');
-                if (countCtrl) countCtrl.style.display = isTeamStationMode() ? 'none' : 'flex';
-            };
-
-            function renderTeamsSidebar() { window.renderTeamsSidebar(); }
-
-            window.switchTeamTurn = function (idx) {
-                if (idx < 0 || idx >= state.teams.length) return;
-                state.activeTeamIdx = idx;
-                editingTeamIdx = null;
-                renderTeamsSidebar();
-                renderPracticePanel();
-                renderSummary();
-                window.showToast(`🎯 Đã chuyển lượt sang ${state.teams[idx].name}!`, 'info');
-                if (window.SFX) window.SFX.click();
-                saveState();
-            };
-
-            window.changeTeamCount = function (delta) {
-                const next = state.teams.length + delta;
-                if (next < 2 || next > 6) {
-                    window.showToast('⚠️ Hệ thống hỗ trợ từ 2 đến 6 tổ!', 'warn');
-                    return;
-                }
-                if (delta > 0) {
-                    state.teams.push({
-                        id: next,
-                        name: `Tổ ${next}`,
-                        score: state.startingScore || 1000
-                    });
-                } else {
-                    state.teams.pop();
-                    if (state.activeTeamIdx >= state.teams.length) state.activeTeamIdx = state.teams.length - 1;
-                }
-                renderTeamsSidebar();
-                renderSummary();
-                saveState();
-            };
-
-            window.startInlineScoreEdit = function (event, idx) {
-                event.stopPropagation();
-                editingTeamIdx = idx;
-                renderTeamsSidebar();
-                const input = document.getElementById(`score-input-${idx}`);
-                if (input) {
-                    input.focus();
-                    input.select();
-                }
-            };
-
-            window.commitInlineScoreEdit = function (idx, rawValue) {
-                const parsed = Number(rawValue);
-                if (!Number.isNaN(parsed) && parsed >= 0) {
-                    const team = state.teams[idx];
-                    const oldScore = team.score;
-                    team.score = Math.round(parsed);
-                    const delta = team.score - oldScore;
-                    if (delta !== 0) {
-                        if (window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
-                            window.TeamHub.recordManualOffset(state, team.name, delta);
-                        }
-                        logEvent('Sửa điểm', team.name, 'Giáo viên', 'Điều chỉnh điểm trực tiếp', 'Hợp lệ', delta);
-                    }
-                }
-                editingTeamIdx = null;
-                renderTeamsSidebar();
-                if (state.currentSlide === 6 && reviewCtrl) reviewCtrl.renderLeaderboard();
-                if (state.currentSlide === 7 && reviewCtrl) reviewCtrl.renderReviewSlide();
-                saveState();
-            };
-
-            window.handleScoreKey = function (event, idx) {
-                if (event.key === 'Enter') {
-                    event.preventDefault();
-                    window.commitInlineScoreEdit(idx, event.target.value);
-                } else if (event.key === 'Escape') {
-                    editingTeamIdx = null;
-                    renderTeamsSidebar();
-                }
-            };
-
-            window.applyNoisePenalty = function (event, idx) {
-                event.stopPropagation();
-                const team = state.teams[idx];
-                const penalty = Math.round(team.score * 0.1);
-                team.score = Math.max(0, team.score - penalty);
-                if (window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
-                    window.TeamHub.recordManualOffset(state, team.name, -penalty);
-                }
-                if (window.SFX) window.SFX.penalty();
-                if (typeof window.announcePointDeduction === 'function') {
-                    window.announcePointDeduction(team.name, penalty, 'mất trật tự', team.score);
-                }
-                window.showToast(`📢 [${team.name}] Mất trật tự / ồn ào: Trừ 10% (-${penalty} Xu), còn ${team.score} Xu!`, 'bad');
-                logEvent('Phạt ồn (-10%)', team.name, 'Cả tổ', 'Giữ trật tự lớp học', 'Phạt 10%', -penalty);
-                renderTeamsSidebar();
-                if (state.currentSlide === 6 && reviewCtrl) reviewCtrl.renderLeaderboard();
-                if (state.currentSlide === 7 && reviewCtrl) reviewCtrl.renderReviewSlide();
-                saveState();
-            };
-
-            window.resetLessonSession = function () {
-                if (sessionManager) sessionManager.clear('Bắt đầu tiết dạy mới cho lớp tiếp theo?');
-            };
-
-            window.openGachaModal = function (selectId, isTeamTurn) {
-                gachaTargetSelectId = selectId;
-                const modal = document.getElementById('gachaModal');
-                if (!modal) return;
-                modal.classList.add('open');
-                spinGachaAgain();
-            };
-
-            window.closeGachaModal = function () {
-                document.getElementById('gachaModal').classList.remove('open');
-                if (gachaTimer) clearInterval(gachaTimer);
-            };
-
-            function spinGachaAgain() {
-                if (gachaTimer) clearInterval(gachaTimer);
-                if (!state.students.length) {
-                    document.getElementById('gachaDisplayName').textContent = 'Chưa có danh sách';
-                    return;
-                }
-                if (window.SFX) window.SFX.gacha();
-                let tick = 0;
-                gachaTimer = setInterval(() => {
-                    gachaPickedName = state.students[Math.floor(Math.random() * state.students.length)];
-                    document.getElementById('gachaDisplayName').textContent = gachaPickedName;
-                    tick++;
-                    if (tick >= 12) clearInterval(gachaTimer);
-                }, 55);
-            }
-            window.spinGachaAgain = spinGachaAgain;
-
-            window.confirmGachaStudent = function () {
-                if (!gachaPickedName) return;
-                const select = document.getElementById(gachaTargetSelectId);
-                if (select) select.value = gachaPickedName;
-                closeGachaModal();
-                window.showToast(`🎲 Đã gọi em ${gachaPickedName}!`, 'ok');
-            };
-
-            window.openAddStudentModal = function () {
-                document.getElementById('addStudentModal').classList.add('open');
-                document.getElementById('addStudentInput').focus();
-            };
-            window.closeAddStudentModal = function () {
-                document.getElementById('addStudentModal').classList.remove('open');
-            };
-            window.saveNewStudents = function () {
-                const names = document.getElementById('addStudentInput').value
-                    .split(/\r?\n/)
-                    .map(name => name.trim())
-                    .filter(Boolean);
-                if (!names.length) {
-                    closeAddStudentModal();
-                    return;
-                }
-                names.forEach(name => {
-                    const uniqueName = window.formatUniqueStudentName
-                        ? window.formatUniqueStudentName(name, state.students)
-                        : name;
-                    state.students.push(uniqueName);
-                });
-                document.getElementById('addStudentInput').value = '';
-                populateAllStudentSelects();
-                closeAddStudentModal();
-                window.showToast(`✅ Đã thêm ${names.length} học sinh!`, 'ok');
-                saveState();
-            };
-
-            function renderWarmup() {
-                window.updateVietnameseDate();
-            }
-
-            window.revealWarmup = function () {
-                if (!requireNamedStudent('sel-warmup', 'mở chốt hiệu ứng chuyển trang')) return;
-                document.getElementById('warmupReveal').classList.add('open');
-                if (window.SFX) window.SFX.click();
-            };
-
-            window.recordFreeTalk = function (selectId, content, tt27) {
-                if (!requireNamedStudent(selectId, 'ghi nhận phát biểu')) return;
-                const select = document.getElementById(selectId);
-                const name = select ? select.value : '';
-                markStudentDone(name, getActiveTeam().name);
-                logEvent('Phát biểu tự do', getActiveTeam().name, name, content, tt27 === 'T' ? 'Đúng' : 'Cần gợi ý', 0, tt27);
-                if (window.SFX) tt27 === 'T' ? window.SFX.correct() : window.SFX.wrong();
-                window.showToast(tt27 === 'T' ? `✅ Ghi nhận em ${name}!` : `📝 Ghi nhận em ${name} cần gợi ý!`, tt27 === 'T' ? 'ok' : 'warn');
-            };
-
-            function renderTrueFalse() {
-                const rows = (QDATA.explore && QDATA.explore.trueFalse)
-                    ? QDATA.explore.trueFalse
-                    : ((QDATA.exploration && QDATA.exploration.trueFalse) || []);
-                const container = document.getElementById('tfRows');
-                if (!container) return;
-                container.innerHTML = rows.map(item => {
-                    const result = state.trueFalseAnswers[item.id];
-                    const rowClass = result
-                        ? (result.correct ? 'correct' : 'wrong')
-                        : '';
-                    return `
-                        <div class="tf-row ${rowClass}" data-tf="${esc(item.id)}">
-                            <div class="tf-letter">${esc(item.id.toUpperCase())}</div>
-                            <div class="tf-text">${esc(item.text)}</div>
-                            <div class="tf-actions">
-                                <button class="tf-btn" type="button" ${result ? 'disabled' : ''} onclick="answerTrueFalse('${esc(item.id)}',true)">Đúng</button>
-                                <button class="tf-btn" type="button" ${result ? 'disabled' : ''} onclick="answerTrueFalse('${esc(item.id)}',false)">Sai</button>
-                            </div>
-                            <div class="tf-explain">${esc(item.explain || '')}</div>
-                        </div>`;
-                }).join('');
-            }
-            window.answerTrueFalse = function (id, selected) {
-                if (!requireNamedStudent('sel-tf', 'trả lời câu Đúng/Sai')) return;
-                if (state.trueFalseAnswers[id]) return;
-                const rows = (QDATA.exploration && QDATA.exploration.trueFalse) || [];
-                const item = rows.find(row => row.id === id);
-                if (!item) return;
-                const name = document.getElementById('sel-tf').value;
-                const correct = selected === item.answer;
-                state.trueFalseAnswers[id] = { selected, correct };
-                markStudentDone(name, getActiveTeam().name);
-                logEvent('Câu Đúng/Sai SGK', getActiveTeam().name, name, `${id.toUpperCase()}) ${item.text}`, correct ? 'Đúng' : 'Chưa đúng', 0, correct ? 'T' : 'H');
-                if (window.SFX) correct ? window.SFX.correct() : window.SFX.wrong();
-                window.showToast(correct ? '✅ Chính xác!' : '💡 Chưa đúng, xem lại dòng giải thích nha!', correct ? 'ok' : 'warn');
-                renderTrueFalse();
-                saveState();
-            };
-
-            window.toggleNotebookFullscreen = function () {
-                const notebook = document.getElementById('notebook-slide-2');
-                if (!notebook) return;
-                const active = notebook.classList.toggle('notebook-fullscreen');
-                if (active) {
-                    notebook.scrollTop = 0;
-                }
-            };
-
-            document.addEventListener('keydown', event => {
-                if (event.key === 'Escape') {
-                    const notebook = document.querySelector('.notebook-fullscreen');
-                    if (notebook) notebook.classList.remove('notebook-fullscreen');
-                }
-            });
-
-            function getPracticeStageItems() {
-                const rules = MILESTONE ? (MILESTONE.rules || []) : [];
-                const profile = window.TeamHub && typeof window.TeamHub.getStationProfile === 'function'
-                    ? window.TeamHub.getStationProfile()
-                    : null;
-                const defaultStudent = profile && Array.isArray(profile.members) ? (profile.members[0] || '') : '';
-                const details = state.practiceResult && Array.isArray(state.practiceResult.details)
-                    ? state.practiceResult.details
-                    : [];
-                return rules.map(rule => {
-                    const detail = details.find(item => item.id === rule.id);
-                    const pass = !!(detail && detail.passed);
-                    return {
-                        id: rule.id,
-                        label: `${rule.shortLabel || rule.name}: ${rule.name}`,
-                        shortLabel: rule.shortLabel || rule.name,
-                        performer: state.practiceResult && state.practiceResult.studentName
-                            ? state.practiceResult.studentName
-                            : defaultStudent,
-                        done: !!detail,
-                        pass,
-                        passed: pass,
-                        score: pass ? (Number(rule.reward) || 100) : 0,
-                        fileName: state.practiceResult ? (state.practiceResult.fileName || '') : ''
-                    };
-                });
-            }
-
-            function getPracticeTotalScore() {
-                return getPracticeStageItems().reduce((total, item) => total + (Number(item.score) || 0), 0);
-            }
 
             function applyLiveSubmissions(items, opts) {
                 if (!window.TeamHub || typeof window.TeamHub.applyLiveSubmissions !== 'function') return;
                 window.TeamHub.applyLiveSubmissions(state, items, Object.assign({
-                    stageLabel: 'Thực hành PowerPoint · Hiệu ứng chuyển trang',
-                    defaultItemLabel: 'Ý thực hành PPTX',
+                    stageLabel: 'Trắc nghiệm phòng máy · Ôn tập cuối HKI',
+                    defaultItemLabel: 'Câu trắc nghiệm',
                     onNotify: (msg, type) => window.showToast(msg, type),
                     onAfterApply: () => {
                         populateAllStudentSelects();
                         renderTeamsSidebar();
-                        if (state.currentSlide === 6 && reviewCtrl) reviewCtrl.renderLeaderboard();
-                        if (state.currentSlide === 7 && reviewCtrl) reviewCtrl.renderReviewSlide();
+                        if (opts && opts.openLeaderboard) {
+                            goSlide(6);
+                        } else if (state.currentSlide === 6 && reviewCtrl) {
+                            reviewCtrl.renderLeaderboard();
+                        } else if (state.currentSlide === 7 && reviewCtrl) {
+                            reviewCtrl.renderReviewSlide();
+                        }
                         saveState();
                     }
                 }, opts || {}));
             }
 
-            window.togglePracticeDemo = function () {
-                if (isLabTeacher()) {
-                    if (window.TeamHub && typeof window.TeamHub.setPracticeDemoActive === 'function') {
-                        window.TeamHub.setPracticeDemoActive(!isPracticeDemoActive());
+            // ================= NAVIGATION =================
+            window.toggleSidebar = function () {
+                state.sidebarHidden = !state.sidebarHidden;
+                const shell = document.getElementById('app-shell');
+                const btn = document.getElementById('btn-hamburger');
+                shell.classList.toggle('sidebar-hidden', state.sidebarHidden);
+                btn.textContent = state.sidebarHidden ? '☰' : '◀';
+                saveState();
+            };
+
+            window.goSlide = function (n, skipSave) {
+                const slide = Math.max(1, Math.min(7, Number(n) || 1));
+                state.currentSlide = slide;
+                document.querySelectorAll('.slide-view').forEach(el => el.classList.remove('active'));
+                document.getElementById(`slide-${slide}`)?.classList.add('active');
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.classList.toggle('active', Number(tab.dataset.slide) === slide);
+                });
+                if (slide === 3) renderTvQuiz();
+                if (slide === 5) renderSummary();
+                if (slide === 6 && reviewCtrl) reviewCtrl.renderLeaderboard();
+                if (slide === 7 && reviewCtrl) reviewCtrl.renderReviewSlide();
+                if (!skipSave) saveState();
+            };
+
+            // ================= SIDEBAR TEAMS =================
+            function renderTeamsSidebar() {
+                const wrap = document.getElementById('teamsSidebarList');
+                if (!wrap) return;
+                wrap.innerHTML = state.teams.map((t, idx) => {
+                    const isActive = idx === state.activeTeamIdx;
+                    return `
+                        <div class="tcard ${isActive ? 'active' : ''}" onclick="switchActiveTeam(${idx})">
+                            <div class="tcard-top">
+                                <span class="tcard-name">${isActive ? '🎯' : '🚩'} ${esc(t.name)}</span>
+                                <span class="tcard-score" onclick="editTeamScoreInline(event, ${idx})" title="Bấm để sửa điểm">${t.score}</span>
+                            </div>
+                            <div class="tcard-sub">
+                                <span>${isActive ? '👉 Đang tới lượt' : 'Xu năng lượng'}</span>
+                                <button type="button" class="btn-pen" onclick="penalizeTeam(event, ${idx})" title="Phạt mất trật tự -10%">🤫 -10%</button>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+            window.renderTeamsSidebar = renderTeamsSidebar;
+
+            window.switchActiveTeam = function (idx) {
+                if (idx < 0 || idx >= state.teams.length) return;
+                state.activeTeamIdx = idx;
+                renderTeamsSidebar();
+                saveState();
+                window.showToast(`🎯 Đã chuyển lượt sang ${state.teams[idx].name}!`, 'info');
+            };
+
+            window.editTeamScoreInline = function (ev, idx) {
+                ev.stopPropagation();
+                const el = ev.currentTarget;
+                const team = state.teams[idx];
+                if (!team || !el) return;
+                const inp = document.createElement('input');
+                inp.type = 'number';
+                inp.className = 'tcard-score-input';
+                inp.value = String(team.score);
+                inp.onclick = e => e.stopPropagation();
+                const commit = () => {
+                    const next = Math.max(0, Math.round(Number(inp.value) || 0));
+                    const delta = next - team.score;
+                    team.score = next;
+                    if (window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function' && delta !== 0) {
+                        window.TeamHub.recordManualOffset(state, team.name, delta);
+                    }
+                    renderTeamsSidebar();
+                    saveState();
+                };
+                inp.onblur = commit;
+                inp.onkeydown = e => {
+                    if (e.key === 'Enter') inp.blur();
+                    if (e.key === 'Escape') renderTeamsSidebar();
+                };
+                el.replaceWith(inp);
+                inp.focus();
+                inp.select();
+            };
+
+            window.penalizeTeam = function (ev, idx) {
+                ev.stopPropagation();
+                const team = state.teams[idx];
+                if (!team) return;
+                const minus = Math.max(10, Math.round(team.score * 0.1));
+                team.score = Math.max(0, team.score - minus);
+                if (window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
+                    window.TeamHub.recordManualOffset(state, team.name, -minus);
+                }
+                logEvent('Kỷ luật lớp học', team.name, '', 'Mất trật tự (-10%)', `-${minus} Xu`, -minus, '');
+                if (window.SFX) window.SFX.wrong();
+                window.showToast(`🤫 ${team.name} bị trừ ${minus} Xu!`, 'warn');
+                renderTeamsSidebar();
+                saveState();
+            };
+
+            window.adjustTeamCount = function (delta) {
+                const next = Math.max(2, Math.min(6, state.teams.length + delta));
+                if (next === state.teams.length) return;
+                if (next > state.teams.length) {
+                    state.teams.push({ id: next, name: `Tổ ${next}`, score: state.startingScore });
+                } else {
+                    state.teams.pop();
+                    if (state.activeTeamIdx >= state.teams.length) state.activeTeamIdx = 0;
+                }
+                renderTeamsSidebar();
+                if (state.currentSlide === 3) renderTvQuiz();
+                saveState();
+            };
+
+            window.addGuestStudent = function () {
+                const name = window.prompt('Nhập họ và tên học sinh vãng lai:');
+                const clean = String(name || '').trim();
+                if (!clean) return;
+                if (!state.students.includes(clean)) state.students.push(clean);
+                populateAllStudentSelects();
+                saveState();
+                window.showToast(`✅ Đã thêm ${clean} vào danh sách lớp!`, 'ok');
+            };
+
+            window.resetNewClass = function () {
+                if (!window.confirm('Dạy lớp mới và đưa bảng điểm về màn hình thiết lập?')) return;
+                try { localStorage.removeItem(getStorageKey(state.classId)); } catch (e) {}
+                if (typeof window.allowPageReload === 'function') window.allowPageReload();
+                window.location.reload();
+            };
+
+            // ================= GACHA =================
+            function pickRandomStudent() {
+                const doneSet = new Set(state.doneStudents || []);
+                const pool = state.students.filter(s => !doneSet.has(s));
+                const list = pool.length ? pool : state.students;
+                if (!list.length) return '';
+                return list[Math.floor(Math.random() * list.length)];
+            }
+
+            window.openGacha = function (selId) {
+                gachaTargetSelectId = selId;
+                document.getElementById('gachaModal').classList.add('open');
+                spinGachaAgain();
+            };
+
+            window.spinGachaAgain = function () {
+                if (gachaTimer) clearInterval(gachaTimer);
+                const display = document.getElementById('gachaDisplayName');
+                let ticks = 0;
+                if (window.SFX) window.SFX.click();
+                gachaTimer = setInterval(() => {
+                    display.textContent = pickRandomStudent() || 'Chưa có danh sách';
+                    ticks++;
+                    if (ticks >= 14) {
+                        clearInterval(gachaTimer);
+                        gachaTimer = null;
+                        gachaCurrentPick = pickRandomStudent();
+                        display.textContent = gachaCurrentPick || 'Chưa có danh sách';
+                        if (window.SFX) window.SFX.correct();
+                    }
+                }, 55);
+            };
+
+            window.confirmGacha = function () {
+                if (gachaTimer) {
+                    clearInterval(gachaTimer);
+                    gachaTimer = null;
+                }
+                const sel = document.getElementById(gachaTargetSelectId);
+                if (sel && gachaCurrentPick) sel.value = gachaCurrentPick;
+                closeGacha();
+            };
+
+            window.closeGacha = function () {
+                if (gachaTimer) {
+                    clearInterval(gachaTimer);
+                    gachaTimer = null;
+                }
+                document.getElementById('gachaModal').classList.remove('open');
+            };
+
+            // ================= SLIDE 1: WARMUP =================
+            function renderWarmup() {
+                const w = QDATA.warmup || {};
+                document.getElementById('warmupQuestion').textContent = w.question || '';
+                const ans = document.getElementById('warmupAnswer');
+                ans.textContent = w.answer || '';
+                ans.classList.toggle('open', !!state.warmupRevealed);
+            }
+
+            window.revealWarmup = function () {
+                if (!requireStudent('sel-warmup', 'mở gợi ý đáp án')) return;
+                state.warmupRevealed = true;
+                renderWarmup();
+                saveState();
+            };
+
+            window.recordWarmup = function (ok) {
+                const name = requireStudent('sel-warmup', 'ghi nhận phát biểu');
+                if (!name) return;
+                markStudentDone(name, '');
+                logEvent('Khởi động', '', name, 'Nêu cấu trúc đề kiểm tra cuối HKI', ok ? 'Đúng' : 'Cần bổ sung', 0, ok ? 'T' : 'H');
+                if (window.SFX) ok ? window.SFX.correct() : window.SFX.click();
+                window.showToast(`✅ Đã ghi nhận phát biểu của ${name}!`, 'ok');
+                document.getElementById('sel-warmup').value = '';
+                populateAllStudentSelects();
+                saveState();
+            };
+
+            // ================= SLIDE 3: TV PARALLEL QUIZ =================
+            window.switchTvSet = function (setNo) {
+                if (setNo === 'random') {
+                    state.tvSetNo = 'random';
+                    state.tvRandomSeed = 'tv_rnd_' + Date.now();
+                } else {
+                    state.tvSetNo = Number(setNo) || 1;
+                }
+                state.tvQuestionIdx = 0;
+                renderTvQuiz();
+                saveState();
+            };
+
+            function getTvSetKeyPrefix() {
+                return state.tvSetNo === 'random' ? (state.tvRandomSeed || 'tv_rnd_1') : String(state.tvSetNo);
+            }
+
+            function renderTvQuiz() {
+                document.querySelectorAll('#tvSetButtons .set-btn').forEach(btn => {
+                    btn.classList.toggle('active', String(btn.dataset.set) === String(state.tvSetNo));
+                });
+                const list = QUIZ.getTvQuestionSet(state.tvSetNo, state.tvRandomSeed);
+                const idx = Math.max(0, Math.min(list.length - 1, Number(state.tvQuestionIdx) || 0));
+                state.tvQuestionIdx = idx;
+                const setKeyPrefix = getTvSetKeyPrefix();
+
+                const strip = document.getElementById('tvQuestionStrip');
+                strip.innerHTML = list.map((q, i) => {
+                    const key = `${setKeyPrefix}_${i}`;
+                    const done = !!state.tvLocked[key];
+                    return `<button type="button" class="q-pill ${i === idx ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectTvQuestion(${i})">${i + 1}</button>`;
+                }).join('');
+
+                const q = list[idx];
+                const qKey = `${setKeyPrefix}_${idx}`;
+                const locked = !!state.tvLocked[qKey];
+                const votes = state.tvVotes[qKey] || {};
+                const stage = document.getElementById('tvQuestionStage');
+
+                const optsHtml = q.options.map((opt, oi) => `
+                    <div class="q-opt-card ${locked && oi === q.correctIdx ? 'correct' : ''}">
+                        <b>${LETTERS[oi]}.</b> ${esc(opt)}
+                    </div>`).join('');
+
+                const votesHtml = state.teams.map((team, ti) => {
+                    const picked = votes[ti];
+                    let rowCls = 'team-vote-row';
+                    if (locked && picked !== undefined) {
+                        rowCls += (picked === q.correctIdx ? ' ok' : ' bad');
+                    }
+                    return `
+                        <div class="${rowCls}">
+                            <span>${esc(team.name)}</span>
+                            <div class="vote-btns">
+                                ${LETTERS.map((L, oi) => `
+                                    <button type="button" class="vote-btn ${picked === oi ? 'picked' : ''}" ${locked ? 'disabled' : ''} onclick="pickTeamVote(${ti}, ${oi})">${L}</button>`).join('')}
+                            </div>
+                        </div>`;
+                }).join('');
+
+                stage.innerHTML = `
+                    <div class="q-text">Câu ${idx + 1}: ${esc(q.question)}</div>
+                    <div class="q-opts-grid">${optsHtml}</div>
+                    <div class="team-vote-panel">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                            <span style="font-weight:900;color:#14213d;">🎯 Chốt đáp án song song cho các tổ (+100 Xu / tổ đúng):</span>
+                            ${locked
+                                ? `<span style="font-weight:900;color:#15803d;">✅ Đã chấm câu ${idx + 1}</span>`
+                                : `<button type="button" class="btn-nav-step green" style="padding:8px 16px;font-size:0.94rem;" onclick="gradeTvQuestion()">✅ Mở đáp án &amp; Cộng điểm</button>`}
+                        </div>
+                        <div class="team-vote-grid">${votesHtml}</div>
+                    </div>
+                    ${locked ? `<div class="q-explain-box">💡 Đáp án đúng: <b>${LETTERS[q.correctIdx]}</b>. ${esc(q.explain)}</div>` : ''}
+                    <div class="footer-nav" style="margin-top:12px;">
+                        <button type="button" class="btn-nav-step secondary" ${idx === 0 ? 'disabled' : ''} onclick="selectTvQuestion(${idx - 1})">◀ Câu trước</button>
+                        <button type="button" class="btn-nav-step" ${idx >= list.length - 1 ? 'disabled' : ''} onclick="selectTvQuestion(${idx + 1})">Câu tiếp theo ▶</button>
+                    </div>`;
+            }
+
+            window.selectTvQuestion = function (i) {
+                state.tvQuestionIdx = i;
+                renderTvQuiz();
+                saveState();
+            };
+
+            window.pickTeamVote = function (teamIdx, optIdx) {
+                const qKey = `${getTvSetKeyPrefix()}_${state.tvQuestionIdx}`;
+                if (state.tvLocked[qKey]) return;
+                state.tvVotes[qKey] = state.tvVotes[qKey] || {};
+                state.tvVotes[qKey][teamIdx] = optIdx;
+                if (window.SFX) window.SFX.click();
+                renderTvQuiz();
+                saveState();
+            };
+
+            window.gradeTvQuestion = function () {
+                const list = QUIZ.getTvQuestionSet(state.tvSetNo, state.tvRandomSeed);
+                const q = list[state.tvQuestionIdx];
+                const qKey = `${getTvSetKeyPrefix()}_${state.tvQuestionIdx}`;
+                if (!q || state.tvLocked[qKey]) return;
+                const votes = state.tvVotes[qKey] || {};
+                const votedCount = Object.keys(votes).length;
+                if (votedCount === 0) {
+                    window.showToast('⚠️ Chọn ít nhất 1 tổ trước khi mở đáp án nha Thầy!', 'warn');
+                    return;
+                }
+                state.tvLocked[qKey] = true;
+                let rightTeams = [];
+                state.teams.forEach((team, ti) => {
+                    if (votes[ti] === q.correctIdx) {
+                        team.score += 100;
+                        rightTeams.push(team.name);
+                        logEvent('Ôn trắc nghiệm trên TV', team.name, '', `Bộ ${state.tvSetNo} - Câu ${state.tvQuestionIdx + 1}`, 'Đúng (+100 Xu)', 100, '');
+                    }
+                });
+                if (window.SFX) rightTeams.length ? window.SFX.correct() : window.SFX.wrong();
+                window.showToast(
+                    rightTeams.length ? `🎉 ${rightTeams.join(', ')} trả lời đúng (+100 Xu)!` : `💡 Chưa có tổ nào chọn đúng đáp án ${LETTERS[q.correctIdx]}!`,
+                    rightTeams.length ? 'ok' : 'warn'
+                );
+                renderTeamsSidebar();
+                renderTvQuiz();
+                saveState();
+            };
+
+            // ================= SLIDE 4: LAB LIVE HUB =================
+            function renderScaleInfo() {
+                const wrap = document.getElementById('scaleInfoGrid');
+                if (!wrap) return;
+                const tbl = QUIZ.QUESTION_COUNT_TABLE || {};
+                wrap.innerHTML = Object.keys(tbl).map(n => `
+                    <div class="scale-chip">
+                        <span>${n} em / máy</span>
+                        <b>${tbl[n]} câu</b>
+                    </div>`).join('');
+            }
+
+            window.openLabRoom = async function () {
+                if (window.TeamHub && typeof window.TeamHub.publishActiveRoom === 'function') {
+                    const btn = document.getElementById('btnOpenLabPortal');
+                    const oldHtml = btn ? btn.innerHTML : '';
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.textContent = '⏳ Đang mở cổng HS (/vao/)...';
+                    }
+                    try {
+                        const ok = await window.TeamHub.publishActiveRoom({ silent: false });
+                        if (ok && btn) {
+                            btn.textContent = '✅ Cổng HS (/vao/) đang mở';
+                            setTimeout(() => { if (btn) btn.innerHTML = oldHtml; }, 3500);
+                        } else if (btn) {
+                            btn.innerHTML = oldHtml;
+                        }
+                    } finally {
+                        if (btn) btn.disabled = false;
                     }
                 } else {
-                    state.tvDemo = !state.tvDemo;
-                    renderPracticePanel();
-                    saveState();
+                    window.showToast('⚠️ Chưa nạp được TeamHub phòng máy!', 'warn');
                 }
             };
 
             window.openLiveBoard = function () {
                 if (window.TeamHub && typeof window.TeamHub.openLiveModal === 'function') {
                     window.TeamHub.openLiveModal();
+                } else {
+                    window.showToast('⚠️ Chưa nạp được Bảng Đua Live!', 'warn');
                 }
             };
 
-            function renderPracticePanel() {
-                const role = getTeamHubRole();
-                const demo = isPracticeDemoActive();
-                const badge = document.getElementById('practiceBadge');
-                const demoBanner = document.getElementById('practiceDemoBanner');
-                const demoToggle = document.getElementById('practiceDemoToggle');
-                const liveBtn = document.getElementById('liveBoardBtn');
-                const studentBar = document.getElementById('practiceStudentBar');
-                const relayPanel = document.getElementById('relayPanel');
-                const relayList = document.getElementById('relayList');
-
-                if (badge) badge.textContent = demo
-                    ? 'Thực hành PowerPoint · Lượt Thầy làm mẫu'
-                    : 'Thực hành PowerPoint · Chấm trên TV';
-                if (demoBanner) {
-                    demoBanner.textContent = demo
-                        ? '🎬 Lượt Thầy làm mẫu: thao tác thử trên tệp .pptx, không cộng điểm tổ.'
-                        : '🎯 Chấm trên TV: phải chọn học sinh đại diện trước khi kiểm tra tệp.';
-                }
-                if (demoToggle) {
-                    demoToggle.style.display = (role === 'legacy' || role === 'teacher') ? 'inline-block' : 'none';
-                    demoToggle.textContent = demo ? '👁️ Làm mẫu: BẬT' : '🎯 Chấm trên TV';
-                }
-                if (liveBtn) liveBtn.style.display = role === 'teacher' ? 'inline-block' : 'none';
-                if (studentBar) studentBar.style.display = demo ? 'none' : 'flex';
-                if (relayPanel) relayPanel.style.display = role === 'legacy' ? 'block' : 'none';
-                if (relayList) {
-                    relayList.innerHTML = ((QDATA.practice && QDATA.practice.teacherRelay) || [])
-                        .map(line => `<li>${esc(line)}</li>`)
-                        .join('');
-                }
-                renderPracticeChecklist();
-            }
-
-            function renderPracticeChecklist() {
-                const container = document.getElementById('practiceChecklist');
-                if (!container) return;
-                const rules = MILESTONE ? (MILESTONE.rules || []) : [];
-                const details = state.practiceResult && Array.isArray(state.practiceResult.details)
-                    ? state.practiceResult.details
-                    : [];
-                container.innerHTML = rules.map((rule, idx) => {
-                    const detail = details.find(item => item.id === rule.id);
-                    const status = detail ? (detail.passed ? 'pass' : 'fail') : '';
-                    const icon = detail ? (detail.passed ? '✅' : '❌') : String(idx + 1);
-                    return `
-                        <div class="practice-check ${status}">
-                            <div class="no">${icon}</div>
-                            <div>
-                                <div style="font-weight:900;">${esc(rule.shortLabel || rule.name)}</div>
-                                <div style="font-size:.94rem;line-height:1.45;font-weight:800;color:#475569;">
-                                    ${esc(rule.name)} ${detail && detail.message ? `<br>${esc(detail.message)}` : ''}
-                                </div>
-                            </div>
-                        </div>`;
-                }).join('');
-            }
-
-            window.downloadStarterPptx = function () {
-                const button = document.getElementById('downloadStarterBtn');
-                if (!button || !GRADER) return;
-                button.disabled = true;
-                const oldText = button.textContent;
-                button.textContent = '⏳ Đang tạo tệp .pptx...';
-                Promise.resolve(GRADER.downloadStarterPptx()).then(() => {
-                    button.textContent = '✅ Đã tải tệp vào Downloads';
-                    window.showToast(`📊 Đã tải ${QDATA.starterFileName} vào Downloads!`, 'ok');
-                }).catch(err => {
-                    button.textContent = oldText;
-                    window.showToast(`⚠️ Không tải được tệp: ${err.message || err}`, 'warn');
-                }).finally(() => {
-                    setTimeout(() => {
-                        button.disabled = false;
-                    }, 3500);
-                });
-            };
-
-            function bindPracticeDropzone() {
-                const dropzone = document.getElementById('practiceDropzone');
-                if (!dropzone || !window.OoxmlCore || typeof window.OoxmlCore.setupOfficeDropzone !== 'function') return;
-                if (dropzone.dataset.officeBound === 'true') return;
-                dropzone.dataset.officeBound = 'true';
-                window.OoxmlCore.setupOfficeDropzone(dropzone, {
-                    extension: '.pptx',
-                    invalidMsg: '⚠️ Vui lòng chọn tệp PowerPoint (.pptx)!',
-                    gradeFile: async file => await GRADER.gradeAllMilestones(file),
-                    options: {
-                        onResult: out => handlePracticeResult(out)
-                    }
-                });
-            }
-
-            function handlePracticeResult(out) {
-                if (!out || !out.ok) {
-                    window.showToast((out && out.error) || '⚠️ Không đọc được tệp .pptx!', 'warn');
-                    return;
-                }
-
-                const demo = isPracticeDemoActive();
-                let studentName = '';
-                if (!demo) {
-                    if (!requireNamedStudent('sel-practice', 'chấm tệp PowerPoint')) return;
-                    studentName = document.getElementById('sel-practice').value;
-                }
-
-                state.practiceResult = {
-                    pass: !!out.results[MILESTONE.id].pass,
-                    passedCount: out.results[MILESTONE.id].passedCount,
-                    totalCount: out.results[MILESTONE.id].totalCount,
-                    details: out.results[MILESTONE.id].details || [],
-                    fileName: out.fileName,
-                    studentName
-                };
-
-                if (!demo) {
-                    const team = getActiveTeam();
-                    (out.results[MILESTONE.id].details || []).forEach(detail => {
-                        if (!detail.passed || state.practiceAwardedRuleIds.includes(detail.id)) return;
-                        const rule = (MILESTONE.rules || []).find(item => item.id === detail.id);
-                        const reward = rule ? (Number(rule.reward) || 100) : 100;
-                        team.score += reward;
-                        state.practiceAwardedRuleIds.push(detail.id);
-                        markStudentDone(studentName, team.name);
-                        logEvent(
-                            'Thực hành .pptx',
-                            team.name,
-                            studentName,
-                            detail.name,
-                            'Đạt',
-                            reward,
-                            'T'
-                        );
-                    });
-                }
-
-                renderPracticeChecklist();
-                renderTeamsSidebar();
-                renderPracticeReport(out);
-                if (window.SFX) out.results[MILESTONE.id].pass ? window.SFX.correct() : window.SFX.wrong();
-                if (out.results[MILESTONE.id].pass && window.confetti) {
-                    window.confetti({ particleCount: 45, spread: 70 });
-                }
-                window.showToast(
-                    demo
-                        ? `🎬 [Làm mẫu] Đạt ${out.results[MILESTONE.id].passedCount}/${out.results[MILESTONE.id].totalCount} ý (không cộng điểm).`
-                        : `📊 Đạt ${out.results[MILESTONE.id].passedCount}/${out.results[MILESTONE.id].totalCount} ý thực hành.`,
-                    out.results[MILESTONE.id].pass ? 'ok' : 'warn'
-                );
-                saveState();
-            }
-
-            function renderPracticeReport(out) {
-                const report = document.getElementById('practiceReport');
-                if (!report) return;
-                const result = out.results[MILESTONE.id];
-                report.style.display = 'block';
-                if (out.looksUneditedStarter) {
-                    report.innerHTML = `
-                        <div style="font-size:1.05rem;font-weight:900;color:#92400e;">
-                            ⚠️ Tệp chưa có hiệu ứng nào. Hãy gắn hiệu ứng, bấm lưu 💾 hoặc Ctrl + S, rồi nộp lại tệp ở dòng trên cùng của Downloads (Tải xuống).
-                        </div>`;
-                    return;
-                }
-                report.innerHTML = `
-                    <div style="font-weight:900;margin-bottom:6px;">${esc(out.fileName)} · Đạt ${result.passedCount}/${result.totalCount} ý</div>
-                    ${(result.details || []).map(detail => `
-                        <div class="grader-row ${detail.passed ? 'pass' : 'fail'}">
-                            <span>${detail.passed ? '✅' : '❌'} ${esc(detail.name)}</span>
-                            <span>${esc(detail.message)}</span>
-                        </div>`).join('')}`;
-            }
-
+            // ================= SLIDE 5: SUMMARY =================
             function renderSummary() {
-                const cardsContainer = document.getElementById('summaryCards');
-                if (cardsContainer) {
-                    cardsContainer.innerHTML = (QDATA.summaryCards || []).map((card, idx) => `
-                        <div class="summary-card ${state.summaryRevealed[idx] ? 'revealed' : ''}" style="border-top-color:${esc(card.color)};" onclick="revealSummaryCard(${idx})">
-                            <div class="sc-badge" style="background:${esc(card.bg)};color:${esc(card.color)};">${esc(card.badge)}</div>
-                            <div class="sc-title" style="color:${esc(card.color)};">${esc(card.title)}</div>
-                            <div class="sc-desc">${esc(card.desc)}</div>
-                        </div>`).join('');
-                }
-
-                const tabs = document.getElementById('consolidationTabs');
-                if (tabs) {
-                    tabs.innerHTML = (QDATA.consolidationQuiz || []).map((quiz, idx) => {
-                        const done = state.summaryQuizResults[quiz.id];
-                        const cls = idx === state.activeSummaryQuizIdx
-                            ? 'consolidation-tab active'
-                            : (done ? 'consolidation-tab done' : 'consolidation-tab');
-                        return `<button type="button" class="${cls}" onclick="selectSummaryQuiz(${idx})">Câu ${idx + 1}</button>`;
-                    }).join('');
-                }
-
-                const quiz = (QDATA.consolidationQuiz || [])[state.activeSummaryQuizIdx]
-                    || (QDATA.consolidationQuiz || [])[0];
-                const quizContainer = document.getElementById('consolidationQuiz');
-                if (!quiz || !quizContainer) return;
-                const result = state.summaryQuizResults[quiz.id];
-                quizContainer.innerHTML = `
-                    <div style="font-size:1.22rem;font-weight:900;margin-bottom:10px;">
-                        <span style="color:#ea580c;">[${esc(getActiveTeam().name)}]</span> ${esc(quiz.question)}
-                    </div>
-                    <div class="quiz-grid">
-                        ${quiz.options.map((option, idx) => {
-                            let cls = 'quiz-choice';
-                            if (result) {
-                                if (idx === quiz.correctIdx) cls += ' correct';
-                                else if (idx === result.selectedIdx) cls += ' wrong';
-                            }
-                            return `<button type="button" class="${cls}" ${result ? 'disabled' : ''} onclick="answerSummaryQuiz('${esc(quiz.id)}',${idx})">${esc(option)}</button>`;
-                        }).join('')}
-                    </div>`;
+                const wrap = document.getElementById('summaryCards');
+                if (!wrap) return;
+                wrap.innerHTML = (QDATA.summaryCards || []).map((c, idx) => `
+                    <div class="summary-card ${state.summaryRevealed[idx] ? 'revealed' : ''}" style="border-top-color:${esc(c.color)};" onclick="revealSummaryCard(${idx})">
+                        <div class="sc-badge" style="background:${esc(c.bg)};color:${esc(c.color)};">${esc(c.badge)}</div>
+                        <div class="sc-title" style="color:${esc(c.color)};">${esc(c.title)}</div>
+                        <div class="sc-hint">👆 Bấm để mở ý chốt bài</div>
+                        <div class="sc-desc">${c.desc}</div>
+                    </div>`).join('');
             }
-            window.renderSummary = renderSummary;
 
             window.revealSummaryCard = function (idx) {
-                state.summaryRevealed[idx] = true;
-                if (window.SFX) window.SFX.click();
-                renderSummary();
-                saveState();
-            };
-
-            window.selectSummaryQuiz = function (idx) {
-                state.activeSummaryQuizIdx = idx;
-                renderSummary();
-                saveState();
-            };
-
-            window.answerSummaryQuiz = function (quizId, selectedIdx) {
-                if (!requireNamedStudent('sel-summary', 'trả lời câu củng cố')) return;
-                const quiz = (QDATA.consolidationQuiz || []).find(item => item.id === quizId);
-                if (!quiz || state.summaryQuizResults[quizId]) return;
-                const name = document.getElementById('sel-summary').value;
-                const team = getActiveTeam();
-                const correct = selectedIdx === quiz.correctIdx;
-                const reward = correct ? (Number(quiz.points) || 100) : 0;
-                team.score += reward;
-                state.summaryQuizResults[quizId] = {
-                    selectedIdx,
-                    correct,
-                    teamName: team.name,
-                    studentName: name
-                };
-                markStudentDone(name, team.name);
-                logEvent(
-                    'Củng cố 5 phút cuối',
-                    team.name,
-                    name,
-                    quiz.question,
-                    correct ? 'Đúng' : 'Chưa đúng',
-                    reward,
-                    correct ? 'T' : 'H'
-                );
-                if (window.SFX) correct ? window.SFX.correct() : window.SFX.wrong();
-                window.showToast(correct ? `🎉 ${team.name} (${name}) ghi thêm +${reward} Xu!` : `💡 Chưa đúng rồi, xem lại 3 ý chốt bài nha!`, correct ? 'ok' : 'warn');
-                state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teams.length;
-                document.getElementById('sel-summary').value = '';
-                renderTeamsSidebar();
-                renderSummary();
-                saveState();
-            };
-
-            window.exportLessonCsv = function () {
-                if (reviewCtrl && typeof reviewCtrl.exportLessonCsv === 'function') {
-                    reviewCtrl.exportLessonCsv();
-                } else if (typeof window.exportLessonCsv === 'function') {
-                    window.exportLessonCsv();
+                if (!state.summaryRevealed[idx]) {
+                    const name = requireStudent('sel-summary', 'mở thẻ chốt kiến thức');
+                    if (!name) return;
+                    state.summaryRevealed[idx] = true;
+                    markStudentDone(name, '');
+                    logEvent('Chốt kiến thức', '', name, (QDATA.summaryCards[idx] || {}).title || '', 'Đã nhắc lại tốt', 0, 'T');
+                    document.getElementById('sel-summary').value = '';
+                    populateAllStudentSelects();
+                    if (window.SFX) window.SFX.correct();
+                    renderSummary();
+                    saveState();
                 }
             };
 
-            window.renderReviewSlide = function () {
-                if (reviewCtrl) reviewCtrl.renderReviewSlide();
-            };
-            window.setReviewFilter = function (mode) {
-                if (reviewCtrl) reviewCtrl.setReviewFilter(mode);
-            };
-            window.renderLeaderboard = function () {
-                if (reviewCtrl) reviewCtrl.renderLeaderboard();
+            // ================= SLIDE 6 & 7 BRIDGES =================
+            window.renderLeaderboard = function () { if (reviewCtrl) reviewCtrl.renderLeaderboard(); };
+            window.renderReviewSlide = function () { if (reviewCtrl) reviewCtrl.renderReviewSlide(); };
+            window.setReviewFilter = function (mode) { if (reviewCtrl) reviewCtrl.setReviewFilter(mode); };
+            window.exportLessonCsv = function () {
+                if (reviewCtrl && typeof reviewCtrl.exportLessonCsv === 'function') reviewCtrl.exportLessonCsv();
             };
 
-            document.addEventListener('DOMContentLoaded', () => {
-                initSetupClassPicker();
-            });
+            initSetup();
         })();
     </script>
 </body>

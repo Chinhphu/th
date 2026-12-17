@@ -102,6 +102,8 @@
         { key: 'K4_T12', code: '412', grade: 4, tiet: '12', path: 'khoi-4/tiet-12', title: 'Tiết 12: Bài 7 – Tạo bài trình chiếu (Tiết 1)', type: 'quiz', hasStudentPage: false },
         { key: 'K4_T13', code: '413', grade: 4, tiet: '13', path: 'khoi-4/tiet-13', title: 'Tiết 13: Bài 7 – Tạo bài trình chiếu PowerPoint & AI (Tiết 2)', type: 'pptx', hasStudentPage: true },
         { key: 'K4_T14', code: '414', grade: 4, tiet: '14', path: 'khoi-4/tiet-14', title: 'Tiết 14: Bài 8 – Định dạng văn bản trên trang chiếu (Tiết 1)', type: 'pptx', hasStudentPage: true },
+        { key: 'K4_T15', code: '415', grade: 4, tiet: '15', path: 'khoi-4/tiet-15', title: 'Tiết 15: Ôn tập kiểm tra cuối Học kì I (Trắc nghiệm phòng máy)', type: 'quiz', hasStudentPage: true, tvOnly: false },
+        { key: 'K4_T16', code: '416', grade: 4, tiet: '16', path: 'khoi-4/tiet-16', title: 'Tiết 16: Bài 9 – Hiệu ứng chuyển trang', type: 'pptx', hasStudentPage: true, tvOnly: false },
         { key: 'K4_T17', code: '417', grade: 4, tiet: '17', path: 'khoi-4/tiet-17', title: 'Tiết 17: Bài 8 – Định dạng văn bản trên trang chiếu (Tiết 2)', type: 'quiz', hasStudentPage: false },
         { key: 'K4_T18', code: '418', grade: 4, tiet: '18', path: 'khoi-4/tiet-18', title: 'Kiểm tra Thực hành Cuối Học kì I – Tuần 16–17 (PowerPoint)', type: 'exam', hasStudentPage: true },
 
@@ -123,8 +125,6 @@
         { key: 'K5_T17', code: '517', grade: 5, tiet: '17', path: 'khoi-5/tiet-17', title: 'Tiết 17: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 1)', type: 'paint', hasStudentPage: true },
         { key: 'K5_T18', code: '518', grade: 5, tiet: '18', path: 'khoi-5/tiet-18', title: 'Tiết 18: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 2: Triển lãm & Bình chọn)', type: 'paint', hasStudentPage: true },
         { key: "CN_K3_T01", code: "CN301", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "01", path: "cn/khoi-3/tiet-01", title: "Nhận diện nguồn điện", type: "quiz", hasStudentPage: false, tvOnly: true },
-        { key: "K4_T15", code: "415", subjectId: "tin-hoc", subjectName: "Tin học", grade: 4, tiet: "15", path: "khoi-4/tiet-15", title: "Bài 9: Hiệu ứng chuyển trang", type: "pptx", hasStudentPage: true, tvOnly: false },
-        { key: "K4_T16", code: "416", subjectId: "tin-hoc", subjectName: "Tin học", grade: 4, tiet: "16", path: "khoi-4/tiet-16", title: "Tiết 16: Ôn tập kiểm tra cuối Học kì I (Trắc nghiệm phòng máy)", type: "quiz", hasStudentPage: true, tvOnly: false },
         { key: "CN_K3_T15", code: "CN315", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "15", path: "cn/khoi-3/tiet-15", title: "Bài 6: An toàn với môi trường công nghệ trong gia đình (Tiết 1)", type: "game", hasStudentPage: false, tvOnly: true },
     ].map(normalizedLesson);
 
