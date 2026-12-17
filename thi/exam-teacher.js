@@ -572,9 +572,10 @@
                             <ul class="tv-tip-list">
                                 ${grade === 4
                                     ? '<li>Bấm sang <b>Trang 2</b> ở cột bên trái.</li>' +
-                                      '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào chữ → bấm <span class="kbd-big">Ctrl + A</span> → bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>'
-                                    : '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b>) → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
+                                      '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào chữ → bấm <span class="kbd-big">Ctrl + A</span> → nhấc tay khỏi bàn phím → bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>'
+                                    : '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b>) → nhấc tay khỏi bàn phím → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
                                       '<li><b>Đặt ảnh Square:</b> Nháy vào ảnh → thẻ <b>Format / Picture Format</b> trên cùng → <b>Wrap Text</b> → <b>Square</b> (hoặc nút nổi góc ảnh nếu có).</li>'}
+                                <li><b>Lỡ xóa mất chữ hoặc hình?</b> Đừng bấm lưu! Bấm ngay <b>mũi tên quay ngược (<span class="kbd-big">↶</span>)</b> ở góc trên cùng bên trái cửa sổ.</li>
                             </ul>
                         </div>
                     </section>

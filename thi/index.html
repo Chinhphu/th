@@ -1095,6 +1095,20 @@
                 </label>
             </div>
 
+            <!-- Cảnh báo mềm phát hiện lỡ xóa mất hình / chữ (có nút tải lại phôi & ô xác nhận nếu hết giờ) -->
+            <div id="deletedContentWarnBox" class="alert-box warn hidden">
+                <div id="deletedContentWarnText"></div>
+                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <button type="button" id="btnWarnRedownload" class="btn-secondary" style="width:auto;min-height:36px;padding:6px 12px;font-size:0.84rem;">
+                        📥 Tải lại tệp phôi mới để làm lại
+                    </button>
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer;">
+                    <input type="checkbox" id="chkAllowDeleted">
+                    <span>Em đã báo Thầy/Cô và vẫn muốn nộp tệp này</span>
+                </label>
+            </div>
+
             <button type="button" id="btnSubmitExam" class="btn-success" disabled>
                 ✅ NỘP BÀI THI
             </button>
@@ -1333,6 +1347,7 @@
             selectedFile: null,
             selectedFileBase64: '',
             selectedFileMismatch: false,
+            selectedFileDeletedWarn: false,
             c14AutoScore: '',
             c14Detail: '',
             c14SupportMode: '', // '' | 'guided' (Nấc 1, trần 1.0) | 'retake' (Nấc 2, trần 1.5)
@@ -1847,6 +1862,7 @@
             state.selectedFile = null;
             state.selectedFileBase64 = '';
             state.selectedFileMismatch = false;
+            state.selectedFileDeletedWarn = false;
             state.c14AutoScore = '';
             state.c14Detail = '';
             state.c14SupportMode = '';
@@ -2052,15 +2068,17 @@
                         '<b>💡 Mẹo làm PowerPoint cực nhanh (không cần kéo chuột bôi đen):</b>' +
                         '<ul>' +
                         '<li>Mở tệp ở <b>Downloads</b> → bấm sang <b>Trang 2</b> ở cột bên trái.</li>' +
-                        '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào dòng chữ → bấm <span class="kbd-chip">Ctrl + A</span> → rồi bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>' +
+                        '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào dòng chữ → bấm <span class="kbd-chip">Ctrl + A</span> → <b>nhấc tay khỏi bàn phím</b> → bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>' +
+                        '<li><b>Lỡ xóa mất chữ?</b> Đừng bấm lưu! Bấm ngay mũi tên quay ngược <span class="kbd-chip">↶</span> ở góc trên cùng bên trái (hoặc <span class="kbd-chip">Ctrl + Z</span>).</li>' +
                         '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi chọn tệp bên dưới để nộp!</li>' +
                         '</ul>';
                 } else {
                     tipsBox.innerHTML =
                         '<b>💡 Mẹo làm Word cực nhanh (dùng được mọi bản Office 2010–365):</b>' +
                         '<ul>' +
-                        '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b> dòng tiêu đề) → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
+                        '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b>) → <b>nhấc tay khỏi bàn phím</b> → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
                         '<li><b>Đặt ảnh kiểu Square:</b> Nháy vào ảnh → mở thẻ <b>Format / Picture Format</b> trên cùng → <b>Wrap Text</b> → chọn <b>Square</b> (hoặc bấm nút nổi góc ảnh → Square).</li>' +
+                        '<li><b>Lỡ xóa mất chữ hoặc hình que kem?</b> Đừng bấm lưu! Bấm ngay mũi tên quay ngược <span class="kbd-chip">↶</span> ở góc trên cùng bên trái (hoặc <span class="kbd-chip">Ctrl + Z</span>).</li>' +
                         '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi chọn tệp bên dưới để nộp!</li>' +
                         '</ul>';
                 }
@@ -2148,14 +2166,26 @@
             };
         }
 
+        function canSubmitSelectedFile() {
+            if (!state.selectedFile) return false;
+            if (state.selectedFileMismatch && !document.getElementById('chkAllowMismatch').checked) return false;
+            if (state.selectedFileDeletedWarn && !document.getElementById('chkAllowDeleted').checked) return false;
+            return true;
+        }
+
+        function updateSubmitButtonState() {
+            const submitBtn = document.getElementById('btnSubmitExam');
+            if (submitBtn) submitBtn.disabled = !canSubmitSelectedFile();
+            refreshSupportModalUi();
+        }
+
         function refreshSupportModalUi() {
             document.querySelectorAll('#supportModal .support-mode-btn').forEach(btn => {
                 btn.classList.toggle('active', (btn.dataset.supportMode || '') === (state.c14SupportMode || ''));
             });
             const quickWrap = document.getElementById('supportQuickSubmitWrap');
             if (quickWrap) {
-                const canQuickSubmit = Boolean(state.selectedFile && (!state.selectedFileMismatch || document.getElementById('chkAllowMismatch').checked));
-                quickWrap.classList.toggle('hidden', !canQuickSubmit);
+                quickWrap.classList.toggle('hidden', !canSubmitSelectedFile());
             }
         }
 
@@ -2196,6 +2226,8 @@
             document.getElementById('fileFeedbackBox').classList.add('hidden');
             document.getElementById('mismatchWarnBox').classList.add('hidden');
             document.getElementById('chkAllowMismatch').checked = false;
+            document.getElementById('deletedContentWarnBox').classList.add('hidden');
+            document.getElementById('chkAllowDeleted').checked = false;
         }
 
         async function triggerStarterDownload(isRedownload = false) {
@@ -2255,9 +2287,10 @@
             const zipReader = new window.OoxmlCore.SimpleZipReader(bytes);
             await zipReader.parse();
 
-            // 2. Kiểm tra nộp nhầm tệp phôi chưa sửa (quên Ctrl + S)
+            // 2. Kiểm tra nộp nhầm tệp phôi chưa sửa (quên Ctrl + S) & phát hiện lỡ xóa chữ / hình
             let isUnedited = Boolean(expectedStarterSha && fileSha === expectedStarterSha);
             let editedWrongSlide = false;
+            const missingWarnings = [];
 
             // 3. Chấm gợi ý tự động C14 trong try/catch (fail-open: không bao giờ chặn nộp vì lỗi grader)
             let c14Score = '';
@@ -2279,26 +2312,34 @@
                     c14Score = Math.round(pts * 100) / 100;
                     c14Detail = vTag + notes.join(' | ');
 
-                    // Nếu HS mở PowerPoint rồi bấm Save mà không đổi bất kỳ định dạng nào trên Trang làm bài
                     const workIdx = Number(exam.c14.workSlideIndex || 0);
-                    if (!isUnedited && res.passedCount === 0 && res.slideCount > 0) {
-                        const doc = await window.PptxGrader.loadDocument(file);
-                        const sl = doc.slides && (doc.slides[workIdx] || doc.slides[doc.slides.length - 1]);
-                        if (sl) {
-                            const hasAnyColor = sl.paragraphs.some(p => p.hasNonBlackColor);
-                            const hasAnyBold = sl.paragraphs.some(p => p.anyBold || p.bold);
-                            const hasAnyItalic = sl.paragraphs.some(p => p.anyItalic || p.italic);
-                            const hasAnyUnderline = sl.paragraphs.some(p => p.anyUnderline || p.underline);
-                            const hasAnyBullet = sl.paragraphs.some(p => p.hasBullet);
-                            if (!hasAnyColor && !hasAnyBold && !hasAnyItalic && !hasAnyUnderline && !hasAnyBullet) {
-                                // Kiểm tra xem HS có lỡ sửa nhầm trên Trang 1 (Trang đề bài) không
-                                const promptSl = (workIdx > 0 && doc.slides.length > 1) ? doc.slides[0] : null;
-                                const touchedPrompt = promptSl && promptSl.paragraphs.some(p => p.hasBullet || p.anyItalic || p.anyUnderline);
-                                if (touchedPrompt) {
-                                    editedWrongSlide = true;
-                                } else {
-                                    isUnedited = true;
-                                }
+                    const doc = await window.PptxGrader.loadDocument(file);
+                    const sl = doc.slides && (doc.slides[workIdx] || doc.slides[doc.slides.length - 1]);
+                    const nonEmptyParas = (sl && Array.isArray(sl.paragraphs))
+                        ? sl.paragraphs.filter(p => p.text && p.text.trim().length > 0)
+                        : [];
+
+                    if (!sl || nonEmptyParas.length === 0) {
+                        missingWarnings.push('mất hết chữ trên Trang làm bài');
+                    } else if (nonEmptyParas.length < 2) {
+                        missingWarnings.push('thiếu tiêu đề hoặc các dòng nội dung trên Trang làm bài');
+                    }
+
+                    // Nếu HS mở PowerPoint rồi bấm Save mà không đổi bất kỳ định dạng nào trên Trang làm bài
+                    if (!isUnedited && missingWarnings.length === 0 && res.passedCount === 0 && sl) {
+                        const hasAnyColor = sl.paragraphs.some(p => p.hasNonBlackColor);
+                        const hasAnyBold = sl.paragraphs.some(p => p.anyBold || p.bold);
+                        const hasAnyItalic = sl.paragraphs.some(p => p.anyItalic || p.italic);
+                        const hasAnyUnderline = sl.paragraphs.some(p => p.anyUnderline || p.underline);
+                        const hasAnyBullet = sl.paragraphs.some(p => p.hasBullet);
+                        if (!hasAnyColor && !hasAnyBold && !hasAnyItalic && !hasAnyUnderline && !hasAnyBullet) {
+                            // Kiểm tra xem HS có lỡ sửa nhầm trên Trang 1 (Trang đề bài) không
+                            const promptSl = (workIdx > 0 && doc.slides.length > 1) ? doc.slides[0] : null;
+                            const touchedPrompt = promptSl && promptSl.paragraphs.some(p => p.hasBullet || p.anyItalic || p.anyUnderline);
+                            if (touchedPrompt) {
+                                editedWrongSlide = true;
+                            } else {
+                                isUnedited = true;
                             }
                         }
                     }
@@ -2318,15 +2359,25 @@
                     c14Score = Math.round(pts * 100) / 100;
                     c14Detail = vTag + notes.join(' | ');
 
+                    const doc = await window.DocxGrader.loadDocument(file);
+                    const normVi = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+                    const mIdx = (doc.paragraphs || []).findIndex(p => normVi(p.text).includes('bai lam cua hoc sinh'));
+                    const workParas = (mIdx !== -1 && mIdx < doc.paragraphs.length - 1)
+                        ? doc.paragraphs.slice(mIdx + 1)
+                        : (doc.paragraphs || []);
+                    const nonEmptyWork = workParas.filter(p => p.text && p.text.trim().length > 0);
+
+                    if (!doc.hasImages) {
+                        missingWarnings.push('mất hình ảnh minh họa');
+                    }
+                    if (nonEmptyWork.length === 0) {
+                        missingWarnings.push('mất sạch phần chữ bài làm');
+                    } else if (nonEmptyWork.length < 2) {
+                        missingWarnings.push('thiếu tiêu đề hoặc đoạn văn bản bài làm');
+                    }
+
                     // Kiểm tra chưa sửa trên Word (bỏ qua Khung Đề Bài phía trên dòng "BÀI LÀM CỦA HỌC SINH")
-                    if (!isUnedited && res.passedCount === 0) {
-                        const doc = await window.DocxGrader.loadDocument(file);
-                        const normVi = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
-                        const mIdx = (doc.paragraphs || []).findIndex(p => normVi(p.text).includes('bai lam cua hoc sinh'));
-                        const workParas = (mIdx !== -1 && mIdx < doc.paragraphs.length - 1)
-                            ? doc.paragraphs.slice(mIdx + 1)
-                            : (doc.paragraphs || []);
-                        const nonEmptyWork = workParas.filter(p => p.text && p.text.trim().length > 0);
+                    if (!isUnedited && missingWarnings.length === 0 && res.passedCount === 0) {
                         const p0 = nonEmptyWork[0];
                         const p1 = nonEmptyWork[1];
                         const unchangedTitle = p0 && !p0.bold && !p0.italic && !p0.underline && p0.align === 'left' && (p0.fontSize || 16) <= 16.5 && p0.colorGroup === 'BLACK';
@@ -2346,6 +2397,7 @@
                 base64: uint8ToBase64(bytes),
                 isUnedited,
                 editedWrongSlide,
+                missingWarnings,
                 c14Score,
                 c14Detail
             };
@@ -2358,13 +2410,18 @@
             const submitBtn = document.getElementById('btnSubmitExam');
             const mismatchBox = document.getElementById('mismatchWarnBox');
             const chkMismatch = document.getElementById('chkAllowMismatch');
+            const deletedBox = document.getElementById('deletedContentWarnBox');
+            const chkDeleted = document.getElementById('chkAllowDeleted');
 
             state.selectedFile = null;
             state.selectedFileBase64 = '';
             state.selectedFileMismatch = false;
+            state.selectedFileDeletedWarn = false;
             submitBtn.disabled = true;
             mismatchBox.classList.add('hidden');
             chkMismatch.checked = false;
+            deletedBox.classList.add('hidden');
+            chkDeleted.checked = false;
 
             const name = String(file.name || '').trim();
 
@@ -2435,18 +2492,32 @@
                     }
                 }
 
+                // Cảnh báo mềm nếu phát hiện học sinh lỡ xóa mất hình ảnh hoặc nội dung bài làm
+                if (Array.isArray(parsed.missingWarnings) && parsed.missingWarnings.length > 0) {
+                    state.selectedFileDeletedWarn = true;
+                    document.getElementById('deletedContentWarnText').innerHTML =
+                        `⚠️ <b>Ôi, tệp của em đang bị ${esc(parsed.missingWarnings.join(' và '))}!</b><br>` +
+                        `Hãy quay lại <b>${esc(exam.appName)}</b> bấm ngay <b>mũi tên quay ngược (<span class="kbd-chip">↶</span>)</b> ở góc trên bên trái để lấy lại rồi bấm <span class="kbd-chip">Ctrl + S</span>. ` +
+                        `Nếu đã lỡ đóng mất tệp, em bấm nút <b>Tải lại tệp phôi mới</b> bên dưới hoặc giơ tay gọi Thầy/Cô nhé!`;
+                    deletedBox.classList.remove('hidden');
+                }
+
                 state.selectedFile = file;
                 state.selectedFileBase64 = parsed.base64;
                 state.c14AutoScore = parsed.c14Score;
                 state.c14Detail = parsed.c14Detail;
 
-                dz.className = 'dropzone ready';
-                document.getElementById('dzIcon').textContent = '✅';
+                dz.className = state.selectedFileDeletedWarn ? 'dropzone' : 'dropzone ready';
+                document.getElementById('dzIcon').textContent = state.selectedFileDeletedWarn ? '⚠️' : '✅';
                 document.getElementById('dzTitle').textContent = `Đã chọn tệp: ${name}`;
                 document.getElementById('dzSub').textContent = `${(file.size / 1024).toFixed(1)} KB · Bấm vào đây nếu muốn đổi tệp khác`;
-                setFileAlert('ok', '✅ Tệp hợp lệ và sẵn sàng nộp! Em hãy bấm nút xanh <b>NỘP BÀI THI</b> bên dưới.');
+                if (state.selectedFileDeletedWarn) {
+                    setFileAlert('warn', '⚠️ Tệp đang thiếu nội dung hoặc hình ảnh — xem hướng dẫn khôi phục ở khung vàng bên dưới!');
+                } else {
+                    setFileAlert('ok', '✅ Tệp hợp lệ và sẵn sàng nộp! Em hãy bấm nút xanh <b>NỘP BÀI THI</b> bên dưới.');
+                }
 
-                submitBtn.disabled = state.selectedFileMismatch && !chkMismatch.checked;
+                updateSubmitButtonState();
             } catch (err) {
                 dz.className = 'dropzone error';
                 document.getElementById('dzIcon').textContent = '❌';
@@ -2796,6 +2867,7 @@
             state.selectedFile = null;
             state.selectedFileBase64 = '';
             state.selectedFileMismatch = false;
+            state.selectedFileDeletedWarn = false;
             state.c14AutoScore = '';
             state.c14Detail = '';
             state.c14SupportMode = '';
@@ -3245,11 +3317,9 @@
                 }
             });
 
-            document.getElementById('chkAllowMismatch').addEventListener('change', (e) => {
-                if (state.selectedFile) {
-                    document.getElementById('btnSubmitExam').disabled = state.selectedFileMismatch && !e.target.checked;
-                }
-            });
+            document.getElementById('chkAllowMismatch').addEventListener('change', updateSubmitButtonState);
+            document.getElementById('chkAllowDeleted').addEventListener('change', updateSubmitButtonState);
+            document.getElementById('btnWarnRedownload').onclick = () => triggerStarterDownload(true);
 
             document.getElementById('btnSubmitExam').onclick = submitCurrentStudentExam;
             document.getElementById('btnOpenSupportModal').onclick = openSupportModal;
