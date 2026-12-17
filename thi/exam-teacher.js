@@ -571,7 +571,7 @@
                             <div class="tv-tip-title">💡 Mẹo không cần kéo chuột bôi đen (dùng được mọi bản Office):</div>
                             <ul class="tv-tip-list">
                                 ${grade === 4
-                                    ? '<li>Làm bài <b>ngay trên Trang 1</b> (không cần đổi trang).</li>' +
+                                    ? '<li>Đọc đề ở <b>khung vàng bên trái</b>, sửa chữ ở <b>phần trắng bên phải</b> (ngay trên 1 trang duy nhất).</li>' +
                                       '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào chữ → bấm <span class="kbd-big">Ctrl + A</span> → nhấc tay khỏi bàn phím → bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>'
                                     : '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b>) → nhấc tay khỏi bàn phím → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
                                       '<li><b>Đặt ảnh Square:</b> Nháy vào ảnh → thẻ <b>Format / Picture Format</b> trên cùng → <b>Wrap Text</b> → <b>Square</b> (hoặc nút nổi góc ảnh nếu có).</li>'}

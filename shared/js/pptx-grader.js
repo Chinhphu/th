@@ -257,8 +257,13 @@
         return `<a:p>${pPrXml}<a:r><a:rPr lang="vi-VN" sz="${fontSize}"${bold}${italic}${underline} dirty="0"><a:solidFill><a:srgbClr val="${color}"/></a:solidFill><a:latin typeface="${xmlEsc(fontName)}"/><a:cs typeface="${xmlEsc(fontName)}"/></a:rPr><a:t>${xmlEsc(text)}</a:t></a:r><a:endParaRPr lang="vi-VN" sz="${fontSize}"/></a:p>`;
     }
 
-    function buildPptxTextShapeXml({ id, name, x, y, cx, cy, paragraphsXml }) {
-        return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${xmlEsc(name)}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720"/><a:lstStyle/>${paragraphsXml}</p:txBody></p:sp>`;
+    function buildPptxTextShapeXml({ id, name, x, y, cx, cy, paragraphsXml, fillHex = '', borderHex = '', prst = 'rect' }) {
+        const cleanFill = String(fillHex || '').replace(/^#/, '').toUpperCase();
+        const cleanBorder = String(borderHex || '').replace(/^#/, '').toUpperCase();
+        const fillXml = cleanFill ? `<a:solidFill><a:srgbClr val="${cleanFill}"/></a:solidFill>` : '<a:noFill/>';
+        const lineXml = cleanBorder ? `<a:ln w="19050"><a:solidFill><a:srgbClr val="${cleanBorder}"/></a:solidFill></a:ln>` : '';
+        const ins = cleanFill ? 'lIns="160000" tIns="140000" rIns="160000" bIns="140000"' : 'lIns="91440" tIns="45720" rIns="91440" bIns="45720"';
+        return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${xmlEsc(name)}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="${prst}"><a:avLst/></a:prstGeom>${fillXml}${lineXml}</p:spPr><p:txBody><a:bodyPr wrap="square" ${ins}/><a:lstStyle/>${paragraphsXml}</p:txBody></p:sp>`;
     }
 
     function buildPptxPicShapeXml({ id, name, rId, x, y, cx, cy }) {
@@ -438,25 +443,65 @@ ${slideRelsEntries}
             const shapesXml = [];
             let shapeId = 2;
 
+            const hasSidePrompt = Boolean(sl.sidePrompt && (sl.sidePrompt.title || (Array.isArray(sl.sidePrompt.lines) && sl.sidePrompt.lines.length > 0)));
+            if (hasSidePrompt) {
+                const sp = sl.sidePrompt;
+                const promptPs = [];
+                if (sp.title) {
+                    promptPs.push(buildPptxParagraphXml(sp.title, {
+                        fontSizePt: 18,
+                        bold: true,
+                        color: '1E3A8A',
+                        fontName: 'Arial',
+                        align: 'l',
+                        bullet: false
+                    }));
+                }
+                (Array.isArray(sp.lines) ? sp.lines : []).forEach(line => {
+                    const txt = String(line || '').trim();
+                    if (!txt) return;
+                    promptPs.push(buildPptxParagraphXml(txt, {
+                        fontSizePt: 16,
+                        bold: false,
+                        color: '1E293B',
+                        fontName: 'Arial',
+                        align: 'l',
+                        bullet: false
+                    }));
+                });
+                shapesXml.push(buildPptxTextShapeXml({
+                    id: shapeId++,
+                    name: 'ExamPromptBox',
+                    x: 320000,
+                    y: 380000,
+                    cx: 4450000,
+                    cy: 6098000,
+                    fillHex: 'FFFBEB',
+                    borderHex: 'F59E0B',
+                    prst: 'roundRect',
+                    paragraphsXml: promptPs.join('')
+                }));
+            }
+
             const titleText = sl.slideTitle || sl.title || `Trang ${slideNo}`;
             const titleStyle = Object.assign({
-                fontSizePt: isCover ? 38 : 30,
+                fontSizePt: hasSidePrompt ? 30 : (isCover ? 38 : 30),
                 bold: true,
                 italic: false,
                 underline: false,
                 color: '14213D',
                 fontName: 'Arial',
-                align: isCover ? 'ctr' : 'l',
+                align: (isCover || hasSidePrompt) ? 'ctr' : 'l',
                 bullet: false
             }, sl.titleStyle || {});
             const titleP = buildPptxParagraphXml(titleText, titleStyle);
             shapesXml.push(buildPptxTextShapeXml({
                 id: shapeId++,
                 name: 'TitleBox',
-                x: 685800,
-                y: isCover ? 1600000 : 457200,
-                cx: 10820400,
-                cy: 1100000,
+                x: hasSidePrompt ? 5050000 : 685800,
+                y: hasSidePrompt ? 650000 : (isCover ? 1600000 : 457200),
+                cx: hasSidePrompt ? 6820000 : 10820400,
+                cy: hasSidePrompt ? 1250000 : 1100000,
                 paragraphsXml: titleP
             }));
 
@@ -519,10 +564,10 @@ ${slideRelsEntries}
                 shapesXml.push(buildPptxTextShapeXml({
                     id: shapeId++,
                     name: 'BodyBox',
-                    x: 685800,
-                    y: isCover ? 3100000 : 1800000,
-                    cx: 10820400,
-                    cy: isCover ? 2600000 : 4200000,
+                    x: hasSidePrompt ? 5050000 : 685800,
+                    y: hasSidePrompt ? 2150000 : (isCover ? 3100000 : 1800000),
+                    cx: hasSidePrompt ? 6820000 : 10820400,
+                    cy: hasSidePrompt ? 4150000 : (isCover ? 2600000 : 4200000),
                     paragraphsXml: bodyPs
                 }));
             }
@@ -810,8 +855,9 @@ ${slideRelsEntries}
                 const phEl = nvPr ? getFirstChildByLocalName(nvPr, 'ph') : null;
                 const phType = phEl ? (phEl.getAttribute('type') || 'body') : '';
                 const name = cNvPr ? (cNvPr.getAttribute('name') || '') : '';
-                const isTitlePlaceholder = /title/i.test(phType) || /^title/i.test(name);
-                const isBodyPlaceholder = Boolean(phEl && !isTitlePlaceholder && !/^(sldNum|dt|ftr|hdr)$/i.test(phType));
+                const isPromptBox = /^examprompt/i.test(name);
+                const isTitlePlaceholder = !isPromptBox && (/title/i.test(phType) || /^title/i.test(name));
+                const isBodyPlaceholder = !isPromptBox && Boolean(phEl && !isTitlePlaceholder && !/^(sldNum|dt|ftr|hdr)$/i.test(phType));
 
                 const txBody = getFirstChildByLocalName(sp, 'txBody');
                 const lstStyle = txBody ? getFirstChildByLocalName(txBody, 'lstStyle') : null;
@@ -912,6 +958,7 @@ ${slideRelsEntries}
                         shapeIndex: spIdx,
                         shapeName: name,
                         phType,
+                        isPromptBox,
                         isTitlePlaceholder,
                         isBodyPlaceholder,
                         paraIndex: pIdx,
@@ -1006,23 +1053,25 @@ ${slideRelsEntries}
 
         static pickTargetParagraphs(slide, rule) {
             if (!slide || !Array.isArray(slide.paragraphs)) return [];
+            const nonPrompt = slide.paragraphs.filter(p => !p.isPromptBox);
+            const pool = nonPrompt.length > 0 ? nonPrompt : slide.paragraphs;
             const target = rule.target || 'all';
             if (target === 'match') {
                 const kws = (Array.isArray(rule.matchKeywords) ? rule.matchKeywords : []).map(normalizeText).filter(Boolean);
-                if (!kws.length) return slide.paragraphs;
-                return slide.paragraphs.filter(p => kws.some(kw => p.normText.includes(kw)));
+                if (!kws.length) return pool;
+                return pool.filter(p => kws.some(kw => p.normText.includes(kw)));
             }
             if (target === 'title') {
-                const titles = slide.paragraphs.filter(p => p.isTitlePlaceholder);
+                const titles = pool.filter(p => p.isTitlePlaceholder);
                 if (titles.length > 0) return titles;
-                return slide.paragraphs.length > 0 ? [slide.paragraphs[0]] : [];
+                return pool.length > 0 ? [pool[0]] : [];
             }
             if (target === 'body') {
-                const bodies = slide.paragraphs.filter(p => !p.isTitlePlaceholder);
+                const bodies = pool.filter(p => !p.isTitlePlaceholder);
                 if (bodies.length > 0) return bodies;
-                return slide.paragraphs.length > 1 ? slide.paragraphs.slice(1) : [];
+                return pool.length > 1 ? pool.slice(1) : [];
             }
-            return slide.paragraphs;
+            return pool;
         }
 
         static formatColorLabels(groups) {

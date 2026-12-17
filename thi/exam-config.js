@@ -232,16 +232,16 @@
                 title: 'Câu 14: Thực hành PowerPoint (2,0 điểm)',
                 totalPoints: 2.0,
                 workSlideIndex: 0,
-                promptTitle: 'ĐỀ BÀI CÂU 14 — LÀM BÀI NGAY Ở TRANG 1',
+                promptTitle: 'ĐỀ BÀI CÂU 14 (KHÔNG SỬA KHUNG NÀY)',
                 promptLines: [
-                    `1. Tiêu đề "${slideTitle}": Nháy vào chữ → bấm Ctrl + A → bấm B (In đậm) và đổi màu chữ nổi bật.`,
-                    '2. Nội dung 3 dòng: Nháy vào chữ → bấm Ctrl + A → bấm nút Bullets (Gạch đầu dòng).',
+                    `1. Tiêu đề "${slideTitle}" (bên phải): Nháy vào chữ → Ctrl + A → bấm B (In đậm) và đổi màu nổi bật.`,
+                    '2. Nội dung 3 dòng (bên phải): Nháy vào chữ → Ctrl + A → bấm Bullets (Gạch đầu dòng).',
                     '3. Xong bấm Ctrl + S lưu bài rồi quay lại trang web bấm NỘP BÀI!'
                 ],
                 workSlide: {
                     title: slideTitle,
                     titleStyle: {
-                        fontSizePt: 32,
+                        fontSizePt: 30,
                         bold: false,
                         color: '000000',
                         fontName: 'Arial',
@@ -249,7 +249,7 @@
                     },
                     lines: lines,
                     bodyStyle: {
-                        fontSizePt: 24,
+                        fontSizePt: 22,
                         bold: false,
                         color: '000000',
                         fontName: 'Arial',
@@ -1202,6 +1202,17 @@ ${bodyParasXml}${sourceNoteXml}
         const exam = getVariantForStudent(termKey, 4, stt);
         const c14 = exam.c14;
 
+        if (Number(c14.workSlideIndex) === 0) {
+            // 1 trang duy nhất: Nửa trái là khung Đề bài màu vàng (ExamPromptBox), nửa phải là vùng làm bài
+            const singleSlide = Object.assign({}, c14.workSlide, {
+                sidePrompt: {
+                    title: c14.promptTitle || 'ĐỀ BÀI CÂU 14 (KHÔNG SỬA KHUNG NÀY)',
+                    lines: c14.promptLines || []
+                }
+            });
+            return await window.PptxGrader.createPptxBlob([singleSlide], {});
+        }
+
         const promptSlide = {
             title: c14.promptTitle || 'ĐỀ BÀI CÂU 14',
             titleStyle: {
@@ -1223,10 +1234,7 @@ ${bodyParasXml}${sourceNoteXml}
             bgHex: 'FFFBEB',
             hasImage: false
         };
-        const slidesSpec = (Number(c14.workSlideIndex) === 0)
-            ? [c14.workSlide, promptSlide]
-            : [promptSlide, c14.workSlide];
-        return await window.PptxGrader.createPptxBlob(slidesSpec, {});
+        return await window.PptxGrader.createPptxBlob([promptSlide, c14.workSlide], {});
     }
 
     async function buildStarterBlobForGrade(grade, termKey, stt) {

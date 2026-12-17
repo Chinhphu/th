@@ -11,8 +11,8 @@
     <script src="../shared/js/core.js"></script>
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js"></script>
-    <script src="../shared/js/pptx-grader.js"></script>
-    <script src="exam-config.js?v=20261218-v2"></script>
+    <script src="../shared/js/pptx-grader.js?v=20261218-v3"></script>
+    <script src="exam-config.js?v=20261218-v3"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -2502,7 +2502,7 @@
             const promptListEl = document.getElementById('c14PromptCardList');
             if (promptTitleEl) {
                 promptTitleEl.textContent = Number(state.grade) === 4
-                    ? '📋 Yêu cầu Câu 14 (Làm ngay trên Trang 1 PowerPoint):'
+                    ? '📋 Yêu cầu Câu 14 (Đề nằm bên trái, làm bài ngay bên phải trong PowerPoint):'
                     : '📋 Yêu cầu Câu 14 (Làm ngay bên dưới dòng ngăn cách trong Word):';
             }
             if (promptListEl) {
@@ -2805,29 +2805,31 @@
                     const workIdx = Number(exam.c14.workSlideIndex || 0);
                     const doc = await window.PptxGrader.loadDocument(file);
                     const sl = doc.slides && (doc.slides[workIdx] || doc.slides[doc.slides.length - 1]);
-                    const nonEmptyParas = (sl && Array.isArray(sl.paragraphs))
-                        ? sl.paragraphs.filter(p => p.text && p.text.trim().length > 0)
-                        : [];
+                    const allSlideParas = (sl && Array.isArray(sl.paragraphs)) ? sl.paragraphs : [];
+                    const workParas = allSlideParas.filter(p => !p.isPromptBox);
+                    const promptParas = allSlideParas.filter(p => p.isPromptBox);
+                    const nonEmptyParas = workParas.filter(p => p.text && p.text.trim().length > 0);
 
                     if (!sl || nonEmptyParas.length === 0) {
-                        missingWarnings.push('mất hết chữ trên Trang làm bài');
+                        missingWarnings.push('mất hết chữ ở phần bài làm bên phải');
                     } else if (nonEmptyParas.length < 2) {
-                        missingWarnings.push('thiếu tiêu đề hoặc các dòng nội dung trên Trang làm bài');
+                        missingWarnings.push('thiếu tiêu đề hoặc các dòng nội dung ở phần bài làm bên phải');
                     }
 
-                    // Nếu HS mở PowerPoint rồi bấm Save mà không đổi bất kỳ định dạng nào trên Trang làm bài
+                    // Nếu HS mở PowerPoint rồi bấm Save mà không đổi bất kỳ định dạng nào ở phần bài làm
                     if (!isUnedited && missingWarnings.length === 0 && res.passedCount === 0 && sl) {
-                        const hasAnyColor = sl.paragraphs.some(p => p.hasNonBlackColor);
-                        const hasAnyBold = sl.paragraphs.some(p => p.anyBold || p.bold);
-                        const hasAnyItalic = sl.paragraphs.some(p => p.anyItalic || p.italic);
-                        const hasAnyUnderline = sl.paragraphs.some(p => p.anyUnderline || p.underline);
-                        const hasAnyBullet = sl.paragraphs.some(p => p.hasBullet);
+                        const hasAnyColor = workParas.some(p => p.hasNonBlackColor);
+                        const hasAnyBold = workParas.some(p => p.anyBold || p.bold);
+                        const hasAnyItalic = workParas.some(p => p.anyItalic || p.italic);
+                        const hasAnyUnderline = workParas.some(p => p.anyUnderline || p.underline);
+                        const hasAnyBullet = workParas.some(p => p.hasBullet);
                         if (!hasAnyColor && !hasAnyBold && !hasAnyItalic && !hasAnyUnderline && !hasAnyBullet) {
-                            // Kiểm tra xem HS có lỡ sửa nhầm sang trang Đề bài (Trang 2 nếu làm ở Trang 1, hoặc Trang 1 nếu làm ở Trang 2)
+                            // Kiểm tra xem HS có lỡ sửa nhầm khung đề vàng bên trái (1 slide) hoặc trang đề (2 slide) không
+                            const touchedSidePrompt = promptParas.some(p => p.hasBullet || p.anyItalic || p.anyUnderline);
                             const promptIdx = (workIdx === 0) ? 1 : 0;
                             const promptSl = (doc.slides.length > 1) ? doc.slides[promptIdx] : null;
-                            const touchedPrompt = promptSl && promptSl.paragraphs.some(p => p.hasBullet || p.anyItalic || p.anyUnderline);
-                            if (touchedPrompt) {
+                            const touchedOtherSlide = promptSl && promptSl.paragraphs.some(p => p.hasBullet || p.anyItalic || p.anyUnderline);
+                            if (touchedSidePrompt || touchedOtherSlide) {
                                 editedWrongSlide = true;
                             } else {
                                 isUnedited = true;
@@ -2955,13 +2957,18 @@
                 const parsed = await inspectAndGradeOfficeFile(file, state.grade, state.starterSha256, stt);
 
                 if (parsed.editedWrongSlide) {
-                    const workPage = Number(exam.c14 && exam.c14.workSlideIndex) === 0 ? 1 : 2;
-                    const promptPage = workPage === 1 ? 2 : 1;
+                    const isSingleSlideLayout = Number(exam.c14 && exam.c14.workSlideIndex) === 0;
                     dz.className = 'dropzone error';
                     document.getElementById('dzIcon').textContent = '📑';
-                    document.getElementById('dzTitle').textContent = `Em đang sửa nhầm ở Trang ${promptPage} — Hãy làm trên Trang ${workPage}!`;
-                    document.getElementById('dzSub').textContent = `Làm bài trên Trang ${workPage}, bấm Ctrl + S rồi nộp lại nhé!`;
-                    setFileAlert('danger', `⚠️ <b>Trang ${workPage} (Trang làm bài)</b> trong tệp <b>${esc(name)}</b> vẫn chưa được chỉnh sửa! Có vẻ em đang sửa nhầm trên Trang ${promptPage} (Trang đề bài).<br>Hãy mở lại <b>PowerPoint</b> → bấm sang <b>Trang ${workPage}</b> để định dạng → bấm <span class="kbd-chip">Ctrl + S</span> rồi nộp lại nhé!`);
+                    if (isSingleSlideLayout) {
+                        document.getElementById('dzTitle').textContent = 'Em đang sửa nhầm vào khung Đề bài bên trái!';
+                        document.getElementById('dzSub').textContent = 'Sửa ở phần chữ bên phải, bấm Ctrl + S rồi nộp lại nhé!';
+                        setFileAlert('danger', `⚠️ <b>Phần bài làm bên phải</b> trong tệp <b>${esc(name)}</b> vẫn chưa được chỉnh sửa! Có vẻ em đang bấm nhầm vào <b>khung Đề bài màu vàng bên trái</b>.<br>Hãy mở lại <b>PowerPoint</b> → sửa phần chữ ở <b>nửa bên phải</b> → bấm <span class="kbd-chip">Ctrl + S</span> rồi nộp lại nhé!`);
+                    } else {
+                        document.getElementById('dzTitle').textContent = 'Em đang sửa nhầm ở Trang 1 — Hãy làm trên Trang 2!';
+                        document.getElementById('dzSub').textContent = 'Làm bài trên Trang 2, bấm Ctrl + S rồi nộp lại nhé!';
+                        setFileAlert('danger', `⚠️ <b>Trang 2 (Trang làm bài)</b> trong tệp <b>${esc(name)}</b> vẫn chưa được chỉnh sửa! Có vẻ em đang sửa nhầm trên Trang 1 (Trang đề bài).<br>Hãy mở lại <b>PowerPoint</b> → bấm sang <b>Trang 2</b> để định dạng → bấm <span class="kbd-chip">Ctrl + S</span> rồi nộp lại nhé!`);
+                    }
                     return;
                 }
 
