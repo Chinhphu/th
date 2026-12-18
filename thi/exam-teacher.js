@@ -4,7 +4,8 @@
  * =========================================================================
  * Dùng chung cho mọi tiết kiểm tra trong khoi-4/tiet-XX, khoi-5/tiet-XX
  * (cả HK1 lẫn HK2 sau này — không lặp lại code HTML/JS).
- *  - Setup: Chọn Lớp (48 lớp) + Chọn Lượt (Tất cả / Ca 1: 1–25 / Ca 2: 26+ / Chưa nộp).
+ *  - Setup: Chọn Lớp (48 lớp) → mở cổng /vao/ ngay.
+ *  - Bộ lọc TV: Tất cả / Chưa nộp (tiện cho tuần sau thi nốt các em còn dư).
  *  - Tự mở cổng /vao/ qua TeamHub.publishActiveRoom (y hệt tiết Phòng máy).
  *  - Chiếu TV bố cục 1/3 – 2/3: Quy trình 3 bước chữ to + Bảng Tiến Độ STT Live (ẩn điểm).
  * =========================================================================
@@ -97,15 +98,6 @@
                 font-weight: 700;
                 color: #475569;
             }
-            .setup-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 14px;
-                margin-bottom: 18px;
-            }
-            @media (max-width: 560px) {
-                .setup-grid { grid-template-columns: 1fr; }
-            }
             .field-label {
                 display: block;
                 font-size: 0.9rem;
@@ -161,6 +153,12 @@
                 gap: 6px;
             }
             .btn-ghost:hover { background: #e2e8f0; }
+            .btn-ghost.demo {
+                background: #fff7ed;
+                color: #9a3412;
+                border-color: #fb923c;
+            }
+            .btn-ghost.demo:hover { background: #ffedd5; }
 
             /* Màn hình TV khi đang thi */
             .top-nav {
@@ -226,6 +224,11 @@
                 background: #2563eb;
                 border-color: #93c5fd;
             }
+            .btn-nav.demo {
+                background: #ea580c;
+                border-color: #fdba74;
+            }
+            .btn-nav.demo:hover { background: #c2410c; }
 
             /* Bố cục TV 2 cột tỉ lệ vàng 1/3 - 2/3 */
             .tv-stage {
@@ -492,8 +495,6 @@
             ? CFG.weekFilters
             : [
                 { id: 'all', label: 'Tất cả' },
-                { id: 'w16', label: 'Ca 1 (STT 1–25)', min: 1, max: 25 },
-                { id: 'w17', label: 'Ca 2 (STT 26+)', min: 26, max: 999 },
                 { id: 'todo', label: 'Chưa nộp' }
             ];
 
@@ -502,26 +503,21 @@
                 <div class="setup-card">
                     <span class="setup-kicker">📝 ${esc(term.shortLabel)} · KHỐI ${grade} · ${esc(gradeExam.appName.toUpperCase())} (.${esc(gradeExam.ext)})</span>
                     <h1 class="setup-title">${esc(lessonTitle)}</h1>
-                    <p class="setup-sub">Dùng chung cho cả lớp thi dứt điểm 1 tiết lẫn lớp thi cuốn chiếu 2 tuần (Tuần 16–17). Tự mở cổng <b>/vao/</b> khi bắt đầu.</p>
+                    <p class="setup-sub">Tự mở cổng <b>/vao/</b> khi bắt đầu. Nếu tuần này chưa thi hết lớp, sang tuần sau chỉ cần bấm lọc <b>Chưa nộp</b> để thi nốt các em còn lại.</p>
 
-                    <div class="setup-grid">
-                        <div>
-                            <label class="field-label" for="classSel">1. Chọn Lớp đang thi</label>
-                            <select id="classSel" class="field-sel"></select>
-                        </div>
-                        <div>
-                            <label class="field-label" for="setupFilterSel">2. Phạm vi lượt thi</label>
-                            <select id="setupFilterSel" class="field-sel"></select>
-                        </div>
+                    <div style="margin-bottom:18px;">
+                        <label class="field-label" for="classSel">Chọn Lớp đang thi</label>
+                        <select id="classSel" class="field-sel"></select>
                     </div>
 
                     <button type="button" id="btnStartExamSession" class="btn-start-lesson">
-                        🚀 Bắt đầu ca thi &amp; Mở cổng /vao/
+                        🚀 Bắt đầu &amp; Mở cổng /vao/
                     </button>
 
                     <div class="setup-secondary-row">
                         <a class="btn-ghost" href="../../gv/index.html">⬅️ Về Cổng GV</a>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button type="button" id="btnOpenDemoSetup" class="btn-ghost demo">🎬 Làm mẫu (Demo)</button>
                             <button type="button" id="btnSetupGas" class="btn-ghost">⚙️ Gắn link ExamHub.gs</button>
                             <button type="button" id="btnOpenStudentDirectSetup" class="btn-ghost">👁️ Mở trang HS (/thi/)</button>
                         </div>
@@ -537,9 +533,10 @@
                         <span class="meta-pill live" id="tvPortalPill">📡 Cổng /vao/: Đang mở</span>
                     </div>
                     <div class="nav-actions">
+                        <button type="button" id="btnTvOpenDemo" class="btn-nav demo">🎬 Làm mẫu (Demo)</button>
                         <button type="button" id="btnTvRefresh" class="btn-nav">🔄 Làm mới</button>
                         <button type="button" id="btnTvOpenThi" class="btn-nav accent">👁️ Mở /thi/ (Đẩy bù)</button>
-                        <button type="button" id="btnTvSwitchClass" class="btn-nav">🔁 Đổi lớp / Ca</button>
+                        <button type="button" id="btnTvSwitchClass" class="btn-nav">🔁 Đổi lớp</button>
                         <button type="button" id="btnTvClosePortal" class="btn-nav danger">🔕 Đóng /vao/</button>
                     </div>
                 </header>
@@ -602,7 +599,7 @@
             </div>
         `;
 
-        // Nạp dropdown lớp & phạm vi lượt
+        // Nạp dropdown lớp
         const classSel = document.getElementById('classSel');
         if (typeof window.renderAllClassOptions === 'function') {
             classSel.innerHTML = window.renderAllClassOptions(state.classId);
@@ -611,13 +608,13 @@
         }
         classSel.value = state.classId;
 
-        const setupFilterSel = document.getElementById('setupFilterSel');
-        setupFilterSel.innerHTML = filters.map(f => `<option value="${esc(f.id)}">${esc(f.label)}</option>`).join('');
-
-        function buildStudentPageHref() {
+        function buildStudentPageHref(extraParams) {
             const entry = window.location.protocol === 'file:' ? '/index.html' : '/';
             const q = new URLSearchParams({ ky: term.key, khoi: String(grade), lop: state.classId });
             if (state.weekFilter && state.weekFilter !== 'all') q.set('tuan', state.weekFilter);
+            if (extraParams) {
+                Object.keys(extraParams).forEach(k => q.set(k, String(extraParams[k])));
+            }
             return `../../thi${entry}?${q.toString()}`;
         }
 
@@ -761,7 +758,7 @@
 
         async function startSession() {
             state.classId = classSel.value || state.classId;
-            state.weekFilter = setupFilterSel.value || 'all';
+            state.weekFilter = 'all';
             state.submittedMap = {};
 
             document.getElementById('setup-screen').classList.add('hidden');
@@ -785,10 +782,18 @@
         document.getElementById('btnSetupGas').onclick = promptSetExamGasUrl;
         document.getElementById('btnTvSetGas').onclick = promptSetExamGasUrl;
 
+        document.getElementById('btnOpenDemoSetup').onclick = () => {
+            state.classId = classSel.value || state.classId;
+            state.weekFilter = 'all';
+            window.open(buildStudentPageHref({ demo: '1' }), '_blank');
+        };
         document.getElementById('btnOpenStudentDirectSetup').onclick = () => {
             state.classId = classSel.value || state.classId;
-            state.weekFilter = setupFilterSel.value || 'all';
+            state.weekFilter = 'all';
             window.open(buildStudentPageHref(), '_blank');
+        };
+        document.getElementById('btnTvOpenDemo').onclick = () => {
+            window.open(buildStudentPageHref({ demo: '1' }), '_blank');
         };
         document.getElementById('btnTvOpenThi').onclick = () => {
             window.open(buildStudentPageHref(), '_blank');
@@ -797,7 +802,6 @@
         document.getElementById('btnTvSwitchClass').onclick = () => {
             if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
             classSel.value = state.classId;
-            setupFilterSel.value = state.weekFilter;
             document.getElementById('tvDashboard').classList.add('hidden');
             document.getElementById('setup-screen').classList.remove('hidden');
         };

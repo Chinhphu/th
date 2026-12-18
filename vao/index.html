@@ -316,7 +316,7 @@
             }
 
             function extractExamFilterFromKey(lessonKey) {
-                const m = String(lessonKey || '').toUpperCase().match(/__(W16|W17|TODO|ALL)$/);
+                const m = String(lessonKey || '').toUpperCase().match(/__(TODO|ALL)$/);
                 return (m && m[1] !== 'ALL') ? m[1].toLowerCase() : '';
             }
 

@@ -457,8 +457,6 @@
 
         weekFilters: [
             { id: 'all', label: 'Tất cả' },
-            { id: 'w16', label: 'Ca 1 (STT 1–25)', min: 1, max: 25 },
-            { id: 'w17', label: 'Ca 2 (STT 26+)', min: 26, max: 999 },
             { id: 'todo', label: 'Chưa nộp' }
         ],
 
@@ -784,13 +782,60 @@
         return Object.keys(EXAM_CONFIG.terms).map(k => EXAM_CONFIG.terms[k]);
     }
 
+    /* ================= BỘ ĐỀ LÀM MẪU (DEMO) ĐƠN SƠ — KHÁC HOÀN TOÀN ĐỀ THI THẬT ================= */
+    const DEMO_VARIANTS = {
+        4: makeGrade4Variant({
+            code: 'DEMO',
+            rootPrefix: 'L4',
+            dir1: 'AmNhac',
+            dir2: 'MyThuat',
+            fileName: 'LoiChao.txt',
+            slideTitle: 'MÈO CON NHÀ EM',
+            lines: [
+                'Bộ lông trắng muốt rất mềm',
+                'Đôi mắt tròn xoe sáng long lanh',
+                'Thích nằm sưởi nắng ngoài sân'
+            ]
+        }),
+        5: makeGrade5Variant({
+            code: 'DEMO',
+            rootPrefix: 'L5',
+            branchMain: 'TheThao',
+            branchSibling: 'AmNhac',
+            branchChild: 'BongDa',
+            docTitle: 'CÂY PHƯỢNG SÂN TRƯỜNG',
+            titleMatch: 'CAY PHUONG SAN TRUONG',
+            colorCode: 'GREEN',
+            colorLabel: 'Màu xanh lá',
+            imageTheme: 'tree',
+            sourceNote: 'Bài làm mẫu (Demo)',
+            paragraphs: [
+                'Cây phượng góc sân trường tỏa bóng mát cho chúng em mỗi giờ ra chơi.',
+                'Mùa hè về, hoa phượng nở đỏ rực cả một góc sân trường.'
+            ]
+        })
+    };
+
     /**
      * Lấy đúng mã đề (A / B / C) tất định theo STT học sinh:
      * STT 1 -> A, STT 2 -> B, STT 3 -> C, STT 4 -> A...
+     * Nếu `isDemo` = true (hoặc stt === 0): trả về bộ đề Demo đơn sơ khác đề thi thật.
      */
-    function getVariantForStudent(termKey, gradeNum, stt) {
+    function getVariantForStudent(termKey, gradeNum, stt, isDemo = false) {
         const term = getTerm(termKey);
-        const gObj = term.grades[Number(gradeNum)] || term.grades[5];
+        const gNum = Number(gradeNum) === 4 ? 4 : 5;
+        const gObj = term.grades[gNum] || term.grades[5];
+        if (isDemo || Number(stt) === 0) {
+            const demoVar = DEMO_VARIANTS[gNum] || DEMO_VARIANTS[5];
+            return Object.assign({}, gObj, {
+                variantCode: 'DEMO',
+                variantLabel: 'Đề mẫu (Demo)',
+                variantCount: 1,
+                isDemo: true,
+                c13: demoVar.c13,
+                c14: demoVar.c14
+            });
+        }
         const list = Array.isArray(gObj.variants) && gObj.variants.length > 0 ? gObj.variants : null;
         if (!list) {
             return Object.assign({}, gObj, {
@@ -810,7 +855,7 @@
         });
     }
 
-    /* ================= SINH / NẠP ẢNH MINH HỌA THEO CHỦ ĐỀ (ICECREAM / TREE / OCEAN / BOOKS) ================= */
+    /* ================= SINH / NẠP ẢNH MINH HỌA THEO CHỦ ĐỀ (ICECREAM / TREE) ================= */
     const _cachedSamplePngs = {};
 
     async function loadSamplePngBytes(theme = 'icecream') {
@@ -852,54 +897,8 @@
                     [[66, 90], [112, 84], [90, 125], [68, 152], [114, 146]].forEach(([x, y]) => {
                         ctx.beginPath(); ctx.ellipse(x, y, 5, 8, 0.3, 0, Math.PI * 2); ctx.fill();
                     });
-                } else if (key === 'ocean') {
-                    // Biển xanh & Mặt trời (Bảo vệ môi trường)
-                    const sky = ctx.createLinearGradient(0, 0, 0, 130);
-                    sky.addColorStop(0, '#38bdf8');
-                    sky.addColorStop(1, '#e0f2fe');
-                    ctx.fillStyle = sky;
-                    ctx.fillRect(0, 0, 280, 130);
-
-                    ctx.beginPath();
-                    ctx.arc(220, 48, 26, 0, Math.PI * 2);
-                    ctx.fillStyle = '#facc15';
-                    ctx.fill();
-
-                    ctx.fillStyle = '#0284c7';
-                    ctx.fillRect(0, 126, 280, 94);
-                    ctx.fillStyle = '#38bdf8';
-                    for (let i = 0; i < 4; i++) {
-                        ctx.fillRect(24 + i * 62, 146 + (i % 2) * 16, 40, 6);
-                    }
-                    // Thuyền buồm nhỏ
-                    ctx.fillStyle = '#92400e';
-                    ctx.beginPath();
-                    ctx.moveTo(64, 138); ctx.lineTo(144, 138); ctx.lineTo(130, 156); ctx.lineTo(78, 156);
-                    ctx.closePath(); ctx.fill();
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.moveTo(104, 80); ctx.lineTo(104, 134); ctx.lineTo(142, 134);
-                    ctx.closePath(); ctx.fill();
-                } else if (key === 'books') {
-                    // Kệ sách thư viện (Thư viện trường em)
-                    ctx.fillStyle = '#fef3c7';
-                    ctx.fillRect(0, 0, 280, 220);
-                    ctx.fillStyle = '#92400e';
-                    ctx.fillRect(24, 150, 232, 18);
-                    ctx.fillRect(24, 72, 232, 14);
-                    const colors = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f59e0b', '#06b6d4', '#ec4899'];
-                    for (let i = 0; i < 7; i++) {
-                        ctx.fillStyle = colors[i % colors.length];
-                        const h = 52 + (i % 3) * 10;
-                        ctx.fillRect(36 + i * 30, 150 - h, 24, h);
-                    }
-                    for (let i = 0; i < 6; i++) {
-                        ctx.fillStyle = colors[(i + 2) % colors.length];
-                        const h = 36 + (i % 2) * 10;
-                        ctx.fillRect(46 + i * 32, 72 - h, 24, h);
-                    }
                 } else {
-                    // Cây xanh quanh em
+                    // Cây xanh quanh em (dùng cho khung mẫu HK2)
                     const sky = ctx.createLinearGradient(0, 0, 0, 175);
                     sky.addColorStop(0, '#bae6fd');
                     sky.addColorStop(1, '#f0f9ff');
@@ -949,12 +948,12 @@
             .replace(/'/g, '&apos;');
     }
 
-    async function buildGrade5StarterDocxBlob(termKey, stt) {
+    async function buildGrade5StarterDocxBlob(termKey, stt, isDemo = false) {
         const Core = window.OoxmlCore;
         if (!Core || !Core.SimpleZipBuilder) {
             throw new Error('Thiếu OoxmlCore.SimpleZipBuilder để sinh tệp Word mẫu.');
         }
-        const exam = getVariantForStudent(termKey, 5, stt);
+        const exam = getVariantForStudent(termKey, 5, stt, isDemo);
         const c14 = exam.c14;
         const spec = c14.starterDocx;
         const imgTheme = c14.imageTheme || 'icecream';
@@ -1102,11 +1101,11 @@ ${bodyParasXml}${sourceNoteXml}
         });
     }
 
-    async function buildGrade4StarterPptxBlob(termKey, stt) {
+    async function buildGrade4StarterPptxBlob(termKey, stt, isDemo = false) {
         if (!window.PptxGrader || typeof window.PptxGrader.createPptxBlob !== 'function') {
             throw new Error('Thiếu PptxGrader để sinh tệp PowerPoint mẫu.');
         }
-        const exam = getVariantForStudent(termKey, 4, stt);
+        const exam = getVariantForStudent(termKey, 4, stt, isDemo);
         const c14 = exam.c14;
 
         if (Number(c14.workSlideIndex) === 0) {
@@ -1144,11 +1143,11 @@ ${bodyParasXml}${sourceNoteXml}
         return await window.PptxGrader.createPptxBlob([promptSlide, c14.workSlide], {});
     }
 
-    async function buildStarterBlobForGrade(grade, termKey, stt) {
+    async function buildStarterBlobForGrade(grade, termKey, stt, isDemo = false) {
         if (Number(grade) === 4) {
-            return await buildGrade4StarterPptxBlob(termKey, stt);
+            return await buildGrade4StarterPptxBlob(termKey, stt, isDemo);
         }
-        return await buildGrade5StarterDocxBlob(termKey, stt);
+        return await buildGrade5StarterDocxBlob(termKey, stt, isDemo);
     }
 
     EXAM_CONFIG.getTerm = getTerm;

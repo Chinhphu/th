@@ -12,7 +12,7 @@
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js"></script>
     <script src="../shared/js/pptx-grader.js?v=20261218-v3"></script>
-    <script src="exam-config.js?v=20261218-v4"></script>
+    <script src="exam-config.js?v=20261219-demo"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -204,6 +204,29 @@
             font-weight: 800;
             font-size: 0.84rem;
         }
+        .demo-mode-banner {
+            background: #fff7ed;
+            border: 2.5px solid #ea580c;
+            color: #9a3412;
+            border-radius: 14px;
+            padding: 9px 14px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .demo-mode-banner button {
+            background: #ea580c;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 0.84rem;
+        }
 
         /* Bộ lọc STT & danh sách học sinh */
         .filter-row {
@@ -285,6 +308,19 @@
         }
         .student-btn.submitted .st-num {
             background: #16a34a;
+            color: #ffffff;
+        }
+        .student-btn.demo-card {
+            background: #fff7ed;
+            border: 2.5px solid #f97316;
+            color: #9a3412;
+        }
+        .student-btn.demo-card:hover {
+            background: #ffedd5;
+            border-color: #ea580c;
+        }
+        .student-btn.demo-card .st-num {
+            background: #ea580c;
             color: #ffffff;
         }
         .st-name {
@@ -464,20 +500,7 @@
             color: #ffffff;
         }
 
-        /* Câu 14: Checklist + Nút tải phôi + Dropzone */
-        .task-list {
-            margin: 0 0 14px;
-            padding: 12px 14px 12px 28px;
-            background: #fffbeb;
-            border: 2px solid #fcd34d;
-            border-radius: 14px;
-            font-size: 0.95rem;
-            line-height: 1.55;
-            color: #1e293b;
-        }
-        .task-list li { margin-bottom: 5px; }
-        .task-list li:last-child { margin-bottom: 0; }
-
+        /* Câu 14: Nút thao tác & nhắc nhanh */
         .btn-primary, .btn-success, .btn-secondary {
             display: inline-flex;
             align-items: center;
@@ -526,17 +549,6 @@
             color: #334155;
             line-height: 1.45;
         }
-        .enable-edit-callout {
-            margin: 10px 0 10px;
-            padding: 11px 13px;
-            border-radius: 14px;
-            background: #fef9c3;
-            border: 2.5px solid #eab308;
-            color: #713f12;
-            font-size: 0.9rem;
-            font-weight: 800;
-            line-height: 1.5;
-        }
         .yellow-bar-chip {
             display: inline-block;
             background: #facc15;
@@ -546,27 +558,6 @@
             padding: 1px 8px;
             font-weight: 900;
             font-size: 0.86rem;
-        }
-        .quick-tips-box {
-            margin: 0 0 14px;
-            padding: 11px 14px;
-            border-radius: 14px;
-            background: #f0f9ff;
-            border: 2px solid #38bdf8;
-            color: #0c4a6e;
-            font-size: 0.88rem;
-            font-weight: 700;
-            line-height: 1.55;
-        }
-        .quick-tips-box ul {
-            margin: 5px 0 0;
-            padding-left: 18px;
-        }
-        .quick-tips-box li {
-            margin-bottom: 4px;
-        }
-        .quick-tips-box li:last-child {
-            margin-bottom: 0;
         }
         .kbd-chip {
             display: inline-block;
@@ -579,44 +570,6 @@
             font-weight: 900;
             color: #0f172a;
         }
-        .redownload-link {
-            display: inline-block;
-            margin-top: 6px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: #2563eb;
-            background: transparent;
-            text-decoration: underline;
-            padding: 2px 4px;
-        }
-
-        .dropzone {
-            border: 3px dashed #3b82f6;
-            border-radius: 16px;
-            background: #eff6ff;
-            padding: 18px 16px;
-            text-align: center;
-            cursor: pointer;
-            transition: background 0.12s ease, border-color 0.12s ease;
-            margin-bottom: 12px;
-        }
-        .dropzone.dragover {
-            background: #dbeafe;
-            border-color: #1d4ed8;
-        }
-        .dropzone.ready {
-            background: #f0fdf4;
-            border-color: #16a34a;
-            border-style: solid;
-        }
-        .dropzone.error {
-            background: #fef2f2;
-            border-color: #dc2626;
-            border-style: solid;
-        }
-        .dz-icon { font-size: 2rem; margin-bottom: 6px; }
-        .dz-title { font-size: 1.02rem; font-weight: 900; color: #14213d; }
-        .dz-sub { font-size: 0.85rem; font-weight: 700; color: #475569; margin-top: 4px; }
 
         .alert-box {
             border-radius: 14px;
@@ -849,31 +802,6 @@
             font-weight: 700;
             color: #64748b;
         }
-        .skip-c14-wrap {
-            margin-top: 12px;
-            text-align: center;
-        }
-        .btn-skip-c14 {
-            background: transparent;
-            color: #64748b;
-            font-size: 0.84rem;
-            font-weight: 800;
-            padding: 6px 12px;
-            border-radius: 10px;
-            border: 1.5px dashed #cbd5e1;
-            transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
-        }
-        .btn-skip-c14:hover {
-            color: #b45309;
-            border-color: #f59e0b;
-            background: #fffbeb;
-        }
-        .btn-skip-c14.armed {
-            color: #1d4ed8;
-            border-color: #3b82f6;
-            border-style: solid;
-            background: #eff6ff;
-        }
         .support-section-title {
             font-size: 0.84rem;
             font-weight: 900;
@@ -978,16 +906,6 @@
             from { opacity: 0; transform: translateY(-4px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .tb-icon-btn.folder-on {
-            background: #15803d;
-            border-color: #86efac;
-            color: #ffffff;
-        }
-        .tb-icon-btn.folder-wait {
-            background: #b45309;
-            border-color: #fcd34d;
-            color: #ffffff;
-        }
         .c14-prompt-card {
             background: #fffbeb;
             border: 2px solid #f59e0b;
@@ -1011,61 +929,6 @@
         }
         .c14-prompt-card li {
             margin: 3px 0;
-        }
-        .phase-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-            background: #f0fdf4;
-            border: 2px solid #86efac;
-            border-radius: 13px;
-            padding: 9px 12px;
-            margin-bottom: 10px;
-            font-size: 0.86rem;
-            font-weight: 800;
-            color: #166534;
-        }
-        .phase-bar-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .mini-link-btn {
-            background: transparent;
-            color: #1d4ed8;
-            font-size: 0.83rem;
-            font-weight: 800;
-            text-decoration: underline;
-            padding: 2px 4px;
-        }
-        .compact-remind-strip {
-            background: #fef9c3;
-            border: 2px solid #eab308;
-            border-radius: 13px;
-            padding: 9px 12px;
-            margin-bottom: 12px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #713f12;
-            line-height: 1.5;
-        }
-        .folder-auto-panel {
-            background: #f0fdf4;
-            border: 2.5px solid #22c55e;
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 12px;
-            text-align: center;
-        }
-        .folder-auto-hint {
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #166534;
-            margin-bottom: 10px;
-            line-height: 1.45;
         }
         .student-hand-banner {
             background: #f0fdf4;
@@ -1163,13 +1026,6 @@
             border-color: #2563eb;
             color: #1d4ed8;
         }
-        .gv-folder-box {
-            margin-top: 14px;
-            padding: 12px;
-            border-radius: 14px;
-            background: #f8fafc;
-            border: 2px solid #cbd5e1;
-        }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -1183,9 +1039,6 @@
             <span id="activeStudentPill" class="tb-student-pill hidden"></span>
         </div>
         <div class="tb-right">
-            <button type="button" id="btnFolderQuick" class="tb-icon-btn hidden" title="Gắn thư mục thi để HS nộp bài 1 chạm (không mở hộp thoại Downloads)">
-                📁 Gắn thư mục
-            </button>
             <button type="button" id="btnRefreshStatus" class="tb-icon-btn" title="Cập nhật danh sách đã nộp">🔄</button>
             <button type="button" id="btnOpenTeacherModal" class="tb-icon-btn" title="Cài đặt & Đẩy hàng loạt (Giáo viên)">
                 ⚙️ GV <span id="pendingBadge" class="tb-pending-dot hidden">0</span>
@@ -1198,6 +1051,12 @@
         <div id="gasWarnBanner" class="gas-warn-banner hidden">
             <span>⚠️ Chưa gắn link <b>ExamHub.gs</b> — hệ thống đang chạy chế độ thử nghiệm (lưu tạm trên máy).</span>
             <button type="button" id="btnQuickSetGas">Gắn link ngay</button>
+        </div>
+
+        <!-- BANNER CHẾ ĐỘ LÀM MẪU (DEMO) -->
+        <div id="demoModeBanner" class="demo-mode-banner hidden">
+            <span>🎬 <b>CHẾ ĐỘ LÀM MẪU (DEMO)</b> — Đề mẫu đơn sơ khác đề thi thật · KHÔNG gửi lên Google Drive / Sheets!</span>
+            <button type="button" id="btnExitDemo">✖ Thoát Demo</button>
         </div>
 
         <!-- THANH TIẾN ĐỘ 3 BƯỚC -->
@@ -1261,7 +1120,6 @@
             <div class="student-hand-banner">
                 <div class="student-hand-top">
                     <span id="c14DownloadedLabel">⏳ Đang tải tệp bài làm...</span>
-                    <button type="button" id="btnDownloadStarter" class="mini-link-btn hidden">📥 Bấm tải lại nếu chưa thấy tệp</button>
                 </div>
                 <div class="student-hand-steps" id="c14CompactRemind">
                     🟨 Mở tệp vừa tải (góc trên phải) → bấm <span class="yellow-bar-chip">Enable Editing</span> → Làm bài → bấm <span class="kbd-chip">Ctrl + S</span> · Lỡ xóa bấm <span class="kbd-chip">↶</span> góc trên trái!
@@ -1277,13 +1135,11 @@
                 <ul id="c14PromptCardList"></ul>
             </div>
 
-            <div class="quick-tips-box hidden" id="c14QuickTipsBox" style="margin-bottom:8px;"></div>
-
             <!-- KHU VỰC GIÁO VIÊN THU BÀI TẠI CHỖ (1 HÀNG NGANG SIÊU GỌN · HỖ TRỢ KÉO THẢ) -->
             <div class="gv-collect-dock" id="gvCollectDock">
                 <div class="gv-dock-label">
                     <span>👨‍🏫 Khu vực Thầy/Cô kiểm tra &amp; thu bài</span>
-                    <span id="gvDockModeHint" style="font-weight:800;color:#15803d;"></span>
+                    <span id="gvDockModeHint" style="font-weight:800;color:#15803d;">📂 Downloads (chọn xong tự nộp)</span>
                 </div>
                 <div class="gv-dock-row">
                     <button type="button" id="btnGvCollectSubmit" class="gv-dock-main-btn">
@@ -1294,12 +1150,6 @@
                     </button>
                     <button type="button" id="btnRedownloadStarter" class="gv-dock-sub-btn" title="Tải lại tệp phôi sạch nếu HS lỡ xóa">
                         📥 Tải lại
-                    </button>
-                    <button type="button" id="btnToggleQuickTips" class="gv-dock-sub-btn" title="Xem mẹo thao tác nhanh">
-                        💡 Mẹo
-                    </button>
-                    <button type="button" id="btnPickManualFallback" class="gv-dock-sub-btn hidden" title="Chọn tệp thủ công ngoài thư mục gắn">
-                        📂 Chọn tay
                     </button>
                 </div>
                 <input type="file" id="examFileInput" class="hidden">
@@ -1503,27 +1353,11 @@
                     <span>Bật Câu 13 (2 câu trắc nghiệm tình huống trước khi nộp file)</span>
                 </label>
 
-                <div class="gv-folder-box" id="gvFolderBox">
-                    <div style="font-weight:900;font-size:0.9rem;color:#14213d;margin-bottom:4px;">📁 Thư mục thi 1 chạm (Chrome / Edge — tùy chọn)</div>
-                    <div id="gvFolderStatus" style="font-size:0.83rem;font-weight:700;color:#475569;margin-bottom:8px;">
-                        Chưa gắn — đang dùng thư mục Downloads mặc định.
-                    </div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button type="button" id="btnPickExamFolder" class="btn-primary" style="flex:1;min-height:40px;font-size:0.88rem;">
-                            📁 Chọn thư mục thi
-                        </button>
-                        <button type="button" id="btnClearExamFolder" class="btn-secondary hidden" style="width:auto;min-height:40px;padding:6px 12px;font-size:0.86rem;">
-                            ✖ Bỏ gắn
-                        </button>
-                    </div>
-                    <label style="display:flex;align-items:flex-start;gap:8px;margin-top:9px;font-weight:700;font-size:0.82rem;color:#334155;cursor:pointer;">
-                        <input type="checkbox" id="chkFolderBrowserDl" style="margin-top:2px;">
-                        <span>Trình duyệt đã đặt thư mục tải mặc định = thư mục này (tải hiện bong bóng mở nhanh 1 click; tắt = web tự ghi thẳng vào thư mục đã gắn)</span>
-                    </label>
+                <div style="margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;">
+                    <button type="button" id="btnToggleDemoFromGv" class="btn-secondary" style="min-height:44px;font-size:0.92rem;">
+                        🎬 Mở chế độ Làm mẫu (Demo đề đơn sơ)
+                    </button>
                 </div>
-
-                <label class="field-label" for="bookmarkUrlBox">Link nhanh giữ sẵn Lớp & Tuần (để ghim trên 10 máy / 2 laptop):</label>
-                <input type="text" id="bookmarkUrlBox" class="field-input" readonly onclick="this.select()">
             </div>
 
             <!-- TAB 2: ĐẨY HÀNG LOẠT (BATCH UPLOAD CHO 2 LAPTOP 5G) -->
@@ -1556,7 +1390,6 @@
         const LS_PENDING_C13 = 'bgtieu_hoc_examhub_pending_c13_v1';
         const LS_SUBMITTED_CACHE = 'bgtieu_hoc_examhub_submitted_cache_v1';
         const LS_EXTRA_STUDENTS = 'bgtieu_hoc_examhub_extra_students_v1';
-        const LS_FOLDER_BROWSER_DL = 'bgtieu_hoc_examhub_folder_browser_dl_v1';
         const SS_CLASS_KEY = 'bgtieu_hoc_examhub_class_v1';
         const SS_FILTER_KEY = 'bgtieu_hoc_examhub_filter_v1';
         const SS_ENABLE_C13 = 'bgtieu_hoc_examhub_enable_c13_v1';
@@ -1587,10 +1420,7 @@
             c14AutoScore: '',
             c14Detail: '',
             c14SupportMode: '', // '' | 'guided' (Nấc 1, trần 1.0) | 'retake' (Nấc 2, trần 1.5)
-            folderHandle: null,
-            folderGranted: false,
-            folderUseBrowserDownload: false,
-            forceManualDropzone: false,
+            isDemoMode: false,
             turnStartedAt: 0,
             c13FinishedAt: 0,
             isSubmitting: false
@@ -1746,11 +1576,19 @@
             return CFG.getTerm(state.termKey);
         }
 
-        function getGradeExam(gradeNum, stt) {
+        function isDemoTurn(stt) {
+            if (state.isDemoMode) return true;
+            if (stt !== undefined && stt !== null && Number(stt) === 0) return true;
+            if (state.selectedStudent && Number(state.selectedStudent.stt) === 0) return true;
+            return false;
+        }
+
+        function getGradeExam(gradeNum, stt, forceReal = false) {
             const targetStt = (stt !== undefined && stt !== null)
                 ? Number(stt)
                 : (state.selectedStudent ? state.selectedStudent.stt : 1);
-            return CFG.getVariantForStudent(state.termKey, gradeNum, targetStt);
+            const useDemo = !forceReal && isDemoTurn(targetStt);
+            return CFG.getVariantForStudent(state.termKey, gradeNum, targetStt, useDemo);
         }
 
         function inferGradeFromClass(classId, fallbackGrade) {
@@ -1760,213 +1598,26 @@
             return (Number(fallbackGrade) === 4) ? 4 : 5;
         }
 
-        /* ================= GẮN THƯ MỤC THI 1 CHẠM (FILE SYSTEM ACCESS API — KHÔNG HARDCODE) ================= */
-        const supportsFolderApi = typeof window.showDirectoryPicker === 'function';
-
-        function openFolderIdb() {
-            return new Promise((resolve, reject) => {
-                if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
-                const req = indexedDB.open('ExamHubFolderDB_v1', 1);
-                req.onupgradeneeded = () => {
-                    const db = req.result;
-                    if (!db.objectStoreNames.contains('handles')) db.createObjectStore('handles');
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        async function saveFolderHandleToIdb(handle) {
-            try {
-                const db = await openFolderIdb();
-                await new Promise((resolve, reject) => {
-                    const tx = db.transaction('handles', 'readwrite');
-                    const store = tx.objectStore('handles');
-                    if (handle) store.put(handle, 'examDir');
-                    else store.delete('examDir');
-                    tx.oncomplete = () => resolve();
-                    tx.onerror = () => reject(tx.error);
-                });
-            } catch (_) {}
-        }
-
-        async function loadFolderHandleFromIdb() {
-            try {
-                const db = await openFolderIdb();
-                return await new Promise((resolve) => {
-                    const tx = db.transaction('handles', 'readonly');
-                    const req = tx.objectStore('handles').get('examDir');
-                    req.onsuccess = () => resolve(req.result || null);
-                    req.onerror = () => resolve(null);
-                });
-            } catch (_) {
-                return null;
-            }
-        }
-
-        function isFolderModeActive() {
-            return Boolean(supportsFolderApi && state.folderHandle && state.folderGranted);
-        }
-
-        function updateFolderUi() {
-            const topBtn = document.getElementById('btnFolderQuick');
-            const gvBox = document.getElementById('gvFolderBox');
-            const gvStatus = document.getElementById('gvFolderStatus');
-            const clearBtn = document.getElementById('btnClearExamFolder');
-            const chkDl = document.getElementById('chkFolderBrowserDl');
-
-            if (chkDl) chkDl.checked = !!state.folderUseBrowserDownload;
-
-            if (!supportsFolderApi) {
-                if (topBtn) topBtn.classList.add('hidden');
-                if (gvBox) gvBox.classList.add('hidden');
-                refreshC14PhaseUi();
-                return;
-            }
-
-            if (topBtn) {
-                topBtn.classList.remove('hidden', 'folder-on', 'folder-wait');
-                if (state.folderHandle && state.folderGranted) {
-                    topBtn.classList.add('folder-on');
-                    topBtn.textContent = `🟢 📁 ${state.folderHandle.name}`;
-                    topBtn.title = `Đang gắn thư mục "${state.folderHandle.name}" — HS nộp bài 1 chạm`;
-                } else if (state.folderHandle && !state.folderGranted) {
-                    topBtn.classList.add('folder-wait');
-                    topBtn.textContent = `🔓 📁 ${state.folderHandle.name}`;
-                    topBtn.title = `Bấm để cấp lại quyền cho thư mục "${state.folderHandle.name}"`;
-                } else {
-                    topBtn.textContent = '📁 Gắn thư mục';
-                    topBtn.title = 'Gắn 1 thư mục riêng (VD Downloads\\BaiThi hoặc D:\\BaiThi) để HS nộp bài 1 chạm';
-                }
-            }
-
-            if (gvStatus) {
-                if (state.folderHandle && state.folderGranted) {
-                    gvStatus.style.color = '#15803d';
-                    gvStatus.textContent = `🟢 Đang gắn thư mục: "${state.folderHandle.name}" — HS nộp bài chỉ cần bấm 1 nút xanh!`;
-                } else if (state.folderHandle && !state.folderGranted) {
-                    gvStatus.style.color = '#b45309';
-                    gvStatus.textContent = `🔓 Đã nhớ thư mục "${state.folderHandle.name}" — bấm "Chọn thư mục thi" hoặc nút trên thanh đỉnh để bật lại quyền.`;
-                } else {
-                    gvStatus.style.color = '#475569';
-                    gvStatus.textContent = 'Chưa gắn — đang dùng thư mục Downloads mặc định (an toàn cho mọi trình duyệt).';
-                }
-            }
-            if (clearBtn) clearBtn.classList.toggle('hidden', !state.folderHandle);
-            refreshC14PhaseUi();
-        }
-
-        async function restoreSavedFolderHandle() {
-            if (!supportsFolderApi) { updateFolderUi(); return; }
-            try {
-                state.folderUseBrowserDownload = localStorage.getItem(LS_FOLDER_BROWSER_DL) === '1';
-            } catch (_) {}
-            const saved = await loadFolderHandleFromIdb();
-            if (saved) {
-                state.folderHandle = saved;
-                try {
-                    const perm = await saved.queryPermission({ mode: 'readwrite' });
-                    state.folderGranted = (perm === 'granted');
-                } catch (_) {
-                    state.folderGranted = false;
-                }
-            }
-            updateFolderUi();
-        }
-
-        async function ensureFolderPermission(handle, interactive = true) {
-            if (!handle) return false;
-            try {
-                let perm = await handle.queryPermission({ mode: 'readwrite' });
-                if (perm === 'granted') return true;
-                if (interactive) {
-                    perm = await handle.requestPermission({ mode: 'readwrite' });
-                    return perm === 'granted';
-                }
-            } catch (_) {}
-            return false;
-        }
-
-        async function pickExamFolderInteractive() {
-            if (!supportsFolderApi) {
-                window.showToast('⚠️ Trình duyệt này chưa hỗ trợ gắn thư mục — tiếp tục dùng Downloads bình thường!', 'warn');
-                return;
-            }
-            try {
-                // Nếu đã nhớ thư mục cũ mà chỉ thiếu quyền thì xin lại quyền nhanh trong 1 click
-                if (state.folderHandle && !state.folderGranted) {
-                    const ok = await ensureFolderPermission(state.folderHandle, true);
-                    if (ok) {
-                        state.folderGranted = true;
-                        updateFolderUi();
-                        window.showToast(`🟢 Đã kết nối lại thư mục "${state.folderHandle.name}"!`, 'ok');
-                        return;
-                    }
-                }
-                const picked = await window.showDirectoryPicker({ mode: 'readwrite' });
-                const granted = await ensureFolderPermission(picked, true);
-                if (!granted) {
-                    window.showToast('⚠️ Chưa được cấp quyền đọc/ghi cho thư mục này.', 'warn');
-                    return;
-                }
-                state.folderHandle = picked;
-                state.folderGranted = true;
-                await saveFolderHandleToIdb(picked);
-                updateFolderUi();
-                window.showToast(`🟢 Đã gắn thư mục "${picked.name}" — HS nộp bài 1 chạm!`, 'ok');
-            } catch (err) {
-                if (err && err.name === 'AbortError') return;
-                window.showToast('⚠️ Không chọn được thư mục này (lưu ý: chọn thư mục con như Downloads\\BaiThi hoặc D:\\BaiThi, không chọn thư mục gốc Downloads).', 'warn');
-            }
-        }
-
-        async function clearExamFolder() {
-            state.folderHandle = null;
-            state.folderGranted = false;
-            await saveFolderHandleToIdb(null);
-            updateFolderUi();
-            window.showToast('ℹ️ Đã bỏ gắn thư mục — quay về chế độ Downloads mặc định.', 'info');
-        }
-
         function refreshC14PhaseUi() {
             const btnCollect = document.getElementById('btnGvCollectSubmit');
-            const btnManual = document.getElementById('btnPickManualFallback');
             const dockHint = document.getElementById('gvDockModeHint');
             const submitBtn = document.getElementById('btnSubmitExam');
             const dlLabel = document.getElementById('c14DownloadedLabel');
-            const dlRetryBtn = document.getElementById('btnDownloadStarter');
-            const compactRemind = document.getElementById('c14CompactRemind');
-
-            const activeFolder = isFolderModeActive();
 
             if (dlLabel) {
-                if (state.starterDownloaded) {
-                    dlLabel.textContent = activeFolder && !state.folderUseBrowserDownload
-                        ? `✅ Đã tạo tệp trong "${state.folderHandle.name}": ${state.starterFileName}`
-                        : `✅ Đã tải bài làm: ${state.starterFileName}`;
-                } else {
-                    dlLabel.textContent = `⏳ Đang chuẩn bị tệp: ${state.starterFileName}`;
-                }
+                dlLabel.textContent = state.starterDownloaded
+                    ? `✅ Đã tải bài làm: ${state.starterFileName}`
+                    : `⏳ Đang chuẩn bị tệp: ${state.starterFileName}`;
             }
-            if (dlRetryBtn) {
-                dlRetryBtn.classList.toggle('hidden', !!state.starterDownloaded);
-            }
-            if (compactRemind) {
-                compactRemind.innerHTML = activeFolder && !state.folderUseBrowserDownload
-                    ? `🟨 Mở tệp trong thư mục <b>${esc(state.folderHandle.name)}</b> → bấm <span class="yellow-bar-chip">Enable Editing</span> → Làm xong bấm <span class="kbd-chip">Ctrl + S</span> · Lỡ xóa bấm <span class="kbd-chip">↶</span>!`
-                    : `🟨 Mở tệp vừa tải (góc trên phải) → bấm <span class="yellow-bar-chip">Enable Editing</span> → Làm xong bấm <span class="kbd-chip">Ctrl + S</span> · Lỡ xóa bấm <span class="kbd-chip">↶</span>!`;
-            }
-
             if (btnCollect) {
-                btnCollect.textContent = activeFolder
-                    ? `✅ GV Thu & Nộp ngay (${state.folderHandle.name})`
+                btnCollect.textContent = isDemoTurn()
+                    ? '🎬 GV Chọn tệp Demo & Nộp thử'
                     : '✅ GV Chọn tệp & Nộp bài';
             }
-            if (btnManual) {
-                btnManual.classList.toggle('hidden', !activeFolder);
-            }
             if (dockHint) {
-                dockHint.textContent = activeFolder ? `🟢 1 chạm · 📁 ${state.folderHandle.name}` : '📂 Downloads (chọn xong tự nộp)';
+                dockHint.textContent = isDemoTurn()
+                    ? '🎬 Chế độ Demo · Không lưu lên Drive/Sheets'
+                    : '📂 Downloads (chọn xong tự nộp)';
             }
             if (submitBtn) {
                 const needOverrideBtn = Boolean(state.selectedFile && (state.selectedFileDeletedWarn || state.selectedFileMismatch));
@@ -1974,83 +1625,12 @@
             }
         }
 
-        function triggerGvCollectSubmit(forceManual = false) {
+        function triggerGvCollectSubmit() {
             closeSupportModal();
-            if (isFolderModeActive() && !forceManual) {
-                autoReadAndSubmitFromFolder();
-                return;
-            }
             const fileInput = document.getElementById('examFileInput');
             if (fileInput) {
                 fileInput.value = '';
                 fileInput.click();
-            }
-        }
-
-        async function autoReadAndSubmitFromFolder() {
-            if (state.isSubmitting || !state.selectedStudent) return;
-            if (!isFolderModeActive()) {
-                triggerGvCollectSubmit(true);
-                return;
-            }
-            const okPerm = await ensureFolderPermission(state.folderHandle, true);
-            if (!okPerm) {
-                state.folderGranted = false;
-                updateFolderUi();
-                window.showToast('⚠️ Quyền đọc thư mục đã hết — bấm nút thư mục trên thanh đỉnh để bật lại.', 'warn');
-                return;
-            }
-
-            const exam = getGradeExam(state.grade);
-            const btn = document.getElementById('btnGvCollectSubmit');
-            const origText = btn ? btn.textContent : '';
-            if (btn) {
-                btn.disabled = true;
-                btn.textContent = `⏳ Đang đọc bài trong "${state.folderHandle.name}"...`;
-            }
-
-            try {
-                const targetStt = Number(state.selectedStudent.stt);
-                const exactLower = String(state.starterFileName || '').toLowerCase();
-                const extSuffix = '.' + String(exam.ext || '').toLowerCase();
-                const candidates = [];
-
-                for await (const [entryName, handle] of state.folderHandle.entries()) {
-                    if (!handle || handle.kind !== 'file') continue;
-                    const cleanName = String(entryName || '').trim();
-                    if (!cleanName || cleanName.startsWith('~$')) continue;
-                    if (!cleanName.toLowerCase().endsWith(extSuffix)) continue;
-
-                    const isExact = cleanName.toLowerCase() === exactLower;
-                    const sttMatch = cleanName.match(/^(\d{1,3})_/);
-                    const matchesStt = Boolean(sttMatch && Number(sttMatch[1]) === targetStt);
-                    if (!isExact && !matchesStt) continue;
-
-                    try {
-                        const f = await handle.getFile();
-                        candidates.push({ file: f, isExact, lastModified: Number(f.lastModified) || 0 });
-                    } catch (_) {}
-                }
-
-                if (candidates.length === 0) {
-                    setFileAlert('danger',
-                        `⚠️ Chưa thấy tệp của em (<b>${esc(state.starterFileName)}</b>) trong thư mục <b>${esc(state.folderHandle.name)}</b>!<br>` +
-                        `Kiểm tra lại đã bấm <span class="kbd-chip">Ctrl + S</span> chưa (hoặc bấm nút <b>📂 Chọn tay</b> trên thanh GV).`);
-                    return;
-                }
-
-                // Ưu tiên tệp mới sửa nhất (tự nhận cả bản tải lại có đuôi (1) nếu em làm trên bản mới)
-                candidates.sort((a, b) => (b.lastModified - a.lastModified) || (Number(b.isExact) - Number(a.isExact)));
-                const best = candidates[0].file;
-
-                await handleSelectedExamFile(best, { autoSubmitOnClean: true });
-            } catch (err) {
-                setFileAlert('danger', '⚠️ Không đọc được thư mục bài thi (' + esc(err && err.message || err) + '). Hãy bấm nút 📂 Chọn tay!');
-            } finally {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.textContent = origText || '✅ GV Thu & Nộp bài';
-                }
             }
         }
 
@@ -2215,10 +1795,11 @@
                     try { sessionStorage.setItem(SS_FILTER_KEY, state.weekFilter); } catch (_) {}
                     renderWeekFilters();
                     renderStudentGrid();
-                    updateBookmarkUrl();
                 };
             });
         }
+
+        const DEMO_STUDENT_PROFILE = { stt: 0, name: 'Thầy Làm Mẫu (Demo)', shortName: 'Demo', isDemo: true };
 
         function renderStudentGrid() {
             const grid = document.getElementById('studentGrid');
@@ -2237,12 +1818,22 @@
                 return true;
             });
 
-            if (list.length === 0) {
+            const showDemoCard = state.isDemoMode && (
+                !q || '00'.includes(q) || 'demo'.includes(q) || 'mau'.includes(sanitizeFileSegment(q).toLowerCase()) || 'thay'.includes(sanitizeFileSegment(q).toLowerCase())
+            );
+            const demoHtml = showDemoCard
+                ? `<button type="button" class="student-btn demo-card" data-stt="0">
+                        <span class="st-num">00</span>
+                        <span class="st-name">🎬 Thầy Làm Mẫu (Demo)</span>
+                   </button>`
+                : '';
+
+            if (!showDemoCard && list.length === 0) {
                 grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748b;font-weight:800;">Không có học sinh nào trong bộ lọc này.</div>';
                 return;
             }
 
-            grid.innerHTML = list.map(s => {
+            grid.innerHTML = demoHtml + list.map(s => {
                 const done = !!state.submittedMap[String(s.stt)];
                 return `
                     <button type="button" class="student-btn ${done ? 'submitted' : ''}" data-stt="${s.stt}">
@@ -2256,6 +1847,10 @@
             grid.querySelectorAll('.student-btn').forEach(btn => {
                 btn.onclick = () => {
                     const stt = Number(btn.dataset.stt);
+                    if (stt === 0) {
+                        openConfirmModal(Object.assign({}, DEMO_STUDENT_PROFILE));
+                        return;
+                    }
                     const found = state.students.find(x => x.stt === stt);
                     if (found) openConfirmModal(found);
                 };
@@ -2400,7 +1995,6 @@
             state.c14AutoScore = '';
             state.c14Detail = '';
             state.c14SupportMode = '';
-            state.forceManualDropzone = false;
             state.starterDownloaded = false;
             state.starterSha256 = '';
             state.turnStartedAt = Date.now();
@@ -2408,7 +2002,9 @@
 
             const exam = getGradeExam(state.grade);
             const cleanCls = state.classId.replace(/_/g, '-');
-            state.starterFileName = `${pad2(student.stt)}_${sanitizeFileSegment(student.name)}_${cleanCls}.${exam.ext}`;
+            state.starterFileName = isDemoTurn(student.stt)
+                ? `${pad2(student.stt)}_Demo_${cleanCls}.${exam.ext}`
+                : `${pad2(student.stt)}_${sanitizeFileSegment(student.name)}_${cleanCls}.${exam.ext}`;
 
             if (state.enableC13) {
                 prepareC13Step(exam);
@@ -2475,7 +2071,6 @@
                 }))
             }));
             state.c13Answers = {};
-            state.c13IsLiveTree = !!(exam && exam.c13 && typeof exam.c13.renderLiveTree === 'function');
 
             updateC13LiveDiagram(exam, '');
             renderC13Questions();
@@ -2607,35 +2202,10 @@
                 promptListEl.innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join('');
             }
 
-            const tipsBox = document.getElementById('c14QuickTipsBox');
-            if (tipsBox) {
-                tipsBox.classList.add('hidden');
-                if (Number(state.grade) === 4) {
-                    tipsBox.innerHTML =
-                        '<b>💡 Mẹo làm PowerPoint cực nhanh (không cần kéo chuột bôi đen):</b>' +
-                        '<ul>' +
-                        '<li>Mở tệp lên là <b>làm ngay trên Trang 1</b> (không cần chuyển trang).</li>' +
-                        '<li><b>Chọn hết chữ trong khung:</b> Nháy chuột vào dòng chữ → bấm <span class="kbd-chip">Ctrl + A</span> → <b>nhấc tay khỏi bàn phím</b> → bấm <b>B</b> / đổi <b>Màu</b> / bấm <b>Bullets</b>.</li>' +
-                        '<li><b>Lỡ xóa mất chữ?</b> Đừng bấm lưu! Bấm ngay mũi tên quay ngược <span class="kbd-chip">↶</span> ở góc trên cùng bên trái (hoặc <span class="kbd-chip">Ctrl + Z</span>).</li>' +
-                        '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi bấm <b>NỘP BÀI</b>!</li>' +
-                        '</ul>';
-                } else {
-                    tipsBox.innerHTML =
-                        '<b>💡 Mẹo làm Word cực nhanh (dùng được mọi bản Office 2010–365):</b>' +
-                        '<ul>' +
-                        '<li><b>Chọn cả dòng Tiêu đề:</b> Nháy <b>3 lần liên tiếp</b> vào tiêu đề (hoặc bấm 1 cái ở <b>lề trắng bên trái</b>) → <b>nhấc tay khỏi bàn phím</b> → bấm <b>B</b> và đổi <b>Màu</b>.</li>' +
-                        '<li><b>Đặt ảnh kiểu Square:</b> Nháy vào ảnh → mở thẻ <b>Format / Picture Format</b> trên cùng → <b>Wrap Text</b> → chọn <b>Square</b> (hoặc bấm nút nổi góc ảnh → Square).</li>' +
-                        '<li><b>Lỡ xóa mất chữ hoặc hình que kem?</b> Đừng bấm lưu! Bấm ngay mũi tên quay ngược <span class="kbd-chip">↶</span> ở góc trên cùng bên trái (hoặc <span class="kbd-chip">Ctrl + Z</span>).</li>' +
-                        '<li>Làm xong bấm <span class="kbd-chip">Ctrl + S</span> để lưu rồi bấm <b>NỘP BÀI</b>!</li>' +
-                        '</ul>';
-                }
-            }
-
             const fileInput = document.getElementById('examFileInput');
             fileInput.value = '';
             fileInput.accept = '.' + exam.ext;
 
-            state.forceManualDropzone = false;
             updateSupportTriggerUi();
             resetFileDropzoneUi();
             refreshC14PhaseUi();
@@ -2733,9 +2303,7 @@
                 quickWrap.classList.remove('hidden');
             }
             if (quickBtn) {
-                quickBtn.textContent = isFolderModeActive()
-                    ? '✅ Áp dụng chế độ trên & THU BÀI NGAY (1 chạm)'
-                    : '✅ Áp dụng chế độ trên & CHỌN TỆP NỘP NGAY';
+                quickBtn.textContent = '✅ Áp dụng chế độ trên & CHỌN TỆP NỘP NGAY';
             }
         }
 
@@ -2776,83 +2344,26 @@
         }
 
         async function triggerStarterDownload(isRedownload = false) {
-            const btnDl = document.getElementById('btnDownloadStarter');
-            if (!isRedownload && btnDl) {
-                btnDl.disabled = true;
-                btnDl.textContent = '⏳ Đang tạo tệp bài làm...';
-            }
             try {
                 const stt = state.selectedStudent ? state.selectedStudent.stt : 1;
-                const blob = await CFG.buildStarterBlobForGrade(state.grade, state.termKey, stt);
+                const blob = await CFG.buildStarterBlobForGrade(state.grade, state.termKey, stt, isDemoTurn(stt));
                 const bytes = new Uint8Array(await blob.arrayBuffer());
                 state.starterSha256 = await sha256BytesHex(bytes);
 
-                let wroteDirectToFolder = false;
-                let writtenName = state.starterFileName;
-
-                if (isFolderModeActive() && !state.folderUseBrowserDownload) {
-                    const okPerm = await ensureFolderPermission(state.folderHandle, true);
-                    if (okPerm) {
-                        const writeNamedFile = async (fName) => {
-                            const fh = await state.folderHandle.getFileHandle(fName, { create: true });
-                            const writable = await fh.createWritable();
-                            await writable.write(bytes);
-                            await writable.close();
-                        };
-                        try {
-                            await writeNamedFile(state.starterFileName);
-                            wroteDirectToFolder = true;
-                        } catch (lockErr) {
-                            // Nếu tệp cũ đang mở khóa (lúc tải lại phôi mới), tạo bản đánh số (2)..(9)
-                            const dotIdx = state.starterFileName.lastIndexOf('.');
-                            const base = dotIdx > 0 ? state.starterFileName.slice(0, dotIdx) : state.starterFileName;
-                            const ext = dotIdx > 0 ? state.starterFileName.slice(dotIdx) : '';
-                            for (let n = 2; n <= 9; n++) {
-                                try {
-                                    const alt = `${base} (${n})${ext}`;
-                                    await writeNamedFile(alt);
-                                    writtenName = alt;
-                                    wroteDirectToFolder = true;
-                                    break;
-                                } catch (_) {}
-                            }
-                        }
-                    } else {
-                        state.folderGranted = false;
-                        updateFolderUi();
-                    }
-                }
-
-                if (!wroteDirectToFolder) {
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = state.starterFileName;
-                    document.body.appendChild(a);
-                    a.click();
-                    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 800);
-                }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = state.starterFileName;
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 800);
 
                 state.starterDownloaded = true;
                 refreshC14PhaseUi();
-                const dlLabel = document.getElementById('c14DownloadedLabel');
-                if (dlLabel && wroteDirectToFolder) {
-                    dlLabel.textContent = `✅ Đã tạo trong "${state.folderHandle.name}": ${writtenName}`;
-                }
-                if (isRedownload) {
-                    window.showToast(wroteDirectToFolder
-                        ? `📥 Đã tạo lại tệp ${writtenName} trong "${state.folderHandle.name}"!`
-                        : '📥 Đã tải lại tệp mới vào Downloads!', 'info');
-                } else {
-                    window.showToast(wroteDirectToFolder
-                        ? `✅ Đã tạo tệp trong thư mục "${state.folderHandle.name}"!`
-                        : '✅ Đã tải tệp! Bấm mở ở góc trên phải hoặc trong Downloads.', 'ok');
-                }
+                window.showToast(isRedownload
+                    ? '📥 Đã tải lại tệp mới vào Downloads!'
+                    : '✅ Đã tải tệp! Bấm mở ở góc trên phải hoặc trong Downloads.', isRedownload ? 'info' : 'ok');
             } catch (err) {
-                if (btnDl) {
-                    btnDl.disabled = false;
-                    btnDl.textContent = `📥 BƯỚC 1: TẢI TỆP LÀM BÀI (${state.starterFileName})`;
-                }
                 window.showToast('❌ Lỗi tạo tệp mẫu: ' + err.message, 'error');
             }
         }
@@ -2864,8 +2375,8 @@
             box.classList.remove('hidden');
         }
 
-        async function inspectAndGradeOfficeFile(file, gradeNum, expectedStarterSha, stt) {
-            const exam = getGradeExam(gradeNum, stt);
+        async function inspectAndGradeOfficeFile(file, gradeNum, expectedStarterSha, stt, forceReal = false) {
+            const exam = getGradeExam(gradeNum, stt, forceReal);
             const vTag = exam.variantLabel ? `[${exam.variantLabel}] ` : '';
             const arrayBuf = await file.arrayBuffer();
             const bytes = new Uint8Array(arrayBuf);
@@ -3248,6 +2759,33 @@
 
             const exam = getGradeExam(state.grade);
             const c13 = computeC13Result();
+
+            // Chế độ Làm mẫu (Demo): mô phỏng nộp bài tức thì, KHÔNG gửi Drive/Sheets & KHÔNG ghi cache nộp
+            if (isDemoTurn()) {
+                closeSubmittingOverlay();
+                state.isSubmitting = false;
+                submitBtn.textContent = '✅ XÁC NHẬN NỘP BÀI THI';
+                document.getElementById('doneEmoji').textContent = '🎬';
+                const titleEl = document.getElementById('doneTitle');
+                titleEl.textContent = 'DEMO NỘP BÀI THÀNH CÔNG!';
+                titleEl.classList.remove('offline');
+                const c13Line = state.enableC13
+                    ? `<div><b>Câu 13 (mẫu):</b> ${c13.score !== '' ? (c13.score + '/2đ') : '—'}</div>`
+                    : '';
+                const c14Line = adjusted.c14AutoScore !== ''
+                    ? `<div><b>Câu 14 (máy kiểm tra thử):</b> ${adjusted.c14AutoScore}/2đ</div>`
+                    : '';
+                document.getElementById('doneMeta').innerHTML = `
+                    <div><b>Lượt làm mẫu:</b> ${pad2(state.selectedStudent.stt)} – ${esc(state.selectedStudent.name)} (Lớp ${esc(state.classId.replace(/_/g, '/'))})</div>
+                    <div><b>Tệp đã kiểm tra:</b> <code>${esc(state.selectedFile.name)}</code></div>
+                    ${c13Line}
+                    ${c14Line}
+                    <div style="margin-top:8px;color:#c2410c;">🎬 <b>Chế độ Làm mẫu (Demo)</b> — KHÔNG lưu điểm hay tệp lên Google Drive / Google Sheets!</div>
+                `;
+                setStep(3);
+                return;
+            }
+
             const payload = await buildSignedPayload({
                 classId: state.classId,
                 stt: state.selectedStudent.stt,
@@ -3368,6 +2906,21 @@
                 ? `[${vLabel} · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)} · Nhận diện trực tiếp: ${scoreNum}đ] Ghi chú TT27: Hạn chế thao tác chuột, có nhận diện được ${btnCountLabel} trực tiếp trên màn hình.`
                 : `[${vLabel} · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)}] Hết giờ / Chưa làm được Câu 14 (GV chốt).`;
 
+            if (isDemoTurn()) {
+                closeSubmittingOverlay();
+                state.isSubmitting = false;
+                document.getElementById('doneEmoji').textContent = '🎬';
+                const titleEl = document.getElementById('doneTitle');
+                titleEl.textContent = 'DEMO GHI NHẬN THÀNH CÔNG!';
+                titleEl.classList.remove('offline');
+                document.getElementById('doneMeta').innerHTML = `
+                    <div><b>Lượt làm mẫu:</b> ${pad2(state.selectedStudent.stt)} – ${esc(state.selectedStudent.name)}</div>
+                    <div style="margin-top:8px;color:#c2410c;">🎬 <b>Chế độ Làm mẫu (Demo)</b> — KHÔNG lưu lên Google Sheets!</div>
+                `;
+                setStep(3);
+                return;
+            }
+
             const payload = await buildSignedPayload({
                 classId: state.classId,
                 stt: state.selectedStudent.stt,
@@ -3453,7 +3006,6 @@
             state.c14AutoScore = '';
             state.c14Detail = '';
             state.c14SupportMode = '';
-            state.forceManualDropzone = false;
             state.starterDownloaded = false;
             state.starterSha256 = '';
             state.turnStartedAt = 0;
@@ -3469,32 +3021,56 @@
         }
 
         /* ================= CÔNG CỤ GIÁO VIÊN & ĐẨY HÀNG LOẠT (BATCH UPLOAD) ================= */
-        function updateBookmarkUrl() {
-            const box = document.getElementById('bookmarkUrlBox');
-            if (!box) return;
-            try {
-                const u = new URL(window.location.href);
-                u.searchParams.set('ky', state.termKey);
-                u.searchParams.set('lop', state.classId);
-                u.searchParams.set('tuan', state.weekFilter);
-                u.searchParams.set('c13', state.enableC13 ? '1' : '0');
-                box.value = u.toString();
-            } catch (_) {
-                box.value = window.location.href;
-            }
-        }
-
         function syncTermUi() {
             const term = getCurrentTerm();
             const brand = document.getElementById('examBrandTitle');
-            if (brand) brand.textContent = `📝 THI THỰC HÀNH ${term.shortLabel}`;
-            document.title = `${term.title}`;
-            document.getElementById('gradeBadge').textContent = `${getGradeExam(state.grade).label} · ${term.shortLabel}`;
+            if (brand) {
+                brand.textContent = state.isDemoMode
+                    ? `🎬 DEMO LÀM MẪU · KHỐI ${state.grade}`
+                    : `📝 THI THỰC HÀNH ${term.shortLabel}`;
+            }
+            document.title = state.isDemoMode
+                ? `🎬 Làm mẫu (Demo) — ${term.title}`
+                : `${term.title}`;
+            const gExam = getGradeExam(state.grade, state.isDemoMode ? 0 : 1);
+            document.getElementById('gradeBadge').textContent = state.isDemoMode
+                ? `${gExam.label} · ĐỀ MẪU (DEMO)`
+                : `${gExam.label} · ${term.shortLabel}`;
+            const demoBanner = document.getElementById('demoModeBanner');
+            if (demoBanner) demoBanner.classList.toggle('hidden', !state.isDemoMode);
+            const gvDemoBtn = document.getElementById('btnToggleDemoFromGv');
+            if (gvDemoBtn) {
+                gvDemoBtn.textContent = state.isDemoMode
+                    ? '✖ Thoát chế độ Làm mẫu (về đề thi thật)'
+                    : '🎬 Mở chế độ Làm mẫu (Demo đề đơn sơ)';
+            }
+            const nextBtn = document.getElementById('btnNextStudent');
+            if (nextBtn) {
+                nextBtn.textContent = state.isDemoMode
+                    ? '🔄 Làm mẫu lại / Về chọn tên'
+                    : '🔄 Lượt bạn tiếp theo';
+            }
+            refreshGasBanner();
+        }
+
+        function setDemoMode(enabled) {
+            state.isDemoMode = !!enabled;
+            try {
+                const u = new URL(window.location.href);
+                if (state.isDemoMode) u.searchParams.set('demo', '1');
+                else u.searchParams.delete('demo');
+                window.history.replaceState(null, '', u.toString());
+            } catch (_) {}
+            syncTermUi();
+            resetForNextStudent();
+            window.showToast(state.isDemoMode
+                ? '🎬 Đã bật chế độ Làm mẫu (Demo) — dùng đề đơn sơ, không ghi Drive/Sheets!'
+                : '✅ Đã thoát chế độ Demo — quay về đề thi thật!', state.isDemoMode ? 'info' : 'ok');
         }
 
         function refreshGasBanner() {
             const hasUrl = Boolean(getGasUrl());
-            document.getElementById('gasWarnBanner').classList.toggle('hidden', hasUrl);
+            document.getElementById('gasWarnBanner').classList.toggle('hidden', hasUrl || state.isDemoMode);
         }
 
         function renderPendingListInModal() {
@@ -3591,7 +3167,7 @@
                 }
 
                 try {
-                    const parsed = await inspectAndGradeOfficeFile(file, info.grade, '', info.stt);
+                    const parsed = await inspectAndGradeOfficeFile(file, info.grade, '', info.stt, true);
                     const pendingC13 = pendingMap[info.classId + '|' + info.stt];
                     const resolvedName = (pendingC13 && pendingC13.studentName) ? pendingC13.studentName : info.studentName;
                     const pendingMode = (pendingC13 && (pendingC13.supportMode === 'guided' || pendingC13.supportMode === 'retake'))
@@ -3712,7 +3288,6 @@
                 termSel.value = state.termKey;
             }
             document.getElementById('gasTestResult').textContent = '';
-            updateBookmarkUrl();
             renderPendingListInModal();
             switchTeacherTab(defaultTab);
             document.getElementById('teacherModal').classList.add('open');
@@ -3733,7 +3308,6 @@
             syncTermUi();
             loadStudentsForClass(newClassId);
             resetForNextStudent();
-            updateBookmarkUrl();
             fetchClassSubmittedStatus(newClassId);
         }
 
@@ -3817,7 +3391,6 @@
                 state.termKey = CFG.getTerm(e.target.value).key;
                 try { sessionStorage.setItem(SS_TERM_KEY, state.termKey); } catch (_) {}
                 syncTermUi();
-                updateBookmarkUrl();
                 resetForNextStudent();
                 fetchClassSubmittedStatus(state.classId);
             });
@@ -3826,8 +3399,13 @@
                 state.enableC13 = !!e.target.checked;
                 try { sessionStorage.setItem(SS_ENABLE_C13, state.enableC13 ? '1' : '0'); } catch (_) {}
                 document.getElementById('stepPillC13').classList.toggle('hidden', !state.enableC13);
-                updateBookmarkUrl();
             });
+
+            document.getElementById('btnExitDemo').onclick = () => setDemoMode(false);
+            document.getElementById('btnToggleDemoFromGv').onclick = () => {
+                document.getElementById('teacherModal').classList.remove('open');
+                setDemoMode(!state.isDemoMode);
+            };
 
             document.getElementById('btnPickBatchFiles').onclick = () => {
                 const inp = document.getElementById('batchFileInput');
@@ -3867,27 +3445,8 @@
             };
 
             // Khu vực Giáo viên thu bài & tải lại phôi
-            document.getElementById('btnDownloadStarter').onclick = () => triggerStarterDownload(false);
             document.getElementById('btnRedownloadStarter').onclick = () => triggerStarterDownload(true);
-            document.getElementById('btnToggleQuickTips').onclick = () => {
-                const box = document.getElementById('c14QuickTipsBox');
-                if (box) box.classList.toggle('hidden');
-            };
-            document.getElementById('btnGvCollectSubmit').onclick = () => triggerGvCollectSubmit(false);
-            document.getElementById('btnPickManualFallback').onclick = () => triggerGvCollectSubmit(true);
-            document.getElementById('btnFolderQuick').onclick = () => {
-                if (state.selectedStudent && document.getElementById('step3').classList.contains('hidden')) {
-                    if (!window.confirm('Đây là nút gắn thư mục dành cho Giáo viên. Tiếp tục?')) return;
-                }
-                pickExamFolderInteractive();
-            };
-            document.getElementById('btnPickExamFolder').onclick = pickExamFolderInteractive;
-            document.getElementById('btnClearExamFolder').onclick = clearExamFolder;
-            document.getElementById('chkFolderBrowserDl').addEventListener('change', (e) => {
-                state.folderUseBrowserDownload = !!e.target.checked;
-                try { localStorage.setItem(LS_FOLDER_BROWSER_DL, state.folderUseBrowserDownload ? '1' : '0'); } catch (_) {}
-                refreshC14PhaseUi();
-            });
+            document.getElementById('btnGvCollectSubmit').onclick = () => triggerGvCollectSubmit();
 
             // Hỗ trợ kéo thả trực tiếp vào thanh thu bài GV + chọn file từ input (chọn xong tự nộp ngay nếu sạch)
             const dock = document.getElementById('gvCollectDock');
@@ -3928,7 +3487,7 @@
                 if (canSubmitSelectedFile()) {
                     submitCurrentStudentExam();
                 } else {
-                    triggerGvCollectSubmit(false);
+                    triggerGvCollectSubmit();
                 }
             };
             document.querySelectorAll('#supportModal .btn-oral-action').forEach(btn => {
@@ -3946,6 +3505,7 @@
             const urlLop = params.get('lop') || params.get('class');
             const urlTuan = params.get('tuan') || params.get('filter');
             const urlC13 = params.get('c13');
+            const urlDemo = params.get('demo');
 
             let savedTerm = '';
             let savedClass = '';
@@ -3974,10 +3534,10 @@
             else if (savedC13 === '0') state.enableC13 = false;
             else state.enableC13 = true;
 
+            state.isDemoMode = (urlDemo === '1' || urlDemo === 'true');
+
             renderClassDropdown();
             bindEvents();
-            restoreSavedFolderHandle();
-            refreshGasBanner();
             updatePendingBadge();
             syncTermUi();
 
@@ -3985,7 +3545,6 @@
             renderWeekFilters();
             renderStudentGrid();
             setStep(0);
-            updateBookmarkUrl();
             fetchClassSubmittedStatus(state.classId);
         }
 
