@@ -744,6 +744,36 @@
         .funnel-lbl { font-size: 1.05rem; font-weight: 800; color: #334155; margin-top: 4px; }
 
         /* ================= SLIDE 4: ÔN TẬP CUỐI HKI — VOTE SONG SONG CÁC TỔ ================= */
+        .exam-set-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .exam-set-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .exam-set-btn {
+            padding: 7px 14px;
+            border-radius: 11px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 900;
+            font-size: 0.95rem;
+            transition: all 0.14s ease;
+        }
+        .exam-set-btn:hover { border-color: var(--k3-primary); color: var(--k3-primary-dark); }
+        .exam-set-btn.active {
+            background: var(--k3-primary);
+            border-color: var(--k3-primary-dark);
+            color: #ffffff;
+            box-shadow: 0 3px 0 var(--k3-primary-dark);
+        }
         .exam-q-strip {
             display: flex;
             flex-wrap: wrap;
@@ -1328,11 +1358,22 @@
             <section class="slide-view" id="slide-4">
                 <div class="stage-card">
                     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                        <div class="sgk-badge" id="examRoundBadge" style="margin:0;">📝 ÔN TẬP CUỐI HỌC KÌ I • ĐÃ CHẤM 0/24 CÂU</div>
+                        <div class="sgk-badge" id="examRoundBadge" style="margin:0;">📝 ÔN TẬP HKI • ĐỀ 1 • ĐÃ CHẤM 0/12 (KHO 0/48 CÂU)</div>
                         <button type="button" class="btn-mini-ctrl" style="flex:0 0 auto;" onclick="pickRandomExamQuestion()">🔀 Chọn câu ngẫu nhiên</button>
                     </div>
-                    <h2 class="slide-title">📝 Ôn Tập Cuối Học Kì I</h2>
+                    <h2 class="slide-title">📝 Ôn Tập Cuối Học Kì I (Kho 48 Câu)</h2>
                     <p class="lead-text">🖐️ Cả lớp giơ <strong>1–2–3–4 ngón tay</strong> tương ứng <strong>A–B–C–D</strong>. Mỗi tổ cùng chọn đáp án bằng cách vote rồi mở đáp án tính điểm song song (Đúng <strong>+100 Xu / tổ</strong>)!</p>
+
+                    <div class="exam-set-bar">
+                        <div class="exam-set-btns" id="examSetButtons">
+                            <button type="button" class="exam-set-btn active" data-set="1" onclick="switchExamSet(1)">Đề 1</button>
+                            <button type="button" class="exam-set-btn" data-set="2" onclick="switchExamSet(2)">Đề 2</button>
+                            <button type="button" class="exam-set-btn" data-set="3" onclick="switchExamSet(3)">Đề 3</button>
+                            <button type="button" class="exam-set-btn" data-set="4" onclick="switchExamSet(4)">Đề 4</button>
+                            <button type="button" class="exam-set-btn" data-set="random" onclick="switchExamSet('random')">🔀 Trộn 12 câu</button>
+                        </div>
+                        <span style="font-weight:800;color:#475569;font-size:0.94rem;">📚 4 đề × 12 câu (đủ Bài 1 → Bài 8)</span>
+                    </div>
 
                     <div class="exam-q-strip" id="examQuestionStrip"></div>
 
@@ -1521,7 +1562,9 @@
                 exploreItemIds: [],
                 explorePlaced: {},
                 explorePickedItemId: '',
-                /* Slide 4: Ôn tập cuối HKI — Vote song song cho tất cả các tổ */
+                /* Slide 4: Ôn tập cuối HKI — 4 đề x 12 câu (48 câu), Vote song song cho tất cả các tổ */
+                examSetNo: 1,       // 1 | 2 | 3 | 4 | 'random'
+                examRandomIds: [],  // 12 id khi chọn Trộn 12 câu
                 examQuestionIdx: 0,
                 examVotes: {},      // { [questionId]: { [teamId]: optIdx } }
                 examGraded: {},     // { [questionId]: { choices: { [teamId]: optIdx }, correctTeamIds: [] } }
@@ -1633,13 +1676,21 @@
                     delete state.animalStep1Placed;
                 }
                 ensureAnimalAssignments();
-                const examTotal = QDATA.examReview.questions.length;
-                state.examQuestionIdx = Math.max(0, Math.min(examTotal - 1, Number(state.examQuestionIdx) || 0));
+                const totalSets = QDATA.examReview.totalSets || 4;
+                if (state.examSetNo !== 'random') {
+                    const parsedSet = Number(state.examSetNo);
+                    state.examSetNo = (parsedSet >= 1 && parsedSet <= totalSets) ? parsedSet : 1;
+                }
+                const validExamIds = new Set(QDATA.examReview.questions.map(q => q.id));
+                state.examRandomIds = Array.isArray(state.examRandomIds)
+                    ? state.examRandomIds.filter(id => validExamIds.has(id))
+                    : [];
                 if (!state.examVotes || typeof state.examVotes !== 'object') state.examVotes = {};
                 if (!state.examGraded || typeof state.examGraded !== 'object') state.examGraded = {};
-                const validExamIds = new Set(QDATA.examReview.questions.map(q => q.id));
                 Object.keys(state.examVotes).forEach(qid => { if (!validExamIds.has(qid)) delete state.examVotes[qid]; });
                 Object.keys(state.examGraded).forEach(qid => { if (!validExamIds.has(qid)) delete state.examGraded[qid]; });
+                const activeExamList = getCurrentExamQuestions();
+                state.examQuestionIdx = Math.max(0, Math.min(activeExamList.length - 1, Number(state.examQuestionIdx) || 0));
                 if (!Array.isArray(state.summaryRevealed) || state.summaryRevealed.length !== 3) {
                     state.summaryRevealed = [false, false, false];
                 }
@@ -2264,6 +2315,52 @@
             /* ================= SLIDE 4: ÔN TẬP CUỐI HKI — VOTE SONG SONG CÁC TỔ ================= */
             const EXAM_LETTERS = ['A', 'B', 'C', 'D'];
 
+            function buildRandomExamIds() {
+                const all = QDATA.examReview.questions;
+                const setSize = QDATA.examReview.setSize || 12;
+                const shuffle = arr => {
+                    const copy = arr.slice();
+                    for (let i = copy.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [copy[i], copy[j]] = [copy[j], copy[i]];
+                    }
+                    return copy;
+                };
+                const ungraded = shuffle(all.filter(q => !state.examGraded[q.id]));
+                const graded = shuffle(all.filter(q => state.examGraded[q.id]));
+                return [...ungraded, ...graded].slice(0, setSize).map(q => q.id);
+            }
+
+            function getCurrentExamQuestions() {
+                const all = QDATA.examReview.questions;
+                if (state.examSetNo === 'random') {
+                    const byId = new Map(all.map(q => [q.id, q]));
+                    if (!Array.isArray(state.examRandomIds) || state.examRandomIds.length === 0) {
+                        state.examRandomIds = buildRandomExamIds();
+                    }
+                    const list = state.examRandomIds.map(id => byId.get(id)).filter(Boolean);
+                    return list.length ? list : all.slice(0, QDATA.examReview.setSize || 12);
+                }
+                const setNo = Number(state.examSetNo) || 1;
+                const filtered = all.filter(q => q.set === setNo);
+                return filtered.length ? filtered : all;
+            }
+
+            window.switchExamSet = function (setNo) {
+                if (setNo === 'random') {
+                    state.examSetNo = 'random';
+                    state.examRandomIds = buildRandomExamIds();
+                    window.showToast('🔀 Đã trộn ngẫu nhiên 12 câu mới từ kho 48 câu!', 'info');
+                } else {
+                    state.examSetNo = Number(setNo) || 1;
+                    window.showToast(`📘 Đã chuyển sang Đề ${state.examSetNo} (12 câu đủ Bài 1 → Bài 8)!`, 'info');
+                }
+                state.examQuestionIdx = 0;
+                if (window.SFX) window.SFX.click();
+                renderPracticeSlide();
+                saveState();
+            };
+
             function renderExamVisual(visualType) {
                 if (!visualType) return '';
                 if (visualType === 'desktop-parts') {
@@ -2386,21 +2483,28 @@
 
             function renderPracticeSlide() {
                 const examData = QDATA.examReview;
-                const questions = examData.questions;
+                const allQuestions = examData.questions;
+                const questions = getCurrentExamQuestions();
                 const total = questions.length;
                 const idx = Math.max(0, Math.min(total - 1, Number(state.examQuestionIdx) || 0));
                 state.examQuestionIdx = idx;
 
+                document.querySelectorAll('#examSetButtons .exam-set-btn').forEach(btn => {
+                    btn.classList.toggle('active', String(btn.dataset.set) === String(state.examSetNo));
+                });
+
                 const q = questions[idx];
                 const graded = state.examGraded[q.id] || null;
                 const votes = graded ? (graded.choices || {}) : (state.examVotes[q.id] || {});
-                const gradedCount = questions.filter(item => Boolean(state.examGraded[item.id])).length;
+                const gradedInSet = questions.filter(item => Boolean(state.examGraded[item.id])).length;
+                const gradedTotal = allQuestions.filter(item => Boolean(state.examGraded[item.id])).length;
+                const setLabel = state.examSetNo === 'random' ? 'TRỘN 12 CÂU' : `ĐỀ ${state.examSetNo}`;
                 const points = examData.points || 100;
                 const optLetters = EXAM_LETTERS.slice(0, q.options.length);
 
                 const badgeEl = document.getElementById('examRoundBadge');
                 if (badgeEl) {
-                    badgeEl.textContent = `📝 ÔN TẬP CUỐI HỌC KÌ I • ĐÃ CHẤM ${gradedCount}/${total} CÂU`;
+                    badgeEl.textContent = `📝 ÔN TẬP HKI • ${setLabel} • ĐÃ CHẤM ${gradedInSet}/${total} (KHO ${gradedTotal}/${allQuestions.length} CÂU)`;
                 }
 
                 const stripEl = document.getElementById('examQuestionStrip');
@@ -2447,7 +2551,7 @@
                 document.getElementById('examWorkspace').innerHTML = `
                     <div class="exam-card">
                         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                            <span class="sgk-badge" style="margin:0;">📘 Câu ${idx + 1}/${total} • ${escapeHtml(q.tag)}</span>
+                            <span class="sgk-badge" style="margin:0;">📘 ${setLabel} • Câu ${idx + 1}/${total} • ${escapeHtml(q.tag)}</span>
                             <span style="font-weight:900;color:#4361ee;">Đúng +${points} Xu / tổ</span>
                         </div>
                         <div class="exam-question-text">
@@ -2476,7 +2580,7 @@
             }
 
             window.selectExamQuestion = function (i) {
-                const total = QDATA.examReview.questions.length;
+                const total = getCurrentExamQuestions().length;
                 state.examQuestionIdx = Math.max(0, Math.min(total - 1, Number(i) || 0));
                 if (window.SFX) window.SFX.click();
                 renderPracticeSlide();
@@ -2484,7 +2588,7 @@
             };
 
             window.pickRandomExamQuestion = function () {
-                const questions = QDATA.examReview.questions;
+                const questions = getCurrentExamQuestions();
                 const ungradedIndices = questions
                     .map((q, i) => ({ q, i }))
                     .filter(item => !state.examGraded[item.q.id] && item.i !== state.examQuestionIdx)
@@ -2503,7 +2607,7 @@
             };
 
             window.pickExamVote = function (teamId, optIdx) {
-                const q = QDATA.examReview.questions[state.examQuestionIdx];
+                const q = getCurrentExamQuestions()[state.examQuestionIdx];
                 if (!q || state.examGraded[q.id]) return;
                 if (!state.examVotes[q.id]) state.examVotes[q.id] = {};
                 state.examVotes[q.id][teamId] = optIdx;
@@ -2514,7 +2618,7 @@
 
             window.gradeExamQuestion = function () {
                 const idx = state.examQuestionIdx;
-                const q = QDATA.examReview.questions[idx];
+                const q = getCurrentExamQuestions()[idx];
                 if (!q || state.examGraded[q.id]) return;
 
                 const votes = state.examVotes[q.id] || {};
@@ -2534,6 +2638,7 @@
                 }
 
                 const points = QDATA.examReview.points || 100;
+                const setLabel = state.examSetNo === 'random' ? 'Trộn' : `Đề ${state.examSetNo}`;
                 const winners = [];
                 state.teams.forEach(t => {
                     const pick = votes[t.id];
@@ -2541,9 +2646,9 @@
                     if (ok) {
                         t.score += points;
                         winners.push(t.id);
-                        logEvent('Ôn tập cuối HKI', t.name, 'Cả tổ', `Câu ${idx + 1} (${q.tag})`, `Chọn ${EXAM_LETTERS[pick]} ĐÚNG (+${points} Xu)`, points, '');
+                        logEvent('Ôn tập cuối HKI', t.name, 'Cả tổ', `${setLabel} · Câu ${idx + 1} (${q.tag})`, `Chọn ${EXAM_LETTERS[pick]} ĐÚNG (+${points} Xu)`, points, '');
                     } else {
-                        logEvent('Ôn tập cuối HKI', t.name, 'Cả tổ', `Câu ${idx + 1} (${q.tag})`, `Chọn ${EXAM_LETTERS[pick]} (0 Xu)`, 0, '');
+                        logEvent('Ôn tập cuối HKI', t.name, 'Cả tổ', `${setLabel} · Câu ${idx + 1} (${q.tag})`, `Chọn ${EXAM_LETTERS[pick]} (0 Xu)`, 0, '');
                     }
                 });
 
