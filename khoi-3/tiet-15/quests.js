@@ -85,362 +85,365 @@ window.QUESTS_DATA = {
   },
 
   /* =========================================================================
-   * SLIDE 4: ÔN BÀI THI CUỐI HỌC KÌ I — KHO 24 CÂU TRẮC NGHIỆM BÁM MA TRẬN
-   * (3 câu x 8 bài: Bài 1 -> Bài 8, đủ Mức 1, Mức 2, Mức 3 theo Bản đặc tả)
+   * SLIDE 4: ÔN TẬP CUỐI HỌC KÌ I — KHO 24 CÂU TRẮC NGHIỆM BÁM ĐỀ CƯƠNG
+   * (Phủ đủ Bài 1 -> Bài 8, tùy biến từ Đề cương ôn tập HKI sang trắc nghiệm 4 lựa chọn A-B-C-D)
    * ========================================================================= */
   examReview: {
     points: 100,
     questions: [
-      /* ----- BÀI 1: THÔNG TIN VÀ QUYẾT ĐỊNH (MỨC 1) ----- */
+      /* ----- BÀI 1: THÔNG TIN VÀ QUYẾT ĐỊNH ----- */
       {
         id: 'b1-1',
         topic: 'bai-1',
-        tag: 'Bài 1: Thông tin và quyết định • Mức 1',
-        question: 'Nghe tiếng trống trường báo giờ ra chơi, em gấp sách vở ra sân chơi. Đâu là thông tin em thu nhận và thuộc dạng nào?',
+        tag: 'Bài 1: Thông tin và quyết định',
+        question: 'Tiếng trống trường và bức ảnh con mèo lần lượt là thông tin dạng nào?',
         options: [
-          'A. Tiếng trống trường — dạng âm thanh',
-          'B. Tiếng trống trường — dạng hình ảnh',
-          'C. Việc em ra sân chơi — dạng chữ',
-          'D. Quyển sách vở — dạng âm thanh'
+          'Dạng âm thanh và dạng hình ảnh',
+          'Dạng hình ảnh và dạng âm thanh',
+          'Dạng chữ và dạng âm thanh',
+          'Cả hai đều là dạng chữ'
         ],
         correctIdx: 0,
-        explain: 'Tiếng trống trường là thông tin dạng âm thanh; việc em gấp sách ra sân chơi là quyết định.'
+        explain: 'Tiếng trống trường là thông tin dạng âm thanh; bức ảnh con mèo là thông tin dạng hình ảnh.'
       },
       {
         id: 'b1-2',
         topic: 'bai-1',
-        tag: 'Bài 1: Thông tin và quyết định • Mức 1',
-        question: 'Thấy bầu trời nhiều mây đen kéo đến, mẹ mang theo áo mưa khi đi làm. Trong tình huống này, đâu là quyết định của mẹ?',
+        tag: 'Bài 1: Thông tin và quyết định',
+        question: 'Thấy trời mưa, Lan quyết định mang áo mưa. Trong tình huống này, đâu là quyết định của Lan?',
         options: [
-          'A. Bầu trời nhiều mây đen',
-          'B. Mang theo áo mưa',
-          'C. Tiếng sấm trên trời',
-          'D. Cơn mưa sắp rơi'
+          'Trời mưa',
+          'Lan nhìn ra sân',
+          'Mang áo mưa',
+          'Tiếng mưa rơi trên mái nhà'
         ],
-        correctIdx: 1,
-        explain: 'Mây đen là thông tin dạng hình ảnh, còn việc mang theo áo mưa là quyết định của mẹ.'
+        correctIdx: 2,
+        explain: 'Trời mưa là thông tin Lan thu nhận được, còn việc “mang áo mưa” là quyết định của Lan.'
       },
       {
         id: 'b1-3',
         topic: 'bai-1',
-        tag: 'Bài 1: Thông tin và quyết định • Mức 1',
-        question: 'Biển báo giao thông vẽ hình người đi bộ sang đường thuộc dạng thông tin nào?',
+        tag: 'Bài 1: Thông tin và quyết định',
+        question: 'Nghe chuông báo thức reo, Nam thức dậy. Đâu là quyết định của Nam?',
         options: [
-          'A. Dạng âm thanh',
-          'B. Dạng chữ',
-          'C. Dạng hình ảnh',
-          'D. Chỉ có dạng âm thanh'
+          'Tiếng chuông báo thức',
+          'Thức dậy',
+          'Chiếc đồng hồ báo thức',
+          'Đôi tai nghe thấy âm thanh'
         ],
-        correctIdx: 2,
-        explain: 'Biển báo vẽ hình người đi bộ cung cấp thông tin ở dạng hình ảnh.'
+        correctIdx: 1,
+        explain: 'Tiếng chuông báo thức là thông tin dạng âm thanh, còn việc “thức dậy” là quyết định của Nam.'
       },
 
-      /* ----- BÀI 2: XỬ LÍ THÔNG TIN (MỨC 1 & MỨC 2) ----- */
+      /* ----- BÀI 2: XỬ LÍ THÔNG TIN ----- */
       {
         id: 'b2-1',
         topic: 'bai-2',
-        tag: 'Bài 2: Xử lí thông tin • Mức 1',
-        question: 'Khi thấy đèn giao thông chuyển màu đỏ, bộ phận nào của con người xử lí thông tin để quyết định dừng xe lại?',
+        tag: 'Bài 2: Xử lí thông tin',
+        question: 'Bộ phận xử lí thông tin của con người và của máy tính (hoặc ti vi) lần lượt là gì?',
         options: [
-          'A. Đôi mắt',
-          'B. Đôi tai',
-          'C. Bộ não',
-          'D. Đôi tay'
+          'Bàn tay và màn hình',
+          'Bộ não và bộ xử lí',
+          'Đôi mắt và bàn phím',
+          'Bàn tay và bộ nhớ'
         ],
-        correctIdx: 2,
-        explain: 'Đôi mắt thu nhận thông tin đèn đỏ, còn bộ não xử lí thông tin và đưa ra quyết định dừng lại.'
+        correctIdx: 1,
+        explain: 'Con người xử lí thông tin bằng bộ não; còn máy tính và ti vi xử lí thông tin nhờ bộ xử lí bên trong.'
       },
       {
         id: 'b2-2',
         topic: 'bai-2',
-        tag: 'Bài 2: Xử lí thông tin • Mức 2',
-        question: 'Khi em bấm nút bật trên điều khiển ti vi và màn hình ti vi sáng lên, kết quả xử lí thông tin của ti vi là gì?',
+        tag: 'Bài 2: Xử lí thông tin',
+        question: 'An nhìn thấy mây đen kéo đến và quyết định cất quần áo đang phơi. Thông tin An thu nhận và kết quả xử lí thông tin lần lượt là gì?',
         options: [
-          'A. Ngón tay em bấm nút',
-          'B. Màn hình ti vi sáng lên và chiếu chương trình',
-          'C. Chiếc điều khiển ti vi',
-          'D. Tín hiệu từ điều khiển gửi tới ti vi'
+          'Quần áo đang phơi — Trời kéo mây đen',
+          'Quyết định cất quần áo — Mây đen kéo đến',
+          'Cơn gió thổi — An nhìn lên bầu trời',
+          'Mây đen kéo đến — Quyết định cất quần áo đang phơi'
         ],
-        correctIdx: 1,
-        explain: 'Tín hiệu điều khiển là thông tin đầu vào; màn hình ti vi sáng lên là kết quả xử lí thông tin.'
+        correctIdx: 3,
+        explain: 'An thu nhận được thông tin “mây đen kéo đến” và kết quả xử lí thông tin là “quyết định cất quần áo đang phơi”.'
       },
       {
         id: 'b2-3',
         topic: 'bai-2',
-        tag: 'Bài 2: Xử lí thông tin • Mức 2',
-        question: 'Trên chiếc máy tính cầm tay, khi em bấm phép tính 5 + 3 =, máy hiện số 8. Thông tin máy thu nhận là gì?',
+        tag: 'Bài 2: Xử lí thông tin',
+        question: 'Thấy đèn giao thông chuyển sang màu đỏ, Nam dừng lại. Thông tin Nam thu nhận và kết quả xử lí thông tin lần lượt là gì?',
         options: [
-          'A. Phép tính 5 + 3 = em vừa bấm',
-          'B. Số 8 hiện trên màn hình',
-          'C. Pin bên trong máy tính',
-          'D. Vỏ nhựa của máy tính'
+          'Nam dừng lại — Đèn giao thông chuyển màu đỏ',
+          'Đèn giao thông màu xanh — Nam đi tiếp',
+          'Đèn giao thông chuyển sang màu đỏ — Quyết định dừng lại',
+          'Con đường phía trước — Đèn giao thông màu đỏ'
         ],
-        correctIdx: 0,
-        explain: 'Phép tính 5 + 3 = là thông tin thu nhận; số 8 hiện trên màn hình là kết quả xử lí.'
+        correctIdx: 2,
+        explain: 'Nam thu nhận thông tin “đèn giao thông chuyển sang màu đỏ” và kết quả xử lí là “quyết định dừng lại”.'
       },
 
-      /* ----- BÀI 3: MÁY TÍNH VÀ EM (MỨC 1) ----- */
+      /* ----- BÀI 3: MÁY TÍNH VÀ EM ----- */
       {
         id: 'b3-1',
         topic: 'bai-3',
-        tag: 'Bài 3: Máy tính và em • Mức 1',
-        question: 'Bốn bộ phận cơ bản của máy tính để bàn gồm những bộ phận nào?',
+        tag: 'Bài 3: Máy tính và em',
+        question: 'Quan sát hình máy tính để bàn dưới đây. Bộ phận số 1 và bộ phận số 4 lần lượt là gì?',
+        visualType: 'desktop-parts',
         options: [
-          'A. Màn hình, loa, máy in, bàn phím',
-          'B. Thân máy, màn hình, bàn phím, chuột',
-          'C. Màn hình, tai nghe, chuột, loa',
-          'D. Thân máy, máy chiếu, bàn phím, máy in'
+          'Màn hình và chuột',
+          'Thân máy và bàn phím',
+          'Bàn phím và chuột',
+          'Màn hình và thân máy'
         ],
-        correctIdx: 1,
-        explain: 'Bốn bộ phận cơ bản của máy tính để bàn là thân máy, màn hình, bàn phím và chuột.'
+        correctIdx: 0,
+        explain: 'Trên hình máy tính để bàn: số 1 là Màn hình, số 2 là Thân máy, số 3 là Bàn phím và số 4 là Chuột.'
       },
       {
         id: 'b3-2',
         topic: 'bai-3',
-        tag: 'Bài 3: Máy tính và em • Mức 1',
-        question: 'Bộ phận nào của máy tính có chức năng hiển thị kết quả làm việc (chữ, hình ảnh, video) cho người dùng xem?',
+        tag: 'Bài 3: Máy tính và em',
+        question: 'Trong các bộ phận của máy tính để bàn, bộ phận nào dùng để gõ chữ?',
         options: [
-          'A. Bàn phím',
-          'B. Chuột máy tính',
-          'C. Màn hình',
-          'D. Thân máy'
+          'Thân máy',
+          'Màn hình',
+          'Bàn phím',
+          'Chuột máy tính'
         ],
         correctIdx: 2,
-        explain: 'Màn hình là bộ phận hiển thị kết quả làm việc của máy tính.'
+        explain: 'Bàn phím là bộ phận dùng để gõ chữ, số và nhập lệnh vào máy tính.'
       },
       {
         id: 'b3-3',
         topic: 'bai-3',
-        tag: 'Bài 3: Máy tính và em • Mức 1',
-        question: 'Bộ phận nào của máy tính chứa bộ xử lí và điều khiển hoạt động của toàn bộ máy tính?',
+        tag: 'Bài 3: Máy tính và em',
+        question: 'Bộ phận nào của máy tính dùng để hiển thị kết quả làm việc cho người dùng xem?',
         options: [
-          'A. Thân máy',
-          'B. Chuột máy tính',
-          'C. Màn hình',
-          'D. Bàn phím'
+          'Bàn phím',
+          'Chuột máy tính',
+          'Thân máy',
+          'Màn hình'
         ],
-        correctIdx: 0,
-        explain: 'Thân máy chứa bộ xử lí — được ví như “bộ não” của máy tính.'
+        correctIdx: 3,
+        explain: 'Màn hình là bộ phận hiển thị kết quả làm việc (chữ, hình ảnh, video) của máy tính.'
       },
 
-      /* ----- BÀI 4: LÀM VIỆC VỚI MÁY TÍNH (MỨC 1 & MỨC 2) ----- */
+      /* ----- BÀI 4: LÀM VIỆC VỚI MÁY TÍNH ----- */
       {
         id: 'b4-1',
         topic: 'bai-4',
-        tag: 'Bài 4: Làm việc với máy tính • Mức 1',
-        question: 'Tư thế ngồi nào dưới đây là ĐÚNG khi làm việc với máy tính?',
+        tag: 'Bài 4: Làm việc với máy tính',
+        question: 'Khi ngồi sử dụng máy tính, tư thế nào dưới đây là ĐÚNG?',
         options: [
-          'A. Ngồi cúi sát màn hình để nhìn rõ chữ',
-          'B. Ngồi thẳng lưng, vai thả lỏng, mắt ngang tầm màn hình',
-          'C. Ngồi nghiêng người, gác chân lên bàn',
-          'D. Ngồi thật xa màn hình, vươn cổ nhìn tới trước'
+          'Cúi sát màn hình, gác hai chân lên ghế',
+          'Ngồi thẳng lưng, hai chân đặt trên mặt sàn',
+          'Nằm trên bàn, để hai chân lên bàn',
+          'Ngồi lệch người sang một bên và co chân lên ghế'
         ],
         correctIdx: 1,
-        explain: 'Ngồi thẳng lưng, mắt ngang tầm và cách màn hình 50–80 cm giúp bảo vệ mắt và cột sống.'
+        explain: 'Khi dùng máy tính, em cần ngồi thẳng lưng, hai chân đặt thoải mái trên mặt sàn.'
       },
       {
         id: 'b4-2',
         topic: 'bai-4',
-        tag: 'Bài 4: Làm việc với máy tính • Mức 1',
-        question: 'Thao tác nhấn nhanh 2 lần liên tiếp vào nút trái chuột rồi thả ngón tay ra được gọi là gì?',
+        tag: 'Bài 4: Làm việc với máy tính',
+        question: 'Quan sát các biểu tượng trên màn hình nền. Để mở phần mềm Microsoft Word và thư mục Toán, em lần lượt nháy đúp chuột vào biểu tượng nào?',
+        visualType: 'desktop-icons',
         options: [
-          'A. Nháy chuột',
-          'B. Nháy nút phải chuột',
-          'C. Nháy đúp chuột',
-          'D. Kéo thả chuột'
+          'Hình 1 và Hình 2',
+          'Hình 2 và Hình 3',
+          'Hình 3 và Hình 2',
+          'Hình 1 và Hình 4'
         ],
         correctIdx: 2,
-        explain: 'Nhấn nhanh 2 lần liên tiếp nút trái chuột gọi là nháy đúp chuột (thường dùng để mở phần mềm hoặc tệp).'
+        explain: 'Microsoft Word có biểu tượng chữ W màu xanh (Hình 3); thư mục Toán có biểu tượng thư mục màu vàng (Hình 2).'
       },
       {
         id: 'b4-3',
         topic: 'bai-4',
-        tag: 'Bài 4: Làm việc với máy tính • Mức 2',
-        question: 'Nếu tay đang bị ướt hoặc thấy dây điện máy tính bị hở vỏ nhựa, em nên làm gì để đảm bảo an toàn?',
+        tag: 'Bài 4: Làm việc với máy tính',
+        question: 'Phát biểu nào dưới đây là ĐÚNG khi làm việc với máy tính?',
         options: [
-          'A. Lau khô tay sơ qua rồi tự quấn dây điện lại',
-          'B. Không chạm vào dây điện hay máy tính và báo ngay cho người lớn',
-          'C. Dùng khăn ướt lau chỗ dây bị hở',
-          'D. Vẫn bật máy tính dùng bình thường'
+          'Kéo thả chuột là giữ nút trái, di chuyển chuột rồi thả tay',
+          'Khi dùng máy tính, em nên đưa mắt thật sát màn hình để nhìn rõ hơn',
+          'Kéo thả chuột là nhấn nút phải chuột một lần rồi thả ngay',
+          'Khi sử dụng máy tính, em nên đặt hai chân lên bàn'
         ],
-        correctIdx: 1,
-        explain: 'Tuyệt đối không chạm vào thiết bị điện khi tay ướt hoặc dây bị hở; phải báo ngay cho thầy cô hoặc bố mẹ.'
+        correctIdx: 0,
+        explain: 'Kéo thả chuột là giữ nút trái chuột, di chuyển chuột đến vị trí mới rồi thả tay; không được đưa mắt sát màn hình.'
+      },
+      {
+        id: 'b4-4',
+        topic: 'bai-4',
+        tag: 'Bài 4: Làm việc với máy tính',
+        question: 'Bạn Bình ngồi cúi lưng, lệch người và để mắt rất gần màn hình máy tính. Tư thế này gây tác hại gì và cần sửa thế nào?',
+        options: [
+          'Giúp gõ phím nhanh hơn; chỉ cần kê thêm gối dưới tay',
+          'Không gây hại gì cho sức khỏe; có thể giữ nguyên tư thế đó',
+          'Chỉ làm mỏi tay; cần ngồi gần màn hình hơn nữa',
+          'Gây mỏi mắt, cận thị, đau hoặc cong vẹo cột sống; cần ngồi thẳng lưng, cách màn hình 50–80 cm'
+        ],
+        correctIdx: 3,
+        explain: 'Ngồi gần và cúi lưng/lệch người dễ gây mỏi mắt, cận thị, đau hoặc cong vẹo cột sống; cần ngồi thẳng lưng, mắt cách màn hình khoảng 50–80 cm.'
       },
 
-      /* ----- BÀI 5: SỬ DỤNG BÀN PHÍM (MỨC 1) ----- */
+      /* ----- BÀI 5: SỬ DỤNG BÀN PHÍM ----- */
       {
         id: 'b5-1',
         topic: 'bai-5',
-        tag: 'Bài 5: Sử dụng bàn phím • Mức 1',
-        question: 'Trên hàng phím cơ sở, hai phím có gai giúp em đặt đúng hai ngón tay trỏ là hai phím nào?',
+        tag: 'Bài 5: Sử dụng bàn phím',
+        question: 'Quan sát hình bàn phím dưới đây. Hai phím F và J (được khoanh tròn) nằm ở hàng phím nào?',
+        visualType: 'keyboard-fj',
         options: [
-          'A. Phím A và S',
-          'B. Phím F và J',
-          'C. Phím G và H',
-          'D. Phím K và L'
+          'Hàng phím trên',
+          'Hàng phím cơ sở',
+          'Hàng phím dưới',
+          'Hàng phím số'
         ],
         correctIdx: 1,
-        explain: 'Hai phím F và J nằm trên hàng phím cơ sở và có gai nổi để đặt hai ngón tay trỏ.'
+        explain: 'Hai phím có gai F và J nằm ở hàng phím cơ sở (hàng chứa các phím A, S, D, F, G, H, J, K, L, ;).'
       },
       {
         id: 'b5-2',
         topic: 'bai-5',
-        tag: 'Bài 5: Sử dụng bàn phím • Mức 1',
-        question: 'Hàng phím chứa các phím A, S, D, F, G, H, J, K, L, ; được gọi là hàng phím nào?',
+        tag: 'Bài 5: Sử dụng bàn phím',
+        question: 'Khi đặt tay ở vị trí xuất phát trên bàn phím, hai ngón tay trỏ của em đặt trên hai phím nào?',
         options: [
-          'A. Hàng phím số',
-          'B. Hàng phím trên',
-          'C. Hàng phím cơ sở',
-          'D. Hàng phím dưới'
+          'Phím F và phím J',
+          'Phím Q và phím P',
+          'Phím Z và phím M',
+          'Phím A và phím L'
         ],
-        correctIdx: 2,
-        explain: 'Hàng phím chứa A, S, D, F, G, H, J, K, L, ; là hàng phím cơ sở (vị trí xuất phát của các ngón tay).'
-      },
-      {
-        id: 'b5-3',
-        topic: 'bai-5',
-        tag: 'Bài 5: Sử dụng bàn phím • Mức 1',
-        question: 'Khi đặt tay đúng chuẩn trên hàng phím cơ sở, hai ngón tay cái của em đặt lên phím nào?',
-        options: [
-          'A. Phím Enter',
-          'B. Phím Shift',
-          'C. Phím cách (Space)',
-          'D. Phím Backspace'
-        ],
-        correctIdx: 2,
-        explain: 'Hai ngón tay cái luôn đặt nhẹ lên phím cách (Space) ở hàng phím dưới cùng.'
+        correctIdx: 0,
+        explain: 'Ở vị trí xuất phát, hai ngón tay trỏ đặt trên hai phím có gai là F và J.'
       },
 
-      /* ----- BÀI 6: KHÁM PHÁ THÔNG TIN TRÊN INTERNET (MỨC 2 & MỨC 3) ----- */
+      /* ----- BÀI 6: KHÁM PHÁ THÔNG TIN TRÊN INTERNET ----- */
       {
         id: 'b6-1',
         topic: 'bai-6',
-        tag: 'Bài 6: Thông tin trên Internet • Mức 2',
-        question: 'Nội dung nào dưới đây trên Internet là PHÙ HỢP với học sinh lớp 3?',
+        tag: 'Bài 6: Thông tin trên Internet',
+        question: 'Nhận xét nào dưới đây là ĐÚNG về việc tìm và xem thông tin trên Internet?',
         options: [
-          'A. Video hướng dẫn gấp giấy thủ công và bài học tiếng Anh thiếu nhi',
-          'B. Trang web có hình ảnh bạo lực, rùng rợn',
-          'C. Lời mời nhập mật khẩu tài khoản ngân hàng của bố mẹ để nhận quà',
-          'D. Tin nhắn người lạ rủ gặp mặt riêng ngoài cổng trường'
+          'Video có cảnh đánh nhau đáng sợ là nội dung phù hợp để học sinh xem giải trí',
+          'Học sinh nên xem mọi video xuất hiện trên Internet, kể cả video không phù hợp lứa tuổi',
+          'Em có thể tìm bài hát thiếu nhi và video hướng dẫn vẽ tranh thiếu nhi trên Internet',
+          'Không thể tìm các nội dung học tập và thiếu nhi trên Internet'
         ],
-        correctIdx: 0,
-        explain: 'Nội dung học tập, thủ công, thiếu nhi là lành mạnh và phù hợp với lứa tuổi học sinh lớp 3.'
+        correctIdx: 2,
+        explain: 'Bài hát thiếu nhi và video hướng dẫn vẽ tranh là nội dung lành mạnh, phù hợp lứa tuổi; không xem video đánh nhau hay nội dung không phù hợp.'
       },
       {
         id: 'b6-2',
         topic: 'bai-6',
-        tag: 'Bài 6: Thông tin trên Internet • Mức 3',
-        question: 'Khi đang xem bài học trên Internet, bỗng hiện ra trang web có hình ảnh lạ, không phù hợp lứa tuổi, em nên làm gì?',
+        tag: 'Bài 6: Thông tin trên Internet',
+        question: 'Khi đang tìm video học tập trên Internet, em thấy một video có hình ảnh đáng sợ và bạn bên cạnh rủ em mở xem tiếp. Em nên làm hai việc nào?',
         options: [
-          'A. Bấm vào xem thử cho biết',
-          'B. Chia sẻ cho bạn cùng xem',
-          'C. Nhập tên và số điện thoại của mình vào',
-          'D. Đóng ngay trang web và báo cho bố mẹ hoặc thầy cô'
+          'Mở xem tiếp cùng bạn cho đỡ sợ rồi lưu về máy',
+          'Bấm chia sẻ video đó cho nhiều bạn khác trong lớp cùng xem',
+          'Để nguyên màn hình đó rồi tự tìm thêm các video tương tự',
+          'Không mở xem tiếp, đóng hoặc rời khỏi nội dung đó; báo ngay cho thầy cô hoặc người lớn đáng tin cậy'
         ],
         correctIdx: 3,
-        explain: 'Khi gặp nội dung không phù hợp hoặc đáng ngờ trên Internet, cần đóng ngay và báo cho người lớn.'
+        explain: 'Khi gặp video có hình ảnh đáng sợ, cần không mở xem tiếp, đóng/rời khỏi nội dung và báo ngay cho thầy cô hoặc người lớn.'
       },
       {
         id: 'b6-3',
         topic: 'bai-6',
-        tag: 'Bài 6: Thông tin trên Internet • Mức 3',
-        question: 'Màn hình hiện tin nhắn lạ báo “Em trúng thưởng xe đạp, hãy bấm vào link và gửi địa chỉ nhà ngay!”. Em nên xử lí thế nào?',
+        tag: 'Bài 6: Thông tin trên Internet',
+        question: 'Một người trên mạng gửi cho em thông tin lạ và bảo em chia sẻ ngay cho các bạn, nhưng em chưa biết thông tin đó có đúng không. Em nên làm gì?',
         options: [
-          'A. Bấm vào link và điền địa chỉ nhà để nhận quà',
-          'B. Gửi ảnh thẻ học sinh cho người gửi tin nhắn',
-          'C. Không bấm vào link, không cung cấp thông tin cá nhân và báo người lớn',
-          'D. Chuyển tiếp link đó cho cả lớp cùng bấm'
+          'Chia sẻ ngay cho cả lớp kẻo bị trễ',
+          'Không chia sẻ vội; hỏi người lớn hoặc kiểm tra lại nguồn thông tin',
+          'Gửi lại địa chỉ nhà và số điện thoại cho người đó để hỏi thêm',
+          'Gửi tiếp thông tin đó cho người thân mà không cần kiểm tra'
         ],
-        correctIdx: 2,
-        explain: 'Tin nhắn trúng thưởng đòi thông tin cá nhân là dấu hiệu lừa đảo; không bấm link và báo ngay cho người lớn.'
+        correctIdx: 1,
+        explain: 'Với thông tin lạ chưa rõ đúng sai, tuyệt đối không chia sẻ vội mà cần hỏi người lớn hoặc kiểm tra nguồn tin.'
+      },
+      {
+        id: 'b6-4',
+        topic: 'bai-6',
+        tag: 'Bài 6: Thông tin trên Internet',
+        question: 'Một trang web hiện hình ảnh đáng sợ khi em đang tìm bài học và bạn muốn em gửi hình đó cho bạn. Em nên xử lí thế nào?',
+        options: [
+          'Không gửi hình, đóng trang web đó lại và báo cho người lớn hoặc giáo viên',
+          'Chụp lại hình ảnh đó rồi gửi ngay cho bạn xem',
+          'Bấm vào hình ảnh đáng sợ để xem trang web mở ra gì nữa',
+          'Tải hình ảnh đó về lưu vào thư mục học tập'
+        ],
+        correctIdx: 0,
+        explain: 'Không gửi hay phát tán hình ảnh đáng sợ; cần đóng trang web ngay và báo cho người lớn hoặc giáo viên.'
       },
 
-      /* ----- BÀI 7: SẮP XẾP ĐỂ DỄ TÌM (MỨC 1) ----- */
+      /* ----- BÀI 7: SẮP XẾP ĐỂ DỄ TÌM ----- */
       {
         id: 'b7-1',
         topic: 'bai-7',
-        tag: 'Bài 7: Sắp xếp để dễ tìm • Mức 1',
-        question: 'Vì sao chúng ta nên sắp xếp sách vở, đồ dùng học tập theo từng nhóm gọn gàng?',
+        tag: 'Bài 7: Sắp xếp để dễ tìm',
+        question: 'Cách sắp xếp nào giúp em dễ tìm đồ dùng học tập nhất?',
         options: [
-          'A. Để chiếc cặp nặng hơn',
-          'B. Để tìm kiếm nhanh hơn và dễ dàng hơn khi cần',
-          'C. Để không cần dùng đến sách vở nữa',
-          'D. Để giấu đồ dùng đi cho khó thấy'
+          'Để tất cả đồ dùng lẫn lộn vào chung một chỗ',
+          'Để mỗi đồ dùng ở một nơi bất kì',
+          'Xếp đồ dùng theo từng nhóm và để đúng vị trí',
+          'Để rải rác đồ dùng khắp mặt bàn và dưới ghế'
         ],
-        correctIdx: 1,
-        explain: 'Sắp xếp hợp lí theo nhóm giúp tìm kiếm đồ vật, thông tin nhanh chóng và dễ dàng hơn.'
+        correctIdx: 2,
+        explain: 'Xếp đồ dùng theo từng nhóm có đặc điểm chung và để đúng vị trí giúp em tìm nhanh và dễ dàng hơn.'
       },
       {
         id: 'b7-2',
         topic: 'bai-7',
-        tag: 'Bài 7: Sắp xếp để dễ tìm • Mức 1',
-        question: 'Muốn sắp xếp sách trong thư viện lớp học cho dễ tìm, cách phân loại nào dưới đây là hợp lí nhất?',
+        tag: 'Bài 7: Sắp xếp để dễ tìm',
+        question: 'Để dễ tìm sách khi cần đọc, em nên làm gì?',
         options: [
-          'A. Xếp lẫn lộn tất cả vào chung một thùng lớn',
-          'B. Chia theo từng nhóm: Sách giáo khoa, Truyện tranh, Sách tham khảo',
-          'C. Để rải rác khắp các góc lớp',
-          'D. Chỉ xếp theo màu giấy bên trong trang sách'
+          'Xếp sách theo từng loại',
+          'Để sách lộn xộn trên giá',
+          'Giấu sách dưới bàn',
+          'Xếp lẫn sách với đồ chơi trong cùng một thùng'
         ],
-        correctIdx: 1,
-        explain: 'Phân loại theo đặc điểm chung (loại sách) giúp dễ dàng tìm đúng quyển sách cần đọc.'
-      },
-      {
-        id: 'b7-3',
-        topic: 'bai-7',
-        tag: 'Bài 7: Sắp xếp để dễ tìm • Mức 1',
-        question: 'Trong tủ lạnh nhà em, cách sắp xếp nào hợp lí để mẹ tìm thực phẩm nhanh nhất?',
-        options: [
-          'A. Bỏ lẫn thịt cá sống, rau củ và trái cây vào chung một túi',
-          'B. Chia riêng từng ngăn: thịt cá, rau củ, trái cây, đồ uống',
-          'C. Xếp chồng hết lên nhau ở một ngăn duy nhất',
-          'D. Bỏ tất cả đồ ăn ra ngoài bàn'
-        ],
-        correctIdx: 1,
-        explain: 'Chia từng ngăn theo nhóm thực phẩm cùng loại vừa sạch sẽ vừa giúp tìm kiếm rất nhanh.'
+        correctIdx: 0,
+        explain: 'Xếp sách theo từng loại (sách giáo khoa, truyện, sách tham khảo...) giúp tìm đúng quyển sách rất nhanh.'
       },
 
-      /* ----- BÀI 8: SƠ ĐỒ HÌNH CÂY. TỔ CHỨC THÔNG TIN TRONG MÁY TÍNH (MỨC 3) ----- */
+      /* ----- BÀI 8: SƠ ĐỒ HÌNH CÂY. TỔ CHỨC THÔNG TIN TRONG MÁY TÍNH ----- */
       {
         id: 'b8-1',
         topic: 'bai-8',
-        tag: 'Bài 8: Sơ đồ hình cây • Mức 3',
-        question: 'Để tổ chức gọn gàng các tệp học tập trên máy tính theo sơ đồ hình cây, trong thư mục Hoc_Tap em nên tạo các thư mục con nào?',
+        tag: 'Bài 8: Sơ đồ hình cây',
+        question: 'Lan lập sơ đồ hình cây cho góc học tập gồm: bút chì, bút mực, vở Toán, vở Tiếng Việt. Từ nút “Đồ dùng học tập” nên chia thành 2 nhánh nào và nhánh “Vở” gồm các nhánh con nào?',
         options: [
-          'A. Lưu tất cả lẫn lộn ngoài màn hình nền',
-          'B. Tạo các thư mục con theo từng môn: Toan, Tieng_Viet, Tin_Hoc',
-          'C. Tạo 10 thư mục trống có tên giống hệt nhau',
-          'D. Đặt tất cả bài tập vào thư mục Tro_Choi'
+          'Hai nhánh “Bút chì” và “Vở Toán”; nhánh “Vở” gồm “Bút chì, bút mực”',
+          'Hai nhánh “Bút” và “Vở”; nhánh “Vở” gồm “Vở Toán, vở Tiếng Việt”',
+          'Hai nhánh “Vở” và “Bàn”; nhánh “Vở” gồm “Bút mực, vở Toán”',
+          'Hai nhánh “Bút” và “Vở”; nhánh “Vở” gồm “Bút chì, bút mực”'
         ],
         correctIdx: 1,
-        explain: 'Chia thư mục Hoc_Tap thành các nhánh con theo từng môn giống sơ đồ hình cây giúp tìm bài cực nhanh.'
+        explain: 'Từ nút “Đồ dùng học tập” chia thành hai nhánh “Bút” và “Vở”; trong đó nhánh “Vở” gồm hai nhánh con là “Vở Toán” và “Vở Tiếng Việt”.'
       },
       {
         id: 'b8-2',
         topic: 'bai-8',
-        tag: 'Bài 8: Sơ đồ hình cây • Mức 3',
-        question: 'Sơ đồ hình cây phân loại “Con vật” có 2 nhánh: “Sống trên cạn” và “Sống dưới nước”. Nhánh “Sống dưới nước” nên chứa nhóm nào?',
+        tag: 'Bài 8: Sơ đồ hình cây',
+        question: 'Minh lập sơ đồ hình cây cho đồ chơi gồm: ô tô, tàu hỏa, gấu bông, thỏ bông. Từ nút “Đồ chơi”, Minh nên chia thành hai nhánh nào?',
         options: [
-          'A. Con voi, con mèo, con gà',
-          'B. Cá heo, con tôm, bạch tuộc',
-          'C. Con chó, cá mập, con ngựa',
-          'D. Sư tử, con thỏ, con cua'
+          'Ô tô và gấu bông',
+          'Tàu hỏa và thỏ bông',
+          'Ô tô và thỏ bông',
+          'Đồ chơi xe và thú bông'
         ],
-        correctIdx: 1,
-        explain: 'Cá heo, con tôm và bạch tuộc đều sống dưới nước nên bố trí vào cùng nhánh “Sống dưới nước” là hợp lí.'
+        correctIdx: 3,
+        explain: 'Ô tô, tàu hỏa thuộc nhóm “Đồ chơi xe”; gấu bông, thỏ bông thuộc nhóm “Thú bông” nên chia thành 2 nhánh “Đồ chơi xe” và “Thú bông” là hợp lí nhất.'
       },
       {
         id: 'b8-3',
         topic: 'bai-8',
-        tag: 'Bài 8: Sơ đồ hình cây • Mức 3',
-        question: 'Trong sơ đồ hình cây “Đồ dùng học tập” gồm 2 nhánh “Sách vở” và “Dụng cụ viết – vẽ”. Món nào xếp vào nhánh “Dụng cụ viết – vẽ” là ĐÚNG?',
+        tag: 'Bài 8: Sơ đồ hình cây',
+        question: 'Trong sơ đồ hình cây đồ chơi của Minh (gồm ô tô, tàu hỏa, gấu bông, thỏ bông), nhánh “Thú bông” nên có những nhánh con nào?',
         options: [
-          'A. Sách Tin học 3',
-          'B. Vở ô li',
-          'C. Bút chì và bút màu',
-          'D. Truyện cổ tích'
+          'Ô tô, tàu hỏa',
+          'Ô tô, gấu bông',
+          'Gấu bông, thỏ bông',
+          'Tàu hỏa, thỏ bông'
         ],
         correctIdx: 2,
-        explain: 'Bút chì và bút màu thuộc nhóm “Dụng cụ viết – vẽ”, còn sách và vở thuộc nhánh “Sách vở”.'
+        explain: 'Gấu bông và thỏ bông đều là thú bông nên là hai nhánh con của nhánh “Thú bông”.'
       }
     ]
   },

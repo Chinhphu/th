@@ -743,42 +743,36 @@
         .funnel-num { font-size: 2rem; font-weight: 900; color: var(--k3-primary-dark); }
         .funnel-lbl { font-size: 1.05rem; font-weight: 800; color: #334155; margin-top: 4px; }
 
-        /* ================= SLIDE 4: ÔN BÀI THI CUỐI HỌC KÌ I ================= */
-        .exam-team-strip {
+        /* ================= SLIDE 4: ÔN TẬP CUỐI HKI — VOTE SONG SONG CÁC TỔ ================= */
+        .exam-q-strip {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
             margin-bottom: 14px;
         }
-        .exam-team-chip {
-            padding: 8px 14px;
-            border-radius: 12px;
-            border: 2.5px solid #cbd5e1;
+        .exam-q-pill {
+            min-width: 40px;
+            height: 36px;
+            padding: 0 9px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
             background: #f8fafc;
             color: #334155;
             font-weight: 900;
-            font-size: 0.98rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: transform 0.14s ease, border-color 0.14s ease;
+            font-size: 0.96rem;
+            transition: transform 0.12s ease, border-color 0.12s ease;
         }
-        .exam-team-chip:hover { transform: translateY(-2px); border-color: var(--k3-primary); }
-        .exam-team-chip.active {
-            background: #eff6ff;
-            border-color: var(--k3-primary);
-            color: var(--k3-primary-dark);
-            box-shadow: 0 3px 0 var(--k3-primary-dark);
-        }
-        .exam-team-chip.done-ok {
+        .exam-q-pill:hover { transform: translateY(-1px); border-color: var(--k3-primary); }
+        .exam-q-pill.done {
             background: #dcfce7;
             border-color: #16a34a;
             color: #14532d;
         }
-        .exam-team-chip.done-wrong {
-            background: #fee2e2;
-            border-color: #dc2626;
-            color: #7f1d1d;
+        .exam-q-pill.active {
+            background: var(--k3-primary);
+            border-color: var(--k3-primary-dark);
+            color: #ffffff;
+            box-shadow: 0 3px 0 var(--k3-primary-dark);
         }
         .exam-card {
             background: #f8fafc;
@@ -787,12 +781,133 @@
             padding: 18px 22px;
         }
         .exam-question-text {
-            font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+            font-size: clamp(1.22rem, 1.75vw, 1.46rem);
             font-weight: 900;
             color: var(--k3-navy);
             line-height: 1.45;
-            margin: 8px 0 14px;
+            margin: 10px 0 14px;
         }
+        .exam-visual-box {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin: 0 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .exam-icon-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px 16px;
+            min-width: 112px;
+        }
+        .exam-icon-badge {
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            background: #dbeafe;
+            border-radius: 999px;
+            padding: 2px 10px;
+        }
+        .q-opts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0 0 14px;
+        }
+        .q-opt-card {
+            border: 2.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 13px 16px;
+            background: #ffffff;
+            font-weight: 800;
+            font-size: 1.12rem;
+            line-height: 1.45;
+            color: var(--k3-navy);
+            transition: border-color 0.16s ease, background 0.16s ease;
+        }
+        .q-opt-card.correct {
+            border-color: #16a34a;
+            background: #dcfce7;
+            color: #14532d;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+        }
+        .team-vote-panel {
+            background: #ffffff;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 13px 16px;
+        }
+        .team-vote-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .team-vote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .team-vote-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 13px;
+            padding: 8px 11px;
+            font-weight: 900;
+            font-size: 1.02rem;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .team-vote-row.ok { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+        .team-vote-row.bad { border-color: #dc2626; background: #fee2e2; color: #7f1d1d; }
+        .team-vote-row.need-pick {
+            border-color: #dc2626;
+            background: #fef2f2;
+            animation: shakeAnim 0.4s ease;
+        }
+        .vote-btns { display: flex; gap: 5px; }
+        .vote-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 900;
+            font-size: 0.96rem;
+            transition: transform 0.12s ease, background 0.12s ease;
+        }
+        .vote-btn:hover { background: #cbd5e1; transform: translateY(-1px); }
+        .vote-btn.picked {
+            background: var(--k3-primary);
+            color: #ffffff;
+            box-shadow: 0 2px 0 var(--k3-primary-dark);
+        }
+        .vote-btn:disabled { opacity: 0.45; }
+        .vote-btn.picked:disabled { opacity: 1; }
+        .vote-res-badge {
+            font-size: 0.9rem;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .vote-res-badge.ok { background: #16a34a; color: #ffffff; }
+        .vote-res-badge.bad { background: #dc2626; color: #ffffff; }
         .exam-feedback {
             margin-top: 14px;
             padding: 14px 18px;
@@ -1209,23 +1324,17 @@
                 </div>
             </section>
 
-            <!-- ================= SLIDE 4: ÔN BÀI THI CUỐI HỌC KÌ I (MỖI TỔ 1 CÂU TRẮC NGHIỆM) ================= -->
+            <!-- ================= SLIDE 4: ÔN BÀI THI CUỐI HỌC KÌ I (MỖI TỔ VOTE SONG SONG) ================= -->
             <section class="slide-view" id="slide-4">
                 <div class="stage-card">
                     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                        <div class="sgk-badge" id="examRoundBadge" style="margin:0;">📝 ÔN BÀI THI CUỐI HỌC KÌ I • VÒNG 1 • KHO 24 CÂU</div>
-                        <button type="button" class="btn-mini-ctrl" style="flex:0 0 auto;" onclick="startNextExamRound()">🔄 Vòng câu mới</button>
+                        <div class="sgk-badge" id="examRoundBadge" style="margin:0;">📝 ÔN TẬP CUỐI HỌC KÌ I • ĐÃ CHẤM 0/24 CÂU</div>
+                        <button type="button" class="btn-mini-ctrl" style="flex:0 0 auto;" onclick="pickRandomExamQuestion()">🔀 Chọn câu ngẫu nhiên</button>
                     </div>
                     <h2 class="slide-title">📝 Ôn Tập Cuối Học Kì I</h2>
-                    <p class="lead-text">Mỗi tổ trả lời 1 câu trắc nghiệm ngẫu nhiên bám theo ma trận đề kiểm tra (Đúng <strong>+100 Xu</strong>). Hết vòng có thể bấm ôn tiếp vòng mới từ kho 24 câu!</p>
+                    <p class="lead-text">🖐️ Cả lớp giơ <strong>1–2–3–4 ngón tay</strong> tương ứng <strong>A–B–C–D</strong>. Mỗi tổ cùng chọn đáp án bằng cách vote rồi mở đáp án tính điểm song song (Đúng <strong>+100 Xu / tổ</strong>)!</p>
 
-                    <div class="exam-team-strip" id="examTeamStrip"></div>
-
-                    <div class="student-bar" id="examStudentBar">
-                        <span class="student-bar-label">🙋 Ôn bài thi • <span class="turn-pill" id="examTurnPill">Tổ 1</span></span>
-                        <select class="student-select" id="sel-exam"></select>
-                        <button class="btn-gacha" type="button" onclick="openGachaModal('sel-exam', true)" title="Bốc thăm ngẫu nhiên / Gọi tên">🎲</button>
-                    </div>
+                    <div class="exam-q-strip" id="examQuestionStrip"></div>
 
                     <div id="examWorkspace"></div>
 
@@ -1412,11 +1521,10 @@
                 exploreItemIds: [],
                 explorePlaced: {},
                 explorePickedItemId: '',
-                /* Slide 4: Ôn bài thi (kho 24 câu, mỗi tổ 1 câu/vòng) */
-                examRound: 1,
-                examUsedIds: [],
-                examTeamQuestions: {},
-                examResults: {},
+                /* Slide 4: Ôn tập cuối HKI — Vote song song cho tất cả các tổ */
+                examQuestionIdx: 0,
+                examVotes: {},      // { [questionId]: { [teamId]: optIdx } }
+                examGraded: {},     // { [questionId]: { choices: { [teamId]: optIdx }, correctTeamIds: [] } }
                 /* Slide 5 */
                 summaryRevealed: [false, false, false],
                 summaryQuizResults: {},
@@ -1525,11 +1633,13 @@
                     delete state.animalStep1Placed;
                 }
                 ensureAnimalAssignments();
-                state.examRound = Math.max(1, Number(state.examRound) || 1);
-                if (!Array.isArray(state.examUsedIds)) state.examUsedIds = [];
-                if (!state.examTeamQuestions || typeof state.examTeamQuestions !== 'object') state.examTeamQuestions = {};
-                if (!state.examResults || typeof state.examResults !== 'object') state.examResults = {};
-                ensureExamRoundQuestions();
+                const examTotal = QDATA.examReview.questions.length;
+                state.examQuestionIdx = Math.max(0, Math.min(examTotal - 1, Number(state.examQuestionIdx) || 0));
+                if (!state.examVotes || typeof state.examVotes !== 'object') state.examVotes = {};
+                if (!state.examGraded || typeof state.examGraded !== 'object') state.examGraded = {};
+                const validExamIds = new Set(QDATA.examReview.questions.map(q => q.id));
+                Object.keys(state.examVotes).forEach(qid => { if (!validExamIds.has(qid)) delete state.examVotes[qid]; });
+                Object.keys(state.examGraded).forEach(qid => { if (!validExamIds.has(qid)) delete state.examGraded[qid]; });
                 if (!Array.isArray(state.summaryRevealed) || state.summaryRevealed.length !== 3) {
                     state.summaryRevealed = [false, false, false];
                 }
@@ -1635,7 +1745,7 @@
             function syncTurnPills() {
                 const team = getActiveTeam();
                 if (!team) return;
-                ['animalTurnPill', 'examTurnPill', 'summaryTurnPill'].forEach(id => {
+                ['animalTurnPill', 'summaryTurnPill'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.textContent = team.name;
                 });
@@ -1646,7 +1756,7 @@
                 state.activeTeamIdx = idx;
                 state.explorePickedItemId = '';
                 editingTeamIdx = null;
-                ['sel-animal', 'sel-exam', 'sel-summary'].forEach(id => {
+                ['sel-animal', 'sel-summary'].forEach(id => {
                     const select = document.getElementById(id);
                     if (select) select.value = '';
                 });
@@ -1776,7 +1886,7 @@
             }
 
             function populateAllStudentSelects() {
-                ['sel-warmup-1', 'sel-animal', 'sel-exam', 'sel-recall', 'sel-summary'].forEach(id => {
+                ['sel-warmup-1', 'sel-animal', 'sel-recall', 'sel-summary'].forEach(id => {
                     const el = document.getElementById(id);
                     if (!el) return;
                     const prev = el.value;
@@ -2151,245 +2261,309 @@
                 saveState();
             }
 
-            /* ================= SLIDE 4: ÔN BÀI THI CUỐI HỌC KÌ I (KHO 24 CÂU — MỖI TỔ 1 CÂU/VÒNG) ================= */
-            function getExamQuestionMap() {
-                return new Map(QDATA.examReview.questions.map(q => [q.id, q]));
-            }
+            /* ================= SLIDE 4: ÔN TẬP CUỐI HKI — VOTE SONG SONG CÁC TỔ ================= */
+            const EXAM_LETTERS = ['A', 'B', 'C', 'D'];
 
-            function pickExamQuestionForTeam(teamId, excludeTopics) {
-                const allQuestions = QDATA.examReview.questions;
-                const validIds = new Set(allQuestions.map(q => q.id));
-                state.examUsedIds = state.examUsedIds.filter(id => validIds.has(id));
+            function renderExamVisual(visualType) {
+                if (!visualType) return '';
+                if (visualType === 'desktop-parts') {
+                    return `
+                        <div class="exam-visual-box" aria-label="Sơ đồ 4 bộ phận cơ bản của máy tính để bàn đánh số từ 1 đến 4">
+                            <svg viewBox="0 0 460 175" width="430" height="162" role="img" aria-label="Máy tính để bàn: 1 Màn hình, 2 Thân máy, 3 Bàn phím, 4 Chuột">
+                                <!-- 1. Màn hình -->
+                                <rect x="78" y="18" width="150" height="94" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                                <rect x="88" y="27" width="130" height="72" rx="4" fill="#38bdf8"/>
+                                <path d="M88 84 L126 60 L158 79 L186 52 L218 78 L218 99 L88 99 Z" fill="#0284c7" opacity="0.55"/>
+                                <rect x="142" y="112" width="22" height="14" fill="#64748b"/>
+                                <rect x="120" y="124" width="66" height="8" rx="4" fill="#475569"/>
+                                <!-- 2. Thân máy -->
+                                <rect x="252" y="16" width="66" height="122" rx="8" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+                                <rect x="262" y="28" width="46" height="10" rx="3" fill="#64748b"/>
+                                <rect x="262" y="45" width="46" height="8" rx="3" fill="#64748b"/>
+                                <circle cx="285" cy="96" r="11" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+                                <circle cx="285" cy="96" r="4" fill="#38bdf8"/>
+                                <!-- 3. Bàn phím -->
+                                <polygon points="82,140 226,140 238,162 70,162" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+                                <g fill="#cbd5e1">
+                                    <rect x="86" y="144" width="14" height="5" rx="1"/><rect x="103" y="144" width="14" height="5" rx="1"/><rect x="120" y="144" width="14" height="5" rx="1"/>
+                                    <rect x="137" y="144" width="14" height="5" rx="1"/><rect x="154" y="144" width="14" height="5" rx="1"/><rect x="171" y="144" width="14" height="5" rx="1"/>
+                                    <rect x="188" y="144" width="14" height="5" rx="1"/><rect x="205" y="144" width="16" height="5" rx="1"/>
+                                    <rect x="82" y="152" width="22" height="5" rx="1"/><rect x="108" y="152" width="76" height="5" rx="1"/><rect x="188" y="152" width="36" height="5" rx="1"/>
+                                </g>
+                                <!-- 4. Chuột -->
+                                <rect x="268" y="142" width="38" height="22" rx="11" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+                                <line x1="287" y1="142" x2="287" y2="153" stroke="#e0f2fe" stroke-width="2"/>
+                                <rect x="285" y="145" width="4" height="6" rx="2" fill="#facc15"/>
+                                <!-- Callouts 1, 2, 3, 4 -->
+                                <line x1="48" y1="36" x2="78" y2="48" stroke="#ea580c" stroke-width="2.5"/>
+                                <rect x="16" y="20" width="32" height="30" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+                                <text x="32" y="41" text-anchor="middle" font-size="18" font-weight="900" fill="#c2410c">1</text>
 
-                const assignedOtherIds = new Set(
-                    Object.entries(state.examTeamQuestions)
-                        .filter(([tid]) => Number(tid) !== Number(teamId))
-                        .map(([, qid]) => qid)
-                );
+                                <line x1="350" y1="34" x2="318" y2="46" stroke="#ea580c" stroke-width="2.5"/>
+                                <rect x="350" y="18" width="32" height="30" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+                                <text x="366" y="39" text-anchor="middle" font-size="18" font-weight="900" fill="#c2410c">2</text>
 
-                let pool = allQuestions.filter(q => !assignedOtherIds.has(q.id) && !state.examUsedIds.includes(q.id));
-                if (pool.length === 0) {
-                    state.examUsedIds = Array.from(assignedOtherIds);
-                    pool = allQuestions.filter(q => !assignedOtherIds.has(q.id));
+                                <line x1="48" y1="148" x2="74" y2="150" stroke="#ea580c" stroke-width="2.5"/>
+                                <rect x="16" y="132" width="32" height="30" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+                                <text x="32" y="153" text-anchor="middle" font-size="18" font-weight="900" fill="#c2410c">3</text>
+
+                                <line x1="350" y1="150" x2="306" y2="152" stroke="#ea580c" stroke-width="2.5"/>
+                                <rect x="350" y="134" width="32" height="30" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+                                <text x="366" y="155" text-anchor="middle" font-size="18" font-weight="900" fill="#c2410c">4</text>
+                            </svg>
+                        </div>`;
                 }
-
-                const distinctTopicPool = excludeTopics && excludeTopics.size
-                    ? pool.filter(q => !excludeTopics.has(q.topic))
-                    : pool;
-                const candidates = distinctTopicPool.length > 0 ? distinctTopicPool : pool;
-                const chosen = candidates[Math.floor(Math.random() * candidates.length)] || allQuestions[0];
-
-                state.examTeamQuestions[teamId] = chosen.id;
-                if (!state.examUsedIds.includes(chosen.id)) {
-                    state.examUsedIds.push(chosen.id);
+                if (visualType === 'desktop-icons') {
+                    return `
+                        <div class="exam-visual-box" aria-label="4 biểu tượng trên màn hình nền">
+                            <div class="exam-icon-card">
+                                <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+                                    <rect x="6" y="8" width="52" height="48" rx="10" fill="#ea580c"/>
+                                    <rect x="28" y="16" width="22" height="32" rx="4" fill="#ffedd5"/>
+                                    <circle cx="39" cy="30" r="7" fill="#fb923c"/>
+                                    <text x="19" y="42" text-anchor="middle" font-size="26" font-weight="900" fill="#ffffff">P</text>
+                                </svg>
+                                <span class="exam-icon-badge">Hình 1</span>
+                            </div>
+                            <div class="exam-icon-card">
+                                <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+                                    <path d="M6 16 C6 12 9 10 13 10 L26 10 L31 16 L51 16 C55 16 58 19 58 23 L58 48 C58 52 55 54 51 54 L13 54 C9 54 6 52 6 48 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                                    <rect x="10" y="23" width="44" height="27" rx="4" fill="#fde68a"/>
+                                    <text x="32" y="42" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">Toán</text>
+                                </svg>
+                                <span class="exam-icon-badge">Hình 2</span>
+                            </div>
+                            <div class="exam-icon-card">
+                                <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+                                    <rect x="6" y="8" width="52" height="48" rx="10" fill="#2563eb"/>
+                                    <rect x="30" y="16" width="20" height="32" rx="4" fill="#dbeafe"/>
+                                    <line x1="34" y1="24" x2="46" y2="24" stroke="#2563eb" stroke-width="2.5"/>
+                                    <line x1="34" y1="32" x2="46" y2="32" stroke="#2563eb" stroke-width="2.5"/>
+                                    <line x1="34" y1="40" x2="43" y2="40" stroke="#2563eb" stroke-width="2.5"/>
+                                    <text x="19" y="41" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">W</text>
+                                </svg>
+                                <span class="exam-icon-badge">Hình 3</span>
+                            </div>
+                            <div class="exam-icon-card">
+                                <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+                                    <rect x="6" y="8" width="52" height="48" rx="10" fill="#16a34a"/>
+                                    <circle cx="32" cy="32" r="16" fill="#dcfce7"/>
+                                    <circle cx="25" cy="28" r="3.5" fill="#dc2626"/>
+                                    <circle cx="34" cy="23" r="3.5" fill="#f59e0b"/>
+                                    <circle cx="40" cy="31" r="3.5" fill="#2563eb"/>
+                                    <circle cx="32" cy="39" r="3.5" fill="#9333ea"/>
+                                </svg>
+                                <span class="exam-icon-badge">Hình 4</span>
+                            </div>
+                        </div>`;
                 }
-                return chosen;
-            }
-
-            function ensureExamRoundQuestions() {
-                const qMap = getExamQuestionMap();
-                const activeTeamIds = new Set(state.teams.map(t => String(t.id)));
-
-                Object.keys(state.examTeamQuestions).forEach(tid => {
-                    if (!activeTeamIds.has(String(tid)) || !qMap.has(state.examTeamQuestions[tid])) {
-                        delete state.examTeamQuestions[tid];
-                    }
-                });
-                Object.keys(state.examResults).forEach(tid => {
-                    const res = state.examResults[tid];
-                    if (!activeTeamIds.has(String(tid)) || !res || !qMap.has(res.questionId)) {
-                        delete state.examResults[tid];
-                    }
-                });
-
-                const usedTopicsInRound = new Set();
-                state.teams.forEach(t => {
-                    const qid = state.examTeamQuestions[t.id];
-                    if (qid && qMap.has(qid)) {
-                        usedTopicsInRound.add(qMap.get(qid).topic);
-                    }
-                });
-
-                state.teams.forEach(t => {
-                    if (!state.examTeamQuestions[t.id] || !qMap.has(state.examTeamQuestions[t.id])) {
-                        const chosen = pickExamQuestionForTeam(t.id, usedTopicsInRound);
-                        if (chosen) usedTopicsInRound.add(chosen.topic);
-                    }
-                });
-            }
-
-            function getActiveExamQuestion(team) {
-                ensureExamRoundQuestions();
-                const qMap = getExamQuestionMap();
-                return qMap.get(state.examTeamQuestions[team.id]) || QDATA.examReview.questions[0];
-            }
-
-            function findNextUnansweredExamTeam(startIndex) {
-                for (let offset = 0; offset < state.teams.length; offset++) {
-                    const idx = (startIndex + offset) % state.teams.length;
-                    if (!state.examResults[state.teams[idx].id]) return idx;
+                if (visualType === 'keyboard-fj') {
+                    const row1 = ['1','2','3','4','5','6','7','8','9','0'];
+                    const row2 = ['Q','W','E','R','T','Y','U','I','O','P'];
+                    const row3 = ['A','S','D','F','G','H','J','K','L',';'];
+                    const row4 = ['Z','X','C','V','B','N','M',',','.'];
+                    const drawRow = (keys, y, startX, highlightSet) => keys.map((k, i) => {
+                        const x = startX + i * 40;
+                        const isHL = highlightSet && highlightSet.has(k);
+                        return `
+                            <rect x="${x}" y="${y}" width="34" height="30" rx="6" fill="${isHL ? '#fef2f2' : '#334155'}" stroke="${isHL ? '#dc2626' : '#64748b'}" stroke-width="${isHL ? '3' : '1.5'}"/>
+                            <text x="${x + 17}" y="${y + 20}" text-anchor="middle" font-size="14" font-weight="900" fill="${isHL ? '#b91c1c' : '#f8fafc'}">${k}</text>
+                            ${isHL ? `<circle cx="${x + 17}" cy="${y + 15}" r="16" fill="none" stroke="#dc2626" stroke-width="2.5"/>` : ''}`;
+                    }).join('');
+                    return `
+                        <div class="exam-visual-box" aria-label="Bàn phím có khoanh tròn phím F và phím J">
+                            <svg viewBox="0 0 470 165" width="460" height="160" role="img" aria-label="Sơ đồ bàn phím khoanh tròn phím F và J">
+                                <rect x="4" y="4" width="462" height="157" rx="14" fill="#0f172a"/>
+                                ${drawRow(row1, 14, 24)}
+                                ${drawRow(row2, 50, 34)}
+                                ${drawRow(row3, 86, 44, new Set(['F', 'J']))}
+                                ${drawRow(row4, 122, 62)}
+                            </svg>
+                        </div>`;
                 }
-                return -1;
+                return '';
             }
 
             function renderPracticeSlide() {
-                ensureExamRoundQuestions();
                 const examData = QDATA.examReview;
-                const totalBank = examData.questions.length;
-                const remainingCount = Math.max(0, totalBank - state.examUsedIds.length);
-                const teamIndex = state.activeTeamIdx;
-                const team = getActiveTeam();
-                const question = getActiveExamQuestion(team);
-                const result = state.examResults[team.id] || null;
-                const allDone = state.teams.every(t => Boolean(state.examResults[t.id]));
+                const questions = examData.questions;
+                const total = questions.length;
+                const idx = Math.max(0, Math.min(total - 1, Number(state.examQuestionIdx) || 0));
+                state.examQuestionIdx = idx;
 
-                syncTurnPills();
+                const q = questions[idx];
+                const graded = state.examGraded[q.id] || null;
+                const votes = graded ? (graded.choices || {}) : (state.examVotes[q.id] || {});
+                const gradedCount = questions.filter(item => Boolean(state.examGraded[item.id])).length;
+                const points = examData.points || 100;
+                const optLetters = EXAM_LETTERS.slice(0, q.options.length);
 
                 const badgeEl = document.getElementById('examRoundBadge');
                 if (badgeEl) {
-                    badgeEl.textContent = `📝 ÔN BÀI THI HKI • VÒNG ${state.examRound} • KHO ${totalBank} CÂU (CÒN ${remainingCount} CÂU MỚI)`;
+                    badgeEl.textContent = `📝 ÔN TẬP CUỐI HỌC KÌ I • ĐÃ CHẤM ${gradedCount}/${total} CÂU`;
                 }
 
-                const stripEl = document.getElementById('examTeamStrip');
+                const stripEl = document.getElementById('examQuestionStrip');
                 if (stripEl) {
-                    stripEl.innerHTML = state.teams.map((t, idx) => {
-                        const res = state.examResults[t.id];
-                        const isActive = idx === teamIndex;
-                        let cls = 'exam-team-chip';
-                        let statusText = '⏳ Chưa làm';
-                        if (res) {
-                            cls += res.correct ? ' done-ok' : ' done-wrong';
-                            statusText = res.correct ? `✅ +${res.points} Xu` : '❌ 0 Xu';
-                        }
-                        if (isActive) {
-                            cls += ' active';
-                            if (!res) statusText = '🎯 Đang trả lời';
-                        }
-                        return `<button type="button" class="${cls}" onclick="switchTeamTurn(${idx})">${escapeHtml(t.name)} · ${statusText}</button>`;
+                    stripEl.innerHTML = questions.map((item, i) => {
+                        const isDone = Boolean(state.examGraded[item.id]);
+                        const cls = `exam-q-pill${i === idx ? ' active' : ''}${isDone ? ' done' : ''}`;
+                        return `<button type="button" class="${cls}" onclick="selectExamQuestion(${i})" title="Câu ${i + 1} • ${escapeHtml(item.tag)}">${i + 1}</button>`;
                     }).join('');
                 }
 
-                const studentBar = document.getElementById('examStudentBar');
-                if (studentBar) {
-                    studentBar.style.display = result ? 'none' : 'flex';
-                }
+                const optsHtml = q.options.map((opt, oi) => {
+                    const isAns = Boolean(graded) && oi === q.correctIdx;
+                    return `
+                        <div class="q-opt-card ${isAns ? 'correct' : ''}">
+                            ${isAns ? '✅ ' : ''}<b>${optLetters[oi]}.</b> ${escapeHtml(opt)}
+                        </div>`;
+                }).join('');
 
-                const nextUnansweredIdx = findNextUnansweredExamTeam((teamIndex + 1) % state.teams.length);
-                const actionBtnHtml = allDone
-                    ? `<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
-                            <button type="button" class="btn-nav-step" onclick="startNextExamRound()">➕ Ôn thêm Vòng ${state.examRound + 1} (mỗi tổ 1 câu mới)</button>
-                            <button type="button" class="btn-nav-step" style="background:#16a34a;box-shadow:0 4px 0 #15803d;" onclick="goSlide(5)">🏁 Sang Vận dụng &amp; Chốt bài ▶</button>
-                       </div>`
-                    : (nextUnansweredIdx !== -1
-                        ? `<button type="button" class="btn-nav-step" style="margin-top:12px;" onclick="goNextExamTeam()">▶ Chuyển sang lượt ${escapeHtml(state.teams[nextUnansweredIdx].name)}</button>`
-                        : '');
+                const votesHtml = state.teams.map(team => {
+                    const picked = votes[team.id];
+                    let rowCls = 'team-vote-row';
+                    let badgeHtml = '';
+                    if (graded) {
+                        const isOk = picked === q.correctIdx;
+                        rowCls += picked === undefined ? '' : (isOk ? ' ok' : ' bad');
+                        badgeHtml = picked === undefined
+                            ? `<span class="vote-res-badge bad">—</span>`
+                            : `<span class="vote-res-badge ${isOk ? 'ok' : 'bad'}">${isOk ? `+${points} Xu` : '0 Xu'}</span>`;
+                    }
+                    return `
+                        <div class="${rowCls}" id="exam-vote-row-${team.id}">
+                            <span>${escapeHtml(team.name)}</span>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                                <div class="vote-btns">
+                                    ${optLetters.map((L, oi) => `
+                                        <button type="button" class="vote-btn ${picked === oi ? 'picked' : ''}" ${graded ? 'disabled' : ''} onclick="pickExamVote(${team.id}, ${oi})">${L}</button>`).join('')}
+                                </div>
+                                ${badgeHtml}
+                            </div>
+                        </div>`;
+                }).join('');
 
                 document.getElementById('examWorkspace').innerHTML = `
                     <div class="exam-card">
                         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                            <span class="sgk-badge" style="margin:0;">📘 Vòng ${state.examRound} • ${escapeHtml(question.tag)}</span>
-                            <div style="display:flex;align-items:center;gap:8px;">
-                                ${!result ? `<button type="button" class="btn-mini-ctrl" style="flex:0 0 auto;" onclick="swapCurrentExamQuestion()">🔀 Đổi câu khác</button>` : ''}
-                                <span style="font-weight:900;color:#4361ee;">Đúng +${examData.points} Xu</span>
-                            </div>
+                            <span class="sgk-badge" style="margin:0;">📘 Câu ${idx + 1}/${total} • ${escapeHtml(q.tag)}</span>
+                            <span style="font-weight:900;color:#4361ee;">Đúng +${points} Xu / tổ</span>
                         </div>
                         <div class="exam-question-text">
-                            <span style="color:#4361ee;">[${escapeHtml(team.name)}]</span> ${escapeHtml(question.question)}
+                            Câu ${idx + 1}: ${escapeHtml(q.question)}
                         </div>
-                        <div class="quiz-grid-2">
-                            ${question.options.map((opt, optIdx) => {
-                                let cls = 'quiz-choice-btn';
-                                if (result) {
-                                    if (optIdx === question.correctIdx) cls += ' correct';
-                                    else if (optIdx === result.selectedIdx) cls += ' wrong';
-                                }
-                                return `<button type="button" class="${cls}" ${result ? 'disabled' : ''} onclick="answerExamQuestion(${optIdx})">${escapeHtml(opt)}</button>`;
-                            }).join('')}
-                        </div>
-                        ${result ? `
-                            <div class="exam-feedback ${result.correct ? 'ok' : 'wrong'}">
-                                ${result.correct
-                                    ? `✅ Chính xác! ${escapeHtml(team.name)} (${escapeHtml(result.studentName)}) ghi thêm +${result.points} Xu.`
-                                    : `❌ Chưa đúng (${escapeHtml(team.name)} - ${escapeHtml(result.studentName)}). Đáp án đúng là: <strong>${escapeHtml(question.options[question.correctIdx])}</strong>.`}
-                                <div style="margin-top:6px;">💡 ${escapeHtml(question.explain)}</div>
+                        ${renderExamVisual(q.visualType)}
+                        <div class="q-opts-grid">${optsHtml}</div>
+                        <div class="team-vote-panel">
+                            <div class="team-vote-head">
+                                <span style="font-weight:900;color:#0f172a;font-size:1.05rem;">🎯 Chốt đáp án song song cho các tổ:</span>
+                                ${graded
+                                    ? `<span style="font-weight:900;color:#15803d;">✅ Đã chấm Câu ${idx + 1}</span>`
+                                    : `<button type="button" class="btn-nav-step" style="background:#16a34a;box-shadow:0 4px 0 #15803d;padding:9px 18px;font-size:1rem;" onclick="gradeExamQuestion()">✅ Mở đáp án &amp; Cộng điểm</button>`}
                             </div>
-                            ${actionBtnHtml}
-                        ` : ''}
+                            <div class="team-vote-grid">${votesHtml}</div>
+                        </div>
+                        ${graded ? `
+                            <div class="exam-feedback ok">
+                                💡 <strong>Đáp án đúng: ${optLetters[q.correctIdx]}.</strong> ${escapeHtml(q.explain)}
+                            </div>` : ''}
+                        <div class="footer-nav" style="margin-top:14px;">
+                            <button type="button" class="btn-nav-step secondary" ${idx === 0 ? 'disabled' : ''} onclick="selectExamQuestion(${idx - 1})">◀ Câu trước</button>
+                            <button type="button" class="btn-nav-step" ${idx >= total - 1 ? 'disabled' : ''} onclick="selectExamQuestion(${idx + 1})">Câu tiếp theo ▶</button>
+                        </div>
                     </div>`;
             }
 
-            window.swapCurrentExamQuestion = function () {
-                const team = getActiveTeam();
-                if (state.examResults[team.id]) return;
-                const qMap = getExamQuestionMap();
-                const otherTopics = new Set();
+            window.selectExamQuestion = function (i) {
+                const total = QDATA.examReview.questions.length;
+                state.examQuestionIdx = Math.max(0, Math.min(total - 1, Number(i) || 0));
+                if (window.SFX) window.SFX.click();
+                renderPracticeSlide();
+                saveState();
+            };
+
+            window.pickRandomExamQuestion = function () {
+                const questions = QDATA.examReview.questions;
+                const ungradedIndices = questions
+                    .map((q, i) => ({ q, i }))
+                    .filter(item => !state.examGraded[item.q.id] && item.i !== state.examQuestionIdx)
+                    .map(item => item.i);
+                const fallbackIndices = questions
+                    .map((_, i) => i)
+                    .filter(i => i !== state.examQuestionIdx);
+                const pool = ungradedIndices.length ? ungradedIndices : fallbackIndices;
+                if (!pool.length) return;
+                const pickedIdx = pool[Math.floor(Math.random() * pool.length)];
+                state.examQuestionIdx = pickedIdx;
+                if (window.SFX) window.SFX.click();
+                window.showToast(`🔀 Đã chọn ngẫu nhiên Câu ${pickedIdx + 1}!`, 'info');
+                renderPracticeSlide();
+                saveState();
+            };
+
+            window.pickExamVote = function (teamId, optIdx) {
+                const q = QDATA.examReview.questions[state.examQuestionIdx];
+                if (!q || state.examGraded[q.id]) return;
+                if (!state.examVotes[q.id]) state.examVotes[q.id] = {};
+                state.examVotes[q.id][teamId] = optIdx;
+                if (window.SFX) window.SFX.click();
+                renderPracticeSlide();
+                saveState();
+            };
+
+            window.gradeExamQuestion = function () {
+                const idx = state.examQuestionIdx;
+                const q = QDATA.examReview.questions[idx];
+                if (!q || state.examGraded[q.id]) return;
+
+                const votes = state.examVotes[q.id] || {};
+                const missingTeams = state.teams.filter(t => votes[t.id] === undefined);
+                if (missingTeams.length > 0) {
+                    missingTeams.forEach(t => {
+                        const row = document.getElementById(`exam-vote-row-${t.id}`);
+                        if (row) {
+                            row.classList.remove('need-pick');
+                            void row.offsetWidth;
+                            row.classList.add('need-pick');
+                            setTimeout(() => row.classList.remove('need-pick'), 900);
+                        }
+                    });
+                    window.showToast(`⚠️ Còn ${missingTeams.map(t => t.name).join(', ')} chưa chốt đáp án A/B/C/D!`, 'warn');
+                    return;
+                }
+
+                const points = QDATA.examReview.points || 100;
+                const winners = [];
                 state.teams.forEach(t => {
-                    if (t.id !== team.id && state.examTeamQuestions[t.id] && qMap.has(state.examTeamQuestions[t.id])) {
-                        otherTopics.add(qMap.get(state.examTeamQuestions[t.id]).topic);
+                    const pick = votes[t.id];
+                    const ok = pick === q.correctIdx;
+                    if (ok) {
+                        t.score += points;
+                        winners.push(t.id);
+                        logEvent('Ôn tập cuối HKI', t.name, 'Cả tổ', `Câu ${idx + 1} (${q.tag})`, `Chọn ${EXAM_LETTERS[pick]} ĐÚNG (+${points} Xu)`, points, '');
+                    } else {
+                        logEvent('Ôn tập cuối HKI', t.name, 'Cả tổ', `Câu ${idx + 1} (${q.tag})`, `Chọn ${EXAM_LETTERS[pick]} (0 Xu)`, 0, '');
                     }
                 });
-                pickExamQuestionForTeam(team.id, otherTopics);
-                if (window.SFX) window.SFX.click();
-                renderPracticeSlide();
-                saveState();
-            };
 
-            window.startNextExamRound = function () {
-                state.examRound = (state.examRound || 1) + 1;
-                state.examResults = {};
-                state.examTeamQuestions = {};
-                state.activeTeamIdx = 0;
-                const sel = document.getElementById('sel-exam');
-                if (sel) sel.value = '';
-                ensureExamRoundQuestions();
-                if (window.SFX) window.SFX.click();
-                window.showToast(`🔄 Đã mở Vòng ${state.examRound} — mỗi tổ nhận 1 câu trắc nghiệm mới!`, 'info');
-                renderTeamsSidebar();
-                renderPracticeSlide();
-                saveState();
-            };
-
-            window.answerExamQuestion = function (selectedIdx) {
-                const team = getActiveTeam();
-                if (state.examResults[team.id]) return;
-                if (!window.requireStudent('sel-exam', 'trả lời câu ôn bài thi')) return;
-
-                const examData = QDATA.examReview;
-                const question = getActiveExamQuestion(team);
-                const studentName = document.getElementById('sel-exam').value;
-                const isCorrect = selectedIdx === question.correctIdx;
-                const points = isCorrect ? (examData.points || 100) : 0;
-
-                team.score += points;
-                state.examResults[team.id] = {
-                    questionId: question.id,
-                    selectedIdx,
-                    correct: isCorrect,
-                    points,
-                    studentName
+                state.examGraded[q.id] = {
+                    choices: Object.assign({}, votes),
+                    correctTeamIds: winners
                 };
-                markStudentDone(studentName);
-                logEvent(`Ôn bài thi HK1 (Vòng ${state.examRound})`, team.name, studentName, question.question, isCorrect ? `Đúng (+${points} Xu)` : 'Chưa đúng', points, isCorrect ? 'T' : 'H');
 
-                if (isCorrect) {
-                    if (window.SFX) window.SFX.correct();
-                    window.showToast(`✅ Chính xác! ${team.name} (${studentName}) nhận +${points} Xu!`, 'ok');
-                } else {
-                    if (window.SFX) window.SFX.wrong();
-                    window.showToast(`❌ Chưa đúng. ${question.explain}`, 'warn');
-                }
+                if (window.SFX) winners.length > 0 ? window.SFX.correct() : window.SFX.wrong();
+                const winNames = state.teams.filter(t => winners.includes(t.id)).map(t => t.name);
+                window.showToast(
+                    winNames.length
+                        ? `🎉 Đáp án ${EXAM_LETTERS[q.correctIdx]}! ${winNames.join(', ')} trả lời đúng (+${points} Xu)!`
+                        : `💡 Đáp án đúng là ${EXAM_LETTERS[q.correctIdx]} — cả lớp cùng ghi nhớ câu này nha!`,
+                    winNames.length ? 'ok' : 'warn'
+                );
 
-                document.getElementById('sel-exam').value = '';
                 renderTeamsSidebar();
                 renderPracticeSlide();
                 saveState();
-            };
-
-            window.goNextExamTeam = function () {
-                const nextIdx = findNextUnansweredExamTeam((state.activeTeamIdx + 1) % state.teams.length);
-                if (nextIdx !== -1) {
-                    switchTeamTurn(nextIdx);
-                }
             };
 
             /* ================= SLIDE 5: CHỐT KIẾN THỨC & VẬN DỤNG CÔNG BẰNG ================= */
