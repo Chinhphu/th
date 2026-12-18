@@ -160,7 +160,7 @@
                 questions: [
                     {
                         id: q1Id,
-                        text: `Để tạo thư mục mới ${dir2} trong {{ROOT}}, em chọn lệnh nào?`,
+                        text: `Để tạo thư mục mới "${dir2}" bên trong "${'{{ROOT}}'}", em chọn lệnh nào?`,
                         options: [
                             {
                                 key: 'A',
@@ -194,13 +194,13 @@
                     },
                     {
                         id: q2Id,
-                        text: `Để sao chép tệp ${fileName} vào ${dir1} (vẫn giữ tệp gốc), em chọn lệnh nào?`,
+                        text: `Để sao chép tệp "${fileName}" vào thư mục "${dir1}" (để cả hai nơi đều có tệp), em chọn lệnh nào?`,
                         options: [
                             {
                                 key: 'A',
                                 text: 'Copy → Paste',
                                 effect: 'copy_paste',
-                                actionLog: `Sao chép ${fileName} vào ${dir1} (giữ nguyên tệp gốc)`,
+                                actionLog: `Sao chép ${fileName} vào ${dir1} (cả hai nơi đều có tệp)`,
                                 correct: true
                             },
                             {
@@ -303,105 +303,18 @@
         const q1Id = `k5_${code}_q1`;
         const q2Id = `k5_${code}_q2`;
 
-        function buildLiveTree(answersByQId, ctx) {
+        function buildStaticTree(_answersByQId, ctx) {
             const hoTen = formatStudentFolderToken(ctx && ctx.studentShortName, ctx && ctx.studentName);
             const rootName = `${rootPrefix}_${hoTen}`;
-            const a1 = answersByQId && answersByQId[q1Id] ? answersByQId[q1Id].effect : '';
-            const a2 = answersByQId && answersByQId[q2Id] ? answersByQId[q2Id].effect : '';
-            const lastQid = ctx && ctx.lastQid ? ctx.lastQid : '';
-
-            // Các mục nằm trực tiếp ngoài Ổ đĩa D: (ngang hàng rootName)
-            const driveExtras = [];
-            if (a1 === 'in_drive') driveExtras.push({ label: `📁 ${branchSibling}`, qid: q1Id });
-            if (a2 === 'in_drive') driveExtras.push({ label: `📁 ${branchChild}`, qid: q2Id });
-
-            // Các thư mục con bên trong branchMain
-            const mainChildren = [];
-            if (a1 === 'in_main') mainChildren.push({ label: `📁 ${branchSibling}`, qid: q1Id });
-            if (a2 === 'in_main') mainChildren.push({ label: `📁 ${branchChild}`, qid: q2Id });
-
-            // Các thư mục con cấp 2 nằm trực tiếp trong rootName (sau branchMain)
-            const rootSiblings = [];
-            if (a1 === 'in_root') {
-                rootSiblings.push({
-                    label: `📁 ${branchSibling}`,
-                    qid: q1Id,
-                    children: a2 === 'in_sibling' ? [{ label: `📁 ${branchChild}`, qid: q2Id }] : []
-                });
-            } else if (a2 === 'in_sibling') {
-                // Nếu học sinh chọn tạo branchChild trong branchSibling dù chưa tạo ở bước 1
-                rootSiblings.push({
-                    label: `📁 ${branchSibling}`,
-                    qid: '',
-                    children: [{ label: `📁 ${branchChild}`, qid: q2Id }]
-                });
-            }
-            if (a2 === 'in_root') {
-                rootSiblings.push({ label: `📁 ${branchChild}`, qid: q2Id, children: [] });
-            }
-
-            const out = [{ text: '💾 Ổ đĩa D:', highlight: false, muted: false }];
-            const hasDriveExtras = driveExtras.length > 0;
-            const rootConn = hasDriveExtras ? ' ├─ ' : ' └─ ';
-            const rootPad = hasDriveExtras ? ' │  ' : '    ';
-
-            out.push({ text: `${rootConn}📁 ${rootName}`, highlight: false, muted: false });
-
-            // Nhánh branchMain (có sẵn từ đầu)
-            const hasRootSiblings = rootSiblings.length > 0;
-            const mainConn = hasRootSiblings ? '├─ ' : '└─ ';
-            const mainPad = hasRootSiblings ? '│  ' : '   ';
-            const mainLabel = a1 === 'rename_main'
-                ? `📁 ${branchSibling} (đổi từ ${branchMain})`
-                : `📁 ${branchMain}`;
-
-            out.push({
-                text: `${rootPad}${mainConn}${mainLabel}`,
-                highlight: a1 === 'rename_main' && lastQid === q1Id,
-                muted: false
-            });
-
-            mainChildren.forEach((child, idx) => {
-                const isLast = idx === mainChildren.length - 1;
-                const conn = isLast ? '└─ ' : '├─ ';
-                out.push({
-                    text: `${rootPad}${mainPad}${conn}${child.label}`,
-                    highlight: lastQid === child.qid,
-                    muted: false
-                });
-            });
-
-            // Các nhánh cấp 2 khác trong rootName
-            rootSiblings.forEach((sib, sIdx) => {
-                const isLastSib = sIdx === rootSiblings.length - 1;
-                const sConn = isLastSib ? '└─ ' : '├─ ';
-                const sPad = isLastSib ? '   ' : '│  ';
-                out.push({
-                    text: `${rootPad}${sConn}${sib.label}`,
-                    highlight: sib.qid !== '' && lastQid === sib.qid,
-                    muted: false
-                });
-                (sib.children || []).forEach((ch, cIdx) => {
-                    const isLastCh = cIdx === sib.children.length - 1;
-                    out.push({
-                        text: `${rootPad}${sPad}${isLastCh ? '└─ ' : '├─ '}${ch.label}`,
-                        highlight: lastQid === ch.qid,
-                        muted: false
-                    });
-                });
-            });
-
-            // Các thư mục bị tạo lạc ra ngoài Ổ đĩa D:
-            driveExtras.forEach((ext, idx) => {
-                const isLast = idx === driveExtras.length - 1;
-                out.push({
-                    text: ` ${isLast ? '└─ ' : '├─ '}${ext.label}`,
-                    highlight: lastQid === ext.qid,
-                    muted: false
-                });
-            });
-
-            return { lines: out };
+            return {
+                lines: [
+                    { text: '💾 Ổ đĩa D:', highlight: false, muted: false },
+                    { text: ` └─ 📁 ${rootName}`, highlight: false, muted: false },
+                    { text: `    ├─ 📁 ${branchMain}`, highlight: false, muted: false },
+                    { text: `    │  └─ 📁 ${branchChild}`, highlight: false, muted: false },
+                    { text: `    └─ 📁 ${branchSibling}`, highlight: false, muted: false }
+                ]
+            };
         }
 
         return {
@@ -409,79 +322,73 @@
             c13: {
                 title: 'Câu 13: Cây thư mục (2,0 điểm)',
                 pointsPerQuestion: 1.0,
-                contextTitle: 'Cây thư mục trên ổ đĩa D:',
+                contextTitle: 'Quan sát sơ đồ cây thư mục trên ổ đĩa D:',
                 rootPrefix,
-                renderLiveTree: buildLiveTree,
+                renderLiveTree: buildStaticTree,
                 visualDiagram: [
                     '💾 Ổ đĩa D:',
                     ` └─ 📁 ${rootPrefix}_HoTen`,
-                    `    └─ 📁 ${branchMain}`
+                    `    ├─ 📁 ${branchMain}`,
+                    `    │  └─ 📁 ${branchChild}`,
+                    `    └─ 📁 ${branchSibling}`
                 ].join('\n'),
                 questions: [
                     {
                         id: q1Id,
-                        text: `Để tạo thư mục con ${branchSibling} nằm trong {{ROOT}}, em mở thư mục nào trước?`,
+                        text: `Quan sát sơ đồ bên trái, thư mục nào là thư mục mẹ trực tiếp của "${branchChild}"?`,
                         options: [
                             {
                                 key: 'A',
-                                text: '{{ROOT}}',
-                                effect: 'in_root',
-                                actionLog: `Tạo ${branchSibling} trong {{ROOT}} (cấp 2)`,
+                                text: branchMain,
+                                actionLog: `Chọn thư mục mẹ của ${branchChild}: ${branchMain}`,
                                 correct: true
                             },
                             {
                                 key: 'B',
-                                text: branchMain,
-                                effect: 'in_main',
-                                actionLog: `Tạo nhầm ${branchSibling} bên trong ${branchMain}`,
+                                text: '{{ROOT}}',
+                                actionLog: `Chọn nhầm thư mục mẹ của ${branchChild}: {{ROOT}}`,
                                 correct: false
                             },
                             {
                                 key: 'C',
-                                text: 'Ổ đĩa D:',
-                                effect: 'in_drive',
-                                actionLog: `Tạo nhầm ${branchSibling} ngoài Ổ đĩa D:`,
+                                text: branchSibling,
+                                actionLog: `Chọn nhầm thư mục mẹ của ${branchChild}: ${branchSibling}`,
                                 correct: false
                             },
                             {
                                 key: 'D',
-                                text: `Đổi tên ${branchMain}`,
-                                effect: 'rename_main',
-                                actionLog: `Đổi tên ${branchMain} thành ${branchSibling} (thiếu nhánh)`,
+                                text: 'Ổ đĩa D:',
+                                actionLog: `Chọn nhầm thư mục mẹ của ${branchChild}: Ổ đĩa D:`,
                                 correct: false
                             }
                         ]
                     },
                     {
                         id: q2Id,
-                        text: `Để tạo thư mục con ${branchChild} nằm trong ${branchMain}, em mở thư mục nào trước?`,
+                        text: `Đường dẫn nào chỉ đúng vị trí của thư mục "${branchChild}"?`,
                         options: [
                             {
                                 key: 'A',
-                                text: branchMain,
-                                effect: 'in_main',
-                                actionLog: `Tạo ${branchChild} trong ${branchMain} (cấp 3)`,
+                                text: `D:\\{{ROOT}}\\${branchMain}\\${branchChild}`,
+                                actionLog: `Đường dẫn đúng: D:\\{{ROOT}}\\${branchMain}\\${branchChild}`,
                                 correct: true
                             },
                             {
                                 key: 'B',
-                                text: '{{ROOT}}',
-                                effect: 'in_root',
-                                actionLog: `Tạo nhầm ${branchChild} trong {{ROOT}} (lệch cấp)`,
+                                text: `D:\\${branchMain}\\${branchChild}`,
+                                actionLog: `Chọn nhầm đường dẫn thiếu {{ROOT}}: D:\\${branchMain}\\${branchChild}`,
                                 correct: false
                             },
                             {
                                 key: 'C',
-                                text: branchSibling,
-                                effect: 'in_sibling',
-                                actionLog: `Tạo nhầm ${branchChild} bên trong ${branchSibling}`,
+                                text: `D:\\{{ROOT}}\\${branchChild}`,
+                                actionLog: `Chọn nhầm đường dẫn thiếu ${branchMain}: D:\\{{ROOT}}\\${branchChild}`,
                                 correct: false
                             },
                             {
                                 key: 'D',
-                                text: 'Ổ đĩa D:',
-                                effect: 'in_drive',
-                                actionLog: `Tạo nhầm ${branchChild} ngoài Ổ đĩa D:`,
+                                text: `D:\\{{ROOT}}\\${branchSibling}\\${branchChild}`,
+                                actionLog: `Chọn nhầm nhánh ${branchSibling}: D:\\{{ROOT}}\\${branchSibling}\\${branchChild}`,
                                 correct: false
                             }
                         ]
@@ -588,7 +495,7 @@
                             }),
                             makeGrade4Variant({
                                 code: 'B',
-                                rootPrefix: 'OnTap4',
+                                rootPrefix: 'L4',
                                 dir1: 'TinHoc',
                                 dir2: 'Toan',
                                 fileName: 'GioiThieu.txt',
@@ -601,7 +508,7 @@
                             }),
                             makeGrade4Variant({
                                 code: 'C',
-                                rootPrefix: 'OnTap4',
+                                rootPrefix: 'L4',
                                 dir1: 'VanBan',
                                 dir2: 'HinhAnh',
                                 fileName: 'GioiThieu.txt',
@@ -641,7 +548,7 @@
                             }),
                             makeGrade5Variant({
                                 code: 'B',
-                                rootPrefix: 'OnTap5',
+                                rootPrefix: 'L5',
                                 branchMain: 'VanBan',
                                 branchSibling: 'HinhAnh',
                                 branchChild: 'BaiTap',
@@ -658,7 +565,7 @@
                             }),
                             makeGrade5Variant({
                                 code: 'C',
-                                rootPrefix: 'OnTap5',
+                                rootPrefix: 'L5',
                                 branchMain: 'BaiTap',
                                 branchSibling: 'Sach',
                                 branchChild: 'TinHoc',

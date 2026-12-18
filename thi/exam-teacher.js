@@ -558,12 +558,12 @@
                         </div>
                         <div class="step-card">
                             <span class="step-num">2</span>
-                            <div class="step-body"><b>Câu 13:</b> Làm 2 câu hỏi nhanh → Bấm <b>Tiếp sang Câu 14</b>.</div>
+                            <div class="step-body"><b>Câu 13:</b> Làm 2 câu hỏi nhanh → Bấm <b>Xong Câu 13 → Tải bài Câu 14</b> (tệp tự tải về máy).</div>
                         </div>
                         <div class="step-card">
                             <span class="step-num">3</span>
                             <div class="step-body">
-                                <b>Câu 14:</b> Bấm <b>Tải tệp đề</b> → Mở ở <span class="kbd-big">Downloads</span> → Bấm thanh vàng <span class="kbd-big">Enable Editing</span> → Làm bài trong <b>${esc(gradeExam.appName)}</b> → Bấm <span class="kbd-big">Ctrl + S</span> → Chọn tệp <b>NỘP BÀI</b> → Bấm <b>🔄 Lượt bạn tiếp theo</b>!
+                                <b>Câu 14:</b> Mở tệp vừa tải → Bấm thanh vàng <span class="kbd-big">Enable Editing</span> → Làm bài trong <b>${esc(gradeExam.appName)}</b> → Bấm <span class="kbd-big">Ctrl + S</span> → <b>✋ Giơ tay gọi Thầy tới kiểm tra &amp; thu bài!</b>
                             </div>
                         </div>
 
