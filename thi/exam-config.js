@@ -366,30 +366,30 @@
                     },
                     {
                         id: q2Id,
-                        text: `Đường dẫn nào chỉ đúng vị trí của thư mục "${branchChild}"?`,
+                        text: 'Quan sát sơ đồ bên trái, thư mục "{{ROOT}}" có những thư mục con trực tiếp nào?',
                         options: [
                             {
                                 key: 'A',
-                                text: `D:\\{{ROOT}}\\${branchMain}\\${branchChild}`,
-                                actionLog: `Đường dẫn đúng: D:\\{{ROOT}}\\${branchMain}\\${branchChild}`,
+                                text: `${branchMain} và ${branchSibling}`,
+                                actionLog: `Chọn đúng thư mục con trực tiếp của {{ROOT}}: ${branchMain} và ${branchSibling}`,
                                 correct: true
                             },
                             {
                                 key: 'B',
-                                text: `D:\\${branchMain}\\${branchChild}`,
-                                actionLog: `Chọn nhầm đường dẫn thiếu {{ROOT}}: D:\\${branchMain}\\${branchChild}`,
+                                text: `${branchMain} và ${branchChild}`,
+                                actionLog: `Chọn nhầm ${branchChild} (là thư mục cháu, nằm trong ${branchMain})`,
                                 correct: false
                             },
                             {
                                 key: 'C',
-                                text: `D:\\{{ROOT}}\\${branchChild}`,
-                                actionLog: `Chọn nhầm đường dẫn thiếu ${branchMain}: D:\\{{ROOT}}\\${branchChild}`,
+                                text: `${branchSibling} và ${branchChild}`,
+                                actionLog: `Chọn nhầm ${branchSibling} và ${branchChild}`,
                                 correct: false
                             },
                             {
                                 key: 'D',
-                                text: `D:\\{{ROOT}}\\${branchSibling}\\${branchChild}`,
-                                actionLog: `Chọn nhầm nhánh ${branchSibling}: D:\\{{ROOT}}\\${branchSibling}\\${branchChild}`,
+                                text: `Chỉ có ${branchChild}`,
+                                actionLog: `Chọn nhầm chỉ có ${branchChild}`,
                                 correct: false
                             }
                         ]
@@ -1129,6 +1129,19 @@ ${promptLinesPlain}
     </w:p>`;
         }
 
+        const lockedPromptBlockXml =
+`    <w:sdt>
+      <w:sdtPr>
+        <w:alias w:val="Khung đề bài Câu 14"/>
+        <w:tag w:val="ExamPromptLocked"/>
+        <w:id w:val="14001"/>
+        <w:lock w:val="sdtContentLocked"/>
+      </w:sdtPr>
+      <w:sdtContent>
+${promptBlockXml}
+      </w:sdtContent>
+    </w:sdt>`;
+
         const bodyParasXml = spec.paragraphs.map((text, idx) => {
             const imgDrawing = idx === 0 ? `
       <w:r>
@@ -1187,7 +1200,7 @@ ${promptLinesPlain}
             xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
   <w:body>
-${promptBlockXml}
+${lockedPromptBlockXml}
     <w:p>
       <w:pPr><w:jc w:val="left"/><w:spacing w:before="60" w:after="100"/></w:pPr>
       <w:r>
