@@ -12,7 +12,7 @@
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js?v=20261220-v2"></script>
     <script src="../shared/js/pptx-grader.js?v=20261220-v9"></script>
-    <script src="exam-config.js?v=20261220-v8"></script>
+    <script src="exam-config.js?v=20261220-v9"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -976,10 +976,19 @@
             margin-bottom: 6px;
         }
         .student-hand-steps {
-            font-size: 0.88rem;
+            font-size: 0.93rem;
             font-weight: 800;
-            color: #1e293b;
-            line-height: 1.48;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+        .student-open-chip {
+            display: inline-block;
+            background: #2563eb;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 2px 9px;
+            font-weight: 900;
+            font-size: 0.9rem;
         }
         .student-hand-callout {
             margin-top: 7px;
@@ -994,9 +1003,9 @@
         }
         .gv-collect-dock {
             background: #f8fafc;
-            border: 2px dashed #64748b;
-            border-radius: 14px;
-            padding: 10px 12px;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 10px;
             margin-top: 8px;
             transition: border-color 0.12s ease, background 0.12s ease;
         }
@@ -1005,12 +1014,12 @@
             background: #eff6ff;
         }
         .gv-dock-label {
-            font-size: 0.78rem;
-            font-weight: 900;
-            color: #475569;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #64748b;
             text-transform: uppercase;
             letter-spacing: 0.02em;
-            margin-bottom: 7px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1020,30 +1029,31 @@
         .gv-dock-row {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-wrap: wrap;
         }
         .gv-dock-main-btn {
-            flex: 1 1 210px;
-            min-height: 46px;
-            padding: 9px 14px;
-            border-radius: 12px;
-            border: 2.5px solid #14532d;
-            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
-            color: #ffffff;
-            font-size: 0.96rem;
-            font-weight: 900;
-            box-shadow: 0 3px 0 #14532d;
+            flex: 1 1 180px;
+            min-height: 38px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #1e293b;
+            background: #334155;
+            color: #f8fafc;
+            font-size: 0.86rem;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #0f172a;
         }
-        .gv-dock-main-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #14532d; }
+        .gv-dock-main-btn:hover { background: #1e293b; }
+        .gv-dock-main-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 #0f172a; }
         .gv-dock-sub-btn {
-            min-height: 46px;
-            padding: 8px 11px;
-            border-radius: 12px;
+            min-height: 38px;
+            padding: 6px 10px;
+            border-radius: 10px;
             background: #ffffff;
-            color: #1e293b;
-            border: 2px solid #cbd5e1;
-            font-size: 0.84rem;
+            color: #475569;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.8rem;
             font-weight: 800;
             white-space: nowrap;
         }
@@ -1143,7 +1153,7 @@
                     <span id="c14DownloadedLabel">⏳ Đang tải tệp bài làm...</span>
                 </div>
                 <div class="student-hand-steps" id="c14CompactRemind">
-                    🟨 Mở tệp vừa tải (góc trên phải) → bấm <span class="yellow-bar-chip">Enable Editing</span> → Làm bài → bấm <span class="kbd-chip">Ctrl + S</span> · Lỡ xóa bấm <span class="kbd-chip">↶</span> góc trên trái!
+                    <span class="student-open-chip">↗ Bước 1: Nhìn góc trên bên phải, bấm mở tệp vừa tải</span> → bấm thanh vàng <span class="yellow-bar-chip">Enable Editing</span> → Làm bài → bấm <span class="kbd-chip">Ctrl + S</span> · Lỡ xóa bấm <span class="kbd-chip">↶</span>!
                 </div>
                 <div class="student-hand-callout">
                     ✋ LÀM XONG NHỚ BẤM Ctrl + S RỒI GIƠ TAY GỌI THẦY TỚI THU BÀI!

@@ -148,7 +148,7 @@
             c13: {
                 title: 'Câu 13: Thao tác với tệp và thư mục (2,0 điểm)',
                 pointsPerQuestion: 1.0,
-                contextTitle: 'Cây thư mục trên ổ đĩa D:',
+                contextTitle: 'Cây thư mục ổ D: (chọn thử đáp án rồi nhìn cây thay đổi)',
                 rootPrefix,
                 renderLiveTree: buildLiveTree,
                 visualDiagram: [
@@ -236,7 +236,7 @@
                 promptTitle: 'ĐỀ BÀI CÂU 14 (KHÔNG SỬA KHUNG NÀY)',
                 promptLines: [
                     `1. Tiêu đề "${slideTitle}" (bên phải): In đậm và đổi màu chữ nổi bật (Mẹo: nháy chuột vào chữ → bấm Ctrl + A để chọn hết → thả tay khỏi bàn phím → thẻ Home → bấm chữ B để in đậm và chữ A có gạch màu để đổi màu).`,
-                    '2. Nội dung 3 dòng (bên phải): Tạo danh sách gạch đầu dòng — Bullets (Mẹo: nháy chuột vào chữ → bấm Ctrl + A để chọn hết → thẻ Home → bấm nút danh sách chấm tròn Bullets).',
+                    '2. Nội dung 3 dòng (bên phải): Tạo danh sách dấu đầu dòng — Bullets (Mẹo: nháy chuột vào chữ → bấm Ctrl + A để chọn hết → thẻ Home → bấm nút chấm tròn Bullets).',
                     '3. Lưu bài (Ctrl + S) rồi giơ tay gọi Thầy tới thu bài!'
                 ],
                 workSlide: {
@@ -336,7 +336,7 @@
                 questions: [
                     {
                         id: q1Id,
-                        text: `Quan sát sơ đồ bên trái, thư mục nào là thư mục mẹ trực tiếp của "${branchChild}"?`,
+                        text: `Quan sát sơ đồ cây thư mục, thư mục nào là thư mục mẹ trực tiếp của "${branchChild}"?`,
                         options: [
                             {
                                 key: 'A',
@@ -366,7 +366,7 @@
                     },
                     {
                         id: q2Id,
-                        text: 'Quan sát sơ đồ bên trái, thư mục "{{ROOT}}" có những thư mục con trực tiếp nào?',
+                        text: 'Quan sát sơ đồ cây thư mục, thư mục "{{ROOT}}" có những thư mục con trực tiếp nào?',
                         options: [
                             {
                                 key: 'A',
@@ -403,8 +403,8 @@
                 resultPreviewFile: 'thi-hk1-k5-ket-qua.png',
                 promptHeading: 'CÂU 14 — THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG XÓA KHUNG NÀY',
                 promptLines: [
-                    `1. Tiêu đề "${docTitle}": In đậm và đổi sang ${String(colorLabel || 'màu xanh dương').toLowerCase()} (Mẹo: nháy chuột 3 lần liên tiếp vào tiêu đề để chọn cả dòng → thả tay khỏi bàn phím → thẻ Home → bấm chữ B để in đậm và chữ A có gạch màu để chọn ${String(colorLabel || 'màu xanh dương').toLowerCase()}).`,
-                    '2. Hình ảnh que kem: Bố trí văn bản bao quanh kiểu Square (Mẹo: nháy chuột vào hình que kem → mở thẻ Format / Picture Format trên cùng → bấm Wrap Text → chọn Square).',
+                    `1. Tiêu đề "${docTitle}": In đậm và đổi sang ${String(colorLabel || 'màu xanh dương').toLowerCase()} (Mẹo: nháy 1 cái ở lề trắng bên trái dòng tiêu đề hoặc nháy 3 lần vào chữ để chọn cả dòng → thả tay khỏi bàn phím → thẻ Home → bấm chữ B để in đậm và chữ A có gạch màu để chọn ${String(colorLabel || 'màu xanh dương').toLowerCase()}).`,
+                    '2. Hình ảnh que kem: Cho chữ chạy quanh hình que kem — kiểu Square (Mẹo: nháy chuột vào hình que kem → mở thẻ Format / Picture Format trên cùng → bấm Wrap Text → chọn Square).',
                     '3. Lưu bài (Ctrl + S) rồi giơ tay gọi Thầy tới thu bài!'
                 ],
                 starterDocx: {
