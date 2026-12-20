@@ -10,9 +10,9 @@
     <script src="../assets/data/students_all_2026_2027.js"></script>
     <script src="../shared/js/core.js"></script>
     <script src="../shared/js/ooxml-core.js"></script>
-    <script src="../shared/js/docx-grader.js"></script>
-    <script src="../shared/js/pptx-grader.js?v=20261218-v3"></script>
-    <script src="exam-config.js?v=20261220-v2"></script>
+    <script src="../shared/js/docx-grader.js?v=20261220-v2"></script>
+    <script src="../shared/js/pptx-grader.js?v=20261220-v5"></script>
+    <script src="exam-config.js?v=20261220-v4"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -894,6 +894,69 @@
         .c14-prompt-card li {
             margin: 3px 0;
         }
+        .prompt-tip {
+            font-weight: 500;
+            font-style: italic;
+            color: #64748b;
+            font-size: 0.86em;
+        }
+        .c14-prompt-grid {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .c14-prompt-main {
+            flex: 1;
+            min-width: 0;
+        }
+        .c14-preview-box {
+            width: 196px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 1.5px solid #fcd34d;
+            border-radius: 10px;
+            padding: 6px;
+            text-align: center;
+        }
+        .c14-preview-img {
+            display: block;
+            width: 100%;
+            max-height: 122px;
+            object-fit: contain;
+            border-radius: 6px;
+            cursor: zoom-in;
+            background: #f8fafc;
+        }
+        .c14-preview-cap {
+            margin-top: 4px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #92400e;
+        }
+        .c14-preview-placeholder {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 8px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 0.74rem;
+            font-weight: 700;
+            line-height: 1.42;
+            word-break: break-word;
+        }
+        .preview-zoom-img {
+            display: block;
+            width: 100%;
+            max-height: 74vh;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+        }
+        @media (max-width: 600px) {
+            .c14-prompt-grid { flex-direction: column; }
+            .c14-preview-box { width: 100%; }
+        }
         .student-hand-banner {
             background: #f0fdf4;
             border: 2.5px solid #22c55e;
@@ -1087,10 +1150,19 @@
                 </div>
             </div>
 
-            <!-- TÓM TẮT 3 Ý ĐỀ BÀI SIÊU GỌN -->
+            <!-- TÓM TẮT 3 Ý ĐỀ BÀI SIÊU GỌN + ẢNH MINH HỌA KẾT QUẢ MẪU -->
             <div class="c14-prompt-card" id="c14PromptCard" style="margin-bottom:8px;padding:9px 12px;font-size:0.87rem;">
-                <div class="c14-prompt-card-title" id="c14PromptCardTitle">📋 Yêu cầu Câu 14:</div>
-                <ul id="c14PromptCardList"></ul>
+                <div class="c14-prompt-grid">
+                    <div class="c14-prompt-main">
+                        <div class="c14-prompt-card-title" id="c14PromptCardTitle">📋 Yêu cầu Câu 14:</div>
+                        <ul id="c14PromptCardList"></ul>
+                    </div>
+                    <div class="c14-preview-box hidden" id="c14PreviewBox">
+                        <img id="c14PreviewImg" class="c14-preview-img hidden" alt="Ảnh minh họa kết quả mẫu Câu 14">
+                        <div id="c14PreviewCap" class="c14-preview-cap hidden">🖼️ Kết quả mẫu (nháy để phóng to)</div>
+                        <div id="c14PreviewPlaceholder" class="c14-preview-placeholder hidden"></div>
+                    </div>
+                </div>
             </div>
 
             <!-- KHU VỰC GIÁO VIÊN THU BÀI TẠI CHỖ (1 HÀNG NGANG SIÊU GỌN · HỖ TRỢ KÉO THẢ) -->
@@ -1260,6 +1332,17 @@
                     <span class="oral-score-pill">0,0đ</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL PHÓNG TO ẢNH MINH HỌA KẾT QUẢ MẪU -->
+    <div id="previewImgModal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:860px;padding:16px 18px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <h3 style="margin:0;font-size:1.05rem;font-weight:900;color:#14213d;">🖼️ Ảnh minh họa kết quả mẫu Câu 14</h3>
+                <button type="button" id="btnClosePreviewModal" class="btn-secondary" style="width:auto;min-height:36px;padding:6px 12px;font-size:0.84rem;">✖ Đóng</button>
+            </div>
+            <img id="previewZoomImg" class="preview-zoom-img" alt="Ảnh minh họa kết quả mẫu phóng to">
         </div>
     </div>
 
@@ -2099,6 +2182,45 @@
             }, sec * 1000);
         }
 
+        function formatPromptLineHtml(line) {
+            const raw = String(line || '');
+            const m = raw.match(/^(.*?)(\s*\(Mẹo:[^)]*\))(.*)$/i);
+            if (!m) return esc(raw);
+            return `${esc(m[1])}<span class="prompt-tip">${esc(m[2])}</span>${esc(m[3])}`;
+        }
+
+        function updateC14ResultPreview(exam) {
+            const box = document.getElementById('c14PreviewBox');
+            const img = document.getElementById('c14PreviewImg');
+            const cap = document.getElementById('c14PreviewCap');
+            const ph = document.getElementById('c14PreviewPlaceholder');
+            if (!box || !img || !cap || !ph) return;
+
+            const fileName = (exam && exam.c14 && exam.c14.resultPreviewFile) ? String(exam.c14.resultPreviewFile).trim() : '';
+            if (!fileName) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            img.classList.add('hidden');
+            cap.classList.add('hidden');
+            ph.classList.add('hidden');
+
+            const relSrc = ['..', 'assets', 'images', 'minh-hoa', fileName].join('/');
+            img.onload = () => {
+                img.classList.remove('hidden');
+                cap.classList.remove('hidden');
+                ph.classList.add('hidden');
+            };
+            img.onerror = () => {
+                img.classList.add('hidden');
+                cap.classList.add('hidden');
+                ph.innerHTML = `🖼️ <b>Ảnh mẫu kết quả</b><br>Chưa có ảnh — đặt tệp vào:<br><code>assets/images/minh-hoa/${esc(fileName)}</code>`;
+                ph.classList.remove('hidden');
+            };
+            img.src = relSrc;
+        }
+
         function prepareC14Step(exam) {
             document.getElementById('c14Title').textContent = exam.c14.title;
             document.getElementById('c14AppBadge').textContent = `${exam.appIcon} ${exam.appName} (.${exam.ext})`;
@@ -2112,8 +2234,9 @@
             }
             if (promptListEl) {
                 const lines = (exam.c14 && Array.isArray(exam.c14.promptLines)) ? exam.c14.promptLines : [];
-                promptListEl.innerHTML = lines.map(l => `<li>${esc(l)}</li>`).join('');
+                promptListEl.innerHTML = lines.map(l => `<li>${formatPromptLineHtml(l)}</li>`).join('');
             }
+            updateC14ResultPreview(exam);
 
             const fileInput = document.getElementById('examFileInput');
             fileInput.value = '';
@@ -3321,6 +3444,22 @@
                 btn.onclick = () => {
                     submitNoFileByTeacher(btn.dataset.oralMode || 'timeout', Number(btn.dataset.oralScore || 0));
                 };
+            });
+            document.getElementById('c14PreviewImg').onclick = () => {
+                const img = document.getElementById('c14PreviewImg');
+                const zoomImg = document.getElementById('previewZoomImg');
+                if (img && zoomImg && img.src) {
+                    zoomImg.src = img.src;
+                    document.getElementById('previewImgModal').classList.add('open');
+                }
+            };
+            document.getElementById('btnClosePreviewModal').onclick = () => {
+                document.getElementById('previewImgModal').classList.remove('open');
+            };
+            document.getElementById('previewImgModal').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) {
+                    e.currentTarget.classList.remove('open');
+                }
             });
             document.getElementById('btnNextStudent').onclick = resetForNextStudent;
         }

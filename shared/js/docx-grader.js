@@ -45,23 +45,57 @@
             this.parse();
         }
 
-        parse() {
-            // Check images in document XML or media folder
-            const allDrawings = this.getElementsByTagNames(['w:drawing', 'drawing', 'w:pict', 'pict']);
-            const mediaFiles = this.zipReader ? this.zipReader.getFileNames().filter(f => f.startsWith('word/media/')) : [];
-            this.hasImages = (allDrawings.length > 0) || (mediaFiles.length > 0) || (this.rawXml.indexOf('<w:drawing') !== -1) || (this.rawXml.indexOf('<wp:inline') !== -1) || (this.rawXml.indexOf('<wp:anchor') !== -1);
+        isExamPreviewDrawing(el) {
+            if (!el || typeof el.getElementsByTagName !== 'function') return false;
+            const tags = ['wp:docPr', 'docPr', 'pic:cNvPr', 'cNvPr'];
+            for (const t of tags) {
+                const nodes = el.getElementsByTagName(t);
+                for (let i = 0; i < nodes.length; i++) {
+                    const nm = String(nodes[i].getAttribute('name') || '');
+                    if (/^exam[_-]?preview/i.test(nm)) return true;
+                }
+            }
+            return false;
+        }
 
-            // Check Square / Tight / Through / TopAndBottom Wrap & Anchor (DrawingML + VML Word 2007/2010)
-            const wrapSquares = this.getElementsByTagNames(['wp:wrapSquare', 'wrapSquare']);
-            this.hasSquareWrap = (wrapSquares.length > 0) || (this.rawXml.indexOf('wrapSquare') !== -1) || /wrap[^>]*type=["']square["']/i.test(this.rawXml);
-            const wrapTights = this.getElementsByTagNames(['wp:wrapTight', 'wrapTight']);
-            this.hasTightWrap = (wrapTights.length > 0) || (this.rawXml.indexOf('wrapTight') !== -1) || /wrap[^>]*type=["']tight["']/i.test(this.rawXml);
-            const wrapThroughs = this.getElementsByTagNames(['wp:wrapThrough', 'wrapThrough']);
-            this.hasThroughWrap = (wrapThroughs.length > 0) || (this.rawXml.indexOf('wrapThrough') !== -1) || /wrap[^>]*type=["']through["']/i.test(this.rawXml);
-            const wrapTopAndBottoms = this.getElementsByTagNames(['wp:wrapTopAndBottom', 'wrapTopAndBottom']);
-            this.hasTopAndBottomWrap = (wrapTopAndBottoms.length > 0) || (this.rawXml.indexOf('wrapTopAndBottom') !== -1) || /wrap[^>]*type=["']topAndBottom["']/i.test(this.rawXml);
-            const anchors = this.getElementsByTagNames(['wp:anchor', 'anchor']);
-            this.hasWrapAnchor = (anchors.length > 0) || (this.rawXml.indexOf('<wp:anchor') !== -1) || this.hasSquareWrap || this.hasTightWrap || this.hasThroughWrap || this.hasTopAndBottomWrap;
+        parse() {
+            // Check images in document XML or media folder (loại trừ ảnh minh họa kết quả mẫu ExamPreviewImage trong khung đề)
+            const allDrawings = this.getElementsByTagNames(['w:drawing', 'drawing', 'w:pict', 'pict']);
+            const previewDrawings = allDrawings.filter(d => this.isExamPreviewDrawing(d));
+            const workDrawings = allDrawings.filter(d => !this.isExamPreviewDrawing(d));
+            const hasPreviewImage = previewDrawings.length > 0;
+            const mediaFiles = this.zipReader
+                ? this.zipReader.getFileNames().filter(f => f.startsWith('word/media/') && !/\/exam[_-]?preview\./i.test(f))
+                : [];
+
+            if (hasPreviewImage) {
+                const hasTagInWork = (tagNames) => workDrawings.some(d => {
+                    for (const t of tagNames) {
+                        if (d.getElementsByTagName(t).length > 0) return true;
+                    }
+                    return false;
+                });
+                this.hasImages = (workDrawings.length > 0);
+                this.hasSquareWrap = hasTagInWork(['wp:wrapSquare', 'wrapSquare']);
+                this.hasTightWrap = hasTagInWork(['wp:wrapTight', 'wrapTight']);
+                this.hasThroughWrap = hasTagInWork(['wp:wrapThrough', 'wrapThrough']);
+                this.hasTopAndBottomWrap = hasTagInWork(['wp:wrapTopAndBottom', 'wrapTopAndBottom']);
+                this.hasWrapAnchor = hasTagInWork(['wp:anchor', 'anchor']) || this.hasSquareWrap || this.hasTightWrap || this.hasThroughWrap || this.hasTopAndBottomWrap;
+            } else {
+                this.hasImages = (allDrawings.length > 0) || (mediaFiles.length > 0) || (this.rawXml.indexOf('<w:drawing') !== -1) || (this.rawXml.indexOf('<wp:inline') !== -1) || (this.rawXml.indexOf('<wp:anchor') !== -1);
+
+                // Check Square / Tight / Through / TopAndBottom Wrap & Anchor (DrawingML + VML Word 2007/2010)
+                const wrapSquares = this.getElementsByTagNames(['wp:wrapSquare', 'wrapSquare']);
+                this.hasSquareWrap = (wrapSquares.length > 0) || (this.rawXml.indexOf('wrapSquare') !== -1) || /wrap[^>]*type=["']square["']/i.test(this.rawXml);
+                const wrapTights = this.getElementsByTagNames(['wp:wrapTight', 'wrapTight']);
+                this.hasTightWrap = (wrapTights.length > 0) || (this.rawXml.indexOf('wrapTight') !== -1) || /wrap[^>]*type=["']tight["']/i.test(this.rawXml);
+                const wrapThroughs = this.getElementsByTagNames(['wp:wrapThrough', 'wrapThrough']);
+                this.hasThroughWrap = (wrapThroughs.length > 0) || (this.rawXml.indexOf('wrapThrough') !== -1) || /wrap[^>]*type=["']through["']/i.test(this.rawXml);
+                const wrapTopAndBottoms = this.getElementsByTagNames(['wp:wrapTopAndBottom', 'wrapTopAndBottom']);
+                this.hasTopAndBottomWrap = (wrapTopAndBottoms.length > 0) || (this.rawXml.indexOf('wrapTopAndBottom') !== -1) || /wrap[^>]*type=["']topAndBottom["']/i.test(this.rawXml);
+                const anchors = this.getElementsByTagNames(['wp:anchor', 'anchor']);
+                this.hasWrapAnchor = (anchors.length > 0) || (this.rawXml.indexOf('<wp:anchor') !== -1) || this.hasSquareWrap || this.hasTightWrap || this.hasThroughWrap || this.hasTopAndBottomWrap;
+            }
 
             // Check Picture Border: <a:ln> must actually have a visible fill/width (ignore empty <a:ln><a:noFill/></a:ln>)
             const lnElements = this.getElementsByTagNames(['a:ln', 'ln']);

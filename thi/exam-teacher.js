@@ -333,6 +333,29 @@
             .tv-tip-list li:last-child {
                 margin-bottom: 0;
             }
+            .tv-preview-card {
+                background: #f8fafc;
+                border: 2.5px solid #94a3b8;
+                border-radius: 16px;
+                padding: 12px 14px;
+                margin-top: 12px;
+                text-align: center;
+            }
+            .tv-preview-title {
+                font-size: 0.98rem;
+                font-weight: 900;
+                color: #14213d;
+                margin-bottom: 8px;
+            }
+            .tv-preview-img {
+                display: block;
+                width: 100%;
+                max-height: 240px;
+                object-fit: contain;
+                border-radius: 10px;
+                background: #ffffff;
+                border: 1.5px solid #cbd5e1;
+            }
 
             /* Thanh lọc & Lưới STT Live */
             .stat-pills {
@@ -562,6 +585,11 @@
                                 <li><b>Lỡ xóa mất chữ hoặc hình?</b> Đừng bấm lưu! Bấm ngay <b>mũi tên quay ngược (<span class="kbd-big">↶</span>)</b> ở góc trên cùng bên trái cửa sổ.</li>
                             </ul>
                         </div>
+
+                        <div id="tvPreviewCard" class="tv-preview-card hidden">
+                            <div class="tv-preview-title">🖼️ Ảnh minh họa kết quả mẫu Câu 14</div>
+                            <img id="tvPreviewImg" class="tv-preview-img" alt="Kết quả mẫu Câu 14">
+                        </div>
                     </section>
 
                     <!-- CỘT PHẢI 2/3: BẢNG TIẾN ĐỘ NỘP BÀI LIVE THEO STT (ẨN ĐIỂM) -->
@@ -585,6 +613,17 @@
                 </main>
             </div>
         `;
+
+        // Gắn ảnh minh họa kết quả mẫu trên TV (tự hiện ngay khi có ảnh trong assets/images/minh-hoa/)
+        const tvPreviewCard = document.getElementById('tvPreviewCard');
+        const tvPreviewImg = document.getElementById('tvPreviewImg');
+        const firstVariant = CFG ? CFG.getVariantForStudent(termKey, grade, 1) : null;
+        const previewFile = (firstVariant && firstVariant.c14 && firstVariant.c14.resultPreviewFile) || '';
+        if (tvPreviewCard && tvPreviewImg && previewFile) {
+            tvPreviewImg.onload = () => tvPreviewCard.classList.remove('hidden');
+            tvPreviewImg.onerror = () => tvPreviewCard.classList.add('hidden');
+            tvPreviewImg.src = ['..', '..', 'assets', 'images', 'minh-hoa', previewFile].join('/');
+        }
 
         // Nạp dropdown lớp
         const classSel = document.getElementById('classSel');
