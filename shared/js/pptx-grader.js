@@ -248,26 +248,33 @@
         const color = (opts.color || '1E293B').replace(/^#/, '').toUpperCase();
         const fontName = opts.fontName || 'Arial';
         const align = opts.align || 'l';
-        let pPrXml = `<a:pPr algn="${align}"/>`;
+        const spcAftXml = opts.spaceAfterPt ? `<a:spcAft><a:spcPts val="${Math.round(opts.spaceAfterPt * 100)}"/></a:spcAft>` : '';
+        let pPrXml = spcAftXml ? `<a:pPr algn="${align}">${spcAftXml}</a:pPr>` : `<a:pPr algn="${align}"/>`;
         if (opts.bullet === true) {
-            pPrXml = `<a:pPr algn="${align}" marL="342900" indent="-228600"><a:buChar char="•"/></a:pPr>`;
+            pPrXml = `<a:pPr algn="${align}" marL="342900" indent="-228600">${spcAftXml}<a:buChar char="•"/></a:pPr>`;
         } else if (opts.bullet === false) {
-            pPrXml = `<a:pPr algn="${align}"><a:buNone/></a:pPr>`;
+            pPrXml = `<a:pPr algn="${align}">${spcAftXml}<a:buNone/></a:pPr>`;
         }
         return `<a:p>${pPrXml}<a:r><a:rPr lang="vi-VN" sz="${fontSize}"${bold}${italic}${underline} dirty="0"><a:solidFill><a:srgbClr val="${color}"/></a:solidFill><a:latin typeface="${xmlEsc(fontName)}"/><a:cs typeface="${xmlEsc(fontName)}"/></a:rPr><a:t>${xmlEsc(text)}</a:t></a:r><a:endParaRPr lang="vi-VN" sz="${fontSize}"/></a:p>`;
     }
 
-    function buildPptxTextShapeXml({ id, name, x, y, cx, cy, paragraphsXml, fillHex = '', borderHex = '', prst = 'rect' }) {
+    function buildPptxTextShapeXml({ id, name, x, y, cx, cy, paragraphsXml, fillHex = '', borderHex = '', prst = 'rect', roundAdj = 0, anchor = '' }) {
         const cleanFill = String(fillHex || '').replace(/^#/, '').toUpperCase();
         const cleanBorder = String(borderHex || '').replace(/^#/, '').toUpperCase();
         const fillXml = cleanFill ? `<a:solidFill><a:srgbClr val="${cleanFill}"/></a:solidFill>` : '<a:noFill/>';
         const lineXml = cleanBorder ? `<a:ln w="19050"><a:solidFill><a:srgbClr val="${cleanBorder}"/></a:solidFill></a:ln>` : '';
-        const ins = cleanFill ? 'lIns="160000" tIns="140000" rIns="160000" bIns="140000"' : 'lIns="91440" tIns="45720" rIns="91440" bIns="45720"';
-        return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${xmlEsc(name)}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="${prst}"><a:avLst/></a:prstGeom>${fillXml}${lineXml}</p:spPr><p:txBody><a:bodyPr wrap="square" ${ins}/><a:lstStyle/>${paragraphsXml}</p:txBody></p:sp>`;
+        const ins = cleanFill ? 'lIns="130000" tIns="100000" rIns="130000" bIns="90000"' : 'lIns="91440" tIns="45720" rIns="91440" bIns="45720"';
+        const anchorAttr = anchor ? ` anchor="${anchor}"` : '';
+        const avLstXml = (prst === 'roundRect' && roundAdj > 0)
+            ? `<a:avLst><a:gd name="adj" fmla="val ${Math.round(roundAdj)}"/></a:avLst>`
+            : '<a:avLst/>';
+        return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${xmlEsc(name)}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="${prst}">${avLstXml}</a:prstGeom>${fillXml}${lineXml}</p:spPr><p:txBody><a:bodyPr wrap="square"${anchorAttr} ${ins}/><a:lstStyle/>${paragraphsXml}</p:txBody></p:sp>`;
     }
 
-    function buildPptxPicShapeXml({ id, name, rId, x, y, cx, cy }) {
-        return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${xmlEsc(name)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
+    function buildPptxPicShapeXml({ id, name, rId, x, y, cx, cy, borderHex = '' }) {
+        const cleanBorder = String(borderHex || '').replace(/^#/, '').toUpperCase();
+        const lnXml = cleanBorder ? `<a:ln w="12700"><a:solidFill><a:srgbClr val="${cleanBorder}"/></a:solidFill></a:ln>` : '';
+        return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${xmlEsc(name)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${lnXml}</p:spPr></p:pic>`;
     }
 
     async function createPptxBytes(slidesSpec = [], options = {}) {
@@ -450,9 +457,9 @@ ${slideRelsEntries}
             if (hasSidePrompt) {
                 const sp = sl.sidePrompt;
                 const hasSidePreview = Boolean(sp.previewImageBytes && sp.previewImageBytes.length > 32);
-                const mainSz = hasSidePreview ? 1400 : 1600;
-                const tipSz = hasSidePreview ? 1150 : 1300;
-                const titlePt = hasSidePreview ? 15 : 18;
+                const mainSz = hasSidePreview ? 1500 : 1650;
+                const tipSz = hasSidePreview ? 1250 : 1350;
+                const titlePt = hasSidePreview ? 16 : 18;
                 const promptPs = [];
                 if (sp.title) {
                     promptPs.push(buildPptxParagraphXml(sp.title, {
@@ -461,12 +468,15 @@ ${slideRelsEntries}
                         color: '1E3A8A',
                         fontName: 'Arial',
                         align: 'l',
-                        bullet: false
+                        bullet: false,
+                        spaceAfterPt: 9
                     }));
                 }
-                (Array.isArray(sp.lines) ? sp.lines : []).forEach(line => {
+                (Array.isArray(sp.lines) ? sp.lines : []).forEach((line, lIdx, arr) => {
                     const txt = String(line || '').trim();
                     if (!txt) return;
+                    const spcPts = (lIdx < arr.length - 1) ? 900 : 0;
+                    const spcXml = spcPts ? `<a:spcAft><a:spcPts val="${spcPts}"/></a:spcAft>` : '';
                     const tipMatch = txt.match(/^(.*?)(\s*\(Mẹo:[^)]*\))(.*)$/i);
                     if (tipMatch) {
                         const before = tipMatch[1] || '';
@@ -482,7 +492,7 @@ ${slideRelsEntries}
                         if (after) {
                             runs.push(`<a:r><a:rPr lang="vi-VN" sz="${mainSz}" dirty="0"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill><a:latin typeface="Arial"/><a:cs typeface="Arial"/></a:rPr><a:t>${xmlEsc(after)}</a:t></a:r>`);
                         }
-                        promptPs.push(`<a:p><a:pPr algn="l"><a:buNone/></a:pPr>${runs.join('')}<a:endParaRPr lang="vi-VN" sz="${mainSz}"/></a:p>`);
+                        promptPs.push(`<a:p><a:pPr algn="l">${spcXml}<a:buNone/></a:pPr>${runs.join('')}<a:endParaRPr lang="vi-VN" sz="${mainSz}"/></a:p>`);
                     } else {
                         promptPs.push(buildPptxParagraphXml(txt, {
                             fontSizePt: mainSz / 100,
@@ -490,20 +500,23 @@ ${slideRelsEntries}
                             color: '1E293B',
                             fontName: 'Arial',
                             align: 'l',
-                            bullet: false
+                            bullet: false,
+                            spaceAfterPt: spcPts / 100
                         }));
                     }
                 });
                 shapesXml.push(buildPptxTextShapeXml({
                     id: shapeId++,
                     name: 'ExamPromptBox',
-                    x: 320000,
-                    y: hasSidePreview ? 240000 : 380000,
-                    cx: 4450000,
-                    cy: hasSidePreview ? 3600000 : 6098000,
+                    x: 220000,
+                    y: hasSidePreview ? 180000 : 320000,
+                    cx: 4900000,
+                    cy: hasSidePreview ? 3520000 : 6200000,
                     fillHex: 'FFFBEB',
                     borderHex: 'F59E0B',
                     prst: 'roundRect',
+                    roundAdj: 4000,
+                    anchor: 't',
                     paragraphsXml: promptPs.join('')
                 }));
 
@@ -511,17 +524,17 @@ ${slideRelsEntries}
                     const pExt = String(sp.previewExt || 'png').toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
                     const pMediaName = `preview_slide${slideNo}.${pExt}`;
                     zip.addFile(`ppt/media/${pMediaName}`, sp.previewImageBytes);
-                    sidePreviewRel = `\n  <Relationship Id="rIdPreview" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${pMediaName}"/>`;
+                    sidePreviewRel = `\n  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${pMediaName}"/>`;
 
                     shapesXml.push(buildPptxTextShapeXml({
                         id: shapeId++,
                         name: 'ExamPromptCaption',
-                        x: 320000,
-                        y: 3910000,
-                        cx: 4450000,
-                        cy: 280000,
+                        x: 220000,
+                        y: 3760000,
+                        cx: 4900000,
+                        cy: 260000,
                         paragraphsXml: buildPptxParagraphXml('Kết quả mẫu (chỉ xem, không sửa hình này):', {
-                            fontSizePt: 11,
+                            fontSizePt: 12,
                             bold: true,
                             color: '92400E',
                             fontName: 'Arial',
@@ -530,10 +543,10 @@ ${slideRelsEntries}
                         })
                     }));
 
-                    const boxX = 320000;
-                    const boxY = 4210000;
-                    const maxCx = 4450000;
-                    const maxCy = 2360000;
+                    const boxX = 220000;
+                    const boxY = 4040000;
+                    const maxCx = 4900000;
+                    const maxCy = 2640000;
                     const wPx = Number(sp.previewWidthPx) || 16;
                     const hPx = Number(sp.previewHeightPx) || 9;
                     const ratio = (wPx > 0 && hPx > 0) ? (wPx / hPx) : (16 / 9);
@@ -548,11 +561,12 @@ ${slideRelsEntries}
                     shapesXml.push(buildPptxPicShapeXml({
                         id: shapeId++,
                         name: 'ExamPreviewImage',
-                        rId: 'rIdPreview',
+                        rId: 'rId2',
                         x: picX,
                         y: picY,
                         cx: picCx,
-                        cy: picCy
+                        cy: picCy,
+                        borderHex: 'CBD5E1'
                     }));
                 }
             }
@@ -572,9 +586,9 @@ ${slideRelsEntries}
             shapesXml.push(buildPptxTextShapeXml({
                 id: shapeId++,
                 name: 'TitleBox',
-                x: hasSidePrompt ? 5050000 : 685800,
+                x: hasSidePrompt ? 5380000 : 685800,
                 y: hasSidePrompt ? 650000 : (isCover ? 1600000 : 457200),
-                cx: hasSidePrompt ? 6820000 : 10820400,
+                cx: hasSidePrompt ? 6550000 : 10820400,
                 cy: hasSidePrompt ? 1250000 : 1100000,
                 paragraphsXml: titleP
             }));
@@ -638,9 +652,9 @@ ${slideRelsEntries}
                 shapesXml.push(buildPptxTextShapeXml({
                     id: shapeId++,
                     name: 'BodyBox',
-                    x: hasSidePrompt ? 5050000 : 685800,
+                    x: hasSidePrompt ? 5380000 : 685800,
                     y: hasSidePrompt ? 2150000 : (isCover ? 3100000 : 1800000),
-                    cx: hasSidePrompt ? 6820000 : 10820400,
+                    cx: hasSidePrompt ? 6550000 : 10820400,
                     cy: hasSidePrompt ? 4150000 : (isCover ? 2600000 : 4200000),
                     paragraphsXml: bodyPs
                 }));

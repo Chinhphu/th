@@ -235,8 +235,8 @@
                 resultPreviewFile: 'thi-hk1-k4-ket-qua.png',
                 promptTitle: 'ĐỀ BÀI CÂU 14 (KHÔNG SỬA KHUNG NÀY)',
                 promptLines: [
-                    `1. Tiêu đề "${slideTitle}" (bên phải): In đậm và đổi màu chữ nổi bật (Mẹo: nháy vào chữ → Ctrl + A để chọn hết).`,
-                    '2. Nội dung 3 dòng (bên phải): Tạo danh sách gạch đầu dòng — Bullets (Mẹo: nháy vào chữ → Ctrl + A để chọn hết).',
+                    `1. Tiêu đề "${slideTitle}" (bên phải): In đậm và đổi màu chữ nổi bật (Mẹo: nháy chuột vào chữ → bấm Ctrl + A để chọn hết → thả tay khỏi bàn phím → thẻ Home → bấm chữ B để in đậm và chữ A có gạch màu để đổi màu).`,
+                    '2. Nội dung 3 dòng (bên phải): Tạo danh sách gạch đầu dòng — Bullets (Mẹo: nháy chuột vào chữ → bấm Ctrl + A để chọn hết → thẻ Home → bấm nút danh sách chấm tròn Bullets).',
                     '3. Lưu bài (Ctrl + S) rồi giơ tay gọi Thầy tới thu bài!'
                 ],
                 workSlide: {
@@ -403,8 +403,8 @@
                 resultPreviewFile: 'thi-hk1-k5-ket-qua.png',
                 promptHeading: 'CÂU 14 — THỰC HÀNH WORD (2,0 ĐIỂM) — KHÔNG XÓA KHUNG NÀY',
                 promptLines: [
-                    `1. Tiêu đề "${docTitle}": In đậm và đổi sang ${String(colorLabel || 'màu xanh dương').toLowerCase()} (Mẹo: nháy 3 lần vào tiêu đề để chọn cả dòng).`,
-                    '2. Hình ảnh que kem: Bố trí văn bản bao quanh kiểu Square (Mẹo: nháy vào ảnh → Format / Picture Format → Wrap Text → Square).',
+                    `1. Tiêu đề "${docTitle}": In đậm và đổi sang ${String(colorLabel || 'màu xanh dương').toLowerCase()} (Mẹo: nháy chuột 3 lần liên tiếp vào tiêu đề để chọn cả dòng → thả tay khỏi bàn phím → thẻ Home → bấm chữ B để in đậm và chữ A có gạch màu để chọn ${String(colorLabel || 'màu xanh dương').toLowerCase()}).`,
+                    '2. Hình ảnh que kem: Bố trí văn bản bao quanh kiểu Square (Mẹo: nháy chuột vào hình que kem → mở thẻ Format / Picture Format trên cùng → bấm Wrap Text → chọn Square).',
                     '3. Lưu bài (Ctrl + S) rồi giơ tay gọi Thầy tới thu bài!'
                 ],
                 starterDocx: {
@@ -878,7 +878,7 @@
     async function loadResultPreviewImage(fileName) {
         const cleanName = String(fileName || '').trim();
         if (!cleanName) return null;
-        if (Object.prototype.hasOwnProperty.call(_cachedResultPreviews, cleanName)) {
+        if (_cachedResultPreviews[cleanName]) {
             return _cachedResultPreviews[cleanName];
         }
         if (typeof fetch !== 'function') return null;
@@ -900,7 +900,6 @@
                 return result;
             } catch (_) {}
         }
-        _cachedResultPreviews[cleanName] = null;
         return null;
     }
 
@@ -953,107 +952,147 @@
             zip.addFile(`word/media/${previewMediaFile}`, previewImg.bytes);
         }
 
-        const promptLinesXml = (c14.promptLines || []).map(line => {
+        const buildPromptLineParas = (inTable) => (c14.promptLines || []).map(line => {
             const rawLine = String(line || '');
             const tipMatch = rawLine.match(/^(.*?)(\s*\(Mẹo:[^)]*\))(.*)$/i);
+            const mainSz = inTable ? '21' : '22';
+            const tipSz = inTable ? '17' : '18';
             let runsXml = '';
             if (tipMatch) {
                 const before = tipMatch[1] || '';
                 const tipPart = tipMatch[2] || '';
                 const after = tipMatch[3] || '';
                 if (before) {
-                    runsXml += `      <w:r><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/><w:color w:val="1E293B"/></w:rPr><w:t xml:space="preserve">${xmlEsc(before)}</w:t></w:r>\n`;
+                    runsXml += `      <w:r><w:rPr><w:sz w:val="${mainSz}"/><w:szCs w:val="${mainSz}"/><w:color w:val="1E293B"/></w:rPr><w:t xml:space="preserve">${xmlEsc(before)}</w:t></w:r>\n`;
                 }
                 if (tipPart) {
-                    runsXml += `      <w:r><w:rPr><w:i/><w:sz w:val="18"/><w:szCs w:val="18"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">${xmlEsc(tipPart)}</w:t></w:r>\n`;
+                    runsXml += `      <w:r><w:rPr><w:i/><w:sz w:val="${tipSz}"/><w:szCs w:val="${tipSz}"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">${xmlEsc(tipPart)}</w:t></w:r>\n`;
                 }
                 if (after) {
-                    runsXml += `      <w:r><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/><w:color w:val="1E293B"/></w:rPr><w:t xml:space="preserve">${xmlEsc(after)}</w:t></w:r>\n`;
+                    runsXml += `      <w:r><w:rPr><w:sz w:val="${mainSz}"/><w:szCs w:val="${mainSz}"/><w:color w:val="1E293B"/></w:rPr><w:t xml:space="preserve">${xmlEsc(after)}</w:t></w:r>\n`;
                 }
             } else {
-                runsXml = `      <w:r><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/><w:color w:val="1E293B"/></w:rPr><w:t xml:space="preserve">${xmlEsc(rawLine)}</w:t></w:r>\n`;
+                runsXml = `      <w:r><w:rPr><w:sz w:val="${mainSz}"/><w:szCs w:val="${mainSz}"/><w:color w:val="1E293B"/></w:rPr><w:t xml:space="preserve">${xmlEsc(rawLine)}</w:t></w:r>\n`;
             }
+            const shdXml = inTable ? '' : '\n        <w:shd w:val="clear" w:color="auto" w:fill="FEF9C3"/>';
             return `    <w:p>
-      <w:pPr>
-        <w:shd w:val="clear" w:color="auto" w:fill="FEF9C3"/>
-        <w:spacing w:before="40" w:after="40"/>
+      <w:pPr>${shdXml}
+        <w:spacing w:before="40" w:after="110"/>
       </w:pPr>
 ${runsXml}    </w:p>`;
         }).join('\n');
 
-        let previewBlockXml = '';
+        let promptBlockXml = '';
         if (previewImg) {
-            const maxCx = 4100000;
-            const maxCy = 1650000;
-            const ratio = (previewImg.width > 0 && previewImg.height > 0) ? (previewImg.width / previewImg.height) : (16 / 9);
+            // Bố cục bảng 2 cột gọn gàng: Trái = 3 yêu cầu Câu 14, Phải = Ảnh minh họa kết quả mẫu
+            const maxCx = 2160000; // ~2.36 inch (~3400 twips)
+            const maxCy = 1850000; // ~2.02 inch
+            const ratio = (previewImg.width > 0 && previewImg.height > 0) ? (previewImg.width / previewImg.height) : (4 / 3);
             let pCx = maxCx;
             let pCy = Math.round(pCx / ratio);
             if (pCy > maxCy) {
                 pCy = maxCy;
                 pCx = Math.round(pCy * ratio);
             }
-            previewBlockXml = `
-    <w:p>
-      <w:pPr>
-        <w:shd w:val="clear" w:color="auto" w:fill="FEF9C3"/>
-        <w:jc w:val="center"/>
-        <w:spacing w:before="60" w:after="20"/>
-      </w:pPr>
-      <w:r>
-        <w:rPr><w:b/><w:sz w:val="18"/><w:szCs w:val="18"/><w:color w:val="92400E"/></w:rPr>
-        <w:t>Kết quả mẫu (chỉ xem, không sửa hình này):</w:t>
-      </w:r>
-    </w:p>
-    <w:p>
-      <w:pPr>
-        <w:shd w:val="clear" w:color="auto" w:fill="FEF9C3"/>
-        <w:jc w:val="center"/>
-        <w:spacing w:before="20" w:after="60"/>
-      </w:pPr>
-      <w:r>
-        <w:drawing>
-          <wp:inline distT="0" distB="0" distL="0" distR="0">
-            <wp:extent cx="${pCx}" cy="${pCy}"/>
-            <wp:docPr id="99" name="ExamPreviewImage"/>
-            <wp:cNvGraphicFramePr>
-              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
-            </wp:cNvGraphicFramePr>
-            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
-              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
-                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-                  <pic:nvPicPr>
-                    <pic:cNvPr id="99" name="${xmlEsc(previewMediaFile)}"/>
-                    <pic:cNvPicPr/>
-                  </pic:nvPicPr>
-                  <pic:blipFill>
-                    <a:blip r:embed="rIdExamPreview"/>
-                    <a:stretch><a:fillRect/></a:stretch>
-                  </pic:blipFill>
-                  <pic:spPr>
-                    <a:xfrm><a:off x="0" y="0"/><a:ext cx="${pCx}" cy="${pCy}"/></a:xfrm>
-                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
-                  </pic:spPr>
-                </pic:pic>
-              </a:graphicData>
-            </a:graphic>
-          </wp:inline>
-        </w:drawing>
-      </w:r>
-    </w:p>`;
-        }
-
-        const promptBlockXml =
-`    <w:p>
-      <w:pPr>
-        <w:shd w:val="clear" w:color="auto" w:fill="FDE68A"/>
-        <w:spacing w:before="60" w:after="60"/>
-      </w:pPr>
-      <w:r>
-        <w:rPr><w:b/><w:sz w:val="24"/><w:szCs w:val="24"/><w:color w:val="1E3A8A"/></w:rPr>
-        <w:t>${xmlEsc(c14.promptHeading || 'ĐỀ BÀI CÂU 14 — THỰC HÀNH WORD')}</w:t>
-      </w:r>
-    </w:p>
-${promptLinesXml}${previewBlockXml}
+            const promptLinesInCell = buildPromptLineParas(true);
+            promptBlockXml =
+`    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:w="9546" w:type="dxa"/>
+        <w:tblLayout w:type="fixed"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:sz="8" w:space="0" w:color="F59E0B"/>
+          <w:left w:val="single" w:sz="8" w:space="0" w:color="F59E0B"/>
+          <w:bottom w:val="single" w:sz="8" w:space="0" w:color="F59E0B"/>
+          <w:right w:val="single" w:sz="8" w:space="0" w:color="F59E0B"/>
+          <w:insideH w:val="single" w:sz="4" w:space="0" w:color="FCD34D"/>
+          <w:insideV w:val="single" w:sz="4" w:space="0" w:color="FDE68A"/>
+        </w:tblBorders>
+        <w:tblCellMar>
+          <w:top w:w="80" w:type="dxa"/>
+          <w:left w:w="120" w:type="dxa"/>
+          <w:bottom w:w="80" w:type="dxa"/>
+          <w:right w:w="120" w:type="dxa"/>
+        </w:tblCellMar>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="5746"/>
+        <w:gridCol w:w="3800"/>
+      </w:tblGrid>
+      <w:tr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="9546" w:type="dxa"/>
+            <w:gridSpan w:val="2"/>
+            <w:shd w:val="clear" w:color="auto" w:fill="FDE68A"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>
+            <w:r>
+              <w:rPr><w:b/><w:sz w:val="22"/><w:szCs w:val="22"/><w:color w:val="1E3A8A"/></w:rPr>
+              <w:t>${xmlEsc(c14.promptHeading || 'ĐỀ BÀI CÂU 14 — THỰC HÀNH WORD')}</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5746" w:type="dxa"/>
+            <w:shd w:val="clear" w:color="auto" w:fill="FEF9C3"/>
+            <w:vAlign w:val="center"/>
+          </w:tcPr>
+${promptLinesInCell}
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="3800" w:type="dxa"/>
+            <w:shd w:val="clear" w:color="auto" w:fill="FFFBEB"/>
+            <w:vAlign w:val="center"/>
+          </w:tcPr>
+          <w:p>
+            <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="40"/></w:pPr>
+            <w:r>
+              <w:rPr><w:b/><w:sz w:val="17"/><w:szCs w:val="17"/><w:color w:val="92400E"/></w:rPr>
+              <w:t>Kết quả mẫu (chỉ xem):</w:t>
+            </w:r>
+          </w:p>
+          <w:p>
+            <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr>
+            <w:r>
+              <w:drawing>
+                <wp:inline distT="0" distB="0" distL="0" distR="0">
+                  <wp:extent cx="${pCx}" cy="${pCy}"/>
+                  <wp:docPr id="99" name="ExamPreviewImage"/>
+                  <wp:cNvGraphicFramePr>
+                    <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+                  </wp:cNvGraphicFramePr>
+                  <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                    <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                      <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                        <pic:nvPicPr>
+                          <pic:cNvPr id="99" name="${xmlEsc(previewMediaFile)}"/>
+                          <pic:cNvPicPr/>
+                        </pic:nvPicPr>
+                        <pic:blipFill>
+                          <a:blip r:embed="rIdExamPreview"/>
+                          <a:stretch><a:fillRect/></a:stretch>
+                        </pic:blipFill>
+                        <pic:spPr>
+                          <a:xfrm><a:off x="0" y="0"/><a:ext cx="${pCx}" cy="${pCy}"/></a:xfrm>
+                          <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                          <a:ln w="9525"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:ln>
+                        </pic:spPr>
+                      </pic:pic>
+                    </a:graphicData>
+                  </a:graphic>
+                </wp:inline>
+              </w:drawing>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
     <w:p>
       <w:pPr>
         <w:jc w:val="center"/>
@@ -1064,6 +1103,31 @@ ${promptLinesXml}${previewBlockXml}
         <w:t>========== BÀI LÀM CỦA HỌC SINH (Em làm ở phần bên dưới dòng này) ==========</w:t>
       </w:r>
     </w:p>`;
+        } else {
+            const promptLinesPlain = buildPromptLineParas(false);
+            promptBlockXml =
+`    <w:p>
+      <w:pPr>
+        <w:shd w:val="clear" w:color="auto" w:fill="FDE68A"/>
+        <w:spacing w:before="60" w:after="60"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr><w:b/><w:sz w:val="24"/><w:szCs w:val="24"/><w:color w:val="1E3A8A"/></w:rPr>
+        <w:t>${xmlEsc(c14.promptHeading || 'ĐỀ BÀI CÂU 14 — THỰC HÀNH WORD')}</w:t>
+      </w:r>
+    </w:p>
+${promptLinesPlain}
+    <w:p>
+      <w:pPr>
+        <w:jc w:val="center"/>
+        <w:spacing w:before="120" w:after="140"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="0F766E"/></w:rPr>
+        <w:t>========== BÀI LÀM CỦA HỌC SINH (Em làm ở phần bên dưới dòng này) ==========</w:t>
+      </w:r>
+    </w:p>`;
+        }
 
         const bodyParasXml = spec.paragraphs.map((text, idx) => {
             const imgDrawing = idx === 0 ? `
