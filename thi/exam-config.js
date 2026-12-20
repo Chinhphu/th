@@ -782,60 +782,14 @@
         return Object.keys(EXAM_CONFIG.terms).map(k => EXAM_CONFIG.terms[k]);
     }
 
-    /* ================= BỘ ĐỀ LÀM MẪU (DEMO) ĐƠN SƠ — KHÁC HOÀN TOÀN ĐỀ THI THẬT ================= */
-    const DEMO_VARIANTS = {
-        4: makeGrade4Variant({
-            code: 'DEMO',
-            rootPrefix: 'L4',
-            dir1: 'AmNhac',
-            dir2: 'MyThuat',
-            fileName: 'LoiChao.txt',
-            slideTitle: 'MÈO CON NHÀ EM',
-            lines: [
-                'Bộ lông trắng muốt rất mềm',
-                'Đôi mắt tròn xoe sáng long lanh',
-                'Thích nằm sưởi nắng ngoài sân'
-            ]
-        }),
-        5: makeGrade5Variant({
-            code: 'DEMO',
-            rootPrefix: 'L5',
-            branchMain: 'TheThao',
-            branchSibling: 'AmNhac',
-            branchChild: 'BongDa',
-            docTitle: 'CÂY PHƯỢNG SÂN TRƯỜNG',
-            titleMatch: 'CAY PHUONG SAN TRUONG',
-            colorCode: 'GREEN',
-            colorLabel: 'Màu xanh lá',
-            imageTheme: 'tree',
-            sourceNote: 'Bài làm mẫu (Demo)',
-            paragraphs: [
-                'Cây phượng góc sân trường tỏa bóng mát cho chúng em mỗi giờ ra chơi.',
-                'Mùa hè về, hoa phượng nở đỏ rực cả một góc sân trường.'
-            ]
-        })
-    };
-
     /**
      * Lấy đúng mã đề (A / B / C) tất định theo STT học sinh:
      * STT 1 -> A, STT 2 -> B, STT 3 -> C, STT 4 -> A...
-     * Nếu `isDemo` = true (hoặc stt === 0): trả về bộ đề Demo đơn sơ khác đề thi thật.
      */
-    function getVariantForStudent(termKey, gradeNum, stt, isDemo = false) {
+    function getVariantForStudent(termKey, gradeNum, stt) {
         const term = getTerm(termKey);
         const gNum = Number(gradeNum) === 4 ? 4 : 5;
         const gObj = term.grades[gNum] || term.grades[5];
-        if (isDemo || Number(stt) === 0) {
-            const demoVar = DEMO_VARIANTS[gNum] || DEMO_VARIANTS[5];
-            return Object.assign({}, gObj, {
-                variantCode: 'DEMO',
-                variantLabel: 'Đề mẫu (Demo)',
-                variantCount: 1,
-                isDemo: true,
-                c13: demoVar.c13,
-                c14: demoVar.c14
-            });
-        }
         const list = Array.isArray(gObj.variants) && gObj.variants.length > 0 ? gObj.variants : null;
         if (!list) {
             return Object.assign({}, gObj, {
@@ -948,12 +902,12 @@
             .replace(/'/g, '&apos;');
     }
 
-    async function buildGrade5StarterDocxBlob(termKey, stt, isDemo = false) {
+    async function buildGrade5StarterDocxBlob(termKey, stt) {
         const Core = window.OoxmlCore;
         if (!Core || !Core.SimpleZipBuilder) {
             throw new Error('Thiếu OoxmlCore.SimpleZipBuilder để sinh tệp Word mẫu.');
         }
-        const exam = getVariantForStudent(termKey, 5, stt, isDemo);
+        const exam = getVariantForStudent(termKey, 5, stt);
         const c14 = exam.c14;
         const spec = c14.starterDocx;
         const imgTheme = c14.imageTheme || 'icecream';
@@ -1101,11 +1055,11 @@ ${bodyParasXml}${sourceNoteXml}
         });
     }
 
-    async function buildGrade4StarterPptxBlob(termKey, stt, isDemo = false) {
+    async function buildGrade4StarterPptxBlob(termKey, stt) {
         if (!window.PptxGrader || typeof window.PptxGrader.createPptxBlob !== 'function') {
             throw new Error('Thiếu PptxGrader để sinh tệp PowerPoint mẫu.');
         }
-        const exam = getVariantForStudent(termKey, 4, stt, isDemo);
+        const exam = getVariantForStudent(termKey, 4, stt);
         const c14 = exam.c14;
 
         if (Number(c14.workSlideIndex) === 0) {
@@ -1143,11 +1097,11 @@ ${bodyParasXml}${sourceNoteXml}
         return await window.PptxGrader.createPptxBlob([promptSlide, c14.workSlide], {});
     }
 
-    async function buildStarterBlobForGrade(grade, termKey, stt, isDemo = false) {
+    async function buildStarterBlobForGrade(grade, termKey, stt) {
         if (Number(grade) === 4) {
-            return await buildGrade4StarterPptxBlob(termKey, stt, isDemo);
+            return await buildGrade4StarterPptxBlob(termKey, stt);
         }
-        return await buildGrade5StarterDocxBlob(termKey, stt, isDemo);
+        return await buildGrade5StarterDocxBlob(termKey, stt);
     }
 
     EXAM_CONFIG.getTerm = getTerm;

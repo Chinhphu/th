@@ -12,7 +12,7 @@
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js"></script>
     <script src="../shared/js/pptx-grader.js?v=20261218-v3"></script>
-    <script src="exam-config.js?v=20261219-demo"></script>
+    <script src="exam-config.js?v=20261220-clean"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -204,29 +204,6 @@
             font-weight: 800;
             font-size: 0.84rem;
         }
-        .demo-mode-banner {
-            background: #fff7ed;
-            border: 2.5px solid #ea580c;
-            color: #9a3412;
-            border-radius: 14px;
-            padding: 9px 14px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .demo-mode-banner button {
-            background: #ea580c;
-            color: #ffffff;
-            padding: 6px 12px;
-            border-radius: 10px;
-            font-weight: 900;
-            font-size: 0.84rem;
-        }
 
         /* Bộ lọc STT & danh sách học sinh */
         .filter-row {
@@ -308,19 +285,6 @@
         }
         .student-btn.submitted .st-num {
             background: #16a34a;
-            color: #ffffff;
-        }
-        .student-btn.demo-card {
-            background: #fff7ed;
-            border: 2.5px solid #f97316;
-            color: #9a3412;
-        }
-        .student-btn.demo-card:hover {
-            background: #ffedd5;
-            border-color: #ea580c;
-        }
-        .student-btn.demo-card .st-num {
-            background: #ea580c;
             color: #ffffff;
         }
         .st-name {
@@ -1053,12 +1017,6 @@
             <button type="button" id="btnQuickSetGas">Gắn link ngay</button>
         </div>
 
-        <!-- BANNER CHẾ ĐỘ LÀM MẪU (DEMO) -->
-        <div id="demoModeBanner" class="demo-mode-banner hidden">
-            <span>🎬 <b>CHẾ ĐỘ LÀM MẪU (DEMO)</b> — Đề mẫu đơn sơ khác đề thi thật · KHÔNG gửi lên Google Drive / Sheets!</span>
-            <button type="button" id="btnExitDemo">✖ Thoát Demo</button>
-        </div>
-
         <!-- THANH TIẾN ĐỘ 3 BƯỚC -->
         <div class="stepper" id="stepperBar">
             <div class="step-pill active" data-step="0">1. Chọn tên</div>
@@ -1352,12 +1310,6 @@
                     <input type="checkbox" id="chkEnableC13" checked>
                     <span>Bật Câu 13 (2 câu trắc nghiệm tình huống trước khi nộp file)</span>
                 </label>
-
-                <div style="margin-top:16px;padding-top:14px;border-top:1.5px dashed #cbd5e1;">
-                    <button type="button" id="btnToggleDemoFromGv" class="btn-secondary" style="min-height:44px;font-size:0.92rem;">
-                        🎬 Mở chế độ Làm mẫu (Demo đề đơn sơ)
-                    </button>
-                </div>
             </div>
 
             <!-- TAB 2: ĐẨY HÀNG LOẠT (BATCH UPLOAD CHO 2 LAPTOP 5G) -->
@@ -1420,7 +1372,6 @@
             c14AutoScore: '',
             c14Detail: '',
             c14SupportMode: '', // '' | 'guided' (Nấc 1, trần 1.0) | 'retake' (Nấc 2, trần 1.5)
-            isDemoMode: false,
             turnStartedAt: 0,
             c13FinishedAt: 0,
             isSubmitting: false
@@ -1576,19 +1527,11 @@
             return CFG.getTerm(state.termKey);
         }
 
-        function isDemoTurn(stt) {
-            if (state.isDemoMode) return true;
-            if (stt !== undefined && stt !== null && Number(stt) === 0) return true;
-            if (state.selectedStudent && Number(state.selectedStudent.stt) === 0) return true;
-            return false;
-        }
-
-        function getGradeExam(gradeNum, stt, forceReal = false) {
+        function getGradeExam(gradeNum, stt) {
             const targetStt = (stt !== undefined && stt !== null)
                 ? Number(stt)
                 : (state.selectedStudent ? state.selectedStudent.stt : 1);
-            const useDemo = !forceReal && isDemoTurn(targetStt);
-            return CFG.getVariantForStudent(state.termKey, gradeNum, targetStt, useDemo);
+            return CFG.getVariantForStudent(state.termKey, gradeNum, targetStt);
         }
 
         function inferGradeFromClass(classId, fallbackGrade) {
@@ -1599,8 +1542,6 @@
         }
 
         function refreshC14PhaseUi() {
-            const btnCollect = document.getElementById('btnGvCollectSubmit');
-            const dockHint = document.getElementById('gvDockModeHint');
             const submitBtn = document.getElementById('btnSubmitExam');
             const dlLabel = document.getElementById('c14DownloadedLabel');
 
@@ -1608,16 +1549,6 @@
                 dlLabel.textContent = state.starterDownloaded
                     ? `✅ Đã tải bài làm: ${state.starterFileName}`
                     : `⏳ Đang chuẩn bị tệp: ${state.starterFileName}`;
-            }
-            if (btnCollect) {
-                btnCollect.textContent = isDemoTurn()
-                    ? '🎬 GV Chọn tệp Demo & Nộp thử'
-                    : '✅ GV Chọn tệp & Nộp bài';
-            }
-            if (dockHint) {
-                dockHint.textContent = isDemoTurn()
-                    ? '🎬 Chế độ Demo · Không lưu lên Drive/Sheets'
-                    : '📂 Downloads (chọn xong tự nộp)';
             }
             if (submitBtn) {
                 const needOverrideBtn = Boolean(state.selectedFile && (state.selectedFileDeletedWarn || state.selectedFileMismatch));
@@ -1799,8 +1730,6 @@
             });
         }
 
-        const DEMO_STUDENT_PROFILE = { stt: 0, name: 'Thầy Làm Mẫu (Demo)', shortName: 'Demo', isDemo: true };
-
         function renderStudentGrid() {
             const grid = document.getElementById('studentGrid');
             const filterObj = CFG.weekFilters.find(f => f.id === state.weekFilter) || CFG.weekFilters[0];
@@ -1818,22 +1747,12 @@
                 return true;
             });
 
-            const showDemoCard = state.isDemoMode && (
-                !q || '00'.includes(q) || 'demo'.includes(q) || 'mau'.includes(sanitizeFileSegment(q).toLowerCase()) || 'thay'.includes(sanitizeFileSegment(q).toLowerCase())
-            );
-            const demoHtml = showDemoCard
-                ? `<button type="button" class="student-btn demo-card" data-stt="0">
-                        <span class="st-num">00</span>
-                        <span class="st-name">🎬 Thầy Làm Mẫu (Demo)</span>
-                   </button>`
-                : '';
-
-            if (!showDemoCard && list.length === 0) {
+            if (list.length === 0) {
                 grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748b;font-weight:800;">Không có học sinh nào trong bộ lọc này.</div>';
                 return;
             }
 
-            grid.innerHTML = demoHtml + list.map(s => {
+            grid.innerHTML = list.map(s => {
                 const done = !!state.submittedMap[String(s.stt)];
                 return `
                     <button type="button" class="student-btn ${done ? 'submitted' : ''}" data-stt="${s.stt}">
@@ -1847,10 +1766,6 @@
             grid.querySelectorAll('.student-btn').forEach(btn => {
                 btn.onclick = () => {
                     const stt = Number(btn.dataset.stt);
-                    if (stt === 0) {
-                        openConfirmModal(Object.assign({}, DEMO_STUDENT_PROFILE));
-                        return;
-                    }
                     const found = state.students.find(x => x.stt === stt);
                     if (found) openConfirmModal(found);
                 };
@@ -2002,9 +1917,7 @@
 
             const exam = getGradeExam(state.grade);
             const cleanCls = state.classId.replace(/_/g, '-');
-            state.starterFileName = isDemoTurn(student.stt)
-                ? `${pad2(student.stt)}_Demo_${cleanCls}.${exam.ext}`
-                : `${pad2(student.stt)}_${sanitizeFileSegment(student.name)}_${cleanCls}.${exam.ext}`;
+            state.starterFileName = `${pad2(student.stt)}_${sanitizeFileSegment(student.name)}_${cleanCls}.${exam.ext}`;
 
             if (state.enableC13) {
                 prepareC13Step(exam);
@@ -2346,7 +2259,7 @@
         async function triggerStarterDownload(isRedownload = false) {
             try {
                 const stt = state.selectedStudent ? state.selectedStudent.stt : 1;
-                const blob = await CFG.buildStarterBlobForGrade(state.grade, state.termKey, stt, isDemoTurn(stt));
+                const blob = await CFG.buildStarterBlobForGrade(state.grade, state.termKey, stt);
                 const bytes = new Uint8Array(await blob.arrayBuffer());
                 state.starterSha256 = await sha256BytesHex(bytes);
 
@@ -2375,8 +2288,8 @@
             box.classList.remove('hidden');
         }
 
-        async function inspectAndGradeOfficeFile(file, gradeNum, expectedStarterSha, stt, forceReal = false) {
-            const exam = getGradeExam(gradeNum, stt, forceReal);
+        async function inspectAndGradeOfficeFile(file, gradeNum, expectedStarterSha, stt) {
+            const exam = getGradeExam(gradeNum, stt);
             const vTag = exam.variantLabel ? `[${exam.variantLabel}] ` : '';
             const arrayBuf = await file.arrayBuffer();
             const bytes = new Uint8Array(arrayBuf);
@@ -2759,33 +2672,6 @@
 
             const exam = getGradeExam(state.grade);
             const c13 = computeC13Result();
-
-            // Chế độ Làm mẫu (Demo): mô phỏng nộp bài tức thì, KHÔNG gửi Drive/Sheets & KHÔNG ghi cache nộp
-            if (isDemoTurn()) {
-                closeSubmittingOverlay();
-                state.isSubmitting = false;
-                submitBtn.textContent = '✅ XÁC NHẬN NỘP BÀI THI';
-                document.getElementById('doneEmoji').textContent = '🎬';
-                const titleEl = document.getElementById('doneTitle');
-                titleEl.textContent = 'DEMO NỘP BÀI THÀNH CÔNG!';
-                titleEl.classList.remove('offline');
-                const c13Line = state.enableC13
-                    ? `<div><b>Câu 13 (mẫu):</b> ${c13.score !== '' ? (c13.score + '/2đ') : '—'}</div>`
-                    : '';
-                const c14Line = adjusted.c14AutoScore !== ''
-                    ? `<div><b>Câu 14 (máy kiểm tra thử):</b> ${adjusted.c14AutoScore}/2đ</div>`
-                    : '';
-                document.getElementById('doneMeta').innerHTML = `
-                    <div><b>Lượt làm mẫu:</b> ${pad2(state.selectedStudent.stt)} – ${esc(state.selectedStudent.name)} (Lớp ${esc(state.classId.replace(/_/g, '/'))})</div>
-                    <div><b>Tệp đã kiểm tra:</b> <code>${esc(state.selectedFile.name)}</code></div>
-                    ${c13Line}
-                    ${c14Line}
-                    <div style="margin-top:8px;color:#c2410c;">🎬 <b>Chế độ Làm mẫu (Demo)</b> — KHÔNG lưu điểm hay tệp lên Google Drive / Google Sheets!</div>
-                `;
-                setStep(3);
-                return;
-            }
-
             const payload = await buildSignedPayload({
                 classId: state.classId,
                 stt: state.selectedStudent.stt,
@@ -2906,21 +2792,6 @@
                 ? `[${vLabel} · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)} · Nhận diện trực tiếp: ${scoreNum}đ] Ghi chú TT27: Hạn chế thao tác chuột, có nhận diện được ${btnCountLabel} trực tiếp trên màn hình.`
                 : `[${vLabel} · C14: ${formatDurationVi(c14Sec)} · Tổng: ${formatDurationVi(totalSec)}] Hết giờ / Chưa làm được Câu 14 (GV chốt).`;
 
-            if (isDemoTurn()) {
-                closeSubmittingOverlay();
-                state.isSubmitting = false;
-                document.getElementById('doneEmoji').textContent = '🎬';
-                const titleEl = document.getElementById('doneTitle');
-                titleEl.textContent = 'DEMO GHI NHẬN THÀNH CÔNG!';
-                titleEl.classList.remove('offline');
-                document.getElementById('doneMeta').innerHTML = `
-                    <div><b>Lượt làm mẫu:</b> ${pad2(state.selectedStudent.stt)} – ${esc(state.selectedStudent.name)}</div>
-                    <div style="margin-top:8px;color:#c2410c;">🎬 <b>Chế độ Làm mẫu (Demo)</b> — KHÔNG lưu lên Google Sheets!</div>
-                `;
-                setStep(3);
-                return;
-            }
-
             const payload = await buildSignedPayload({
                 classId: state.classId,
                 stt: state.selectedStudent.stt,
@@ -3024,53 +2895,15 @@
         function syncTermUi() {
             const term = getCurrentTerm();
             const brand = document.getElementById('examBrandTitle');
-            if (brand) {
-                brand.textContent = state.isDemoMode
-                    ? `🎬 DEMO LÀM MẪU · KHỐI ${state.grade}`
-                    : `📝 THI THỰC HÀNH ${term.shortLabel}`;
-            }
-            document.title = state.isDemoMode
-                ? `🎬 Làm mẫu (Demo) — ${term.title}`
-                : `${term.title}`;
-            const gExam = getGradeExam(state.grade, state.isDemoMode ? 0 : 1);
-            document.getElementById('gradeBadge').textContent = state.isDemoMode
-                ? `${gExam.label} · ĐỀ MẪU (DEMO)`
-                : `${gExam.label} · ${term.shortLabel}`;
-            const demoBanner = document.getElementById('demoModeBanner');
-            if (demoBanner) demoBanner.classList.toggle('hidden', !state.isDemoMode);
-            const gvDemoBtn = document.getElementById('btnToggleDemoFromGv');
-            if (gvDemoBtn) {
-                gvDemoBtn.textContent = state.isDemoMode
-                    ? '✖ Thoát chế độ Làm mẫu (về đề thi thật)'
-                    : '🎬 Mở chế độ Làm mẫu (Demo đề đơn sơ)';
-            }
-            const nextBtn = document.getElementById('btnNextStudent');
-            if (nextBtn) {
-                nextBtn.textContent = state.isDemoMode
-                    ? '🔄 Làm mẫu lại / Về chọn tên'
-                    : '🔄 Lượt bạn tiếp theo';
-            }
+            if (brand) brand.textContent = `📝 THI THỰC HÀNH ${term.shortLabel}`;
+            document.title = `${term.title}`;
+            document.getElementById('gradeBadge').textContent = `${getGradeExam(state.grade).label} · ${term.shortLabel}`;
             refreshGasBanner();
-        }
-
-        function setDemoMode(enabled) {
-            state.isDemoMode = !!enabled;
-            try {
-                const u = new URL(window.location.href);
-                if (state.isDemoMode) u.searchParams.set('demo', '1');
-                else u.searchParams.delete('demo');
-                window.history.replaceState(null, '', u.toString());
-            } catch (_) {}
-            syncTermUi();
-            resetForNextStudent();
-            window.showToast(state.isDemoMode
-                ? '🎬 Đã bật chế độ Làm mẫu (Demo) — dùng đề đơn sơ, không ghi Drive/Sheets!'
-                : '✅ Đã thoát chế độ Demo — quay về đề thi thật!', state.isDemoMode ? 'info' : 'ok');
         }
 
         function refreshGasBanner() {
             const hasUrl = Boolean(getGasUrl());
-            document.getElementById('gasWarnBanner').classList.toggle('hidden', hasUrl || state.isDemoMode);
+            document.getElementById('gasWarnBanner').classList.toggle('hidden', hasUrl);
         }
 
         function renderPendingListInModal() {
@@ -3167,7 +3000,7 @@
                 }
 
                 try {
-                    const parsed = await inspectAndGradeOfficeFile(file, info.grade, '', info.stt, true);
+                    const parsed = await inspectAndGradeOfficeFile(file, info.grade, '', info.stt);
                     const pendingC13 = pendingMap[info.classId + '|' + info.stt];
                     const resolvedName = (pendingC13 && pendingC13.studentName) ? pendingC13.studentName : info.studentName;
                     const pendingMode = (pendingC13 && (pendingC13.supportMode === 'guided' || pendingC13.supportMode === 'retake'))
@@ -3401,12 +3234,6 @@
                 document.getElementById('stepPillC13').classList.toggle('hidden', !state.enableC13);
             });
 
-            document.getElementById('btnExitDemo').onclick = () => setDemoMode(false);
-            document.getElementById('btnToggleDemoFromGv').onclick = () => {
-                document.getElementById('teacherModal').classList.remove('open');
-                setDemoMode(!state.isDemoMode);
-            };
-
             document.getElementById('btnPickBatchFiles').onclick = () => {
                 const inp = document.getElementById('batchFileInput');
                 inp.value = '';
@@ -3505,7 +3332,6 @@
             const urlLop = params.get('lop') || params.get('class');
             const urlTuan = params.get('tuan') || params.get('filter');
             const urlC13 = params.get('c13');
-            const urlDemo = params.get('demo');
 
             let savedTerm = '';
             let savedClass = '';
@@ -3533,8 +3359,6 @@
             else if (urlC13 === '1' || urlC13 === 'true') state.enableC13 = true;
             else if (savedC13 === '0') state.enableC13 = false;
             else state.enableC13 = true;
-
-            state.isDemoMode = (urlDemo === '1' || urlDemo === 'true');
 
             renderClassDropdown();
             bindEvents();

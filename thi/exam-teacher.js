@@ -153,12 +153,6 @@
                 gap: 6px;
             }
             .btn-ghost:hover { background: #e2e8f0; }
-            .btn-ghost.demo {
-                background: #fff7ed;
-                color: #9a3412;
-                border-color: #fb923c;
-            }
-            .btn-ghost.demo:hover { background: #ffedd5; }
 
             /* Màn hình TV khi đang thi */
             .top-nav {
@@ -224,11 +218,6 @@
                 background: #2563eb;
                 border-color: #93c5fd;
             }
-            .btn-nav.demo {
-                background: #ea580c;
-                border-color: #fdba74;
-            }
-            .btn-nav.demo:hover { background: #c2410c; }
 
             /* Bố cục TV 2 cột tỉ lệ vàng 1/3 - 2/3 */
             .tv-stage {
@@ -517,7 +506,6 @@
                     <div class="setup-secondary-row">
                         <a class="btn-ghost" href="../../gv/index.html">⬅️ Về Cổng GV</a>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <button type="button" id="btnOpenDemoSetup" class="btn-ghost demo">🎬 Làm mẫu (Demo)</button>
                             <button type="button" id="btnSetupGas" class="btn-ghost">⚙️ Gắn link ExamHub.gs</button>
                             <button type="button" id="btnOpenStudentDirectSetup" class="btn-ghost">👁️ Mở trang HS (/thi/)</button>
                         </div>
@@ -533,7 +521,6 @@
                         <span class="meta-pill live" id="tvPortalPill">📡 Cổng /vao/: Đang mở</span>
                     </div>
                     <div class="nav-actions">
-                        <button type="button" id="btnTvOpenDemo" class="btn-nav demo">🎬 Làm mẫu (Demo)</button>
                         <button type="button" id="btnTvRefresh" class="btn-nav">🔄 Làm mới</button>
                         <button type="button" id="btnTvOpenThi" class="btn-nav accent">👁️ Mở /thi/ (Đẩy bù)</button>
                         <button type="button" id="btnTvSwitchClass" class="btn-nav">🔁 Đổi lớp</button>
@@ -608,13 +595,10 @@
         }
         classSel.value = state.classId;
 
-        function buildStudentPageHref(extraParams) {
+        function buildStudentPageHref() {
             const entry = window.location.protocol === 'file:' ? '/index.html' : '/';
             const q = new URLSearchParams({ ky: term.key, khoi: String(grade), lop: state.classId });
             if (state.weekFilter && state.weekFilter !== 'all') q.set('tuan', state.weekFilter);
-            if (extraParams) {
-                Object.keys(extraParams).forEach(k => q.set(k, String(extraParams[k])));
-            }
             return `../../thi${entry}?${q.toString()}`;
         }
 
@@ -782,18 +766,10 @@
         document.getElementById('btnSetupGas').onclick = promptSetExamGasUrl;
         document.getElementById('btnTvSetGas').onclick = promptSetExamGasUrl;
 
-        document.getElementById('btnOpenDemoSetup').onclick = () => {
-            state.classId = classSel.value || state.classId;
-            state.weekFilter = 'all';
-            window.open(buildStudentPageHref({ demo: '1' }), '_blank');
-        };
         document.getElementById('btnOpenStudentDirectSetup').onclick = () => {
             state.classId = classSel.value || state.classId;
             state.weekFilter = 'all';
             window.open(buildStudentPageHref(), '_blank');
-        };
-        document.getElementById('btnTvOpenDemo').onclick = () => {
-            window.open(buildStudentPageHref({ demo: '1' }), '_blank');
         };
         document.getElementById('btnTvOpenThi').onclick = () => {
             window.open(buildStudentPageHref(), '_blank');
