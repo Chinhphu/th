@@ -490,32 +490,6 @@
                                     'Tắt điện, khóa vòi nước khi không sử dụng',
                                     'Trồng và chăm sóc thêm nhiều cây xanh quanh em'
                                 ]
-                            }),
-                            makeGrade4Variant({
-                                code: 'B',
-                                rootPrefix: 'L4',
-                                dir1: 'TinHoc',
-                                dir2: 'Toan',
-                                fileName: 'GioiThieu.txt',
-                                slideTitle: 'AN TOÀN KHI DÙNG MÁY TÍNH',
-                                lines: [
-                                    'Ngồi đúng tư thế và giữ khoảng cách hợp lí với màn hình',
-                                    'Không tự ý cắm hoặc rút phích điện khi tay đang ướt',
-                                    'Không mở liên kết lạ và hỏi ý kiến người lớn khi cần'
-                                ]
-                            }),
-                            makeGrade4Variant({
-                                code: 'C',
-                                rootPrefix: 'L4',
-                                dir1: 'VanBan',
-                                dir2: 'HinhAnh',
-                                fileName: 'GioiThieu.txt',
-                                slideTitle: 'GIỮ GÌN TRƯỜNG LỚP SẠCH ĐẸP',
-                                lines: [
-                                    'Trực nhật quét dọn lớp học sạch sẽ mỗi ngày',
-                                    'Không vẽ bậy lên bàn ghế và tường lớp học',
-                                    'Chăm sóc bồn hoa và nhặt lá rụng trên sân trường'
-                                ]
                             })
                         ]
                     },
@@ -542,40 +516,6 @@
                                 paragraphs: [
                                     'Vào những ngày hè nắng nóng, em rất thích thưởng thức một que kem mát lạnh.',
                                     'Món kem có vị ngọt dịu, thơm mùi trái cây tươi nên ăn vào cảm thấy rất sảng khoái.'
-                                ]
-                            }),
-                            makeGrade5Variant({
-                                code: 'B',
-                                rootPrefix: 'L5',
-                                branchMain: 'VanBan',
-                                branchSibling: 'HinhAnh',
-                                branchChild: 'BaiTap',
-                                docTitle: 'GIỚI THIỆU MÓN TRÁNG MIỆNG',
-                                titleMatch: 'GIOI THIEU MON TRANG MIENG',
-                                colorCode: 'RED',
-                                colorLabel: 'Màu đỏ',
-                                imageTheme: 'icecream',
-                                sourceNote: 'Nguồn: SGK Tin học 5, trang 30',
-                                paragraphs: [
-                                    'Kem trái cây là món tráng miệng thơm ngon và rất được các bạn nhỏ yêu thích.',
-                                    'Tự làm kem tại nhà cùng gia đình vừa an toàn vệ sinh lại vừa thật vui.'
-                                ]
-                            }),
-                            makeGrade5Variant({
-                                code: 'C',
-                                rootPrefix: 'L5',
-                                branchMain: 'BaiTap',
-                                branchSibling: 'Sach',
-                                branchChild: 'TinHoc',
-                                docTitle: 'MÓN ĂN EM THÍCH',
-                                titleMatch: 'MON AN EM THICH',
-                                colorCode: 'BLUE',
-                                colorLabel: 'Màu xanh dương',
-                                imageTheme: 'icecream',
-                                sourceNote: 'Nguồn: SGK Tin học 5, trang 30',
-                                paragraphs: [
-                                    'Trong các món ăn vặt mùa hè, em thích nhất là kem dưa hấu mát rượi.',
-                                    'Chỉ cần vài nguyên liệu đơn giản là chúng em đã có ngay que kem đẹp mắt và bổ dưỡng.'
                                 ]
                             })
                         ]
@@ -783,8 +723,8 @@
     }
 
     /**
-     * Lấy đúng mã đề (A / B / C) tất định theo STT học sinh:
-     * STT 1 -> A, STT 2 -> B, STT 3 -> C, STT 4 -> A...
+     * Lấy đề cho học sinh theo STT (nếu chỉ có 1 đề thì mọi học sinh dùng chung 1 đề ngang bằng nhau;
+     * vẫn cá nhân hóa tên thư mục gốc L4_<Tên> / L5_<Tên> và trộn thứ tự đáp án A/B/C/D ở Câu 13).
      */
     function getVariantForStudent(termKey, gradeNum, stt) {
         const term = getTerm(termKey);
@@ -794,15 +734,16 @@
         if (!list) {
             return Object.assign({}, gObj, {
                 variantCode: 'A',
-                variantLabel: 'Đề A',
+                variantLabel: 'Đề chung',
                 variantCount: 1
             });
         }
         const safeStt = Math.max(1, Number(stt) || 1);
         const picked = list[(safeStt - 1) % list.length];
+        const code = picked.code || String.fromCharCode(65 + ((safeStt - 1) % list.length));
         return Object.assign({}, gObj, {
-            variantCode: picked.code || String.fromCharCode(65 + ((safeStt - 1) % list.length)),
-            variantLabel: 'Đề ' + (picked.code || 'A'),
+            variantCode: code,
+            variantLabel: list.length > 1 ? ('Đề ' + code) : 'Đề chung',
             variantCount: list.length,
             c13: picked.c13,
             c14: picked.c14
