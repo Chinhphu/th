@@ -12,7 +12,7 @@
     <script src="../shared/js/ooxml-core.js"></script>
     <script src="../shared/js/docx-grader.js"></script>
     <script src="../shared/js/pptx-grader.js?v=20261218-v3"></script>
-    <script src="exam-config.js?v=20261220-clean"></script>
+    <script src="exam-config.js?v=20261220-sync"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
@@ -1021,7 +1021,7 @@
         <div class="stepper" id="stepperBar">
             <div class="step-pill active" data-step="0">1. Chọn tên</div>
             <div class="step-pill" data-step="1" id="stepPillC13">2. Câu 13</div>
-            <div class="step-pill" data-step="2">3. Câu 14 & Nộp</div>
+            <div class="step-pill" data-step="2">3. Câu 14 & Giơ tay</div>
         </div>
 
         <!-- ==================== BƯỚC 0: CHỌN HỌC SINH ==================== -->
@@ -2744,7 +2744,7 @@
             } finally {
                 closeSubmittingOverlay();
                 state.isSubmitting = false;
-                submitBtn.textContent = '✅ NỘP BÀI THI';
+                submitBtn.textContent = '✅ XÁC NHẬN NỘP BÀI THI';
             }
         }
 

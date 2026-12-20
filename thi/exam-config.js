@@ -236,7 +236,7 @@
                 promptLines: [
                     `1. Tiêu đề "${slideTitle}" (bên phải): Nháy vào chữ → Ctrl + A → bấm B (In đậm) và đổi màu nổi bật.`,
                     '2. Nội dung 3 dòng (bên phải): Nháy vào chữ → Ctrl + A → bấm Bullets (Gạch đầu dòng).',
-                    '3. Xong bấm Ctrl + S lưu bài rồi quay lại trang web bấm NỘP BÀI!'
+                    '3. Làm xong bấm Ctrl + S lưu bài rồi giơ tay gọi Thầy tới thu bài!'
                 ],
                 workSlide: {
                     title: slideTitle,
@@ -403,7 +403,7 @@
                 promptLines: [
                     `1. Tiêu đề "${docTitle}": Nháy 3 lần liên tiếp vào tiêu đề (để chọn cả dòng) → bấm B (In đậm) và đổi sang ${colorLabel}.`,
                     '2. Hình ảnh: Nháy vào ảnh → mở thẻ Format / Picture Format trên cùng → Wrap Text → Square (hoặc nút nổi góc ảnh → Square).',
-                    '3. Xong bấm Ctrl + S lưu bài rồi quay lại trang web nộp!'
+                    '3. Làm xong bấm Ctrl + S lưu bài rồi giơ tay gọi Thầy tới thu bài!'
                 ],
                 starterDocx: {
                     title: docTitle,
@@ -659,7 +659,7 @@
                                         '1. Tiêu đề "MÙA HÈ CỦA EM": In đậm (B) và chỉnh cỡ chữ từ 36 trở lên.',
                                         '2. Tiêu đề "MÙA HÈ CỦA EM": Đổi màu chữ nổi bật (khác màu đen).',
                                         '3. Nội dung 3 dòng: Bật Gạch đầu dòng (Bullets).',
-                                        '4. Nội dung 3 dòng: Chỉnh cỡ chữ từ 22 trở lên → Bấm Ctrl + S lưu bài!'
+                                        '4. Nội dung 3 dòng: Chỉnh cỡ chữ từ 22 trở lên → Bấm Ctrl + S lưu bài rồi giơ tay gọi Thầy!'
                                     ],
                                     workSlide: {
                                         title: 'MÙA HÈ CỦA EM',
@@ -749,7 +749,7 @@
                                         '1. Tiêu đề "KỈ NIỆM LỚP 5": bấm In đậm (B) và Căn giữa (Center).',
                                         '2. Tiêu đề "KỈ NIỆM LỚP 5": chọn cỡ chữ từ 16 trở lên và đổi sang Màu đỏ.',
                                         '3. Đoạn văn "Năm năm học dưới mái trường...": chọn cỡ chữ từ 14 trở lên.',
-                                        '4. Nháy vào hình ảnh → bấm Layout Options → chọn kiểu Square → Bấm Ctrl + S lưu bài!'
+                                        '4. Nháy vào hình ảnh → bấm Layout Options → chọn kiểu Square → Bấm Ctrl + S lưu bài rồi giơ tay gọi Thầy!'
                                     ],
                                     starterDocx: {
                                         title: 'KỈ NIỆM LỚP 5',
