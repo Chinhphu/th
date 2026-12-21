@@ -127,6 +127,8 @@
         { key: 'K5_T18', code: '518', grade: 5, tiet: '18', path: 'khoi-5/tiet-18', title: 'Tiết 18: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 2: Triển lãm & Bình chọn)', type: 'paint', hasStudentPage: true },
         { key: "CN_K3_T01", code: "CN301", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "01", path: "cn/khoi-3/tiet-01", title: "Nhận diện nguồn điện", type: "quiz", hasStudentPage: false, tvOnly: true },
         { key: "CN_K3_T15", code: "CN315", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "15", path: "cn/khoi-3/tiet-15", title: "Bài 6: An toàn với môi trường công nghệ trong gia đình (Tiết 1)", type: "game", hasStudentPage: false, tvOnly: true },
+        { key: "CN_K3_T16", code: "CN316", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "16", path: "cn/khoi-3/tiet-16", title: "Bài 6: An toàn với môi trường công nghệ trong gia đình (Tiết 2)", type: "quiz", hasStudentPage: false, tvOnly: true },
+        { key: "CN_K3_T17", code: "CN317", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "17", path: "cn/khoi-3/tiet-17", title: "Ôn tập kiểm tra cuối Học kì I (Đề cương)", type: "quiz", hasStudentPage: false, tvOnly: true },
     ].map(normalizedLesson);
 
     const TYPE_LABELS = {
