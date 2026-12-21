@@ -311,9 +311,9 @@
                 lines: [
                     { text: '💾 Ổ đĩa D:', highlight: false, muted: false },
                     { text: ` └─ 📁 ${rootName}`, highlight: false, muted: false },
-                    { text: `    ├─ 📁 ${branchMain}`, highlight: false, muted: false },
-                    { text: `    │  └─ 📁 ${branchChild}`, highlight: false, muted: false },
-                    { text: `    └─ 📁 ${branchSibling}`, highlight: false, muted: false }
+                    { text: `    ├─ 📁 ${branchSibling}`, highlight: false, muted: false },
+                    { text: `    └─ 📁 ${branchMain}`, highlight: false, muted: false },
+                    { text: `       └─ 📁 ${branchChild}`, highlight: false, muted: false }
                 ]
             };
         }
@@ -323,20 +323,20 @@
             c13: {
                 title: 'Câu 13: Cây thư mục (2,0 điểm)',
                 pointsPerQuestion: 1.0,
-                contextTitle: 'Quan sát sơ đồ cây thư mục trên ổ đĩa D:',
+                contextTitle: 'Sơ đồ cây thư mục ổ D: (nhánh thụt vào là nằm bên trong thư mục ngay phía trên):',
                 rootPrefix,
                 renderLiveTree: buildStaticTree,
                 visualDiagram: [
                     '💾 Ổ đĩa D:',
                     ` └─ 📁 ${rootPrefix}_HoTen`,
-                    `    ├─ 📁 ${branchMain}`,
-                    `    │  └─ 📁 ${branchChild}`,
-                    `    └─ 📁 ${branchSibling}`
+                    `    ├─ 📁 ${branchSibling}`,
+                    `    └─ 📁 ${branchMain}`,
+                    `       └─ 📁 ${branchChild}`
                 ].join('\n'),
                 questions: [
                     {
                         id: q1Id,
-                        text: `Quan sát sơ đồ cây thư mục, thư mục nào là thư mục mẹ trực tiếp của "${branchChild}"?`,
+                        text: `Mở thư mục nào ra thì em thấy ngay thư mục "${branchChild}" ở bên trong?`,
                         options: [
                             {
                                 key: 'A',
@@ -366,7 +366,7 @@
                     },
                     {
                         id: q2Id,
-                        text: 'Quan sát sơ đồ cây thư mục, thư mục "{{ROOT}}" có những thư mục con trực tiếp nào?',
+                        text: 'Khi mở thư mục "{{ROOT}}", em nhìn thấy ngay những thư mục con nào ở bên trong?',
                         options: [
                             {
                                 key: 'A',
