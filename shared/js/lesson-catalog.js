@@ -73,7 +73,7 @@
         { key: 'K2_T13', code: '213', grade: 2, tiet: '13', path: 'khoi-2/tiet-13', title: 'Tiết 13: Ôn tập luyện chuột & gõ bàn phím', type: 'typing', hasStudentPage: false },
         { key: 'K2_T14', code: '214', grade: 2, tiet: '14', path: 'khoi-2/tiet-14', title: 'Tiết 14: Bài 8 – Em lập trình hoạt hình & Ôn tập tổng hợp', type: 'typing', hasStudentPage: false },
 
-        // ================= KHỐI 3 (14 TIẾT ĐÃ PHÁT HÀNH) =================
+        // ================= KHỐI 3 (15 TIẾT ĐÃ PHÁT HÀNH) =================
         { key: 'K3_T02', code: '302', grade: 3, tiet: '02', path: 'khoi-3/tiet-02', title: 'Tiết 02: Bài 1 – Thông tin và quyết định (Tiết 2)', type: 'story', hasStudentPage: false },
         { key: 'K3_T03', code: '303', grade: 3, tiet: '03', path: 'khoi-3/tiet-03', title: 'Tiết 03: Bài 2 – Quá trình xử lí thông tin (Tiết 1)', type: 'quiz', hasStudentPage: false },
         { key: 'K3_T04', code: '304', grade: 3, tiet: '04', path: 'khoi-3/tiet-04', title: 'Tiết 04: Bài 2 – Xử lí thông tin (Tiết 2)', type: 'quiz', hasStudentPage: false },
@@ -88,6 +88,7 @@
         { key: 'K3_T13', code: '313', grade: 3, tiet: '13', path: 'khoi-3/tiet-13', title: 'Tiết 13: Bài 6 – Khám phá thông tin trên Internet (Tiết 1)', type: 'story', hasStudentPage: false },
         { key: 'K3_T14', code: '314', grade: 3, tiet: '14', path: 'khoi-3/tiet-14', title: 'Tiết 14: Bài 6 – Khám phá thông tin trên Internet (Tiết 2)', type: 'story', hasStudentPage: false, tvOnly: true },
         { key: 'K3_T15', code: '315', grade: 3, tiet: '15', path: 'khoi-3/tiet-15', title: 'Tiết 15: Bài 7 – Sắp xếp để dễ tìm', type: 'game', hasStudentPage: false, tvOnly: true },
+        { key: 'K3_T16', code: '316', grade: 3, tiet: '16', path: 'khoi-3/tiet-16', title: 'Tiết 16: Bài 8 – Sơ đồ hình cây & Ôn tập cuối học kì I', type: 'quiz', hasStudentPage: false, tvOnly: true },
 
         // ================= KHỐI 4 (13 TIẾT ĐÃ PHÁT HÀNH) =================
         { key: 'K4_T03', code: '403', grade: 4, tiet: '03', path: 'khoi-4/tiet-03', title: 'Tiết 03: Bài 2 – Gõ bàn phím đúng cách (Tiết 1)', type: 'typing', hasStudentPage: false },
