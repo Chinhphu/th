@@ -29,16 +29,17 @@ function loadLocation(location = 'http://127.0.0.1:8765/th/gv/index.html') {
     return window;
 }
 
-test('Tin học giữ các khóa, lớp và mã cũ; bổ sung K3_T15, K3_T16, K4_T15 và CN_K3_T15–T17', () => {
+test('Tin học giữ các khóa, lớp và mã cũ; bổ sung K3_T15, K3_T16, K4_T15 và CN_K3_T15–T17, CN_K4_T16', () => {
     const window = loadLocation();
     const catalog = window.LessonCatalog;
-    assert.equal(catalog.all().length, 69);
+    assert.equal(catalog.all().length, 70);
     assert.equal(catalog.listBySubject('tin-hoc').length, 65);
-    assert.equal(catalog.listBySubject('cong-nghe').length, 4);
-    assert.equal(catalog.listBySubject('all').length, 69);
+    assert.equal(catalog.listBySubject('cong-nghe').length, 5);
+    assert.equal(catalog.listBySubject('all').length, 70);
     assert.equal(catalog.listByGrade(3).length, 15);
     assert.equal(catalog.listByGrade(3, 'cong-nghe').length, 4);
     assert.equal(catalog.listByGrade(4).length, 16);
+    assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
     assert.equal(catalog.findByKey('K4_T18').path, 'khoi-4/tiet-18');
     assert.equal(catalog.findByKey('K5_T16').path, 'khoi-5/tiet-16');
     assert.equal(catalog.findByKey('CN_K3_T15').path, 'cn/khoi-3/tiet-15');
@@ -47,6 +48,8 @@ test('Tin học giữ các khóa, lớp và mã cũ; bổ sung K3_T15, K3_T16, K
     assert.equal(catalog.isTvOnly('CN_K3_T16'), true);
     assert.equal(catalog.findByKey('CN_K3_T17').path, 'cn/khoi-3/tiet-17');
     assert.equal(catalog.isTvOnly('CN_K3_T17'), true);
+    assert.equal(catalog.findByKey('CN_K4_T16').path, 'cn/khoi-4/tiet-16');
+    assert.equal(catalog.isTvOnly('CN_K4_T16'), true);
     assert.equal(catalog.findByKey('K3_T15').path, 'khoi-3/tiet-15');
     assert.equal(catalog.isTvOnly('K3_T15'), true);
     assert.equal(catalog.findByKey('K3_T16').path, 'khoi-3/tiet-16');
@@ -114,10 +117,10 @@ test('Đăng ký tiết Công nghệ và tvOnly không phòng máy', () => {
     assert.equal(catalog.findByKey('CN_K4_T01').path, 'cn/khoi-4/tiet-01');
     assert.equal(catalog.findByPath('cn/khoi-4/tiet-01/index.html').key, 'CN_K4_T01');
     assert.equal(catalog.parseCodeInput('CN401').lesson.key, 'CN_K4_T01');
-    assert.equal(catalog.listBySubject('cong-nghe').length, 5);
-    assert.equal(catalog.listBySubject('all').length, 70);
+    assert.equal(catalog.listBySubject('cong-nghe').length, 6);
+    assert.equal(catalog.listBySubject('all').length, 71);
     assert.equal(catalog.listByGrade(4).length, 16);
-    assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
+    assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 2);
     assert.equal(catalog.isTvOnly(lesson), true);
     assert.equal(catalog.isTvOnly('CN_K4_T01'), true);
     assert.equal(catalog.isTvOnly('K3_T14'), true);
@@ -153,7 +156,7 @@ test('Đăng ký trùng mã hoặc trùng đường dẫn chỉ thay thế, khô
         type: 'quiz'
     });
 
-    assert.equal(catalog.listBySubject('cong-nghe').length, 5);
+    assert.equal(catalog.listBySubject('cong-nghe').length, 6);
     assert.equal(catalog.findByKey('CN_K4_T01').title, 'Bản 2');
 });
 

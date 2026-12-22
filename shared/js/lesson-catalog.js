@@ -129,6 +129,7 @@
         { key: "CN_K3_T15", code: "CN315", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "15", path: "cn/khoi-3/tiet-15", title: "Bài 6: An toàn với môi trường công nghệ trong gia đình (Tiết 1)", type: "game", hasStudentPage: false, tvOnly: true },
         { key: "CN_K3_T16", code: "CN316", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "16", path: "cn/khoi-3/tiet-16", title: "Bài 6: An toàn với môi trường công nghệ trong gia đình (Tiết 2)", type: "quiz", hasStudentPage: false, tvOnly: true },
         { key: "CN_K3_T17", code: "CN317", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "17", path: "cn/khoi-3/tiet-17", title: "Ôn tập kiểm tra cuối Học kì I (Đề cương)", type: "quiz", hasStudentPage: false, tvOnly: true },
+        { key: "CN_K4_T16", code: "CN416", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 4, tiet: "16", path: "cn/khoi-4/tiet-16", title: "Ôn tập kiểm tra cuối Học kì I (Đề cương)", type: "quiz", hasStudentPage: false, tvOnly: true },
     ].map(normalizedLesson);
 
     const TYPE_LABELS = {
