@@ -30,6 +30,8 @@ test('Công nghệ 3 – Tiết 17 tuân thủ Tầng 1, không nạp phòng má
     assert.doesNotMatch(indexHtml, /class="nb-content"/);
     assert.match(indexHtml, /id="btn-hamburger"/);
     assert.match(indexHtml, /class="top-nav"/);
+    assert.match(indexHtml, /class="btn-speak"/);
+    assert.match(indexHtml, /speakVietnamese/);
     assert.doesNotMatch(indexHtml, /TT27|Thông tư 27/);
 });
 

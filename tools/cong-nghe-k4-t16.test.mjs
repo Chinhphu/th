@@ -30,6 +30,8 @@ test('Công nghệ 4 – Tiết 16 tuân thủ Tầng 1, bản sắc Khối 4 v�
     assert.doesNotMatch(indexHtml, /class="nb-content"/);
     assert.match(indexHtml, /id="btn-hamburger"/);
     assert.match(indexHtml, /class="top-nav"/);
+    assert.match(indexHtml, /class="btn-speak"/);
+    assert.match(indexHtml, /speakVietnamese/);
     assert.doesNotMatch(indexHtml, /TT27|Thông tư 27/);
 });
 

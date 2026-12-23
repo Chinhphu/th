@@ -666,6 +666,111 @@
         }, delayMs);
     };
 
+    /* =====================================================================
+     * ĐỌC CÂU HỎI BẰNG TIẾNG VIỆT (Web Speech API — hỗ trợ chia đoạn tránh
+     * lỗi cắt giọng Chrome, ưu tiên giọng tự nhiên Hoài My / Nam Minh / vi-VN)
+     * ===================================================================== */
+    let _viSpeechToken = 0;
+    let _viActiveBtn = null;
+    let _viVoiceTipShown = false;
+
+    function normalizeViSpeechText(raw) {
+        return String(raw == null ? '' : raw)
+            .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, ' ')
+            .replace(/\.{3,}|…+/g, ' chỗ trống ')
+            .replace(/°\s*C\b/gi, ' độ C ')
+            .replace(/[·•]/g, ', ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function clearActiveSpeakerBtn() {
+        if (_viActiveBtn) {
+            _viActiveBtn.classList.remove('is-speaking');
+            _viActiveBtn.textContent = '🔊';
+            _viActiveBtn.title = 'Đọc câu hỏi bằng Tiếng Việt';
+            _viActiveBtn = null;
+        }
+    }
+
+    window.stopVietnameseSpeech = function () {
+        _viSpeechToken += 1;
+        clearActiveSpeakerBtn();
+        try {
+            if (typeof window.speechSynthesis !== 'undefined') {
+                window.speechSynthesis.cancel();
+            }
+        } catch (_) {}
+    };
+
+    window.speakVietnamese = function (textOrChunks, options = {}) {
+        const opts = options || {};
+        const btn = opts.button || null;
+
+        // Bấm lại đúng nút đang đọc -> dừng ngay
+        if (btn && _viActiveBtn === btn) {
+            window.stopVietnameseSpeech();
+            return false;
+        }
+
+        window.stopVietnameseSpeech();
+
+        if (typeof window.speechSynthesis === 'undefined' || typeof window.SpeechSynthesisUtterance === 'undefined') {
+            if (typeof window.showToast === 'function') {
+                window.showToast('⚠️ Trình duyệt này không hỗ trợ đọc giọng nói!', 'warn');
+            }
+            return false;
+        }
+
+        const rawList = Array.isArray(textOrChunks) ? textOrChunks : [textOrChunks];
+        const chunks = rawList.map(normalizeViSpeechText).filter(Boolean);
+        if (!chunks.length) return false;
+
+        refreshSpeechVoices();
+        if (!_cachedViVoice && !_viVoiceTipShown && typeof window.showToast === 'function') {
+            _viVoiceTipShown = true;
+            window.showToast('💡 Mẹo: Mở bằng Microsoft Edge để có giọng đọc Tiếng Việt (Hoài My / Nam Minh) rõ nhất!', 'info');
+        }
+
+        const token = ++_viSpeechToken;
+        const rate = typeof opts.rate === 'number' ? opts.rate : 0.95;
+
+        if (btn) {
+            _viActiveBtn = btn;
+            btn.classList.add('is-speaking');
+            btn.textContent = '⏹️';
+            btn.title = 'Bấm để dừng đọc';
+        }
+
+        let idx = 0;
+        const speakNext = () => {
+            if (token !== _viSpeechToken) return;
+            if (idx >= chunks.length) {
+                clearActiveSpeakerBtn();
+                if (typeof opts.onEnd === 'function') opts.onEnd();
+                return;
+            }
+            try {
+                const utter = new SpeechSynthesisUtterance(chunks[idx++]);
+                utter.lang = 'vi-VN';
+                utter.rate = rate;
+                utter.pitch = 1.0;
+                utter.volume = 1.0;
+                if (_cachedViVoice) utter.voice = _cachedViVoice;
+                utter.onend = () => speakNext();
+                utter.onerror = () => {
+                    if (token === _viSpeechToken) clearActiveSpeakerBtn();
+                };
+                window.speechSynthesis.speak(utter);
+            } catch (_) {
+                if (token === _viSpeechToken) clearActiveSpeakerBtn();
+            }
+        };
+
+        speakNext();
+        return true;
+    };
+
     // Tự động kích hoạt khi DOM sẵn sàng
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => window.updateVietnameseDate());

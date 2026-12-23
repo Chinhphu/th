@@ -403,11 +403,53 @@
       background: linear-gradient(135deg, #fffdf7 0%, #fff7ed 100%);
       border: 3px solid var(--k4-primary);
       border-radius: 18px;
-      padding: 14px 18px;
+      padding: 14px 16px;
       font-size: clamp(1.14rem, 1.7vw, 1.44rem);
       font-weight: 900;
       color: var(--k4-primary);
       line-height: 1.42;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mcq-q-body { flex: 1; min-width: 0; }
+    .btn-speak {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      border: 2.5px solid var(--k4-primary);
+      background: #ffffff;
+      color: var(--k4-primary);
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-speak:hover {
+      background: #fff7ed;
+      border-color: var(--k4-accent);
+      transform: scale(1.06);
+    }
+    .btn-speak.is-speaking {
+      background: var(--k4-accent);
+      border-color: var(--k4-accent-dark);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(255, 145, 77, 0.35);
+      animation: speakPulse 1.1s ease-in-out infinite;
+    }
+    .btn-speak.sm {
+      width: 38px;
+      height: 38px;
+      font-size: 1.12rem;
+      border-radius: 10px;
+    }
+    @keyframes speakPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
     }
     .choice-list-4 {
       display: flex;
@@ -613,12 +655,20 @@
       font-weight: 900;
       margin-bottom: 8px;
     }
+    .essay-q-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
     .essay-question {
       font-size: clamp(1.16rem, 1.7vw, 1.48rem);
       font-weight: 900;
       color: var(--k4-primary);
-      margin: 0 0 14px;
+      margin: 0;
       line-height: 1.42;
+      flex: 1;
     }
     .essay-answer-box {
       padding: 16px 18px;
@@ -803,7 +853,10 @@
 
           <div class="mcq-tv-split">
             <div class="mcq-left-col">
-              <div class="mcq-question-box" id="t1QuestionText"></div>
+              <div class="mcq-question-box">
+                <div class="mcq-q-body" id="t1QuestionText"></div>
+                <button type="button" class="btn-speak" onclick="speakTopicQuestion('t1', this)" title="Đọc câu hỏi bằng Tiếng Việt" aria-label="Đọc câu hỏi Chủ đề 1">🔊</button>
+              </div>
               <div class="choice-list-4" id="t1ChoiceList"></div>
             </div>
 
@@ -844,7 +897,10 @@
 
           <div class="mcq-tv-split">
             <div class="mcq-left-col">
-              <div class="mcq-question-box" id="t2QuestionText"></div>
+              <div class="mcq-question-box">
+                <div class="mcq-q-body" id="t2QuestionText"></div>
+                <button type="button" class="btn-speak" onclick="speakTopicQuestion('t2', this)" title="Đọc câu hỏi bằng Tiếng Việt" aria-label="Đọc câu hỏi Chủ đề 2">🔊</button>
+              </div>
               <div class="choice-list-4" id="t2ChoiceList"></div>
             </div>
 
@@ -903,7 +959,10 @@
             <div class="subtab-group" id="essayStepStrip" style="margin-bottom:10px;"></div>
             <div class="essay-card">
               <div class="essay-tag" id="essayTag">🌾 Tự luận · Câu 1</div>
-              <h3 class="essay-question" id="essayQuestionText"></h3>
+              <div class="essay-q-row">
+                <h3 class="essay-question" id="essayQuestionText"></h3>
+                <button type="button" class="btn-speak" onclick="speakCurrentEssay(this)" title="Đọc câu hỏi bằng Tiếng Việt" aria-label="Đọc câu hỏi tự luận">🔊</button>
+              </div>
               <div class="essay-answer-box" id="essayAnswerBox" onclick="revealCurrentEssay()">
                 👆 Chọn học sinh trả lời rồi bấm vào đây để mở đáp án chuẩn!
               </div>
@@ -1572,7 +1631,41 @@
       saveState();
     }
 
+    /* ================= ĐỌC CÂU HỎI BẰNG TIẾNG VIỆT ================= */
+    function stopSpeechSafe() {
+      if (typeof window.stopVietnameseSpeech === 'function') window.stopVietnameseSpeech();
+    }
+
+    function speakTopicQuestion(key, btn) {
+      const cfg = getTopicCfg(key);
+      const item = cfg.items[state[cfg.indexProp]];
+      if (!item || typeof window.speakVietnamese !== 'function') return;
+      const letters = ['A', 'B', 'C', 'D'];
+      const chunks = [
+        item.question,
+        ...(item.options || []).map((opt, idx) => `${letters[idx] || (idx + 1)}: ${opt}`)
+      ];
+      window.speakVietnamese(chunks, { button: btn });
+    }
+
+    function speakFillBlank(itemId, btn) {
+      const item = (window.FILL_BLANK_ITEMS || []).find(x => x.id === itemId);
+      if (!item || typeof window.speakVietnamese !== 'function') return;
+      const rec = state.fillRecords[itemId];
+      const text = (rec && rec.revealed)
+        ? `${item.code}. ${item.prefix} ${item.answer}`
+        : `${item.code}. Viết tiếp vào chỗ trống: ${item.prefix} chỗ trống.`;
+      window.speakVietnamese(text, { button: btn });
+    }
+
+    function speakCurrentEssay(btn) {
+      const item = (window.ESSAY_QUESTIONS || [])[state.essayIndex];
+      if (!item || typeof window.speakVietnamese !== 'function') return;
+      window.speakVietnamese(`${item.tag}. ${item.question}`, { button: btn });
+    }
+
     function selectTopicItem(key, idx) {
+      stopSpeechSafe();
       const cfg = getTopicCfg(key);
       state[cfg.indexProp] = idx;
       renderTopicRound(key);
@@ -1580,6 +1673,7 @@
     }
 
     function stepTopicRound(key, delta) {
+      stopSpeechSafe();
       const cfg = getTopicCfg(key);
       if (!cfg.items.length) return;
       state[cfg.indexProp] = Math.max(0, Math.min(cfg.items.length - 1, state[cfg.indexProp] + delta));
@@ -1597,6 +1691,7 @@
     }
 
     function setSlide4Mode(mode) {
+      stopSpeechSafe();
       state.s4Mode = mode === 'essay' ? 'essay' : 'fill';
       renderSlide4();
       saveState();
@@ -1626,11 +1721,14 @@
         const awarded = Boolean(rec.awarded);
         return `
           <div class="fill-card">
-            <div class="fill-sentence">
-              ${item.icon} <strong>${escHtml(item.code)}:</strong> ${escHtml(item.prefix)}
-              <span class="blank-slot ${rec.revealed ? 'revealed' : ''}" onclick="revealFillBlank('${escHtml(item.id)}')">
-                ${rec.revealed ? escHtml(item.answer) : '👆 Bấm mở đáp án điền chỗ trống…'}
-              </span>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+              <div class="fill-sentence" style="flex:1;margin-bottom:10px;">
+                ${item.icon} <strong>${escHtml(item.code)}:</strong> ${escHtml(item.prefix)}
+                <span class="blank-slot ${rec.revealed ? 'revealed' : ''}" onclick="revealFillBlank('${escHtml(item.id)}')">
+                  ${rec.revealed ? escHtml(item.answer) : '👆 Bấm mở đáp án điền chỗ trống…'}
+                </span>
+              </div>
+              <button type="button" class="btn-speak sm" onclick="speakFillBlank('${escHtml(item.id)}', this)" title="Đọc câu hỏi bằng Tiếng Việt" aria-label="Đọc ${escHtml(item.code)}">🔊</button>
             </div>
             <div class="essay-award-row" style="margin-top:8px;">
               <button type="button" class="btn btn-success" ${awarded ? 'disabled' : ''} onclick="awardFillBlank('${escHtml(item.id)}', 'full')">✅ Điền đúng (+100 Xu)</button>
@@ -1805,8 +1903,9 @@
       saveState();
     }
 
-    function selectEssay(idx) { state.essayIndex = idx; renderEssaySection(); saveState(); }
+    function selectEssay(idx) { stopSpeechSafe(); state.essayIndex = idx; renderEssaySection(); saveState(); }
     function stepEssay(delta) {
+      stopSpeechSafe();
       const items = window.ESSAY_QUESTIONS || [];
       if (!items.length) return;
       state.essayIndex = Math.max(0, Math.min(items.length - 1, state.essayIndex + delta));
@@ -1842,6 +1941,7 @@
 
     /* ================= ĐIỀU HƯỚNG SLIDE & TIỆN ÍCH CHUNG ================= */
     function activateSlide(target) {
+      stopSpeechSafe();
       const slides = document.querySelectorAll('.slide');
       if (!slides.length) return;
       state.currentSlide = Math.max(1, Math.min(slides.length, Number(target) || 1));
