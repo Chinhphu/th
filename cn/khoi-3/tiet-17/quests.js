@@ -162,7 +162,7 @@ window.EXAM1_MCQS = [
     question: "Câu 6b: Hình ảnh nào dưới đây xem Ti vi đúng cách?",
     options: [
       "Hình A (đứng quá sát ngay trước màn hình ti vi).",
-      "Hình B (xem ti vi quá khuya lúc 22:15, ngáp ngủ).",
+      "Hình B (xem ti vi quá khuya lúc 00:25, ngáp ngủ).",
       "Hình C (ngồi lệch ngay sát chân kệ ti vi).",
       "Hình D (ngồi thẳng lưng, giữ khoảng cách hợp lí nhìn trực diện)."
     ],
