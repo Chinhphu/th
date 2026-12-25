@@ -1564,10 +1564,6 @@
         <h1>🎮 Bài 6: Sử Dụng Phần Mềm Khi Được Phép – Thương Trường Phần Mềm</h1>
         <label>Lớp: <select id="selCls"></select></label>
         <label>Số tổ: <select id="selTeams"></select></label>
-        <label>Thời lượng: <select id="selTotalRounds">
-            <option value="4" selected>4 tháng (Chuẩn 35p)</option>
-            <option value="6">6 tháng (Mở rộng)</option>
-        </select></label>
         <label>Tổ ảo: <select id="selBotEnabled">
             <option value="1" selected>1 Công ty Ảo (AI)</option>
             <option value="0">Tắt (0)</option>
@@ -1766,8 +1762,8 @@
                             <button type="button" id="btnNextCustomer" style="font-size:1.05rem">
                                 ➡️ Bỏ qua & Sang Lượt Tiếp
                             </button>
-                            <button type="button" class="amber-btn sm" id="btnEndRound" title="Chốt tháng sớm nếu cần">
-                                🏁 Chốt Tháng Sớm
+                            <button type="button" class="amber-btn sm" id="btnEndRound" title="Giữ giao dịch đã thực hiện và kết thúc">
+                                🏁 Kết thúc &amp; Chốt sổ
                             </button>
                         </div>
                     </div>
@@ -1879,6 +1875,9 @@
 
                     <!-- EXPORT CSV & GOOGLE DRIVE -->
                     <div style="margin-top:28px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap">
+                        <button type="button" id="btnReview" style="font-size:1.05rem; padding:12px 20px">
+                            📋 Rà soát điểm &amp; học sinh
+                        </button>
                         <button type="button" class="go" id="btnExportDrive" style="font-size:1.15rem; padding:12px 28px">
                             ☁️ Xuất CSV & Lưu Lên Google Drive
                         </button>
@@ -1976,7 +1975,7 @@
                 📊 BÁO CÁO TÀI CHÍNH & TĂNG TRƯỞNG TÀI SẢN CÁC TỔ
             </h2>
             <p style="font-size:1.15rem; font-weight:700; color:#94a3b8; margin:0 0 20px">
-                Tất cả các tổ đã hoàn thành lượt kinh doanh trong tháng! Lãi suất đã được tự động kết chuyển vào ví.
+                Lãi suất tháng đã được kết chuyển vào ví.
             </p>
 
             <div id="roundReportCardsGrid" class="round-report-grid">
@@ -2085,6 +2084,9 @@
             <button type="button" class="go" id="btnBotTurnProceed" style="font-size:1.2rem; padding:12px 32px; background:#0d9488; border-color:#115e59">
                 📊 Chốt Tháng & Xem Báo Cáo Tài Chính ▶
             </button>
+            <button type="button" class="go" id="btnBotEndMarket" style="font-size:1.2rem; padding:12px 32px; background:#475569; border-color:#334155">
+                🏁 Kết thúc & Tổng kết
+            </button>
         </div>
     </div>
 
@@ -2190,10 +2192,14 @@
         /* ================= 3. TRẠNG THÁI TOÀN CỤC & LOCALSTORAGE ================= */
         let currentClassId = '4_1';
         let numTeams = 4;
-        let maxRounds = 4; // Mặc định 4 tháng (chuẩn 35 phút cho 4 tổ), hoặc 6 tháng (mở rộng)
         let studentsList = [];
         let curScreen = 1;
         let curRound = 1; // Đại diện cho "Tháng"
+        let lastSettledRound = 0;
+        let roundPhase = 'playing';
+        let lastRoundReport = null;
+        let marketStarted = false;
+        let lessonStarted = false;
         let curCustomerIdx = 0;
         let roundTurnsPlayed = 0;
         let curTargetCorp = null;
@@ -2237,11 +2243,16 @@
             try {
                 const data = {
                     numTeams,
-                    maxRounds,
                     curScreen,
                     curRound,
+                    lastSettledRound,
+                    roundPhase,
+                    lastRoundReport,
+                    marketStarted,
                     curCustomerIdx,
                     roundTurnsPlayed,
+                    curTargetCorp,
+                    activeDiscountPrice,
                     maxPriceCeiling,
                     fundQuestionsCorrectCount,
                     answeredFund,
@@ -2255,7 +2266,8 @@
                     tradeLogs,
                     tradeLedger,
                     statSafeCount,
-                    statCrackDisasterCount
+                    statCrackDisasterCount,
+                    hubState: __hubState
                 };
                 const serialized = JSON.stringify(data);
                 
@@ -2286,12 +2298,21 @@
                 const d = JSON.parse(raw);
                 if (d && Array.isArray(d.teams) && d.teams.length) {
                     numTeams = d.numTeams || numTeams;
-                    maxRounds = d.maxRounds || maxRounds || 4;
-                    if ($('#selTotalRounds')) $('#selTotalRounds').value = String(maxRounds);
                     curScreen = Number.isInteger(d.curScreen) && d.curScreen >= 1 && d.curScreen <= 5 ? d.curScreen : 1;
                     curRound = d.curRound || 1;
+                    const historicalMonths = d.teams.flatMap(t => (t.history || []).map(h => Number(h.month) || 0));
+                    lastSettledRound = Number.isInteger(d.lastSettledRound)
+                        ? d.lastSettledRound : Math.max(0, ...historicalMonths);
+                    if (curRound <= lastSettledRound) curRound = lastSettledRound + 1;
+                    roundPhase = ['playing', 'bot', 'report', 'ended'].includes(d.roundPhase)
+                        ? d.roundPhase : (d.isAudited ? 'ended' : 'playing');
+                    if (roundPhase === 'ended' && curScreen === 3) curScreen = 4;
+                    lastRoundReport = d.lastRoundReport || null;
+                    marketStarted = d.marketStarted !== undefined ? !!d.marketStarted : lastSettledRound > 0 || (d.tradeLedger || []).length > 0;
                     curCustomerIdx = d.curCustomerIdx || 0;
                     roundTurnsPlayed = d.roundTurnsPlayed || 0;
+                    curTargetCorp = d.curTargetCorp || null;
+                    activeDiscountPrice = d.activeDiscountPrice != null ? d.activeDiscountPrice : null;
                     maxPriceCeiling = d.maxPriceCeiling || 150;
                     fundQuestionsCorrectCount = d.fundQuestionsCorrectCount || 0;
                     answeredFund = d.answeredFund || {};
@@ -2314,14 +2335,26 @@
                     tradeLedger = d.tradeLedger || [];
                     statSafeCount = d.statSafeCount || 0;
                     statCrackDisasterCount = d.statCrackDisasterCount || 0;
+                    Object.assign(__hubState, {
+                        studentOverrides: {},
+                        manualOffsetByStation: {},
+                        appliedLiveByClient: {},
+                        appliedLiveByTeam: {},
+                        studentTeamMap: {},
+                        doneStudents: []
+                    }, d.hubState || {});
                     
                     if (typeof window.toast === 'function') {
                         window.toast('⚡ Đã tự động khôi phục dữ liệu phiên học trước do sự cố tắt máy/cúp điện!', 3500, '#0d9488');
                     }
                     return true;
                 }
-            } catch (e) { }
-            return false;
+                throw new Error('Dữ liệu phiên học không có danh sách tổ hợp lệ.');
+            } catch (e) {
+                console.error('Không thể khôi phục trạng thái tiết học.', e);
+                if (typeof window.toast === 'function') window.toast('⚠️ Không đọc được dữ liệu lớp. Dữ liệu cũ chưa bị xóa.', 5000, '#dc2626');
+                return null;
+            }
         }
 
         /* NÚT DUY NHẤT LÀM MỚI PHIÊN HỌC CHO LỚP TIẾP THEO THEO STANDARDS.md MỤC 9.4 */
@@ -2518,10 +2551,13 @@
 
         function resetClassState() {
             numTeams = Number($('#selTeams')?.value || numTeams || 4);
-            maxRounds = Number($('#selTotalRounds')?.value || maxRounds || 4);
             botEnabled = $('#selBotEnabled') ? Number($('#selBotEnabled').value) : 1;
             curScreen = 1;
             curRound = 1;
+            lastSettledRound = 0;
+            roundPhase = 'playing';
+            lastRoundReport = null;
+            marketStarted = false;
             curCustomerIdx = 0;
             roundTurnsPlayed = 0;
             maxPriceCeiling = 150;
@@ -2538,6 +2574,14 @@
             tradeLedger = [];
             statSafeCount = 0;
             statCrackDisasterCount = 0;
+            Object.assign(__hubState, {
+                studentOverrides: {},
+                manualOffsetByStation: {},
+                appliedLiveByClient: {},
+                appliedLiveByTeam: {},
+                studentTeamMap: {},
+                doneStudents: []
+            });
             initTeams();
             botTeam = botEnabled ? createBotTeam() : null;
         }
@@ -2573,8 +2617,13 @@
 
         /* BỐC THĂM TẬP ĐOÀN CHO CÁC TỔ VỚI ANIMATION VUI NHỘN */
         let isSpinningCorps = false;
+        let corpSpinTimer = null;
         function revealAllCorpsAnimated() {
             if (isSpinningCorps) return;
+            if (marketStarted) {
+                if (typeof window.toast === 'function') window.toast('⚠️ Không thể đổi tập đoàn sau khi thương trường bắt đầu.', 3000, '#dc2626');
+                return;
+            }
             isSpinningCorps = true;
 
             const btnReveal = $('#btnRevealAllCorps');
@@ -2587,7 +2636,7 @@
 
             let spins = 0;
             const maxSpins = 12;
-            const timer = setInterval(() => {
+            const timer = corpSpinTimer = setInterval(() => {
                 playSound('tick');
                 spins++;
 
@@ -2609,6 +2658,7 @@
 
                 if (spins >= maxSpins) {
                     clearInterval(timer);
+                    corpSpinTimer = null;
                     playSound('fanfare');
                     fireConfetti();
 
@@ -2862,9 +2912,14 @@
             }
             sel.value = currentClassId;
             sel.onchange = () => {
+                const previousClassId = currentClassId;
+                const previousTarget = curTargetCorp;
+                const previousDiscount = activeDiscountPrice;
                 currentClassId = sel.value;
-                try { localStorage.setItem('bgtieu_hoc_k4_tiet_11_last_class', currentClassId); } catch (e) { }
                 // Dọn trạng thái giao diện/timers của lớp trước
+                if (corpSpinTimer) { clearInterval(corpSpinTimer); corpSpinTimer = null; isSpinningCorps = false; }
+                $('#btnRevealAllCorps').disabled = false;
+                $('#btnRerollCorps').disabled = false;
                 if (turnStepTimer) { clearTimeout(turnStepTimer); turnStepTimer = null; }
                 if (gachaTimer) { clearInterval(gachaTimer); gachaTimer = null; }
                 curTargetCorp = null;
@@ -2876,9 +2931,23 @@
                 $('#selStudentCons').value = '';
                 updateStagedStudentDisplay('fund');
                 updateStagedStudentDisplay('cons');
-                if (!loadState()) {
+                const restored = loadState();
+                if (restored === null) {
+                    currentClassId = previousClassId;
+                    sel.value = previousClassId;
+                    curTargetCorp = previousTarget;
+                    activeDiscountPrice = previousDiscount;
+                    return;
+                }
+                $('#roundReportModal').style.display = 'none';
+                $('#botTurnModal').style.display = 'none';
+                $('#karmaModal').style.display = 'none';
+                if (!restored) {
                     resetClassState();
                     saveState();
+                }
+                try { localStorage.setItem('bgtieu_hoc_k4_tiet_11_last_class', currentClassId); } catch (e) {
+                    console.error('Không thể lưu lớp gần nhất.', e);
                 }
                 selT.value = String(numTeams);
                 if ($('#selBotEnabled')) $('#selBotEnabled').value = String(botEnabled);
@@ -2894,6 +2963,11 @@
             selT.innerHTML = [2, 3, 4, 5, 6].map(n => `<option value="${n}">${n} tổ</option>`).join('');
             selT.value = numTeams;
             selT.onchange = () => {
+                if (marketStarted) {
+                    selT.value = String(numTeams);
+                    if (typeof window.toast === 'function') window.toast('⚠️ Không đổi số tổ khi thương trường đã bắt đầu.', 3000, '#dc2626');
+                    return;
+                }
                 const nextCount = Number(selT.value);
                 if (nextCount < teams.length) {
                     const removedTeams = teams.slice(nextCount);
@@ -2938,23 +3012,15 @@
                 saveState();
             };
 
-            const selR = $('#selTotalRounds');
-            if (selR) {
-                selR.value = String(maxRounds);
-                selR.onchange = () => {
-                    maxRounds = Number(selR.value) || 4;
-                    updateArena();
-                    saveState();
-                    if (typeof window.toast === 'function') {
-                        window.toast(`⏱️ Đã đặt thời lượng thương trường: ${maxRounds} tháng!`, 2000, '#2563eb');
-                    }
-                };
-            }
-
             const selB = $('#selBotEnabled');
             if (selB) {
                 selB.value = String(botEnabled);
                 selB.onchange = () => {
+                    if (marketStarted) {
+                        selB.value = String(botEnabled);
+                        if (typeof window.toast === 'function') window.toast('⚠️ Không đổi công ty ảo khi thương trường đã bắt đầu.', 3000, '#dc2626');
+                        return;
+                    }
                     botEnabled = Number(selB.value) ? 1 : 0;
                     if (botEnabled && !botTeam) {
                         botTeam = createBotTeam();
@@ -2974,6 +3040,7 @@
             studentOverrides: {},
             manualOffsetByStation: {},
             appliedLiveByClient: {},
+            appliedLiveByTeam: {},
             studentTeamMap: {},
             doneStudents: []
         };
@@ -2988,11 +3055,12 @@
                 studentTeamMap: __hubState.studentTeamMap,
                 manualOffsetByStation: __hubState.manualOffsetByStation,
                 appliedLiveByClient: __hubState.appliedLiveByClient,
-                logs: (tradeLedger || []).map(l => ({
-                    time: l.time || '', stage: 'Thương trường phần mềm', teamName: l.custCorp || '',
-                    studentName: l.custName || '', content: l.actionTitle || 'Giao dịch bản quyền',
-                    result: l.type || '', deltaScore: Number(l.custDelta) || 0,
-                    tt27: (Number(l.custDelta) >= 0) ? 'T' : 'H', liveTag: l.liveTag
+                appliedLiveByTeam: __hubState.appliedLiveByTeam,
+                logs: studentLogs.filter(l => l.liveTag).map(l => ({
+                    time: l.time || '', stage: l.activity || '', teamName: l.teamName || '',
+                    studentName: l.studentName || '', content: l.activity || '',
+                    result: l.result || '', deltaScore: Number(l.deltaScore) || 0,
+                    tt27: l.tt27 || 'H', liveTag: l.liveTag
                 }))
             };
             window.TeamHub.applyLiveSubmissions(bridge, items, Object.assign({
@@ -3000,7 +3068,21 @@
                 defaultItemLabel: 'Giao dịch bản quyền',
                 onNotify: (msg, type) => window.toast && window.toast(msg, 2600, type === 'bad' ? '#ef4444' : '#16a34a'),
                 onAfterApply: () => {
-                    bridge.teams.forEach((bt, i) => { if (teams[i]) teams[i].money = bt.score; });
+                    bridge.teams.forEach(bt => {
+                        const team = teams.find(t => t.name.trim().toLowerCase() === String(bt.name || '').trim().toLowerCase());
+                        if (team && team.money !== bt.score) {
+                            const delta = bt.score - team.money;
+                            team.money = bt.score;
+                            recordLedgerTrade(`THÁNG ${curRound}`, team.name, team.corpName, 'PHÒNG MÁY',
+                                'Kết quả Live', 'Cập nhật điểm phòng máy', delta, team.money, 0, 0, 'Đồng bộ Live', 'live');
+                            logTrade(`📡 ${team.name} cập nhật điểm phòng máy: ${delta >= 0 ? '+' : ''}$${delta}.`);
+                        }
+                    });
+                    studentLogs = studentLogs.filter(l => !l.liveTag).concat(bridge.logs.filter(l => l.liveTag).map(l => ({
+                        studentName: l.studentName, time: l.time, teamName: l.teamName,
+                        activity: l.content || l.stage, result: l.result, deltaScore: l.deltaScore,
+                        tt27: l.tt27, note: '', liveTag: l.liveTag
+                    })));
                     drawTeams();
                     saveState();
                 }
@@ -3014,17 +3096,32 @@
                 getState: () => ({
                     classId: currentClassId,
                     startingScore: 1000,
-                    teams: teams.map((t, i) => ({ id: i + 1, name: t.name, score: t.money })),
+                    teams: teams.map((t, i) => ({
+                        id: i + 1,
+                        name: t.name,
+                        get score() { return t.money; },
+                        set score(value) {
+                            const previous = t.money;
+                            t.money = value;
+                            if (previous !== value) {
+                                recordLedgerTrade(`THÁNG ${curRound}`, t.name, t.corpName, 'ĐIỀU CHỈNH',
+                                    'Rà soát', 'Thầy sửa điểm', value - previous, value, 0, 0, 'Điều chỉnh thủ công', 'manual');
+                                logTrade(`📝 ${t.name} được điều chỉnh từ $${previous} thành $${value}.`);
+                            }
+                        }
+                    })),
                     students: studentsList,
-                    logs: (tradeLedger || []).map(l => ({
-                        time: l.time || '', stage: 'Bản quyền phần mềm', teamName: l.custCorp || '',
-                        studentName: l.custName || '', content: l.actionTitle || 'Giao dịch',
-                        result: l.type || '', deltaScore: Number(l.custDelta) || 0,
-                        tt27: (Number(l.custDelta) >= 0) ? 'T' : 'H'
+                    logs: studentLogs.map(l => ({
+                        time: l.time || '', stage: l.activity || '', teamName: l.teamName || '',
+                        studentName: l.studentName || '', content: l.activity || '',
+                        result: l.result || (l.isCorrect ? 'Đúng' : 'Chưa đúng'),
+                        deltaScore: Number(l.deltaScore) || 0,
+                        tt27: l.tt27 || 'H'
                     })),
                     doneStudents: __hubState.doneStudents,
                     studentTeamMap: __hubState.studentTeamMap,
-                    studentOverrides: __hubState.studentOverrides,
+                    get studentOverrides() { return __hubState.studentOverrides; },
+                    set studentOverrides(value) { __hubState.studentOverrides = value; },
                     manualOffsetByStation: __hubState.manualOffsetByStation
                 }),
                 saveState: () => saveState(),
@@ -3065,11 +3162,22 @@
             }
             const sel = document.getElementById('classSel');
             currentClassId = (sel && sel.value) || '4_1';
-            const clsSel = document.getElementById('clsSelect');
+            const restored = loadState();
+            if (restored === null) return;
+            if (!restored) resetClassState();
+            const clsSel = document.getElementById('selCls');
             if (clsSel) clsSel.value = currentClassId;
+            $('#selTeams').value = String(numTeams);
+            $('#selBotEnabled').value = String(botEnabled);
             await loadStudentsData();
+            lessonStarted = true;
             const setupEl = document.getElementById('setup-screen');
             if (setupEl) setupEl.style.display = 'none';
+            renderMysteryBoxes();
+            renderMarketListing();
+            drawTeams();
+            renderTradeLog();
+            go(curScreen);
 
             if (window.TeamHub && typeof window.TeamHub.initRuntime === 'function') {
                 window.TeamHub.initRuntime({
@@ -3278,6 +3386,7 @@
                     if (stName) {
                         studentLogs.push({
                             studentName: stName,
+                            time: new Date().toLocaleTimeString('vi-VN'),
                             activity: `Gọi vốn Bài 5 - Câu ${curFundQIdx + 1}`,
                             isCorrect: isOk,
                             note: isOk ? 'Nắm chắc kiến thức thao tác tệp và thư mục' : 'Cần ôn lại thao tác tệp và thư mục Bài 5',
@@ -3377,7 +3486,7 @@
         };
 
         function updateArena() {
-            $('#lblRound').textContent = `THÁNG THỨ ${curRound} / ${maxRounds}`;
+            $('#lblRound').textContent = `THÁNG THỨ ${curRound}`;
             const custTeam = teams[curCustomerIdx];
             if (custTeam) {
                 $('#lblTurnCustomer').textContent = `Lượt Khách: ${custTeam.name} (${custTeam.corpName})`;
@@ -3386,7 +3495,7 @@
             }
             const newsEl = $('#marketNewsContent');
             const newsNum = $('#newsMonthNum');
-            if (newsEl) newsEl.textContent = MARKET_NEWS_LIST[curRound] || MARKET_NEWS_LIST[1];
+            if (newsEl) newsEl.textContent = MARKET_NEWS_LIST[curRound] || '🏢 Các tổ tiếp tục lựa chọn phần mềm an toàn và phù hợp.';
             if (newsNum) newsNum.textContent = curRound;
             drawTeams();
         }
@@ -3483,8 +3592,10 @@
 
         /* AUTO GACHA CHO LƯỢT KHÁCH HÀNG MỚI */
         function startAutoGachaForCustomer() {
+            if (roundPhase !== 'playing') return;
             if (curCustomerIdx >= teams.length) curCustomerIdx = 0;
             const custTeam = teams[curCustomerIdx];
+            if (!custTeam || custTeam.playedRound === curRound) return;
             updateArena();
             activeDiscountPrice = null; // reset giảm giá cho lượt mới
 
@@ -3519,7 +3630,14 @@
             // 2. THUẬT TOÁN GACHA NHÀ CUNG CẤP THÔNG MINH (TRÁNH LẶP LẠI & PHÙ HỢP TIẾN ĐỘ)
             const otherTeams = teams.filter(t => t.id !== custTeam.id);
             const chosenVendor = pickBestVendorForCustomer(custTeam);
+            if (!chosenVendor) {
+                console.error('Không tìm được nhà cung cấp cho lượt hiện tại.');
+                if (typeof window.toast === 'function') window.toast('⚠️ Không tìm được nhà cung cấp. Thầy kiểm tra lại số tổ nha.', 4000, '#dc2626');
+                return;
+            }
             custTeam.vendorHistory.push(chosenVendor.id);
+            curTargetCorp = chosenVendor;
+            saveState();
 
             const rollCandidates = otherTeams.length > 0 ? otherTeams : teams;
             let spins = 0;
@@ -3540,7 +3658,8 @@
                     playSound('beep_ok');
                     $('#gachaRollingBox').style.display = 'none';
                     $('#corpStageArea').style.display = 'block';
-                    setupEventForTarget(chosenVendor);
+                    setupEventForTarget(chosenVendor, false);
+                    saveState();
                 }
             }, 75);
         }
@@ -3625,7 +3744,7 @@
         }
 
         /* THIẾT LẬP TÌNH HUỐNG SƯ PHẠM TỐI GIẢN (KHÔNG BLOAT) */
-        function setupEventForTarget(ownerTeam) {
+        function setupEventForTarget(ownerTeam, preserveDiscount = true) {
             curTargetCorp = ownerTeam;
 
             const custTeam = teams[curCustomerIdx];
@@ -3647,7 +3766,7 @@
 
             // Sự kiện bất ngờ của thị trường (Flash Dilemma)
             let flashBannerHtml = '';
-            if (isPaid && activeDiscountPrice === null && Math.random() < 0.25) {
+            if (!preserveDiscount && isPaid && activeDiscountPrice === null && Math.random() < 0.25) {
                 activeDiscountPrice = Math.round(eventBasePrice * 0.5);
                 flashBannerHtml = `
                     <div style="margin-bottom:12px; background:linear-gradient(90deg, #dc2626, #b91c1c); color:#fff; border-radius:12px; padding:10px 16px; font-weight:800; font-size:1rem; display:flex; align-items:center; gap:10px; box-shadow:0 4px 12px rgba(220,38,38,0.25);">
@@ -3829,6 +3948,7 @@
         function refreshStageCurrentEvent() {
             if (curTargetCorp) {
                 setupEventForTarget(curTargetCorp);
+                saveState();
             }
         }
 
@@ -4119,56 +4239,20 @@
 
         function handleChoiceAction(choice, ownerTeam, custTeam, eventBasePrice) {
             $$('#choicesGrid .choice-btn').forEach(b => b.disabled = true);
-            // Có hoạt động mới sau lần thanh tra trước -> cho phép thanh tra lại (nhưng không cho bấm lặp khi chưa chơi gì)
-            if (isAudited) {
-                isAudited = false;
-                teams.forEach(t => t.auditResult = null);
-                if (botTeam) botTeam.auditResult = null;
-            }
+            if (roundPhase !== 'playing' || custTeam.playedRound === curRound) return;
 
             // Ghi nhận Telemetry học sinh đại diện tổ ra quyết định theo chuẩn Thông tư 27
             const repStudent = $('#selStudentArena')?.value?.trim();
             const pushDecisionLog = () => { if (repStudent) {
                 const isSafe = !choice.isCrackVIP && !choice.isTrap;
-                let note = '';
-                if (choice.isCrackVIP) {
-                    const crackNotes = [
-                        'Cần nâng cao cảnh giác với phần mềm bẻ khóa, nhận thức rõ rủi ro mã độc tống tiền',
-                        'Ham của rẻ dùng phần mềm lậu, chịu rủi ro bảo mật và thiệt hại tài chính nặng nề',
-                        'Đã rút ra bài học sâu sắc về tác hại của phần mềm crack đối với an toàn dữ liệu'
-                    ];
-                    note = crackNotes[Math.floor(Math.random() * crackNotes.length)];
-                } else if (choice.isTrap) {
-                    note = 'Cố tình tìm bản bẻ khóa phần mềm miễn phí, dính bẫy phạt và mất dữ liệu';
-                } else if (choice.costType === 'refuse' || choice.costType === 'substitute' || choice.costType === 'paper_sketch' || choice.costType === 'free_draw' || (choice.label && (choice.label.includes('Không Mua') || choice.label.includes('Bác Bỏ')))) {
-                    const refuseNotes = [
-                        'Tư duy quản lý tài chính thông minh, biết cân nhắc nhu cầu và không lạm dụng bản quyền',
-                        'Lựa chọn giải pháp thay thế hợp lý, kiên quyết không mua khi chưa thật sự cần thiết',
-                        'Biết quản lý ngân sách hiệu quả, tránh lãng phí khi chưa có nhu cầu sử dụng thực tế'
-                    ];
-                    note = refuseNotes[Math.floor(Math.random() * refuseNotes.length)];
-                } else if (ownerTeam.corpType === 'free' || choice.costType === 'free_sponsor' || choice.costType === 'free_official' || (choice.cost === 0 && !choice.isCrackVIP)) {
-                    const freeNotes = [
-                        'Khai thác thông minh phần mềm miễn phí chính hãng, tiết kiệm và an toàn tuyệt đối',
-                        'Biết tìm và sử dụng đúng nguồn phần mềm miễn phí hợp pháp từ nhà phát hành chính thức',
-                        'Ưu tiên giải pháp phần mềm miễn phí chính chủ, bảo vệ an toàn cho thiết bị học tập'
-                    ];
-                    note = freeNotes[Math.floor(Math.random() * freeNotes.length)];
-                } else {
-                    const buyNotes = [
-                        'Ý thức bản quyền xuất sắc, chủ động đầu tư công cụ học tập chính hãng và an toàn',
-                        'Tôn trọng quyền tác giả phần mềm, ưu tiên bảo mật dữ liệu và sự ổn định hệ thống',
-                        'Hiểu rõ giá trị của bản quyền phần mềm, sẵn sàng trả phí cho sản phẩm công nghệ'
-                    ];
-                    note = buyNotes[Math.floor(Math.random() * buyNotes.length)];
-                }
-
                 studentLogs.push({
                     studentName: repStudent,
+                    time: new Date().toLocaleTimeString('vi-VN'),
+                    teamName: custTeam.name,
                     activity: `Thương trường Tháng ${curRound} - ${custTeam.name} quyết định [${choice.label}]`,
-                    isCorrect: isSafe,
-                    note: note,
-                    tt27: isSafe ? 'T' : 'H'
+                    result: isSafe ? 'Lựa chọn an toàn' : 'Cần xem lại',
+                    note: isSafe ? 'Đã tham gia lựa chọn cách sử dụng phần mềm.' : 'Cần xem lại rủi ro của phần mềm không rõ nguồn gốc.',
+                    tt27: 'H'
                 });
             } };
 
@@ -4366,15 +4450,10 @@
         }
 
         function executeBotMonthlyTurn() {
+            if (roundPhase !== 'playing' || lastSettledRound >= curRound) return;
             if (!botEnabled || !botTeam || !teams.length) {
                 autoSettleRound();
                 return;
-            }
-
-            if (isAudited) {
-                isAudited = false;
-                teams.forEach(t => t.auditResult = null);
-                botTeam.auditResult = null;
             }
 
             // 1. Kiểm tra nổ bom mã độc của Công ty Ảo (nếu từng cài Crack)
@@ -4423,6 +4502,7 @@
             });
 
             botTeam.playedRound = curRound;
+            roundPhase = 'bot';
             drawTeams();
             saveState();
 
@@ -4470,10 +4550,17 @@
 
         $('#btnBotTurnProceed').onclick = () => {
             $('#botTurnModal').style.display = 'none';
+            if (roundPhase !== 'bot') return;
             autoSettleRound();
         };
 
+        $('#btnBotEndMarket').onclick = () => {
+            if (endMarket()) go(4);
+        };
+
         function proceedToEndOfRound() {
+            if (roundPhase !== 'playing' || lastSettledRound >= curRound) return;
+            if (gachaTimer) { clearInterval(gachaTimer); clearTimeout(gachaTimer); gachaTimer = null; }
             if (botEnabled && botTeam && botTeam.playedRound !== curRound && teams.length > 0) {
                 executeBotMonthlyTurn();
             } else {
@@ -4490,6 +4577,8 @@
             }
             drawTeams();
             markCurrentTeamPlayed();
+            curTargetCorp = null;
+            activeDiscountPrice = null;
             saveState();
 
             if (roundTurnsPlayed >= teams.length) {
@@ -4524,6 +4613,7 @@
         }
 
         $('#btnNextCustomer').onclick = () => {
+            if (roundPhase !== 'playing' || !teams[curCustomerIdx] || teams[curCustomerIdx].playedRound === curRound) return;
             if (turnStepTimer) {
                 clearTimeout(turnStepTimer);
                 turnStepTimer = null;
@@ -4531,6 +4621,8 @@
             const custTeam = teams[curCustomerIdx];
             logTrade(`⏭️ ${custTeam ? custTeam.name : 'Khách hàng'} đã bỏ qua lượt chơi.`);
             markCurrentTeamPlayed();
+            curTargetCorp = null;
+            activeDiscountPrice = null;
             drawTeams();
             saveState();
             if (roundTurnsPlayed >= teams.length) {
@@ -4541,13 +4633,7 @@
         };
 
         $('#btnEndRound').onclick = () => {
-            if (confirm(`Bạn có muốn chốt Tháng ${curRound} ngay bây giờ không?`)) {
-                if (turnStepTimer) {
-                    clearTimeout(turnStepTimer);
-                    turnStepTimer = null;
-                }
-                proceedToEndOfRound();
-            }
+            if (endMarket()) go(4);
         };
 
         /* HELPER: CHỐT THÁNG & KIỂM TRA HẾT HẠN THUÊ BAO SAU 2 THÁNG CHO 1 ĐƠN VỊ */
@@ -4591,6 +4677,7 @@
 
         /* TỰ ĐỘNG CHỐT THÁNG & BẬT POP-UP BÁO CÁO TÀI CHÍNH TOÀN MÀN HÌNH CÓ BIỂU ĐỒ */
         function autoSettleRound() {
+            if (!['playing', 'bot'].includes(roundPhase) || lastSettledRound >= curRound) return;
             const finishedMonth = curRound;
             let reportData = [];
             const expiredSubscriptions = [];
@@ -4598,6 +4685,9 @@
             teams.forEach(t => {
                 const prevMoney = t.money;
                 const { interestEarned, appliedRate, expiredSw } = settleSingleEntityRound(t, finishedMonth, expiredSubscriptions);
+                recordLedgerTrade(`THÁNG ${finishedMonth}`, t.name, t.corpName, 'KẾT TOÁN',
+                    'Lãi tháng', `Lãi ${appliedRate}%`, interestEarned, t.money, 0, 0,
+                    `Số dư trước lãi: $${prevMoney}`, 'interest');
                 const totalGrowthPercent = Math.round(((t.money - 1000) / 1000) * 100);
 
                 reportData.push({
@@ -4623,13 +4713,11 @@
                 logTrade(`🔴 HẾT HẠN THUÊ BAO SAU 2 THÁNG: ${expiredSubscriptions.join(', ')} đã hết hạn gói thuê bao và cần gia hạn lại!`);
             }
 
-            if (finishedMonth >= maxRounds) {
-                curRound = maxRounds;
-                logTrade(`🏁 KẾT THÚC THÁNG ${maxRounds}: Tất cả các tổ đã nhận lãi suất! Thương trường hoàn tất ${maxRounds} tháng!`);
-            } else {
-                curRound++;
-                logTrade(`🏁 KẾT THÚC THÁNG ${finishedMonth}: Tất cả các tổ đã nhận lãi suất và kết chuyển sang Tháng ${curRound}!`);
-            }
+            lastSettledRound = finishedMonth;
+            curRound = finishedMonth + 1;
+            roundPhase = 'report';
+            lastRoundReport = { month: finishedMonth, teams: reportData };
+            logTrade(`🏁 KẾT THÚC THÁNG ${finishedMonth}: Các tổ đã nhận lãi suất.`);
             roundTurnsPlayed = 0;
             curCustomerIdx = 0;
             curTargetCorp = null;
@@ -4637,10 +4725,16 @@
             playSound('cash');
             fireConfetti();
 
-            // Hiển thị Pop-up Toàn Màn Hình Báo Cáo Tài Chính
-            $('#reportRoundNum').textContent = finishedMonth;
+            drawTeams();
+            saveState();
+            renderRoundReport();
+        }
+
+        function renderRoundReport() {
+            if (!lastRoundReport) return;
+            $('#reportRoundNum').textContent = lastRoundReport.month;
             const grid = $('#roundReportCardsGrid');
-            grid.innerHTML = reportData.map(r => `
+            grid.innerHTML = lastRoundReport.teams.map(r => `
                 <div class="round-report-card">
                     ${renderSoftwareIcon(r, 64)}
                     <div style="font-size:1.35rem; font-weight:900; color:#fff; margin-top:4px">${esc(r.name)}</div>
@@ -4670,40 +4764,22 @@
             renderFinancialChart('#reportChartSvgWrap', '#reportChartLegends');
 
             $('#roundReportModal').style.display = 'flex';
-            if (finishedMonth >= maxRounds) {
-                $('#btnReportNextRound').style.display = 'none';
-                const finishBtn = $('#btnReportEarlyFinish');
-                if (finishBtn) {
-                    finishBtn.textContent = `⚖️ KẾT THÚC ${maxRounds} THÁNG & TIẾN VÀO TỔNG KẾT`;
-                    finishBtn.className = 'btn-primary';
-                    finishBtn.style.fontSize = '1.15rem';
-                    finishBtn.style.padding = '12px 24px';
-                }
-            } else {
-                $('#btnReportNextRound').style.display = 'inline-block';
-                $('#btnReportNextRound').textContent = `▶ Tiếp Tục Sang Tháng ${curRound}`;
-                const finishBtn = $('#btnReportEarlyFinish');
-                if (finishBtn) {
-                    finishBtn.textContent = '🏁 Kết Thúc Sớm & Tổng Kết';
-                    finishBtn.className = 'btn-danger';
-                }
-            }
-            drawTeams();
-            saveState();
+            $('#btnReportNextRound').textContent = `▶ Tiếp Tục Sang Tháng ${curRound}`;
+            $('#btnReportEarlyFinish').textContent = '🏁 Kết thúc & Tổng kết';
         }
 
         $('#btnReportNextRound').onclick = () => {
+            if (roundPhase !== 'report') return;
             $('#roundReportModal').style.display = 'none';
+            roundPhase = 'playing';
             playSound('tick');
             startAutoGachaForCustomer();
+            saveState();
         };
 
         // NÚT KẾT THÚC BÀI HỌC Ở POP-UP CUỐI THÁNG
         $('#btnReportEarlyFinish').onclick = () => {
-            if (curRound >= maxRounds || confirm('Thầy có muốn kết thúc thương trường ngay bây giờ để tiến vào Vòng Củng Cố & Thanh Tra Bản Quyền không?')) {
-                $('#roundReportModal').style.display = 'none';
-                go(4); // Chuyển thẳng sang Screen 4: Tổng kết & Vòng Củng cố trắc nghiệm TT27
-            }
+            if (endMarket()) go(4);
         };
 
         /* VẼ BIỂU ĐỒ ĐƯỜNG SVG (MULTI-LINE CHART) TRỰC QUAN */
@@ -4761,11 +4837,15 @@
             }
 
             // X grid
-            for (let m = 0; m <= maxM; m++) {
+            const monthStep = Math.max(1, Math.ceil(maxM / 8));
+            const chartMonths = [];
+            for (let m = 0; m <= maxM; m += monthStep) chartMonths.push(m);
+            if (chartMonths[chartMonths.length - 1] !== maxM) chartMonths.push(maxM);
+            chartMonths.forEach(m => {
                 const x = getX(m);
                 svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + chartH}" stroke="#334155" stroke-opacity="0.4" />`;
                 svg += `<text x="${x}" y="${padT + chartH + 20}" fill="#94a3b8" font-size="12" font-weight="800" text-anchor="middle">${m === 0 ? 'Khởi nghiệp' : 'Tháng ' + m}</text>`;
-            }
+            });
 
             // Lines for each team (Bot uses dashed line to distinguish from competing student teams)
             chartSeries.forEach(t => {
@@ -4801,7 +4881,6 @@
         /* TRADE LOG & LEDGER */
         function logTrade(msg) {
             tradeLogs.unshift(`[${new Date().toLocaleTimeString('vi-VN')}] ${msg}`);
-            if (tradeLogs.length > 50) tradeLogs.pop();
             renderTradeLog();
         }
 
@@ -4827,7 +4906,6 @@
                 interestEffect,
                 type
             });
-            if (tradeLedger.length > 100) tradeLedger.pop();
             renderLedgerModalRows();
         }
 
@@ -4966,7 +5044,14 @@
                     const idx = Number(b.dataset.pen);
                     const pen = Math.round(teams[idx].money * 0.1);
                     teams[idx].money = Math.max(0, teams[idx].money - pen);
+                    if (window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
+                        window.TeamHub.recordManualOffset(__hubState, teams[idx].name, -pen);
+                    }
+                    recordLedgerTrade(`THÁNG ${curRound}`, teams[idx].name, teams[idx].corpName,
+                        'ĐIỀU CHỈNH', 'Phạt ồn', 'Phạt 10%', -pen, teams[idx].money, 0, 0, 'Phạt ồn', 'penalty');
+                    logTrade(`🤫 ${teams[idx].name} bị trừ $${pen} do mất trật tự.`);
                     playSound('beep_wrong');
+                    if (typeof window.announcePointDeduction === 'function') window.announcePointDeduction(teams[idx].name, pen, 'đô');
                     drawTeams();
                     saveState();
                     if (typeof window.toast === 'function') {
@@ -4997,6 +5082,11 @@
                     const prev = teams[idx].money;
                     teams[idx].money = Math.max(0, val);
                     const diff = teams[idx].money - prev;
+                    if (diff !== 0) {
+                        recordLedgerTrade(`THÁNG ${curRound}`, teams[idx].name, teams[idx].corpName,
+                            'ĐIỀU CHỈNH', 'Sửa điểm', 'Thầy sửa điểm', diff, teams[idx].money, 0, 0, 'Điều chỉnh thủ công', 'manual');
+                        logTrade(`📝 ${teams[idx].name} được điều chỉnh từ $${prev} thành $${teams[idx].money}.`);
+                    }
                     if (diff !== 0 && window.TeamHub && typeof window.TeamHub.recordManualOffset === 'function') {
                         window.TeamHub.recordManualOffset(__hubState, teams[idx].name, diff);
                     }
@@ -5020,11 +5110,16 @@
 
         function switchCustomerTurn(idx) {
             if (idx < 0 || idx >= teams.length) return;
+            if (roundPhase !== 'playing' || teams[idx].playedRound === curRound) {
+                if (typeof window.toast === 'function') window.toast('⚠️ Tổ này đã hoàn thành lượt hoặc tháng đang chốt.', 2500, '#dc2626');
+                return;
+            }
             if (turnStepTimer) {
                 clearTimeout(turnStepTimer);
                 turnStepTimer = null;
             }
             curCustomerIdx = idx;
+            curTargetCorp = null;
             drawTeams();
             if (typeof startAutoGachaForCustomer === 'function') {
                 startAutoGachaForCustomer();
@@ -5125,6 +5220,8 @@
                     if (stName) {
                         studentLogs.push({
                             studentName: stName,
+                            time: new Date().toLocaleTimeString('vi-VN'),
+                            teamName: teams[Number($('#selConsTeam')?.value ?? 0)]?.name || '',
                             activity: `Củng cố - Câu ${curConsQIdx + 1}`,
                             isCorrect: isOk,
                             note: isOk ? 'Hiểu rõ tầm quan trọng của bản quyền phần mềm' : 'Cần chú ý thêm về quy định bản quyền',
@@ -5174,7 +5271,7 @@
                     t.money,
                     0,
                     0,
-                    'Tịch thu 60% tài sản · Xóa sổ phần mềm lậu',
+                    'Tịch thu 60% tài sản',
                     'trap'
                 );
             } else if (t.hadPiracyRecord || t.hasDetonated) {
@@ -5233,7 +5330,7 @@
                         <div>
                             <span style="font-weight:900; font-size:1.2rem; color:#991b1b">❌ ${esc(t.name)} (${esc(t.corpName)}): PHÁT HIỆN DÙNG PHẦN MỀM LẬU!${botBadge}</span>
                             <div style="font-size:.95rem; font-weight:700; color:#b91c1c; margin-top:4px">
-                                Các phần mềm bẻ khóa chưa xử lý: <b>${esc(swNames)}</b> · Tịch thu 60% tài sản & xóa sổ phần mềm lậu!
+                                Các phần mềm bẻ khóa chưa xử lý: <b>${esc(swNames)}</b> · Tịch thu 60% tài sản!
                             </div>
                         </div>
                         <span style="font-weight:900; font-size:1.25rem; color:#dc2626; background:#fff; padding:6px 14px; border-radius:8px">
@@ -5248,7 +5345,7 @@
                         <div>
                             <span style="font-weight:900; font-size:1.2rem; color:#b45309">⚠️ ${esc(t.name)} (${esc(t.corpName)}): TỪNG CÓ TIỀN ÁN XÀI LẬU!${botBadge}</span>
                             <div style="font-size:.95rem; font-weight:700; color:#92400e; margin-top:4px">
-                                ${esc(res.reason || 'Từng sử dụng phần mềm lậu thu lợi bất chính')} · Đoàn thanh tra ra quyết định: <b>TRUY THU 35% TÀI SẢN BẤT CHÍNH</b>${t.isBot ? '' : ' & xóa tư cách Quán Quân'}!
+                                ${esc(res.reason || 'Từng sử dụng phần mềm lậu thu lợi bất chính')} · Đoàn thanh tra ra quyết định: <b>TRUY THU 35% TÀI SẢN BẤT CHÍNH</b>!
                             </div>
                         </div>
                         <span style="font-weight:900; font-size:1.2rem; color:#b45309; background:#fff; padding:6px 14px; border-radius:8px">
@@ -5274,6 +5371,7 @@
 
         // KÍCH HOẠT THANH TRA BẢN QUYỀN TOÀN QUỐC
         function triggerAuditingProcess() {
+            if (roundPhase !== 'ended' && !endMarket()) return;
             const modal = $('#auditModal');
             const list = $('#auditResultsList');
 
@@ -5382,7 +5480,7 @@
             $('#statTotalMoney').textContent = `$${totalMoney.toLocaleString()}`;
             $('#statSafeTransactions').textContent = statSafeCount;
             $('#statCrackDisasters').textContent = statCrackDisasterCount;
-            $('#statActiveStudents').textContent = studentLogs.length;
+            $('#statActiveStudents').textContent = new Set(studentLogs.map(l => l.studentName).filter(Boolean)).size;
         }
 
         function fireConfetti() {
@@ -5409,11 +5507,11 @@
             const fmtBal = (val) => `$${Number(val) || 0}`;
 
             csv += '=== BÁO CÁO TIẾT DẠY TIN HỌC TIỂU HỌC ===\r\n';
-            csv += `Môn học,Tin học 4\r\n`;
+            csv += `Môn học,Tin học\r\n`;
             csv += `Bài học,Bài 6: Sử dụng phần mềm khi được phép (Thương Trường Phần Mềm)\r\n`;
             csv += `Lớp học,${currentClassId.replace('_', '/')}\r\n`;
             csv += `Thời gian xuất báo cáo,${timeStr} ngày ${dateStr}\r\n`;
-            csv += `Tổng tài sản thương trường,$${teams.reduce((acc, t) => acc + t.money, 0).toLocaleString()}\r\n\r\n`;
+            csv += `Tổng tài sản thương trường,$${teams.reduce((acc, t) => acc + t.money, 0)}\r\n\r\n`;
 
             const csvMedals = {
                 1: 'Huy chương Vàng',
@@ -5422,7 +5520,7 @@
             };
 
             csv += '=== BẢNG XẾP HẠNG THI ĐUA CÁC TỔ ===\r\n';
-            csv += 'Thứ hạng,Huy chương,Danh hiệu,Tên tổ,Tập đoàn công nghệ,Phần mềm sở hữu,Tổng tài sản,Lãi suất cuối,Tuân thủ bản quyền,Đồng hạng\r\n';
+            csv += 'Thứ hạng,Huy chương,Danh hiệu,Tên tổ,Tập đoàn công nghệ,Phần mềm sở hữu,Tổng tài sản,Lãi cơ bản tiếp theo,Tuân thủ bản quyền,Đồng hạng\r\n';
             ranked.forEach(t => {
                 const medalText = csvMedals[t.rank] || 'Huy hiệu Khuyến khích';
                 csv += `Hạng ${t.rank},"${q(medalText)}","${q(t.title)}","${q(t.name)}","${q(t.corpName)}","${q(t.software)}",$${t.money},${t.currentInterest}%,${t.isClean ? 'Bản quyền 100%' : 'Từng vi phạm'},${t.isTie ? 'Có (Đồng điểm)' : 'Không'}\r\n`;
@@ -5430,14 +5528,17 @@
             csv += '\r\n';
 
             csv += '=== ĐÁNH GIÁ HỌC SINH THEO THÔNG TƯ 27 ===\r\n';
-            csv += 'STT,Họ và tên học sinh,Nội dung tham gia,Kết quả,Xếp loại TT27,Nhận xét SMAS sư phạm\r\n';
-            if (studentLogs.length) {
-                studentLogs.forEach((s, idx) => {
-                    csv += `${idx + 1},"${q(s.studentName)}","${q(s.activity)}","${s.isCorrect ? 'Đúng' : 'Chưa đúng'}","${q(s.tt27)}","${q(s.note)}"\r\n`;
-                });
-            } else {
-                csv += '1,"Cả lớp","Tham gia phát biểu và giao dịch sôi nổi","Đạt","T","Tích cực tương tác và nắm vững bài học"\r\n';
-            }
+            csv += 'STT,Họ và tên học sinh,Tổ,Số lượt,Nội dung tham gia,Xếp loại TT27,Nhận xét SMAS sư phạm\r\n';
+            if (!__reviewCtrl) throw new Error('Không thể xuất đánh giá: thiếu bộ rà soát học sinh.');
+            __reviewCtrl.computeStudentEvaluations().forEach((s, idx) => {
+                csv += `${idx + 1},"${q(s.name)}","${q(s.teamName)}",${s.turns},"${q(s.activities.join(' | '))}","${q(s.tt27)}","${q(s.smas)}"\r\n`;
+            });
+            csv += '\r\n=== NHẬT KÝ THAM GIA CỦA HỌC SINH ===\r\n';
+            csv += 'Thời gian,Học sinh,Tổ,Hoạt động,Kết quả,TT27,Nhận xét\r\n';
+            studentLogs.forEach(s => {
+                const result = s.result || (s.isCorrect === true ? 'Đúng' : s.isCorrect === false ? 'Chưa đúng' : '');
+                csv += `"${q(s.time)}","${q(s.studentName)}","${q(s.teamName)}","${q(s.activity)}","${q(result)}","${q(s.tt27)}","${q(s.note)}"\r\n`;
+            });
             csv += '\r\n';
 
             csv += '=== NHẬT KÝ GIAO DỊCH THƯƠNG TRƯỜNG ===\r\n';
@@ -5458,6 +5559,9 @@
         }
 
         function getExportFileName() {
+            if (window.LessonExport && typeof window.LessonExport.buildFileName === 'function') {
+                return window.LessonExport.buildFileName({ grade: '4', classId: currentClassId, lesson: '11' });
+            }
             const now = new Date();
             const y = now.getFullYear();
             const m = String(now.getMonth() + 1).padStart(2, '0');
@@ -5465,12 +5569,13 @@
             const h = String(now.getHours()).padStart(2, '0');
             const min = String(now.getMinutes()).padStart(2, '0');
             const s = String(now.getSeconds()).padStart(2, '0');
-            return `KetQua_TinHoc4_Lop_${currentClassId.replace('_', '-')}_Tiet_11_Ngay_${y}-${m}-${d}_${h}h${min}p${s}s.csv`;
+            const grade = currentClassId.split('_')[0];
+            return `KetQua_TinHoc${grade}_Lop_${currentClassId.replace('_', '-')}_Tiet_11_Ngay_${y}-${m}-${d}_${h}h${min}p${s}s.csv`;
         }
 
         function downloadCsvLocal(content, filename) {
-            if (__reviewCtrl && typeof __reviewCtrl.openReviewOverlay === 'function') {
-                __reviewCtrl.openReviewOverlay();
+            if (window.LessonExport && typeof window.LessonExport.download === 'function') {
+                window.LessonExport.download(content, filename);
                 return;
             }
             const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
@@ -5500,9 +5605,52 @@
                 downloadCsvLocal(csv, fileName);
             }
         };
+        $('#btnReview').onclick = () => {
+            if (__reviewCtrl) __reviewCtrl.openReviewOverlay();
+            else if (typeof window.toast === 'function') window.toast('⚠️ Không tải được bảng rà soát.', 3500, '#dc2626');
+        };
+        window.exportLessonCsv = () => {
+            const csv = generateCsvContent();
+            const fileName = getExportFileName();
+            if (typeof window.uploadCsvToDrive === 'function') window.uploadCsvToDrive(csv, fileName);
+            else downloadCsvLocal(csv, fileName);
+        };
 
         /* ================= 13. CHUYỂN TAB MÀN HÌNH & KHỞI CHẠY ================= */
+        function endMarket() {
+            if (roundPhase === 'ended') return true;
+            if (!confirm('Kết thúc thương trường? Giao dịch đã thực hiện được giữ lại; tháng chưa hoàn tất không tính lãi.')) return false;
+            if (turnStepTimer) { clearTimeout(turnStepTimer); turnStepTimer = null; }
+            if (gachaTimer) { clearInterval(gachaTimer); clearTimeout(gachaTimer); gachaTimer = null; }
+            $('#roundReportModal').style.display = 'none';
+            $('#botTurnModal').style.display = 'none';
+            $('#karmaModal').style.display = 'none';
+            if (roundPhase !== 'report') {
+                logTrade(`🏁 DỪNG THÁNG ${curRound}: Giữ giao dịch đã thực hiện, không tính lãi tháng dở dang.`);
+            } else {
+                logTrade(`🏁 KẾT THÚC sau Tháng ${lastSettledRound}.`);
+            }
+            roundPhase = 'ended';
+            curTargetCorp = null;
+            activeDiscountPrice = null;
+            saveState();
+            return true;
+        }
+
         function go(idx) {
+            if (idx === 3 && isSpinningCorps) {
+                if (typeof window.toast === 'function') window.toast('⚠️ Chờ bốc thăm tập đoàn hoàn tất nha.', 2500, '#dc2626');
+                return;
+            }
+            if (idx === 3 && roundPhase === 'ended') {
+                if (typeof window.toast === 'function') window.toast('🏁 Thương trường đã chốt sổ.', 2500, '#2563eb');
+                return;
+            }
+            if (lessonStarted && marketStarted && idx >= 4 && roundPhase !== 'ended' && !endMarket()) return;
+            if (curScreen === 3 && idx !== 3) {
+                if (turnStepTimer) { clearTimeout(turnStepTimer); turnStepTimer = null; }
+                if (gachaTimer) { clearInterval(gachaTimer); clearTimeout(gachaTimer); gachaTimer = null; }
+            }
             curScreen = idx;
             $$('nav button').forEach(b => {
                 b.classList.toggle('on', Number(b.dataset.go) === idx);
@@ -5517,17 +5665,34 @@
                 renderMarketListing();
                 renderFundQuiz();
             }
-            if (idx === 3) {
-                const isSeasonFinished = curRound >= maxRounds && teams.every(t => (t.history || []).some(h => h.month === maxRounds));
-                if (isSeasonFinished || (curRound >= maxRounds && roundTurnsPlayed >= teams.length)) {
-                    updateArena();
-                    if (typeof window.toast === 'function') {
-                        window.toast(`🏁 Thương trường ${maxRounds} tháng đã hoàn tất! Vui lòng sang tab 4 để Thanh tra Bản quyền.`, 3500, '#2563eb');
-                    }
+            if (idx === 3 && lessonStarted) {
+                marketStarted = true;
+                updateArena();
+                roundTurnsPlayed = teams.filter(t => t.playedRound === curRound).length;
+                if (roundPhase === 'report') {
+                    renderRoundReport();
+                } else if (roundPhase === 'bot') {
+                    $('#botTurnMonthNum').textContent = curRound;
+                    $('#botTurnSummaryBar').textContent = `Ví Công ty Ảo sau giao dịch: $${botTeam.money.toLocaleString()}`;
+                    $('#botKarmaNotice').style.display = 'none';
+                    $('#botDecisionsList').textContent = 'Giao dịch của Công ty Ảo đã được khôi phục.';
+                    $('#botTurnModal').style.display = 'flex';
+                } else if (roundTurnsPlayed >= teams.length) {
+                    proceedToEndOfRound();
+                } else if (teams[curCustomerIdx]?.playedRound === curRound) {
+                    advanceToNextCustomer();
                 } else if (!curTargetCorp) {
                     startAutoGachaForCustomer();
                 } else {
-                    updateArena();
+                    const target = curTargetCorp.isExternal ? curTargetCorp : teams.find(t => t.id === curTargetCorp.id);
+                    if (target) {
+                        $('#gachaRollingBox').style.display = 'none';
+                        $('#corpStageArea').style.display = 'block';
+                        setupEventForTarget(target);
+                    } else {
+                        curTargetCorp = null;
+                        startAutoGachaForCustomer();
+                    }
                 }
             }
             if (idx === 4) {
@@ -5560,20 +5725,19 @@
             }
             try {
                 const lastCls = localStorage.getItem('bgtieu_hoc_k4_tiet_11_last_class');
-                if (lastCls && ['4_1', '4_2', '4_3', '4_4', '4_5', '4_6'].includes(lastCls)) currentClassId = lastCls;
+                if (lastCls) currentClassId = lastCls;
             } catch (e) { }
             initClasses();
             const restored = loadState();
-            if (!restored) {
+            if (restored === false) {
                 resetClassState();
-                saveState();
             }
             renderMysteryBoxes();
             renderMarketListing();
             drawTeams();
             renderTradeLog();
             loadStudentsData();
-            go(restored ? curScreen : 1);
+            if (restored !== null) go(restored ? curScreen : 1);
         });
     </script>
 </body>
