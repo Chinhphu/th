@@ -16,6 +16,91 @@
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
     const LS_GAS_URL = 'bgtieu_hoc_examhub_gas_url_v1';
+    const SS_VOICE_ENABLED = 'bgtieu_hoc_exam_tv_voice_v1';
+
+    let _cachedViVoice = null;
+    let _viVoiceTipShown = false;
+
+    function refreshViVoice() {
+        try {
+            if (typeof window.speechSynthesis === 'undefined' || typeof window.speechSynthesis.getVoices !== 'function') {
+                return null;
+            }
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return _cachedViVoice;
+            _cachedViVoice =
+                voices.find(v => v.lang && /^vi([-_]|$)/i.test(v.lang) && /natural|online|hoaimy|namminh|linh|lan|an/i.test(v.name || '')) ||
+                voices.find(v => v.lang && /^vi[-_]vn$/i.test(v.lang)) ||
+                voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi')) ||
+                voices.find(v => /vietnam|tiếng việt|tieng viet/i.test(v.name || '')) ||
+                _cachedViVoice;
+            return _cachedViVoice;
+        } catch (_) {
+            return _cachedViVoice;
+        }
+    }
+
+    try {
+        if (typeof window.speechSynthesis !== 'undefined') {
+            refreshViVoice();
+            if (typeof window.speechSynthesis.addEventListener === 'function') {
+                window.speechSynthesis.addEventListener('voiceschanged', refreshViVoice);
+            } else if ('onvoiceschanged' in window.speechSynthesis) {
+                window.speechSynthesis.onvoiceschanged = refreshViVoice;
+            }
+        }
+    } catch (_) {}
+
+    function playPenaltyBeep(isRedCard) {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = isRedCard ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(isRedCard ? 300 : 380, now);
+            osc.frequency.exponentialRampToValueAtTime(isRedCard ? 150 : 210, now + 0.22);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.25);
+            osc.onended = () => { try { ctx.close(); } catch (_) {} };
+        } catch (_) {}
+    }
+
+    function speakPenaltyName(studentName, isRedCard, voiceEnabled) {
+        if (!voiceEnabled) return;
+        playPenaltyBeep(isRedCard);
+        if (typeof window.speechSynthesis === 'undefined' || typeof window.SpeechSynthesisUtterance === 'undefined') {
+            return;
+        }
+        const voice = refreshViVoice();
+        if (!voice) {
+            if (!_viVoiceTipShown && typeof window.showToast === 'function') {
+                _viVoiceTipShown = true;
+                window.showToast('💡 Mở bằng Microsoft Edge để máy đọc tên Tiếng Việt (Hoài My / Nam Minh) rõ nhất!', 'info');
+            }
+            return;
+        }
+        const cleanName = String(studentName || '').replace(/\s+/g, ' ').trim();
+        if (!cleanName) return;
+        setTimeout(() => {
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(`Trừ điểm bạn ${cleanName}`);
+                utter.lang = 'vi-VN';
+                utter.voice = voice;
+                utter.rate = 1.0;
+                utter.pitch = 1.0;
+                utter.volume = 1.0;
+                window.speechSynthesis.speak(utter);
+            } catch (_) {}
+        }, 120);
+    }
 
     function esc(s) {
         return String(s == null ? '' : s)
@@ -396,22 +481,50 @@
 
             .live-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
                 gap: 10px;
             }
             .live-tile {
                 display: flex;
                 align-items: center;
                 gap: 9px;
-                padding: 11px 12px;
+                padding: 10px 11px;
                 border-radius: 14px;
                 background: #f8fafc;
                 border: 2px solid #cbd5e1;
-                transition: background 0.15s ease, border-color 0.15s ease;
+                transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+                position: relative;
             }
             .live-tile.done {
                 background: #dcfce7;
                 border-color: #22c55e;
+            }
+            .live-tile.penalty-yellow {
+                background: #fef9c3;
+                border-color: #eab308;
+                box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.24);
+            }
+            .live-tile.penalty-red {
+                background: #fee2e2;
+                border-color: #dc2626;
+                box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.24);
+            }
+            .live-tile.quick-mode {
+                cursor: pointer;
+            }
+            .live-tile.quick-mode:hover {
+                transform: translateY(-1px);
+                border-color: #ef4444;
+            }
+            .live-tile.shake-hit {
+                animation: tvTileShake 0.45s ease;
+            }
+            @keyframes tvTileShake {
+                0%, 100% { transform: translateX(0); }
+                20% { transform: translateX(-6px); }
+                40% { transform: translateX(6px); }
+                60% { transform: translateX(-4px); }
+                80% { transform: translateX(4px); }
             }
             .tile-stt {
                 min-width: 34px;
@@ -428,6 +541,14 @@
             }
             .live-tile.done .tile-stt {
                 background: #16a34a;
+                color: #ffffff;
+            }
+            .live-tile.penalty-yellow .tile-stt {
+                background: #ca8a04;
+                color: #ffffff;
+            }
+            .live-tile.penalty-red .tile-stt {
+                background: #dc2626;
                 color: #ffffff;
             }
             .tile-info {
@@ -449,6 +570,161 @@
                 margin-top: 2px;
             }
             .live-tile.done .tile-sub { color: #15803d; }
+
+            .tile-actions {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .penalty-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 3px;
+                padding: 3px 7px;
+                border-radius: 8px;
+                font-size: 0.84rem;
+                font-weight: 900;
+                line-height: 1.1;
+                white-space: nowrap;
+            }
+            .penalty-pill.yellow {
+                background: #facc15;
+                color: #713f12;
+                border: 1.5px solid #ca8a04;
+            }
+            .penalty-pill.red {
+                background: #dc2626;
+                color: #ffffff;
+                border: 1.5px solid #991b1b;
+            }
+            .btn-tile-pen {
+                min-width: 30px;
+                height: 30px;
+                padding: 0 7px;
+                border-radius: 8px;
+                background: rgba(239, 68, 68, 0.1);
+                color: #b91c1c;
+                border: 1.5px solid rgba(239, 68, 68, 0.35);
+                font-size: 0.82rem;
+                font-weight: 900;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0.72;
+                transition: opacity 0.12s ease, background 0.12s ease, transform 0.08s ease;
+            }
+            .live-tile:hover .btn-tile-pen,
+            .live-tile.penalty-yellow .btn-tile-pen,
+            .live-tile.penalty-red .btn-tile-pen,
+            .live-tile.quick-mode .btn-tile-pen {
+                opacity: 1;
+            }
+            .btn-tile-pen:hover {
+                background: #dc2626;
+                color: #ffffff;
+                border-color: #991b1b;
+            }
+            .btn-tile-pen:active { transform: scale(0.94); }
+            .btn-tile-undo {
+                width: 28px;
+                height: 28px;
+                padding: 0;
+                border-radius: 8px;
+                background: #ffffff;
+                color: #334155;
+                border: 1.5px solid #94a3b8;
+                font-size: 0.82rem;
+                font-weight: 900;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .btn-tile-undo:hover {
+                background: #e2e8f0;
+                color: #0f172a;
+            }
+
+            /* Nút chế độ trừ nhanh & thanh thông báo trừ ảo chữ to trên TV */
+            .btn-nav.warn-active {
+                background: #f59e0b;
+                color: #14213d;
+                border-color: #fde047;
+            }
+            .btn-nav.sound-off {
+                opacity: 0.72;
+            }
+            .tv-filter-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin-bottom: 14px;
+            }
+            .tv-filter-row .tv-filter-bar {
+                margin-bottom: 0;
+            }
+            .tv-conduct-tools {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+            .tv-tool-btn {
+                padding: 6px 12px;
+                border-radius: 999px;
+                background: #fff7ed;
+                color: #9a3412;
+                border: 2px solid #fdba74;
+                font-size: 0.85rem;
+                font-weight: 900;
+            }
+            .tv-tool-btn:hover { background: #ffedd5; }
+            .tv-tool-btn.active {
+                background: #dc2626;
+                color: #ffffff;
+                border-color: #991b1b;
+            }
+            .tv-tool-btn.clear {
+                background: #f1f5f9;
+                color: #334155;
+                border-color: #cbd5e1;
+            }
+            .tv-tool-btn.clear:hover { background: #e2e8f0; }
+
+            .tv-penalty-banner {
+                position: fixed;
+                top: 66px;
+                left: 50%;
+                transform: translateX(-50%) translateY(-16px);
+                z-index: 3000;
+                padding: 14px 26px;
+                border-radius: 18px;
+                font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+                font-weight: 900;
+                letter-spacing: 0.01em;
+                box-shadow: 0 18px 42px rgba(15, 23, 42, 0.34);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease, transform 0.2s ease;
+                text-align: center;
+                max-width: min(92vw, 820px);
+            }
+            .tv-penalty-banner.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            .tv-penalty-banner.yellow {
+                background: #fef08a;
+                color: #713f12;
+                border: 4px solid #ca8a04;
+            }
+            .tv-penalty-banner.red {
+                background: #dc2626;
+                color: #ffffff;
+                border: 4px solid #fef08a;
+            }
 
             .gas-alert {
                 background: #fffbeb;
@@ -494,11 +770,21 @@
         const urlClass = params.get('class') || params.get('lop');
         const initClass = (urlClass && /^[1-5]_\d+$/.test(urlClass)) ? urlClass : defaultClass;
 
+        let initVoiceEnabled = true;
+        try {
+            if (sessionStorage.getItem(SS_VOICE_ENABLED) === '0') initVoiceEnabled = false;
+        } catch (_) {}
+
         const state = {
             classId: initClass,
             weekFilter: 'all',
             students: [],
             submittedMap: {},
+            penaltyMap: {}, // Trừ ảo trên TV: { [stt]: count } (1 = Thẻ vàng -1, >=2 = Thẻ đỏ -2,-3...)
+            quickPenaltyMode: false,
+            voiceEnabled: initVoiceEnabled,
+            lastPenaltyStt: 0,
+            bannerTimer: null,
             pollTimer: null,
             portalOpen: false
         };
@@ -544,12 +830,15 @@
                         <span class="meta-pill live" id="tvPortalPill">📡 Cổng /vao/: Đang mở</span>
                     </div>
                     <div class="nav-actions">
+                        <button type="button" id="btnTvVoiceToggle" class="btn-nav" title="Bật/tắt đọc tên Tiếng Việt khi trừ ảo">🔊 Đọc tên</button>
                         <button type="button" id="btnTvRefresh" class="btn-nav">🔄 Làm mới</button>
                         <button type="button" id="btnTvOpenThi" class="btn-nav accent">👁️ Mở /thi/ (Đẩy bù)</button>
                         <button type="button" id="btnTvSwitchClass" class="btn-nav">🔁 Đổi lớp</button>
                         <button type="button" id="btnTvClosePortal" class="btn-nav danger">🔕 Đóng /vao/</button>
                     </div>
                 </header>
+
+                <div id="tvPenaltyBanner" class="tv-penalty-banner" aria-live="polite"></div>
 
                 <main class="tv-stage">
                     <!-- CỘT TRÁI 1/3: QUY TRÌNH 3 BƯỚC CHỮ TO CHO CẢ LỚP NHÌN -->
@@ -607,7 +896,13 @@
                             <button type="button" id="btnTvSetGas">Gắn link ngay</button>
                         </div>
 
-                        <div id="tvFilterBar" class="tv-filter-bar"></div>
+                        <div class="tv-filter-row">
+                            <div id="tvFilterBar" class="tv-filter-bar"></div>
+                            <div class="tv-conduct-tools">
+                                <button type="button" id="btnTvQuickPenalty" class="tv-tool-btn" title="Bật để chạm thẳng vào ô học sinh là trừ -1 ngay">🤫 Bấm ô trừ nhanh: Tắt</button>
+                                <button type="button" id="btnTvClearPenalties" class="tv-tool-btn clear hidden" title="Gỡ toàn bộ thẻ vàng/đỏ trừ ảo của lớp này">🧹 Gỡ hết thẻ</button>
+                            </div>
+                        </div>
                         <div id="tvLiveGrid" class="live-grid"></div>
                     </section>
                 </main>
@@ -639,6 +934,87 @@
             const q = new URLSearchParams({ ky: term.key, khoi: String(grade), lop: state.classId });
             if (state.weekFilter && state.weekFilter !== 'all') q.set('tuan', state.weekFilter);
             return `../../thi${entry}?${q.toString()}`;
+        }
+
+        function penaltyStorageKey(classId) {
+            return `bgtieu_hoc_exam_tv_penalty_${term.id}_${classId}`;
+        }
+
+        function loadPenaltyMap(classId) {
+            try {
+                const raw = sessionStorage.getItem(penaltyStorageKey(classId));
+                const parsed = raw ? JSON.parse(raw) : {};
+                return (parsed && typeof parsed === 'object') ? parsed : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function savePenaltyMap() {
+            try {
+                sessionStorage.setItem(penaltyStorageKey(state.classId), JSON.stringify(state.penaltyMap || {}));
+            } catch (_) {}
+        }
+
+        function updateConductControlButtons() {
+            const voiceBtn = document.getElementById('btnTvVoiceToggle');
+            if (voiceBtn) {
+                voiceBtn.textContent = state.voiceEnabled ? '🔊 Đọc tên' : '🔇 Tắt tiếng';
+                voiceBtn.classList.toggle('sound-off', !state.voiceEnabled);
+            }
+            const quickBtn = document.getElementById('btnTvQuickPenalty');
+            if (quickBtn) {
+                quickBtn.textContent = state.quickPenaltyMode ? '🤫 Bấm ô trừ nhanh: BẬT' : '🤫 Bấm ô trừ nhanh: Tắt';
+                quickBtn.classList.toggle('active', state.quickPenaltyMode);
+            }
+            const clearBtn = document.getElementById('btnTvClearPenalties');
+            if (clearBtn) {
+                const penalizedCount = Object.values(state.penaltyMap || {}).filter(v => Number(v) > 0).length;
+                clearBtn.classList.toggle('hidden', penalizedCount === 0);
+                if (penalizedCount > 0) {
+                    clearBtn.textContent = `🧹 Gỡ hết thẻ (${penalizedCount})`;
+                }
+            }
+        }
+
+        function showPenaltyBanner(student, count) {
+            const el = document.getElementById('tvPenaltyBanner');
+            if (!el || !student) return;
+            const isRed = count >= 2;
+            const cardLabel = isRed ? `🟥 THẺ ĐỎ (-${count})` : `🟨 THẺ VÀNG (-${count})`;
+            el.className = `tv-penalty-banner ${isRed ? 'red' : 'yellow'} show`;
+            el.textContent = `${cardLabel} · Trừ điểm bạn ${pad2(student.stt)} – ${student.name}`;
+            if (state.bannerTimer) clearTimeout(state.bannerTimer);
+            state.bannerTimer = setTimeout(() => {
+                el.classList.remove('show');
+            }, 3200);
+        }
+
+        function applyVirtualPenalty(stt) {
+            const student = state.students.find(x => Number(x.stt) === Number(stt));
+            if (!student) return;
+            const key = String(student.stt);
+            const nextCount = (Number(state.penaltyMap[key]) || 0) + 1;
+            state.penaltyMap[key] = nextCount;
+            state.lastPenaltyStt = student.stt;
+            savePenaltyMap();
+            updateConductControlButtons();
+            renderLiveGrid();
+            showPenaltyBanner(student, nextCount);
+            speakPenaltyName(student.name, nextCount >= 2, state.voiceEnabled);
+            setTimeout(() => {
+                if (state.lastPenaltyStt === student.stt) state.lastPenaltyStt = 0;
+            }, 500);
+        }
+
+        function undoVirtualPenalty(stt) {
+            const key = String(stt);
+            const cur = Number(state.penaltyMap[key]) || 0;
+            if (cur <= 1) delete state.penaltyMap[key];
+            else state.penaltyMap[key] = cur - 1;
+            savePenaltyMap();
+            updateConductControlButtons();
+            renderLiveGrid();
         }
 
         function loadRoster() {
@@ -686,16 +1062,49 @@
             }
             grid.innerHTML = list.map(s => {
                 const sub = state.submittedMap[String(s.stt)];
+                const pen = Number(state.penaltyMap[String(s.stt)]) || 0;
+                const penCls = pen >= 2 ? 'penalty-red' : (pen === 1 ? 'penalty-yellow' : '');
+                const quickCls = state.quickPenaltyMode ? 'quick-mode' : '';
+                const shakeCls = (state.lastPenaltyStt === s.stt) ? 'shake-hit' : '';
+                const badgeHtml = pen > 0
+                    ? `<span class="penalty-pill ${pen >= 2 ? 'red' : 'yellow'}" title="${pen >= 2 ? 'Thẻ đỏ (trừ ảo)' : 'Thẻ vàng (trừ ảo)'}">${pen >= 2 ? '🟥' : '🟨'} -${pen}</span>`
+                    : '';
+                const undoHtml = pen > 0
+                    ? `<button type="button" class="btn-tile-undo" data-undo-stt="${s.stt}" title="Gỡ 1 lần nhắc (hoàn +1)">↩️</button>`
+                    : '';
                 return `
-                    <div class="live-tile ${sub ? 'done' : ''}">
+                    <div class="live-tile ${sub ? 'done' : ''} ${penCls} ${quickCls} ${shakeCls}" data-tile-stt="${s.stt}">
                         <span class="tile-stt">${pad2(s.stt)}</span>
                         <div class="tile-info">
                             <div class="tile-name">${esc(s.name)}${s.isExtra ? ' <span style="font-size:0.75rem;color:#b45309;font-weight:900;">(Mới)</span>' : ''}</div>
                             <div class="tile-sub">${sub ? ('✅ Đã nộp · ' + esc(sub.displayTime || 'Xong')) : '⏳ Chưa nộp'}</div>
                         </div>
+                        <div class="tile-actions">
+                            ${badgeHtml}
+                            ${undoHtml}
+                            <button type="button" class="btn-tile-pen" data-pen-stt="${s.stt}" title="Trừ ảo -1 (Thẻ vàng / Thẻ đỏ & đọc tên)">-1</button>
+                        </div>
                     </div>
                 `;
             }).join('');
+
+            grid.querySelectorAll('[data-pen-stt]').forEach(btn => {
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    applyVirtualPenalty(Number(btn.dataset.penStt));
+                };
+            });
+            grid.querySelectorAll('[data-undo-stt]').forEach(btn => {
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    undoVirtualPenalty(Number(btn.dataset.undoStt));
+                };
+            });
+            if (state.quickPenaltyMode) {
+                grid.querySelectorAll('[data-tile-stt]').forEach(tile => {
+                    tile.onclick = () => applyVirtualPenalty(Number(tile.dataset.tileStt));
+                });
+            }
         }
 
         async function fetchStatus(silent) {
@@ -783,12 +1192,15 @@
             state.classId = classSel.value || state.classId;
             state.weekFilter = 'all';
             state.submittedMap = {};
+            state.penaltyMap = loadPenaltyMap(state.classId);
+            state.lastPenaltyStt = 0;
 
             document.getElementById('setup-screen').classList.add('hidden');
             document.getElementById('tvDashboard').classList.remove('hidden');
             document.getElementById('tvClassPill').textContent = `Lớp ${state.classId.replace('_', '/')}`;
 
             loadRoster();
+            updateConductControlButtons();
             renderFilterBar();
             renderLiveGrid();
             await publishRoomToVao(false);
@@ -805,6 +1217,29 @@
         document.getElementById('btnSetupGas').onclick = promptSetExamGasUrl;
         document.getElementById('btnTvSetGas').onclick = promptSetExamGasUrl;
 
+        document.getElementById('btnTvVoiceToggle').onclick = () => {
+            state.voiceEnabled = !state.voiceEnabled;
+            try { sessionStorage.setItem(SS_VOICE_ENABLED, state.voiceEnabled ? '1' : '0'); } catch (_) {}
+            if (!state.voiceEnabled && typeof window.speechSynthesis !== 'undefined') {
+                try { window.speechSynthesis.cancel(); } catch (_) {}
+            }
+            updateConductControlButtons();
+        };
+        document.getElementById('btnTvQuickPenalty').onclick = () => {
+            state.quickPenaltyMode = !state.quickPenaltyMode;
+            updateConductControlButtons();
+            renderLiveGrid();
+        };
+        document.getElementById('btnTvClearPenalties').onclick = () => {
+            state.penaltyMap = {};
+            savePenaltyMap();
+            updateConductControlButtons();
+            renderLiveGrid();
+            if (typeof window.showToast === 'function') {
+                window.showToast('🧹 Đã gỡ toàn bộ thẻ vàng/đỏ trừ ảo của lớp!', 'ok');
+            }
+        };
+
         document.getElementById('btnOpenStudentDirectSetup').onclick = () => {
             state.classId = classSel.value || state.classId;
             state.weekFilter = 'all';
@@ -816,6 +1251,9 @@
         document.getElementById('btnTvRefresh').onclick = () => fetchStatus(false);
         document.getElementById('btnTvSwitchClass').onclick = () => {
             if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+            if (state.bannerTimer) { clearTimeout(state.bannerTimer); state.bannerTimer = null; }
+            const banner = document.getElementById('tvPenaltyBanner');
+            if (banner) banner.classList.remove('show');
             classSel.value = state.classId;
             document.getElementById('tvDashboard').classList.add('hidden');
             document.getElementById('setup-screen').classList.remove('hidden');
