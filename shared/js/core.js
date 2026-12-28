@@ -540,7 +540,10 @@
                 voices.find(v => v.lang && /^en([-_]|$)/i.test(v.lang)) ||
                 _cachedEnVoice;
             _cachedViVoice =
-                voices.find(v => v.lang && /^vi([-_]|$)/i.test(v.lang) && /natural|online|hoaimy|namminh|linh|lan|an/i.test(v.name || '')) ||
+                voices.find(v => v.lang && /^vi([-_]|$)/i.test(v.lang) && /hoaimy/i.test(v.name || '') && /natural|online/i.test(v.name || '')) ||
+                voices.find(v => v.lang && /^vi([-_]|$)/i.test(v.lang) && /natural|online/i.test(v.name || '')) ||
+                voices.find(v => v.lang && /^vi([-_]|$)/i.test(v.lang) && /hoaimy|namminh/i.test(v.name || '')) ||
+                voices.find(v => v.lang && /^vi([-_]|$)/i.test(v.lang) && /\b(linh|lan|an)\b/i.test(v.name || '')) ||
                 voices.find(v => v.lang && /^vi[-_]vn$/i.test(v.lang)) ||
                 voices.find(v => v.lang && v.lang.toLowerCase().startsWith('vi')) ||
                 voices.find(v => /vietnam|tiếng việt|tieng viet/i.test(v.name || '')) ||
@@ -674,21 +677,67 @@
     let _viActiveBtn = null;
     let _viVoiceTipShown = false;
 
-    function normalizeViSpeechText(raw) {
-        return String(raw == null ? '' : raw)
-            .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, ' ')
-            .replace(/\.{3,}|…+/g, ' chỗ trống ')
+    function normalizeViSpeechText(raw, opts = {}) {
+        const speakBlanks = opts.speakBlanks !== false;
+        let text = String(raw == null ? '' : raw)
+            .replace(/([0-9])\uFE0F?\u20E3/g, ' $1. ')
+            .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}\u{20E3}]/gu, ' ')
+            .replace(/[➔→➜➡]/g, ', ')
+            .replace(/[—–|]/g, ', ');
+
+        if (speakBlanks) {
+            text = text.replace(/\.{3,}|…+/g, ' chỗ trống ');
+        } else {
+            text = text.replace(/\.{3,}|…+/g, ', ');
+        }
+
+        return text
             .replace(/°\s*C\b/gi, ' độ C ')
             .replace(/[·•]/g, ', ')
+            .replace(/\s*,\s*(?:,\s*)+/g, ', ')
             .replace(/\s+/g, ' ')
             .trim();
+    }
+
+    function splitLongViSpeechChunk(text, maxLen = 180) {
+        if (!text || text.length <= maxLen) return text ? [text] : [];
+        const parts = text.split(/(?<=[.!?;:])\s+/).filter(Boolean);
+        const result = [];
+        let buf = '';
+        const pushBuf = () => {
+            if (buf.trim()) result.push(buf.trim());
+            buf = '';
+        };
+        for (const part of parts) {
+            if (part.length > maxLen) {
+                pushBuf();
+                const clauses = part.split(/(?<=,)\s+/).filter(Boolean);
+                let cBuf = '';
+                for (const cl of clauses) {
+                    if (cBuf && (cBuf.length + 1 + cl.length) > maxLen) {
+                        result.push(cBuf.trim());
+                        cBuf = cl;
+                    } else {
+                        cBuf = cBuf ? `${cBuf} ${cl}` : cl;
+                    }
+                }
+                if (cBuf.trim()) result.push(cBuf.trim());
+            } else if (buf && (buf.length + 1 + part.length) > maxLen) {
+                pushBuf();
+                buf = part;
+            } else {
+                buf = buf ? `${buf} ${part}` : part;
+            }
+        }
+        pushBuf();
+        return result;
     }
 
     function clearActiveSpeakerBtn() {
         if (_viActiveBtn) {
             _viActiveBtn.classList.remove('is-speaking');
             _viActiveBtn.textContent = '🔊';
-            _viActiveBtn.title = 'Đọc câu hỏi bằng Tiếng Việt';
+            _viActiveBtn.title = _viActiveBtn.dataset.defaultSpeakTitle || 'Đọc câu hỏi bằng Tiếng Việt';
             _viActiveBtn = null;
         }
     }
@@ -723,7 +772,14 @@
         }
 
         const rawList = Array.isArray(textOrChunks) ? textOrChunks : [textOrChunks];
-        const chunks = rawList.map(normalizeViSpeechText).filter(Boolean);
+        const chunks = [];
+        for (const item of rawList) {
+            const norm = normalizeViSpeechText(item, opts);
+            if (!norm) continue;
+            for (const sub of splitLongViSpeechChunk(norm, opts.maxChunkLength || 180)) {
+                chunks.push(sub);
+            }
+        }
         if (!chunks.length) return false;
 
         refreshSpeechVoices();
@@ -736,6 +792,9 @@
         const rate = typeof opts.rate === 'number' ? opts.rate : 0.95;
 
         if (btn) {
+            if (!btn.dataset.defaultSpeakTitle) {
+                btn.dataset.defaultSpeakTitle = btn.title || 'Đọc nội dung bằng Tiếng Việt';
+            }
             _viActiveBtn = btn;
             btn.classList.add('is-speaking');
             btn.textContent = '⏹️';
