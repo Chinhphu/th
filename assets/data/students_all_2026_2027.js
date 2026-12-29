@@ -8623,6 +8623,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
+      "hoTen": "Lê Phan Anh",
+      "ten": "Phan Anh",
+      "ngaySinh": "19/05/2017",
+      "gioiTinh": "Nam"
+    },
+    {
       "hoTen": "Lương Xuân Anh",
       "ten": "Xuân Anh",
       "ngaySinh": "06/03/2017",
@@ -8862,12 +8868,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "ngaySinh": "16/11/2017",
       "gioiTinh": "Nữ"
     },
-    {
-      "hoTen": "Lê Phan Anh",
-      "ten": "Phan Anh",
-      "ngaySinh": "",
-      "gioiTinh": ""
-    }
   ],
   "4_6": [
     {
