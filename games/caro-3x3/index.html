@@ -6,43 +6,85 @@
     <title>Cờ Caro Trí Tuệ - Game Hub</title>
     <link rel="stylesheet" href="../shared/style.css">
     <style>
-        .setup-grid { display: grid; gap: 20px; max-width: 600px; margin: 0 auto 30px; text-align: left; }
+        .setup-grid { display: grid; gap: 20px; max-width: 600px; margin: 0 auto 24px; text-align: left; }
         .setup-group { background: #edf3fb; padding: 20px; border-radius: 16px; border: 2px solid #c8d6e8; }
         .setup-group label { display: block; font-weight: 900; font-size: 1.2rem; margin-bottom: 10px; color: var(--purple); }
         .setup-group select { width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--ink); font-weight: 700; font-size: 1.1rem; }
+        .secret-intro-badge { max-width: 600px; margin: 0 auto 26px; background: #fff8e6; border: 3px dashed var(--orange); border-radius: 16px; padding: 14px 18px; font-weight: 800; color: #9a4710; font-size: 1.05rem; line-height: 1.5; }
 
-        .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 30px; align-items: start; }
-        
-        .caro-board { display: grid; grid-template-columns: 35px repeat(7, 1fr); gap: 6px; background: var(--ink); padding: 12px; border-radius: 16px; width: max-content; margin: 20px auto; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
-        .grid-label { display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 900; color: #fff; }
-        .caro-cell { width: clamp(40px, 5vw, 65px); height: clamp(40px, 5vw, 65px); background: #fff; border-radius: 10px; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 900; transition: 0.2s; }
-        .caro-cell:hover:enabled { transform: scale(1.12); background: var(--yellow); box-shadow: 0 0 15px var(--yellow); z-index: 5; }
+        .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+        @media (max-width: 1080px) { .game-layout { grid-template-columns: 1fr; } }
+
+        .status-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+        .caro-status { font-size: 1.3rem; font-weight: 900; padding: 10px 22px; border: 4px solid var(--ink); border-radius: 12px; display: inline-block; background: #fff; }
+        .caro-status.steal-banner { background: #fff3cd; border-color: var(--orange); color: #9a4710; animation: stealPulse 0.8s infinite alternate; }
+        .direction-pill { font-size: 1rem; font-weight: 900; padding: 8px 14px; border-radius: 999px; background: #eef4ff; border: 3px solid var(--purple); color: var(--purple); }
+        .direction-pill.reversed { background: #ffe6f0; border-color: var(--pink); color: var(--pink); }
+
+        .caro-board { display: grid; grid-template-columns: 28px repeat(10, 1fr); gap: 5px; background: var(--ink); padding: 10px; border-radius: 16px; width: max-content; max-width: 100%; margin: 12px auto; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .caro-board.board-shake { animation: boardShake 0.45s ease; }
+        @keyframes boardShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px) rotate(-0.6deg); } 40% { transform: translateX(8px) rotate(0.6deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+
+        .grid-label { display: flex; align-items: center; justify-content: center; font-size: clamp(0.85rem, 1.3vw, 1.1rem); font-weight: 900; color: #fff; user-select: none; }
+        .caro-cell { position: relative; width: clamp(32px, min(4.3vw, 5.5vh), 54px); height: clamp(32px, min(4.3vw, 5.5vh), 54px); background: #fff; border-radius: 8px; font-size: clamp(1.2rem, min(2.3vw, 2.9vh), 2.1rem); font-weight: 900; transition: 0.18s; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+        .caro-cell:hover:enabled { transform: scale(1.12); background: var(--yellow); box-shadow: 0 0 14px var(--yellow); z-index: 5; }
         .caro-cell:disabled { cursor: not-allowed; }
-        
-        .caro-cell.cell-penalty { animation: penaltyBlast 1s ease-out forwards; pointer-events: none; z-index: 10; position: relative; }
-        @keyframes penaltyBlast { 0% { transform: scale(1); } 20% { transform: scale(1.3) rotate(-10deg); background: var(--coral); color: white; } 40% { transform: scale(1.3) rotate(10deg); background: var(--coral); color: white; } 80% { transform: scale(1.3) rotate(0deg); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
-        
+
+        .caro-cell.cell-rock { background: #3b485e !important; color: #e2e8f0 !important; box-shadow: inset 0 -4px 0 #1e293b; font-size: clamp(1.1rem, 2vw, 1.7rem); }
+        .caro-cell.cell-shield { box-shadow: inset 0 0 0 3px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.45); background: #fffbeb; }
+        .caro-cell.cell-shield::after { content: "🛡️"; position: absolute; top: -4px; right: -4px; font-size: 0.72rem; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35)); }
+        .caro-cell.cell-stealable { cursor: pointer !important; animation: stealPulse 0.7s infinite alternate; border: 3px dashed var(--coral); background: #fff5f5; z-index: 6; }
+        .caro-cell.cell-stealable:hover { transform: scale(1.16); background: #ffd84d; }
+        @keyframes stealPulse { from { box-shadow: 0 0 0 2px rgba(255, 92, 108, 0.4); } to { box-shadow: 0 0 16px rgba(255, 145, 77, 0.95); } }
+
+        .caro-cell.cell-pop { animation: cellPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes cellPop { 0% { transform: scale(0.4) rotate(-12deg); } 70% { transform: scale(1.22) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+
+        .caro-cell.cell-penalty { animation: penaltyBlast 0.95s ease-out forwards; pointer-events: none; z-index: 10; position: relative; }
+        @keyframes penaltyBlast { 0% { transform: scale(1); } 20% { transform: scale(1.32) rotate(-12deg); background: var(--coral); color: white; } 45% { transform: scale(1.32) rotate(12deg); background: var(--coral); color: white; } 75% { transform: scale(1.2) rotate(0deg); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+
         .winning-cell { animation: winPulse 0.8s infinite alternate !important; background: var(--yellow) !important; color: var(--ink) !important; border: 4px solid var(--orange) !important; z-index: 10; }
-        @keyframes winPulse { from { transform: scale(1); box-shadow: 0 0 10px var(--yellow); } to { transform: scale(1.2); box-shadow: 0 0 30px var(--orange); } }
+        @keyframes winPulse { from { transform: scale(1); box-shadow: 0 0 10px var(--yellow); } to { transform: scale(1.18); box-shadow: 0 0 26px var(--orange); } }
 
-        .caro-status { font-size: 1.4rem; font-weight: 900; padding: 12px 25px; border: 4px solid var(--ink); border-radius: 12px; display: inline-block; background: #fff; margin-bottom: 10px; }
+        .question-area { background: #eef4ff; border: 4px dashed var(--purple); border-radius: 20px; padding: 24px; margin-top: 18px; display: none; text-align: center; transition: 0.3s; }
+        .question-area.bomb-mode { background: #fff0f0 !important; border: 4px solid var(--coral) !important; box-shadow: 0 0 22px rgba(255, 92, 108, 0.35); }
+        .bomb-warning { display: none; background: var(--coral); color: #fff; font-weight: 900; font-size: 1.1rem; padding: 10px 16px; border-radius: 12px; margin-bottom: 14px; animation: stealPulse 0.7s infinite alternate; }
+        .question-area.bomb-mode .bomb-warning { display: block; }
 
-        .question-area { background: #eef4ff; border: 4px dashed var(--purple); border-radius: 20px; padding: 30px; margin-top: 30px; display: none; text-align: center; transition: 0.3s; }
-        .modal-title { font-weight: 900; color: var(--purple); margin-top: 0; font-size: 1.5rem; }
-        .question-text { font-size: 1.6rem; font-weight: 900; margin: 15px 0 25px; color: var(--ink); }
-        .answers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        .ans-btn { background: #fff; border: 4px solid #c8d6e8; padding: 15px; border-radius: 12px; font-weight: 800; font-size: 1.2rem; text-align: left; transition: 0.2s; color: var(--ink); text-transform: none;}
+        .modal-title { font-weight: 900; color: var(--purple); margin-top: 0; font-size: 1.35rem; }
+        .question-text { font-size: 1.5rem; font-weight: 900; margin: 12px 0 20px; color: var(--ink); line-height: 1.4; }
+        .answers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .ans-btn { background: #fff; border: 4px solid #c8d6e8; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 1.15rem; text-align: left; transition: 0.2s; color: var(--ink); text-transform: none; line-height: 1.35; }
         .ans-btn:hover:enabled { background: #fffdf7; border-color: var(--purple); transform: translateY(-3px); box-shadow: 0 6px 0 var(--purple); }
+
+        .team-card { cursor: pointer; }
+        .team-card:hover { background: #f6f9ff; }
+        .team-meta { font-size: 0.9rem; font-weight: 800; color: #53617b; }
+
+        .secret-overlay { position: fixed; inset: 0; background: rgba(23, 35, 60, 0.72); display: flex; align-items: center; justify-content: center; z-index: 9500; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; padding: 20px; }
+        .secret-overlay.show { opacity: 1; pointer-events: auto; }
+        .secret-card { background: #fffdf7; border: 5px solid var(--ink); border-radius: 26px; padding: 28px 36px; max-width: 560px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); transform: scale(0.8); transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .secret-overlay.show .secret-card { transform: scale(1); }
+        .secret-card.type-buff { border-color: var(--teal); background: linear-gradient(180deg, #ffffff 0%, #eafaf6 100%); }
+        .secret-card.type-trap { border-color: var(--coral); background: linear-gradient(180deg, #ffffff 0%, #fff0f1 100%); }
+        .secret-card.type-twist { border-color: var(--purple); background: linear-gradient(180deg, #ffffff 0%, #f3efff 100%); }
+        .secret-icon { font-size: 4.5rem; line-height: 1; margin-bottom: 12px; }
+        .secret-title { font-size: 1.9rem; font-weight: 900; margin: 0 0 10px; color: var(--ink); }
+        .secret-desc { font-size: 1.2rem; font-weight: 700; color: #334155; margin: 0 0 16px; line-height: 1.45; }
+        .secret-hint { font-size: 0.9rem; font-weight: 700; color: #64748b; }
+
+        #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9800; }
     </style>
     <script src="../../shared/js/prevent-reload.js"></script>
     <script src="../../shared/js/core.js"></script>
 </head>
 <body>
+    <canvas id="confettiCanvas"></canvas>
 
     <div class="topbar">
         <div class="brand">
             <div class="brand-mark">⭕</div>
-            <h1>CỜ CARO TRÍ TUỆ</h1>
+            <h1>CỜ CARO TRÍ TUỆ 10×10</h1>
         </div>
         <a href="../index.html" class="btn gray" style="padding: 8px 15px; font-size: 1rem; box-shadow: none;">⬅ Trang chủ Hub</a>
     </div>
@@ -50,14 +92,24 @@
     <!-- Alert Chống Treo -->
     <div id="customAlert" class="custom-alert"><span style="font-size: 2rem;">⚠</span> <span id="customAlertMessage"></span></div>
 
+    <!-- Pop-up Ô Bí Ẩn (Tự đóng hoặc bấm để đóng ngay) -->
+    <div id="secretOverlay" class="secret-overlay" onclick="hideSecretPopup()">
+        <div id="secretCard" class="secret-card">
+            <div id="secretIcon" class="secret-icon">🎁</div>
+            <h3 id="secretTitle" class="secret-title">Ô BÍ ẨN!</h3>
+            <p id="secretDesc" class="secret-desc"></p>
+            <div class="secret-hint">(Bấm bất kỳ đâu để tiếp tục ngay)</div>
+        </div>
+    </div>
+
     <div class="app-shell" style="padding-top: 0;">
         <div id="screen-setup" class="screen active">
             <div class="panel center">
-                <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--purple);">CÀI ĐẶT BÀN CỜ</h2>
+                <h2 style="font-size: 2.4rem; margin-bottom: 18px; color: var(--purple);">CÀI ĐẶT BÀN CỜ</h2>
                 <div id="data-success-alert" style="display: none; background: #eafaf1; border: 2px solid var(--green); padding: 15px; border-radius: 12px; margin-bottom: 20px; font-weight: 800; color: var(--green);">
                     ✅ Đã nạp <span id="data-success-count">0</span> câu hỏi thông minh!
                 </div>
-                
+
                 <div class="setup-grid">
                     <div class="setup-group">
                         <label>Số đội tham gia:</label>
@@ -78,32 +130,46 @@
                         </select>
                     </div>
                 </div>
+
+                <div class="secret-intro-badge">
+                    🎲 Bàn cờ mở rộng <strong>10×10 (100 ô)</strong> tự động gài ngẫu nhiên các <strong>Ô Bí Ẩn</strong> ẩn hoàn toàn dưới mặt cờ: ⭐ Quà Tặng, ⚡ Thêm Lượt, 🧲 Cướp Ô, 🛡️ Khiên Vàng, 💣 Bom Gỡ Mìn, 🌪️ Lốc Xoáy, 🪨 Đá Tảng &amp; 🔁 Đảo Chiều!
+                </div>
+
                 <button class="btn teal" style="font-size: 1.5rem; padding: 15px 40px;" onclick="startGame()">BẮT ĐẦU CHƠI</button>
             </div>
         </div>
 
         <div id="screen-game" class="screen">
             <div class="game-layout">
-                <div class="panel center" style="min-width: 0;">
-                    <div id="gameStatus" class="caro-status"></div>
+                <div class="panel center" style="min-width: 0; padding: clamp(14px, 2vw, 24px);">
+                    <div class="status-row">
+                        <div id="gameStatus" class="caro-status"></div>
+                        <div id="directionBadge" class="direction-pill" style="display: none;">⬇ Lượt xuôi</div>
+                        <button id="skipStealBtn" class="btn gray" style="display: none; padding: 8px 14px; font-size: 0.95rem; box-shadow: none;" onclick="skipSteal()">Bỏ qua cướp ô</button>
+                    </div>
+
                     <div id="caroBoard" class="caro-board"></div>
 
                     <div id="questionArea" class="question-area">
+                        <div id="bombWarning" class="bomb-warning">💣 CẢNH BÁO Ô BOM! Trả lời ĐÚNG để gỡ bom &amp; chiếm ô — Trả lời SAI sẽ nổ bay 1 ô của đội!</div>
                         <h3 id="modalTeamTurn" class="modal-title">Lượt của đội</h3>
                         <p id="modalQuestion" class="question-text"></p>
                         <div id="modalAnswers" class="answers-grid"></div>
-                        <div id="modalFeedback" style="font-weight: 900; font-size: 1.3rem; margin-bottom: 10px; min-height: 25px;"></div>
+                        <div id="modalFeedback" style="font-weight: 900; font-size: 1.25rem; margin-bottom: 10px; min-height: 25px;"></div>
                         <button id="modalCancelBtn" class="btn gray" onclick="cancelQuestion()">❌ Đổi ô khác</button>
                     </div>
-                    
-                    <div id="turnGuide" style="display: none; color: var(--coral); font-weight: 800; font-size: 1.1rem; margin-top: 15px;">👉 Bấm vào ô trống để tiếp tục.</div>
+
+                    <div id="turnGuide" style="display: none; color: var(--coral); font-weight: 800; font-size: 1.08rem; margin-top: 12px;">👉 Bấm vào ô trống để tiếp tục.</div>
                 </div>
 
                 <aside class="scoreboard">
                     <div class="score-head">DANH SÁCH ĐỘI</div>
+                    <div style="padding: 8px 14px; background: #fff8e6; border-bottom: 2px solid #f0e2c0; font-size: 0.88rem; font-weight: 800; color: #9a4710; text-align: center;">
+                        💡 Bấm vào tên đội để chuyển lượt nhanh
+                    </div>
                     <div id="teamsListWrapper"></div>
                     <div style="padding: 15px; text-align: center; border-top: 2px solid #e4e8ef;">
-                        <button class="btn orange" style="width: 100%; box-shadow: none;" onclick="if(window.allowPageReload)window.allowPageReload();location.reload()">🔄 Làm lại</button>
+                        <button class="btn orange" style="width: 100%; box-shadow: none;" onclick="if(window.allowPageReload)window.allowPageReload();location.reload()">🔄 Chơi ván mới</button>
                     </div>
                 </aside>
             </div>
@@ -112,6 +178,11 @@
 
     <script src="../shared/common.js"></script>
     <script>
+        const BOARD_SIZE = 10;
+        const TOTAL_CELLS = BOARD_SIZE * BOARD_SIZE;
+        const COL_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+        const ROCK_VALUE = -1;
+
         let masterQuestionBank = [];
         window.onload = () => {
             syncSettingsFromHub();
@@ -119,34 +190,195 @@
             if (parsedData && parsedData.length > 0) {
                 masterQuestionBank = parsedData.filter(row => row["NOI_DUNG"] && row["DAP_AN"]).map(row => {
                     let wrongAns = [];
-                    for(let i=1; i<=10; i++) {
-                        if(row[`SAI_${i}`] && row[`SAI_${i}`].toString().trim() !== "") wrongAns.push(row[`SAI_${i}`].toString().trim());
+                    for (let i = 1; i <= 10; i++) {
+                        if (row[`SAI_${i}`] && row[`SAI_${i}`].toString().trim() !== "") wrongAns.push(row[`SAI_${i}`].toString().trim());
                     }
                     return { q: row["NOI_DUNG"], correctAnswer: row["DAP_AN"].toString().trim(), wrongAnswers: wrongAns };
                 });
                 document.getElementById('data-success-alert').style.display = 'block';
                 document.getElementById('data-success-count').innerText = masterQuestionBank.length;
             } else {
-                masterQuestionBank = [ { q: "Thủ đô của Việt Nam là?", correctAnswer: "Hà Nội", wrongAnswers: ["TP.HCM", "Đà Nẵng"] } ];
+                masterQuestionBank = [
+                    { q: "Thủ đô của Việt Nam là gì?", correctAnswer: "Hà Nội", wrongAnswers: ["TP.HCM", "Đà Nẵng", "Huế"] }
+                ];
             }
         };
+
+        // ================= ÂM THANH SFX OFFLINE (WEB AUDIO API) =================
+        let audioCtx = null;
+        function getAudioCtx() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
+            } catch (e) { return null; }
+        }
+        function playTone(freq, duration, type = 'sine', startOffset = 0, volume = 0.14) {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            try {
+                const now = ctx.currentTime + startOffset;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(volume, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration);
+            } catch (e) {}
+        }
+        function playSfx(kind) {
+            if (kind === 'correct') {
+                playTone(523.25, 0.12, 'triangle', 0, 0.15);
+                playTone(659.25, 0.12, 'triangle', 0.09, 0.15);
+                playTone(783.99, 0.22, 'triangle', 0.18, 0.16);
+            } else if (kind === 'wrong') {
+                playTone(260, 0.16, 'sawtooth', 0, 0.12);
+                playTone(190, 0.26, 'sawtooth', 0.14, 0.12);
+            } else if (kind === 'gift') {
+                [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.16, 'sine', i * 0.07, 0.15));
+            } else if (kind === 'bomb') {
+                playTone(130, 0.35, 'sawtooth', 0, 0.2);
+                playTone(85, 0.4, 'square', 0.08, 0.16);
+            } else if (kind === 'tornado') {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                try {
+                    const osc = ctx.createOscillator(), gain = ctx.createGain(), now = ctx.currentTime;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.exponentialRampToValueAtTime(920, now + 0.22);
+                    osc.frequency.exponentialRampToValueAtTime(240, now + 0.45);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(now); osc.stop(now + 0.48);
+                } catch (e) {}
+            } else if (kind === 'rock') {
+                playTone(140, 0.18, 'square', 0, 0.16);
+                playTone(95, 0.22, 'triangle', 0.07, 0.18);
+            } else if (kind === 'steal') {
+                playTone(440, 0.1, 'triangle', 0, 0.14);
+                playTone(587, 0.1, 'triangle', 0.08, 0.14);
+                playTone(880, 0.2, 'triangle', 0.16, 0.16);
+            } else if (kind === 'win') {
+                [523, 659, 784, 1046, 784, 1046].forEach((f, i) => playTone(f, 0.2, 'triangle', i * 0.11, 0.18));
+            }
+        }
+
+        // ================= PHÁO HOA CONFETTI CANVAS NỘI BỘ =================
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#ffd84d', '#ff5c6c', '#19b7a5', '#7357d9', '#ff914d', '#63bf58', '#1c9dff'];
+            const pieces = Array.from({ length: 120 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * canvas.height * 0.4,
+                w: 8 + Math.random() * 8,
+                h: 6 + Math.random() * 6,
+                vx: (Math.random() - 0.5) * 5,
+                vy: 3 + Math.random() * 5,
+                rot: Math.random() * Math.PI * 2,
+                vr: (Math.random() - 0.5) * 0.2,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+            let frames = 0;
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                frames++;
+                if (frames < 170) requestAnimationFrame(step);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            requestAnimationFrame(step);
+        }
+
+        // ================= TRẠNG THÁI TRÒ CHƠI & Ô BÍ ẨN =================
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
 
         function generateOptions(qData) {
             let options = [{ text: qData.correctAnswer, isCorrect: true }];
             if (qData.wrongAnswers && qData.wrongAnswers.length > 0) {
                 qData.wrongAnswers.forEach(ans => options.push({ text: ans, isCorrect: false }));
             } else { options.push({ text: "Đáp án sai", isCorrect: false }); }
-            return options.sort(() => Math.random() - 0.5);
+            return shuffle(options);
+        }
+
+        function cellCoord(idx) {
+            return `${COL_LABELS[idx % BOARD_SIZE]}${Math.floor(idx / BOARD_SIZE) + 1}`;
         }
 
         const teamSymbols = ['X', 'O', '✔', '🔺', '⬛', '⭐'];
-        let numTeams, winCondition, activeTeam = 0, boardState = Array(49).fill(null), gameActive = true, selectedCellId = null, currentQData = null, isWaitingForNextTurn = false, activeBank = [];
+        let numTeams, winCondition;
+        let activeTeam = 0;
+        let turnDirection = 1; // 1: xuôi, -1: ngược
+        let boardState = Array(TOTAL_CELLS).fill(null);
+        let shieldedCells = new Set();
+        let secretMap = {}; // { cellIdx: 'free' | 'double' | 'steal' | 'shield' | 'bomb' | 'tornado' | 'rock' | 'reverse' }
+        let gameActive = true;
+        let selectedCellId = null;
+        let currentQData = null;
+        let currentCellIsBomb = false;
+        let isWaitingForNextTurn = false;
+        let stealMode = false;
+        let activeBank = [];
+
+        function generateRandomSecrets() {
+            secretMap = {};
+            const pool = [
+                'free', 'free', 'free', 'free',
+                'double', 'double', 'double', 'double',
+                'steal', 'steal', 'steal',
+                'shield', 'shield', 'shield',
+                'bomb', 'bomb', 'bomb', 'bomb',
+                'tornado', 'tornado', 'tornado',
+                'rock', 'rock',
+                ...(numTeams >= 3 ? ['reverse', 'reverse', 'reverse'] : ['double', 'free', 'steal'])
+            ];
+            const indices = shuffle(Array.from({ length: TOTAL_CELLS }, (_, i) => i));
+            pool.forEach((type, i) => {
+                secretMap[indices[i]] = type;
+            });
+        }
 
         function startGame() {
-            numTeams = parseInt(document.getElementById('setup-team-count').value);
-            winCondition = parseInt(document.getElementById('setup-win-condition').value);
-            activeBank = [...masterQuestionBank].sort(() => Math.random() - 0.5);
-            setupTeamsUI(); initCaroBoard();
+            numTeams = parseInt(document.getElementById('setup-team-count').value, 10);
+            winCondition = parseInt(document.getElementById('setup-win-condition').value, 10);
+            activeTeam = 0;
+            turnDirection = 1;
+            boardState = Array(TOTAL_CELLS).fill(null);
+            shieldedCells = new Set();
+            gameActive = true;
+            selectedCellId = null;
+            currentQData = null;
+            currentCellIsBomb = false;
+            isWaitingForNextTurn = false;
+            stealMode = false;
+            activeBank = shuffle(masterQuestionBank);
+            generateRandomSecrets();
+            setupTeamsUI();
+            initCaroBoard();
+            document.getElementById('directionBadge').style.display = numTeams >= 3 ? 'inline-block' : 'none';
             document.getElementById('screen-setup').classList.remove('active');
             document.getElementById('screen-game').classList.add('active');
         }
@@ -155,137 +387,596 @@
             const wrapper = document.getElementById('teamsListWrapper');
             wrapper.innerHTML = "";
             for (let i = 0; i < numTeams; i++) {
-                wrapper.innerHTML += `<div class="team-card"><div class="team-info"><div class="team-name t-${i}">ĐỘI ${i + 1} (${teamSymbols[i]})</div></div><button class="btn coral" style="padding: 6px 12px; font-size: 0.9rem; text-transform:none; border-radius:6px; box-shadow:0 3px 0 #c53443;" onclick="punishTeam(${i})">Phạt xóa 1 Ô</button></div>`;
+                wrapper.innerHTML += `
+                    <div class="team-card" id="team-card-${i}" onclick="switchTeamTurn(${i})" title="Bấm để chuyển lượt sang Đội ${i + 1}">
+                        <div class="team-info">
+                            <div class="team-name t-${i}">ĐỘI ${i + 1} (${teamSymbols[i]})</div>
+                            <div class="team-meta" id="team-count-${i}">0 ô</div>
+                        </div>
+                        <button class="btn coral" style="padding: 6px 10px; font-size: 0.85rem; text-transform:none; border-radius:8px; box-shadow:0 3px 0 #c53443;" onclick="event.stopPropagation(); punishTeam(${i})">Phạt -1 Ô</button>
+                    </div>`;
             }
         }
 
+        function switchTeamTurn(teamIdx) {
+            if (!gameActive || stealMode) return;
+            if (document.getElementById('questionArea').style.display === 'block' && !isWaitingForNextTurn) {
+                showAlert("⚠️ Đang mở câu hỏi! Hãy trả lời hoặc bấm Đổi ô khác trước.");
+                return;
+            }
+            activeTeam = teamIdx;
+            updateStatus();
+            showAlert(`🎯 Đã chuyển lượt sang ĐỘI ${teamIdx + 1}!`);
+        }
+
         function initCaroBoard() {
-            const board = document.getElementById('caroBoard'); board.innerHTML = "";
+            const board = document.getElementById('caroBoard');
+            board.innerHTML = "";
             board.appendChild(document.createElement('div'));
-            ['A', 'B', 'C', 'D', 'E', 'F', 'G'].forEach(c => { let lbl = document.createElement('div'); lbl.className = 'grid-label'; lbl.innerText = c; board.appendChild(lbl); });
-            for (let r = 0; r < 7; r++) {
-                let lbl = document.createElement('div'); lbl.className = 'grid-label'; lbl.innerText = r + 1; board.appendChild(lbl);
-                for (let c = 0; c < 7; c++) {
-                    let idx = r * 7 + c, cell = document.createElement('button');
-                    cell.className = 'caro-cell'; cell.id = `c-${idx}`; cell.onclick = () => handleCellClick(idx);
+            COL_LABELS.forEach(c => {
+                let lbl = document.createElement('div');
+                lbl.className = 'grid-label';
+                lbl.innerText = c;
+                board.appendChild(lbl);
+            });
+            for (let r = 0; r < BOARD_SIZE; r++) {
+                let lbl = document.createElement('div');
+                lbl.className = 'grid-label';
+                lbl.innerText = r + 1;
+                board.appendChild(lbl);
+                for (let c = 0; c < BOARD_SIZE; c++) {
+                    let idx = r * BOARD_SIZE + c;
+                    let cell = document.createElement('button');
+                    cell.className = 'caro-cell';
+                    cell.id = `c-${idx}`;
+                    cell.title = `Ô ${cellCoord(idx)}`;
+                    cell.onclick = () => handleCellClick(idx);
                     board.appendChild(cell);
                 }
             }
             updateStatus();
         }
 
-        function updateStatus() {
-            document.querySelectorAll('.team-card').forEach((el, idx) => {
-                if (idx === activeTeam && gameActive) el.classList.add('active'); else el.classList.remove('active');
-            });
-            if (gameActive) document.getElementById('gameStatus').innerText = `Lượt của ĐỘI ${activeTeam+1} - Cần ${winCondition} ô liên tiếp`;
+        function updateTeamCounts() {
+            for (let i = 0; i < numTeams; i++) {
+                const count = boardState.filter(v => v === i).length;
+                const el = document.getElementById(`team-count-${i}`);
+                if (el) el.innerText = `${count} ô`;
+            }
         }
 
-        function handleCellClick(idx) {
-            if (isWaitingForNextTurn) {
-                document.getElementById('questionArea').style.display = 'none'; document.getElementById('turnGuide').style.display = 'none';
-                isWaitingForNextTurn = false; if (boardState[idx] !== null) return;
-            } else if (document.getElementById('questionArea').style.display === 'block') return;
-            if (!gameActive || boardState[idx] !== null) return;
-            selectedCellId = idx; openQuestionPanel();
+        function updateStatus() {
+            updateTeamCounts();
+            document.querySelectorAll('.team-card').forEach((el, idx) => {
+                if (idx === activeTeam && gameActive) el.classList.add('active');
+                else el.classList.remove('active');
+            });
+            const statusEl = document.getElementById('gameStatus');
+            const dirEl = document.getElementById('directionBadge');
+            if (dirEl && numTeams >= 3) {
+                dirEl.innerText = turnDirection === 1 ? '⬇ Lượt xuôi' : '⬆ Lượt ngược';
+                dirEl.classList.toggle('reversed', turnDirection === -1);
+            }
+            if (!gameActive) return;
+            if (stealMode) {
+                statusEl.classList.add('steal-banner');
+                statusEl.innerText = `🧲 ĐỘI ${activeTeam + 1}: Bấm 1 ô đối thủ để CƯỚP!`;
+            } else {
+                statusEl.classList.remove('steal-banner');
+                statusEl.innerText = `Lượt ĐỘI ${activeTeam + 1} (${teamSymbols[activeTeam]}) — Cần ${winCondition} ô liên tiếp`;
+            }
+        }
+
+        function advanceTurn() {
+            activeTeam = (activeTeam + turnDirection + numTeams) % numTeams;
+            updateStatus();
+        }
+
+        function shakeBoard() {
+            const board = document.getElementById('caroBoard');
+            board.classList.remove('board-shake');
+            void board.offsetWidth;
+            board.classList.add('board-shake');
         }
 
         let alertTimer = null;
         function showAlert(msg) {
-            let alertBox = document.getElementById('customAlert'); alertBox.className = 'custom-alert show';
+            let alertBox = document.getElementById('customAlert');
+            alertBox.className = 'custom-alert show';
             document.getElementById('customAlertMessage').innerText = msg;
             if (alertTimer) clearTimeout(alertTimer);
-            alertTimer = setTimeout(() => alertBox.classList.remove('show'), 3500);
+            alertTimer = setTimeout(() => alertBox.classList.remove('show'), 3600);
+        }
+
+        let secretPopupTimer = null;
+        function showSecretPopup(icon, title, desc, kind = 'buff', duration = 2600) {
+            const overlay = document.getElementById('secretOverlay');
+            const card = document.getElementById('secretCard');
+            card.className = `secret-card type-${kind}`;
+            document.getElementById('secretIcon').innerText = icon;
+            document.getElementById('secretTitle').innerText = title;
+            document.getElementById('secretDesc').innerText = desc;
+            overlay.classList.add('show');
+            if (secretPopupTimer) clearTimeout(secretPopupTimer);
+            secretPopupTimer = setTimeout(hideSecretPopup, duration);
+        }
+        function hideSecretPopup() {
+            if (secretPopupTimer) clearTimeout(secretPopupTimer);
+            document.getElementById('secretOverlay').classList.remove('show');
+        }
+
+        // ================= XỬ LÝ CHỌN Ô =================
+        function handleCellClick(idx) {
+            if (!gameActive) return;
+
+            // Đang trong chế độ CƯỚP Ô
+            if (stealMode) {
+                executeSteal(idx);
+                return;
+            }
+
+            if (isWaitingForNextTurn) {
+                document.getElementById('questionArea').style.display = 'none';
+                document.getElementById('turnGuide').style.display = 'none';
+                isWaitingForNextTurn = false;
+                if (boardState[idx] !== null) return;
+            } else if (document.getElementById('questionArea').style.display === 'block') {
+                return;
+            }
+
+            if (boardState[idx] !== null) return;
+
+            selectedCellId = idx;
+            const secret = secretMap[idx];
+
+            // 1. Ô ĐÁ TẢNG: khóa cứng ô, đội được chọn lại ô khác
+            if (secret === 'rock') {
+                delete secretMap[idx];
+                boardState[idx] = ROCK_VALUE;
+                const cell = document.getElementById(`c-${idx}`);
+                cell.innerText = '🪨';
+                cell.classList.add('cell-rock', 'cell-pop');
+                cell.disabled = true;
+                shakeBoard();
+                playSfx('rock');
+                showSecretPopup(
+                    '🪨',
+                    'BẪY ĐÁ TẢNG!',
+                    `Ô ${cellCoord(idx)} là hòn đá khổng lồ, không ai chiếm được nữa! ĐỘI ${activeTeam + 1} không mất lượt — hãy chọn ngay ô khác.`,
+                    'trap',
+                    2700
+                );
+                checkDrawCondition();
+                return;
+            }
+
+            // 2. Ô QUÀ TẶNG: chiếm ngay không cần trả lời câu hỏi!
+            if (secret === 'free') {
+                delete secretMap[idx];
+                const won = placeTeamMark(idx, activeTeam, false);
+                if (!won) {
+                    playSfx('gift');
+                    showSecretPopup(
+                        '⭐',
+                        'Ô QUÀ TẶNG BÍ MẬT!',
+                        `Tuyệt vời! ĐỘI ${activeTeam + 1} nhận miễn phí ô ${cellCoord(idx)} mà KHÔNG cần trả lời câu hỏi!`,
+                        'buff',
+                        2600
+                    );
+                    if (!checkDrawCondition()) advanceTurn();
+                } else {
+                    showAlert(`⭐ Ô Quà Tặng tại ${cellCoord(idx)} giúp ĐỘI ${activeTeam + 1} CHIẾN THẮNG!`);
+                }
+                return;
+            }
+
+            // 3. Ô BOM hoặc Ô THƯỜNG / Ô BÍ ẨN KÍCH HOẠT SAU KHI TRẢ LỜI ĐÚNG
+            currentCellIsBomb = (secret === 'bomb');
+            if (currentCellIsBomb) {
+                shakeBoard();
+                playSfx('bomb');
+            }
+            openQuestionPanel();
         }
 
         function openQuestionPanel() {
-            let cName = ['A','B','C','D','E','F','G'][selectedCellId % 7], rName = Math.floor(selectedCellId / 7) + 1;
-            document.getElementById('modalTeamTurn').innerText = `Lượt ĐỘI ${activeTeam+1} (Chọn ô ${cName}${rName})`;
-            
+            const coord = cellCoord(selectedCellId);
+            document.getElementById('modalTeamTurn').innerText = `Lượt ĐỘI ${activeTeam + 1} (Chọn ô ${coord})`;
+
             currentQData = activeBank.pop();
             if (!currentQData) {
-                showAlert("🔄 Hết câu hỏi! Tự động xào lại.");
-                activeBank = [...masterQuestionBank].sort(() => Math.random() - 0.5);
+                showAlert("🔄 Hết câu hỏi! Tự động xào lại bộ đề.");
+                activeBank = shuffle(masterQuestionBank);
                 currentQData = activeBank.pop();
             }
 
             document.getElementById('modalQuestion').innerText = currentQData.q;
-            let options = generateOptions(currentQData), ansGrid = document.getElementById('modalAnswers');
+            let options = generateOptions(currentQData);
+            let ansGrid = document.getElementById('modalAnswers');
             ansGrid.innerHTML = "";
-            options.forEach((o, i) => ansGrid.innerHTML += `<button class="ans-btn" onclick="checkAnswer(${o.isCorrect}, this)">${String.fromCharCode(65 + i)}. ${o.text}</button>`);
-            
-            document.getElementById('modalFeedback').innerText = ""; document.getElementById('modalCancelBtn').style.display = 'inline-block';
-            let qArea = document.getElementById('questionArea'); qArea.style.display = 'block'; qArea.style.background = '#eef4ff'; qArea.style.borderColor = 'var(--purple)';
+            options.forEach((o, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'ans-btn';
+                btn.innerText = `${String.fromCharCode(65 + i)}. ${o.text}`;
+                btn.onclick = () => checkAnswer(o.isCorrect, btn);
+                ansGrid.appendChild(btn);
+            });
+
+            document.getElementById('modalFeedback').innerText = "";
+            const qArea = document.getElementById('questionArea');
+            qArea.style.display = 'block';
+            qArea.style.background = '#eef4ff';
+            qArea.style.borderColor = 'var(--purple)';
+            qArea.classList.toggle('bomb-mode', currentCellIsBomb);
+            // Đã chạm ô Bom thì không được chạy trốn đổi ô khác!
+            document.getElementById('modalCancelBtn').style.display = currentCellIsBomb ? 'none' : 'inline-block';
             qArea.scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
         function checkAnswer(isCorrect, btnEl) {
             document.querySelectorAll('.ans-btn').forEach(btn => btn.disabled = true);
-            let qArea = document.getElementById('questionArea'), feedback = document.getElementById('modalFeedback');
+            const qArea = document.getElementById('questionArea');
+            const feedback = document.getElementById('modalFeedback');
             document.getElementById('modalCancelBtn').style.display = 'none';
+            qArea.classList.remove('bomb-mode');
+
+            const secret = secretMap[selectedCellId];
 
             if (isCorrect) {
-                btnEl.style.borderColor = 'var(--green)'; btnEl.style.background = '#eafaf1';
-                feedback.style.color = 'var(--green)'; feedback.innerText = "🎉 CHÍNH XÁC!";
-                qArea.style.background = '#eafaf1'; qArea.style.borderColor = 'var(--green)';
-                claimCell(activeTeam);
+                btnEl.style.borderColor = 'var(--green)';
+                btnEl.style.background = '#eafaf1';
+                feedback.style.color = 'var(--green)';
+                feedback.innerText = currentCellIsBomb ? "🧯 GỠ BOM THÀNH CÔNG! CHÍNH XÁC!" : "🎉 CHÍNH XÁC!";
+                qArea.style.background = '#eafaf1';
+                qArea.style.borderColor = 'var(--green)';
+
+                if (secret) delete secretMap[selectedCellId];
+                resolveCorrectClaim(selectedCellId, secret);
             } else {
-                btnEl.style.borderColor = 'var(--coral)'; btnEl.style.background = '#ffe6e0';
-                feedback.style.color = 'var(--coral)'; feedback.innerText = "❌ SAI RỒI! Mất lượt.";
-                qArea.style.background = '#ffe6e0'; qArea.style.borderColor = 'var(--coral)';
-                activeTeam = (activeTeam + 1) % numTeams; updateStatus();
+                btnEl.style.borderColor = 'var(--coral)';
+                btnEl.style.background = '#ffe6e0';
+                feedback.style.color = 'var(--coral)';
+                qArea.style.background = '#ffe6e0';
+                qArea.style.borderColor = 'var(--coral)';
+
+                if (currentCellIsBomb) {
+                    delete secretMap[selectedCellId];
+                    feedback.innerText = "💥 BÙM! TRẢ LỜI SAI — BOM PHÁT NỔ!";
+                    playSfx('bomb');
+                    shakeBoard();
+                    triggerBombPenalty(activeTeam);
+                } else {
+                    feedback.innerText = "❌ SAI RỒI! Mất lượt.";
+                    playSfx('wrong');
+                }
+                currentCellIsBomb = false;
+                advanceTurn();
+                isWaitingForNextTurn = true;
+                document.getElementById('turnGuide').style.display = 'block';
+                document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
             }
-            isWaitingForNextTurn = true; document.getElementById('turnGuide').style.display = 'block';
+        }
+
+        function triggerBombPenalty(teamIdx) {
+            const vulnerable = [];
+            boardState.forEach((val, idx) => {
+                if (val === teamIdx && !shieldedCells.has(idx)) vulnerable.push(idx);
+            });
+            if (vulnerable.length > 0) {
+                const victim = vulnerable[Math.floor(Math.random() * vulnerable.length)];
+                const cellEl = document.getElementById(`c-${victim}`);
+                cellEl.classList.add('cell-penalty');
+                showSecretPopup(
+                    '💥',
+                    'BOM PHÁT NỔ!',
+                    `Ôi không! Bom nổ làm bay mất ô ${cellCoord(victim)} của ĐỘI ${teamIdx + 1}!`,
+                    'trap',
+                    2600
+                );
+                setTimeout(() => {
+                    boardState[victim] = null;
+                    cellEl.innerText = "";
+                    cellEl.className = 'caro-cell';
+                    cellEl.disabled = false;
+                    updateTeamCounts();
+                }, 950);
+            } else {
+                showSecretPopup(
+                    '💨',
+                    'BOM NỔ HỤT!',
+                    `ĐỘI ${teamIdx + 1} may mắn thoát nạn vì chưa có ô nào bị phá (hoặc các ô đều có Khiên 🛡️)! Chỉ bị mất lượt.`,
+                    'twist',
+                    2400
+                );
+            }
+        }
+
+        function resolveCorrectClaim(idx, secret) {
+            currentCellIsBomb = false;
+
+            // TORNADO: thổi bay quân cờ sang 1 ô trống ngẫu nhiên khác!
+            if (secret === 'tornado') {
+                const emptyNonSecret = [];
+                const emptyAny = [];
+                for (let i = 0; i < TOTAL_CELLS; i++) {
+                    if (i !== idx && boardState[i] === null) {
+                        emptyAny.push(i);
+                        if (!secretMap[i]) emptyNonSecret.push(i);
+                    }
+                }
+                const targetPool = emptyNonSecret.length > 0 ? emptyNonSecret : emptyAny;
+                const landingIdx = targetPool.length > 0 ? targetPool[Math.floor(Math.random() * targetPool.length)] : idx;
+                if (secretMap[landingIdx]) delete secretMap[landingIdx];
+
+                shakeBoard();
+                const won = placeTeamMark(landingIdx, activeTeam, false);
+                if (!won) {
+                    playSfx('tornado');
+                    showSecretPopup(
+                        '🌪️',
+                        'BẪY LỐC XOÁY!',
+                        landingIdx !== idx
+                            ? `Trả lời đúng nhưng cơn lốc đã thổi quân cờ của ĐỘI ${activeTeam + 1} từ ${cellCoord(idx)} bay sang tận ô ${cellCoord(landingIdx)}!`
+                            : `Lốc xoáy thổi nhẹ nhưng hết chỗ bay, quân cờ vẫn đáp tại ô ${cellCoord(idx)}!`,
+                        'twist',
+                        2900
+                    );
+                    if (!checkDrawCondition()) advanceTurn();
+                } else {
+                    showAlert(`🌪️ Lốc xoáy thổi quân vào ô ${cellCoord(landingIdx)} giúp ĐỘI ${activeTeam + 1} CHIẾN THẮNG!`);
+                }
+                finishQuestionScroll();
+                return;
+            }
+
+            // Các ô còn lại đều đặt quân ngay tại idx
+            const isShield = (secret === 'shield');
+            const won = placeTeamMark(idx, activeTeam, isShield);
+            if (won) {
+                finishQuestionScroll();
+                return;
+            }
+            if (checkDrawCondition()) {
+                finishQuestionScroll();
+                return;
+            }
+
+            if (secret === 'shield') {
+                playSfx('gift');
+                showSecretPopup(
+                    '🛡️',
+                    'Ô KHIÊN VÀNG!',
+                    `Ô ${cellCoord(idx)} của ĐỘI ${activeTeam + 1} được bọc Khiên Vàng — KHÔNG THỂ bị cướp hay bị bom phá!`,
+                    'buff',
+                    2500
+                );
+                advanceTurn();
+            } else if (secret === 'double') {
+                playSfx('gift');
+                showSecretPopup(
+                    '⚡',
+                    'NHÂN ĐÔI LƯỢT!',
+                    `Quá đỉnh! ĐỘI ${activeTeam + 1} được thưởng THÊM 1 LƯỢT đánh tiếp ngay lập tức!`,
+                    'buff',
+                    2500
+                );
+                updateStatus(); // giữ nguyên activeTeam
+            } else if (secret === 'reverse' && numTeams >= 3) {
+                turnDirection *= -1;
+                playSfx('steal');
+                showSecretPopup(
+                    '🔁',
+                    'ĐẢO CHIỀU LƯỢT!',
+                    `UNO REVERSE! Thứ tự thi đấu các đội vừa bị đảo ngược thành ${turnDirection === 1 ? 'chiều XUÔI ⬇' : 'chiều NGƯỢC ⬆'}!`,
+                    'twist',
+                    2600
+                );
+                advanceTurn();
+            } else if (secret === 'steal') {
+                const stealTargets = getStealableCells(activeTeam);
+                if (stealTargets.length > 0) {
+                    playSfx('steal');
+                    enterStealMode(stealTargets);
+                    showSecretPopup(
+                        '🧲',
+                        'KÍCH HOẠT CƯỚP Ô!',
+                        `ĐỘI ${activeTeam + 1} hãy bấm chọn 1 ô nhấp nháy của đội khác để BIẾN THÀNH QUÂN CỦA MÌNH!`,
+                        'buff',
+                        2800
+                    );
+                } else {
+                    // Chưa có ô đối thủ để cướp → đổi thành +1 Lượt
+                    playSfx('gift');
+                    showSecretPopup(
+                        '⚡',
+                        'CƯỚP Ô → THÊM LƯỢT!',
+                        `Chưa có ô đối thủ nào để cướp nên ĐỘI ${activeTeam + 1} được thưởng THÊM 1 LƯỢT đánh tiếp!`,
+                        'buff',
+                        2500
+                    );
+                    updateStatus();
+                }
+            } else if (secret === 'bomb') {
+                playSfx('gift');
+                showAlert(`🧯 ĐỘI ${activeTeam + 1} đã gỡ bom thành công tại ô ${cellCoord(idx)}!`);
+                advanceTurn();
+            } else {
+                playSfx('correct');
+                advanceTurn();
+            }
+
+            finishQuestionScroll();
+        }
+
+        function finishQuestionScroll() {
+            if (!stealMode && gameActive) {
+                isWaitingForNextTurn = true;
+                document.getElementById('turnGuide').style.display = 'block';
+            }
             document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
+        function placeTeamMark(idx, teamIdx, withShield) {
+            boardState[idx] = teamIdx;
+            const cell = document.getElementById(`c-${idx}`);
+            cell.className = `caro-cell t-${teamIdx} cell-pop`;
+            cell.innerText = teamSymbols[teamIdx];
+            cell.disabled = true;
+            if (withShield) {
+                shieldedCells.add(idx);
+                cell.classList.add('cell-shield');
+            }
+            updateTeamCounts();
+
+            const winningCells = getWinningCells(idx, teamIdx);
+            if (winningCells) {
+                declareWinner(teamIdx, winningCells);
+                return true;
+            }
+            return false;
+        }
+
+        function getStealableCells(currentTeam) {
+            const list = [];
+            boardState.forEach((val, idx) => {
+                if (val !== null && val !== ROCK_VALUE && val !== currentTeam && !shieldedCells.has(idx)) {
+                    list.push(idx);
+                }
+            });
+            return list;
+        }
+
+        function enterStealMode(targets) {
+            stealMode = true;
+            isWaitingForNextTurn = false;
+            document.getElementById('questionArea').style.display = 'none';
+            document.getElementById('turnGuide').style.display = 'none';
+            document.getElementById('skipStealBtn').style.display = 'inline-block';
+
+            for (let i = 0; i < TOTAL_CELLS; i++) {
+                const cell = document.getElementById(`c-${i}`);
+                if (targets.includes(i)) {
+                    cell.disabled = false;
+                    cell.classList.add('cell-stealable');
+                } else {
+                    cell.disabled = true;
+                    cell.classList.remove('cell-stealable');
+                }
+            }
+            updateStatus();
+        }
+
+        function exitStealMode() {
+            stealMode = false;
+            document.getElementById('skipStealBtn').style.display = 'none';
+            for (let i = 0; i < TOTAL_CELLS; i++) {
+                const cell = document.getElementById(`c-${i}`);
+                cell.classList.remove('cell-stealable');
+                cell.disabled = (boardState[i] !== null || !gameActive);
+            }
+        }
+
+        function executeSteal(targetIdx) {
+            if (!stealMode) return;
+            if (boardState[targetIdx] === null || boardState[targetIdx] === ROCK_VALUE || boardState[targetIdx] === activeTeam || shieldedCells.has(targetIdx)) return;
+
+            const prevOwner = boardState[targetIdx];
+            exitStealMode();
+            playSfx('steal');
+            const won = placeTeamMark(targetIdx, activeTeam, false);
+            showAlert(`🧲 ĐỘI ${activeTeam + 1} vừa cướp ô ${cellCoord(targetIdx)} từ ĐỘI ${prevOwner + 1}!`);
+            if (!won) {
+                advanceTurn();
+            }
+        }
+
+        function skipSteal() {
+            if (!stealMode) return;
+            exitStealMode();
+            advanceTurn();
+        }
+
+        function declareWinner(teamIdx, winningCells) {
+            gameActive = false;
+            exitStealMode();
+            hideSecretPopup();
+            document.getElementById('turnGuide').style.display = 'none';
+            document.getElementById('gameStatus').classList.remove('steal-banner');
+            document.getElementById('gameStatus').innerText = `🏆 ĐỘI ${teamIdx + 1} (${teamSymbols[teamIdx]}) CHIẾN THẮNG!`;
+            winningCells.forEach(i => document.getElementById(`c-${i}`).classList.add('winning-cell'));
+            document.querySelectorAll('.caro-cell').forEach(c => c.disabled = true);
+            playSfx('win');
+            launchConfetti();
+        }
+
+        function checkDrawCondition() {
+            if (!gameActive) return false;
+            const hasEmpty = boardState.some(v => v === null);
+            if (!hasEmpty) {
+                gameActive = false;
+                document.getElementById('gameStatus').innerText = '🤝 HÒA NHAU! Bàn cờ đã kín 100 ô!';
+                document.querySelectorAll('.caro-cell').forEach(c => c.disabled = true);
+                return true;
+            }
+            return false;
+        }
+
         function cancelQuestion() {
+            if (currentCellIsBomb) return;
             document.getElementById('questionArea').style.display = 'none';
             document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
             if (currentQData) activeBank.unshift(currentQData);
         }
 
-        function claimCell(teamIdx) {
-            boardState[selectedCellId] = teamIdx;
-            let cell = document.getElementById(`c-${selectedCellId}`);
-            cell.innerText = teamSymbols[teamIdx]; cell.classList.add(`t-${teamIdx}`); cell.disabled = true;
-
-            let winningCells = getWinningCells(selectedCellId, teamIdx);
-            if (winningCells) {
-                gameActive = false; document.getElementById('gameStatus').innerText = `🏆 ĐỘI ${teamIdx+1} THẮNG!`;
-                winningCells.forEach(i => document.getElementById(`c-${i}`).classList.add('winning-cell'));
-                document.querySelectorAll('.caro-cell').forEach(c => c.disabled = true);
-            } else { activeTeam = (activeTeam + 1) % numTeams; updateStatus(); }
-        }
-
         function getWinningCells(lastIdx, teamIdx) {
-            let r = Math.floor(lastIdx / 7), c = lastIdx % 7;
+            let r = Math.floor(lastIdx / BOARD_SIZE), c = lastIdx % BOARD_SIZE;
             for (let d of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
                 let winLine = [lastIdx];
                 for (let step of [-1, 1]) {
                     let nr = r + d[0] * step, nc = c + d[1] * step;
-                    while (nr >= 0 && nr < 7 && nc >= 0 && nc < 7 && boardState[nr * 7 + nc] === teamIdx) {
-                        winLine.push(nr * 7 + nc); nr += d[0] * step; nc += d[1] * step;
+                    while (nr >= 0 && nr < BOARD_SIZE && nc >= 0 && nc < BOARD_SIZE && boardState[nr * BOARD_SIZE + nc] === teamIdx) {
+                        winLine.push(nr * BOARD_SIZE + nc);
+                        nr += d[0] * step;
+                        nc += d[1] * step;
                     }
                 }
-                if (winLine.length >= winCondition) return winLine.slice(0, winCondition);
+                if (winLine.length >= winCondition) return winLine;
             }
             return null;
         }
 
         function punishTeam(teamIdx) {
-            if (!gameActive) return;
+            if (!gameActive || stealMode) return;
             document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
-            let ownedCells = []; boardState.forEach((val, idx) => { if (val === teamIdx) ownedCells.push(idx); });
+            let ownedCells = [];
+            let nonShielded = [];
+            boardState.forEach((val, idx) => {
+                if (val === teamIdx) {
+                    ownedCells.push(idx);
+                    if (!shieldedCells.has(idx)) nonShielded.push(idx);
+                }
+            });
+            const pool = nonShielded.length > 0 ? nonShielded : ownedCells;
 
-            if (ownedCells.length > 0) {
+            if (pool.length > 0) {
                 setTimeout(() => {
-                    let randomCell = ownedCells[Math.floor(Math.random() * ownedCells.length)], cellEl = document.getElementById(`c-${randomCell}`);
+                    let randomCell = pool[Math.floor(Math.random() * pool.length)];
+                    let cellEl = document.getElementById(`c-${randomCell}`);
                     cellEl.classList.add('cell-penalty');
-                    setTimeout(() => { boardState[randomCell] = null; cellEl.innerText = ""; cellEl.className = 'caro-cell'; cellEl.disabled = false; }, 1000);
-                    showAlert(`🚨 ĐỘI ${teamIdx+1} bị trừ 1 ô cờ!`);
-                }, 600);
-            } else setTimeout(() => showAlert(`🚨 ĐỘI ${teamIdx+1} bị cảnh cáo!`), 600);
+                    playSfx('bomb');
+                    setTimeout(() => {
+                        boardState[randomCell] = null;
+                        shieldedCells.delete(randomCell);
+                        cellEl.innerText = "";
+                        cellEl.className = 'caro-cell';
+                        cellEl.disabled = false;
+                        updateTeamCounts();
+                    }, 950);
+                    showAlert(`🚨 ĐỘI ${teamIdx + 1} bị trừ ô ${cellCoord(randomCell)}!`);
+                }, 400);
+            } else {
+                setTimeout(() => showAlert(`🚨 ĐỘI ${teamIdx + 1} bị cảnh cáo!`), 400);
+            }
         }
     </script>
 </body>
