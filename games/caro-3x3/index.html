@@ -31,6 +31,9 @@
         .caro-cell.cell-rock { background: #3b485e !important; color: #e2e8f0 !important; box-shadow: inset 0 -4px 0 #1e293b; font-size: clamp(1.1rem, 2vw, 1.7rem); }
         .caro-cell.cell-shield { box-shadow: inset 0 0 0 3px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.45); background: #fffbeb; }
         .caro-cell.cell-shield::after { content: "🛡️"; position: absolute; top: -4px; right: -4px; font-size: 0.72rem; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35)); }
+        .caro-cell.cell-fragile { border: 2px dashed #ef4444; background: #fff1f2; box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.35); }
+        .caro-cell.cell-fragile::after { content: "💔"; position: absolute; top: -4px; right: -4px; font-size: 0.72rem; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35)); }
+        .caro-cell.cell-fragile:hover:enabled { background: #fecdd3; box-shadow: 0 0 14px rgba(239, 68, 68, 0.8); }
 
         .caro-cell.cell-targetable { cursor: pointer !important; animation: targetPulse 0.7s infinite alternate; border: 3px dashed var(--coral); background: #fff5f5; z-index: 6; }
         .caro-cell.cell-targetable:hover { transform: scale(1.16); background: #ffd84d !important; color: var(--ink) !important; }
@@ -55,10 +58,12 @@
         .question-area { background: #eef4ff; border: 4px dashed var(--purple); border-radius: 20px; padding: 24px; margin-top: 18px; display: none; text-align: center; transition: 0.3s; }
         .question-area.bomb-mode { background: #fff0f0 !important; border: 4px solid var(--coral) !important; box-shadow: 0 0 22px rgba(255, 92, 108, 0.35); }
         .question-area.freeze-mode { background: #ecfeff !important; border: 4px solid #0284c7 !important; box-shadow: 0 0 22px rgba(2, 132, 199, 0.32); }
+        .question-area.attack-fragile-mode { background: #fff7ed !important; border: 4px solid #ea580c !important; box-shadow: 0 0 22px rgba(234, 88, 12, 0.3); }
 
         .trap-warning { display: none; color: #fff; font-weight: 900; font-size: 1.08rem; padding: 10px 16px; border-radius: 12px; margin-bottom: 14px; animation: targetPulse 0.8s infinite alternate; }
         .question-area.bomb-mode .trap-warning { display: block; background: var(--coral); }
         .question-area.freeze-mode .trap-warning { display: block; background: #0284c7; }
+        .question-area.attack-fragile-mode .trap-warning { display: block; background: #ea580c; }
 
         .modal-title { font-weight: 900; color: var(--purple); margin-top: 0; font-size: 1.35rem; }
         .question-text { font-size: 1.5rem; font-weight: 900; margin: 12px 0 20px; color: var(--ink); line-height: 1.4; }
@@ -71,6 +76,9 @@
         .team-card.frozen { background: #e0f2fe !important; border-left: 8px solid #0284c7 !important; }
         .team-meta { font-size: 0.9rem; font-weight: 800; color: #53617b; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .frozen-tag { display: inline-block; background: #0284c7; color: #fff; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
+        .fragile-tag { display: inline-flex; align-items: center; gap: 4px; background: #ffe4e6; color: #be123c; border: 1.5px solid #fda4af; font-size: 0.78rem; padding: 2px 7px; border-radius: 999px; font-weight: 900; }
+        .fragile-forgive-btn { width: 18px; height: 18px; border-radius: 50%; background: #fda4af; color: #881337; font-size: 0.68rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+        .fragile-forgive-btn:hover { background: #be123c; color: #fff; }
 
         /* POP-UP EVENT GIỮ NGUYÊN TỚI KHI BẤM NÚT TẮT */
         .secret-overlay { position: fixed; inset: 0; background: rgba(23, 35, 60, 0.78); display: flex; align-items: center; justify-content: center; z-index: 9500; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; padding: 20px; }
@@ -387,11 +395,13 @@
         let activeTeam = 0;
         let boardState = Array(TOTAL_CELLS).fill(null);
         let shieldedCells = new Set();
+        let fragileCells = new Set();
         let gameActive = true;
         let selectedCellId = null;
         let currentQData = null;
         let activePreEvent = null;     // 'bomb' | 'freeze' | null
         let pendingPostEvent = null;   // event được tính sẵn nhưng chỉ lộ khi trả lời ĐÚNG
+        let attackingFragileCell = false;
         let isWaitingForNextTurn = false;
         let targetMode = null;         // null | 'steal' | 'hammer'
         let activeBank = [];
@@ -415,11 +425,13 @@
             activeTeam = 0;
             boardState = Array(TOTAL_CELLS).fill(null);
             shieldedCells = new Set();
+            fragileCells = new Set();
             gameActive = true;
             selectedCellId = null;
             currentQData = null;
             activePreEvent = null;
             pendingPostEvent = null;
+            attackingFragileCell = false;
             isWaitingForNextTurn = false;
             targetMode = null;
             cellQuestionHistory = new Map();
@@ -436,7 +448,8 @@
                 badStreak: 0,
                 frozen: false,
                 turnsSinceEvent: 2,
-                bonusTurn: false
+                bonusTurn: false,
+                fragileDebt: 0
             }));
 
             activeBank = shuffle(masterQuestionBank);
@@ -596,9 +609,12 @@
             const emptyOtherCount = boardState.filter((v, i) => v === null && i !== cellIdx).length;
             const protectFromBadLuck = (info.standing === 'TRAILING' || st.badStreak >= 1 || st.luckScore <= -1.5);
 
+            const hasFragileDebt = st.fragileDebt > 0;
             const candidates = [];
             const add = (id, weight) => {
                 if (weight <= 0) return;
+                // Khi đang bị phạt ô mỏng manh thì tạm tắt miễn phí/khiên/cầu vồng để án phạt có tác dụng
+                if (hasFragileDebt && (id === 'free' || id === 'shield' || id === 'rainbow')) return;
                 // Tránh lặp các event vừa xuất hiện gần đây
                 const recentPenalty = recentEvents.includes(id) ? 0.25 : 1;
                 candidates.push({ id, w: weight * recentPenalty });
@@ -677,7 +693,7 @@
                             <div class="team-name t-${i}">ĐỘI ${i + 1} (${teamSymbols[i]})</div>
                             <div class="team-meta" id="team-meta-${i}"><span>0 ô</span></div>
                         </div>
-                        <button class="btn coral" style="padding: 6px 10px; font-size: 0.85rem; text-transform:none; border-radius:8px; box-shadow:0 3px 0 #c53443;" onclick="event.stopPropagation(); punishTeam(${i})">Phạt -1 Ô</button>
+                        <button class="btn coral" style="padding: 6px 10px; font-size: 0.85rem; text-transform:none; border-radius:8px; box-shadow:0 3px 0 #c53443;" onclick="event.stopPropagation(); punishTeam(${i})" title="Phạt mất trật tự: có ô thì trừ 1 ô, chưa có ô thì gắn 💔 ô mỏng manh">Phạt</button>
                     </div>`;
             }
         }
@@ -727,7 +743,12 @@
                 const metaEl = document.getElementById(`team-meta-${i}`);
                 const cardEl = document.getElementById(`team-card-${i}`);
                 if (metaEl) {
-                    metaEl.innerHTML = `<span>${count} ô</span>${teamStats[i]?.frozen ? ' <span class="frozen-tag">❄️ Đóng băng</span>' : ''}`;
+                    const st = teamStats[i] || {};
+                    const frozenHtml = st.frozen ? ' <span class="frozen-tag">❄️ Đóng băng</span>' : '';
+                    const fragileHtml = st.fragileDebt > 0
+                        ? ` <span class="fragile-tag">💔 ${st.fragileDebt} ô mỏng manh <button type="button" class="fragile-forgive-btn" onclick="event.stopPropagation(); forgiveFragileDebt(${i})" title="Xóa 1 phạt ô mỏng manh">✖</button></span>`
+                        : '';
+                    metaEl.innerHTML = `<span>${count} ô</span>${frozenHtml}${fragileHtml}`;
                 }
                 if (cardEl) {
                     cardEl.classList.toggle('frozen', !!teamStats[i]?.frozen);
@@ -736,8 +757,48 @@
             }
         }
 
+        function isOpponentFragileCell(idx) {
+            return boardState[idx] !== null && boardState[idx] !== ROCK_VALUE && boardState[idx] !== activeTeam && fragileCells.has(idx);
+        }
+
+        function refreshBoardInteractivity() {
+            if (!gameActive) {
+                for (let i = 0; i < TOTAL_CELLS; i++) {
+                    const cell = document.getElementById(`c-${i}`);
+                    if (cell) cell.disabled = true;
+                }
+                return;
+            }
+            if (targetMode) return;
+            for (let i = 0; i < TOTAL_CELLS; i++) {
+                const cell = document.getElementById(`c-${i}`);
+                if (!cell) continue;
+                const val = boardState[i];
+                if (val === null) {
+                    cell.disabled = false;
+                    cell.title = `Ô ${cellCoord(i)}`;
+                } else if (val !== ROCK_VALUE && val !== activeTeam && fragileCells.has(i)) {
+                    cell.disabled = false;
+                    cell.title = `💔 Ô mỏng manh của ĐỘI ${val + 1} — Bấm để trả lời câu hỏi & chiếm ô ${cellCoord(i)}!`;
+                } else {
+                    cell.disabled = true;
+                    cell.title = val === ROCK_VALUE
+                        ? `🪨 Ô Đá Tảng ${cellCoord(i)}`
+                        : (shieldedCells.has(i) ? `🛡️ Ô Khiên Vàng của ĐỘI ${val + 1}` : (fragileCells.has(i) ? `💔 Ô mỏng manh của ĐỘI ${val + 1} (dễ bị đội khác chiếm)` : `Ô ${cellCoord(i)} của ĐỘI ${val + 1}`));
+                }
+            }
+        }
+
+        function forgiveFragileDebt(teamIdx) {
+            if (!teamStats[teamIdx] || teamStats[teamIdx].fragileDebt <= 0) return;
+            teamStats[teamIdx].fragileDebt = Math.max(0, teamStats[teamIdx].fragileDebt - 1);
+            updateTeamCardsUI();
+            showAlert(`💚 Đã xóa 1 phạt ô mỏng manh cho ĐỘI ${teamIdx + 1}!`);
+        }
+
         function updateStatus() {
             updateTeamCardsUI();
+            refreshBoardInteractivity();
             const statusEl = document.getElementById('gameStatus');
             if (!gameActive) return;
             if (targetMode === 'steal') {
@@ -838,8 +899,18 @@
                 document.getElementById('questionArea').style.display = 'none';
                 document.getElementById('turnGuide').style.display = 'none';
                 isWaitingForNextTurn = false;
-                if (boardState[idx] !== null) return;
+                if (boardState[idx] !== null && !isOpponentFragileCell(idx)) return;
             } else if (document.getElementById('questionArea').style.display === 'block') {
+                return;
+            }
+
+            // Đánh chiếm Ô Mỏng Manh 💔 của đội khác!
+            if (isOpponentFragileCell(idx)) {
+                selectedCellId = idx;
+                activePreEvent = null;
+                pendingPostEvent = null;
+                attackingFragileCell = true;
+                openQuestionPanel();
                 return;
             }
 
@@ -848,6 +919,7 @@
             selectedCellId = idx;
             activePreEvent = null;
             pendingPostEvent = null;
+            attackingFragileCell = false;
 
             const chosenEvent = decideEventForMove(activeTeam, idx);
 
@@ -979,7 +1051,12 @@
 
         function openQuestionPanel() {
             const coord = cellCoord(selectedCellId);
-            document.getElementById('modalTeamTurn').innerText = `Lượt ĐỘI ${activeTeam + 1} (Chọn ô ${coord})`;
+            if (attackingFragileCell) {
+                const owner = boardState[selectedCellId];
+                document.getElementById('modalTeamTurn').innerText = `Lượt ĐỘI ${activeTeam + 1} (⚔️ Đánh chiếm ô mỏng manh ${coord} của ĐỘI ${owner + 1})`;
+            } else {
+                document.getElementById('modalTeamTurn').innerText = `Lượt ĐỘI ${activeTeam + 1} (Chọn ô ${coord})`;
+            }
 
             currentQData = drawQuestionForCell(selectedCellId);
 
@@ -1003,11 +1080,14 @@
             qArea.style.borderColor = 'var(--purple)';
             qArea.classList.toggle('bomb-mode', activePreEvent === 'bomb');
             qArea.classList.toggle('freeze-mode', activePreEvent === 'freeze');
+            qArea.classList.toggle('attack-fragile-mode', attackingFragileCell);
 
             if (activePreEvent === 'bomb') {
                 trapWarn.innerText = '💣 Ô BOM! Trả lời ĐÚNG để gỡ bom & chiếm ô — Trả lời SAI sẽ nổ bay 1 ô của đội!';
             } else if (activePreEvent === 'freeze') {
                 trapWarn.innerText = '❄️ BẪY BĂNG GIÁ! Trả lời ĐÚNG để phá băng & chiếm ô — Trả lời SAI sẽ bị đóng băng mất 1 lượt kế tiếp!';
+            } else if (attackingFragileCell) {
+                trapWarn.innerText = `💔 Ô MỎNG MANH CỦA ĐỘI ${boardState[selectedCellId] + 1}! Trả lời ĐÚNG để cướp ngay ô ${coord} về cho ĐỘI ${activeTeam + 1}!`;
             }
 
             document.getElementById('modalCancelBtn').style.display = activePreEvent ? 'none' : 'inline-block';
@@ -1019,25 +1099,40 @@
             const qArea = document.getElementById('questionArea');
             const feedback = document.getElementById('modalFeedback');
             document.getElementById('modalCancelBtn').style.display = 'none';
-            qArea.classList.remove('bomb-mode', 'freeze-mode');
+            qArea.classList.remove('bomb-mode', 'freeze-mode', 'attack-fragile-mode');
 
             const preEvt = activePreEvent;
             const postEvt = pendingPostEvent;
+            const wasAttackingFragile = attackingFragileCell;
             activePreEvent = null;
             pendingPostEvent = null;
+            attackingFragileCell = false;
             cancelledInThisTurn = false;
 
             if (isCorrect) {
                 btnEl.style.borderColor = 'var(--green)';
                 btnEl.style.background = '#eafaf1';
                 feedback.style.color = 'var(--green)';
-                if (preEvt === 'bomb') feedback.innerText = "🧯 GỠ BOM THÀNH CÔNG! CHÍNH XÁC!";
+                if (wasAttackingFragile) feedback.innerText = "⚔️ CHIẾM Ô MỎNG MANH THÀNH CÔNG!";
+                else if (preEvt === 'bomb') feedback.innerText = "🧯 GỠ BOM THÀNH CÔNG! CHÍNH XÁC!";
                 else if (preEvt === 'freeze') feedback.innerText = "🔥 PHÁ BĂNG THÀNH CÔNG! CHÍNH XÁC!";
                 else feedback.innerText = "🎉 CHÍNH XÁC!";
                 qArea.style.background = '#eafaf1';
                 qArea.style.borderColor = 'var(--green)';
 
-                resolveCorrectClaim(selectedCellId, preEvt, postEvt);
+                if (wasAttackingFragile) {
+                    const prevOwner = boardState[selectedCellId];
+                    playSfx('steal');
+                    const won = placeTeamMark(selectedCellId, activeTeam, false, true);
+                    showAlert(`⚔️ ĐỘI ${activeTeam + 1} vừa chiếm thành công ô mỏng manh ${cellCoord(selectedCellId)} của ĐỘI ${prevOwner + 1}!`);
+                    if (!won && !checkDrawCondition()) {
+                        recordQuietTurn(activeTeam);
+                        advanceTurn();
+                    }
+                    finishQuestionScroll();
+                } else {
+                    resolveCorrectClaim(selectedCellId, preEvt, postEvt);
+                }
             } else {
                 btnEl.style.borderColor = 'var(--coral)';
                 btnEl.style.background = '#ffe6e0';
@@ -1072,7 +1167,9 @@
                     });
                 } else {
                     recordQuietTurn(activeTeam);
-                    feedback.innerText = "❌ SAI RỒI! Mất lượt.";
+                    feedback.innerText = wasAttackingFragile
+                        ? "❌ SAI RỒI! Chưa chiếm được ô mỏng manh — mất lượt."
+                        : "❌ SAI RỒI! Mất lượt.";
                     playSfx('wrong');
                     advanceTurn();
                     finishQuestionScroll();
@@ -1088,10 +1185,11 @@
                 cellEl.classList.add('cell-penalty');
                 setTimeout(() => {
                     boardState[victim] = null;
+                    fragileCells.delete(victim);
                     cellEl.innerText = "";
                     cellEl.className = 'caro-cell';
-                    cellEl.disabled = !gameActive || !!targetMode;
                     updateTeamCardsUI();
+                    refreshBoardInteractivity();
                 }, 950);
                 showSecretPopup({
                     icon: '💥',
@@ -1312,10 +1410,11 @@
                     playSfx('lightning');
                     setTimeout(() => {
                         boardState[targetCell] = null;
+                        fragileCells.delete(targetCell);
                         cellEl.innerText = "";
                         cellEl.className = 'caro-cell';
-                        cellEl.disabled = !gameActive || !!targetMode;
                         updateTeamCardsUI();
+                        refreshBoardInteractivity();
                     }, 950);
                     showSecretPopup({
                         icon: '🌩️',
@@ -1341,6 +1440,8 @@
                     const oppTeam = oppInfo.teamId;
 
                     // Thực hiện hoán đổi
+                    fragileCells.delete(myPick);
+                    fragileCells.delete(oppPick);
                     boardState[myPick] = oppTeam;
                     boardState[oppPick] = activeTeam;
                     renderSwappedCell(myPick, oppTeam);
@@ -1390,7 +1491,7 @@
                     const safeEmpties = empties.filter(pos => !wouldWinIfPlaced(pos, recipient));
                     const giftPool = safeEmpties.length > 0 ? safeEmpties : empties;
                     const giftIdx = giftPool[Math.floor(Math.random() * giftPool.length)];
-                    const recWon = placeTeamMark(giftIdx, recipient, false);
+                    const recWon = placeTeamMark(giftIdx, recipient, false, false);
                     if (!recWon) {
                         playSfx('gift');
                         showSecretPopup({
@@ -1461,15 +1562,24 @@
             document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
-        function placeTeamMark(idx, teamIdx, withShield) {
+        function placeTeamMark(idx, teamIdx, withShield, consumeFragileDebt = true) {
             boardState[idx] = teamIdx;
+            shieldedCells.delete(idx);
+            fragileCells.delete(idx);
+
             const cell = document.getElementById(`c-${idx}`);
             cell.className = `caro-cell t-${teamIdx} cell-pop`;
             cell.innerText = teamSymbols[teamIdx];
             cell.disabled = true;
+
             if (withShield) {
                 shieldedCells.add(idx);
                 cell.classList.add('cell-shield');
+            } else if (consumeFragileDebt && teamStats[teamIdx] && teamStats[teamIdx].fragileDebt > 0) {
+                teamStats[teamIdx].fragileDebt -= 1;
+                fragileCells.add(idx);
+                cell.classList.add('cell-fragile');
+                showAlert(`💔 Ô ${cellCoord(idx)} của ĐỘI ${teamIdx + 1} là Ô MỎNG MANH — các đội khác có thể bấm chiếm!`);
             }
             updateTeamCardsUI();
 
@@ -1478,6 +1588,7 @@
                 declareWinner(teamIdx, winningCells);
                 return true;
             }
+            refreshBoardInteractivity();
             return false;
         }
 
@@ -1511,8 +1622,8 @@
             for (let i = 0; i < TOTAL_CELLS; i++) {
                 const cell = document.getElementById(`c-${i}`);
                 cell.classList.remove('cell-targetable');
-                cell.disabled = (boardState[i] !== null || !gameActive);
             }
+            refreshBoardInteractivity();
         }
 
         function executeTargetAction(targetIdx) {
@@ -1550,10 +1661,11 @@
                     : `🔨 ĐỘI ${activeTeam + 1} vừa đập tan ô ${cellCoord(targetIdx)} của ĐỘI ${val + 1}!`);
                 setTimeout(() => {
                     boardState[targetIdx] = null;
+                    fragileCells.delete(targetIdx);
                     cellEl.innerText = "";
                     cellEl.className = 'caro-cell';
-                    cellEl.disabled = !gameActive || !!targetMode;
                     updateTeamCardsUI();
+                    refreshBoardInteractivity();
                 }, 950);
                 advanceTurn();
             }
@@ -1596,7 +1708,9 @@
         function cancelQuestion() {
             if (activePreEvent) return;
             pendingPostEvent = null;
+            attackingFragileCell = false;
             cancelledInThisTurn = true;
+            document.getElementById('questionArea').classList.remove('attack-fragile-mode');
             document.getElementById('questionArea').style.display = 'none';
             document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
             if (currentQData) {
@@ -1644,15 +1758,19 @@
                     setTimeout(() => {
                         boardState[randomCell] = null;
                         shieldedCells.delete(randomCell);
+                        fragileCells.delete(randomCell);
                         cellEl.innerText = "";
                         cellEl.className = 'caro-cell';
-                        cellEl.disabled = !gameActive || !!targetMode;
                         updateTeamCardsUI();
+                        refreshBoardInteractivity();
                     }, 950);
-                    showAlert(`🚨 ĐỘI ${teamIdx + 1} bị trừ ô ${cellCoord(randomCell)}!`);
-                }, 350);
+                    showAlert(`🚨 ĐỘI ${teamIdx + 1} mất trật tự → bị trừ ô ${cellCoord(randomCell)}!`);
+                }, 300);
             } else {
-                setTimeout(() => showAlert(`🚨 ĐỘI ${teamIdx + 1} bị cảnh cáo!`), 350);
+                teamStats[teamIdx].fragileDebt = (teamStats[teamIdx].fragileDebt || 0) + 1;
+                updateTeamCardsUI();
+                playSfx('wrong');
+                showAlert(`💔 ĐỘI ${teamIdx + 1} chưa có ô cờ → bị phạt ${teamStats[teamIdx].fragileDebt} ô mỏng manh (dễ bị đội khác chiếm)!`);
             }
         }
     </script>
