@@ -28,6 +28,8 @@ games/
 │   └── style.css              # Giao diện dùng chung cho toàn bộ các mini-game trong games/
 ├── caro-3x3/
 │   └── index.html             # Cờ Caro Trí Tuệ (trắc nghiệm chiếm ô)
+├── co-ca-ngua/
+│   └── index.html             # Cờ Cá Ngựa Đấu Trí (đường đua 24 ô, tung xúc xắc, đá ngựa về chuồng)
 ├── go-phim-tiep-suc/
 │   └── index.html             # Gõ Phím Tiếp Sức (tốc độ nhập từ/chuỗi ký tự)
 └── lat-the-gacha/
