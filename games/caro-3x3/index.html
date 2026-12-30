@@ -129,6 +129,22 @@
         .secret-desc { font-size: 1.25rem; font-weight: 700; color: #26354d; margin: 0 0 24px; line-height: 1.5; white-space: pre-line; }
         .secret-confirm-btn { font-size: 1.2rem; padding: 14px 32px; min-width: 240px; }
 
+        /* MODAL NHẬT KÝ VÁN CHƠI */
+        .log-overlay { position: fixed; inset: 0; background: rgba(23, 35, 60, 0.78); display: flex; align-items: center; justify-content: center; z-index: 9600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; padding: 18px; }
+        .log-overlay.show { opacity: 1; pointer-events: auto; }
+        .log-card { position: relative; background: #fffdf7; border: 5px solid var(--ink); border-radius: 24px; padding: 24px 26px; max-width: 820px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
+        .log-title { font-size: 1.5rem; font-weight: 900; color: var(--purple); margin: 0 0 12px; padding-right: 44px; }
+        .log-summary-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.92rem; }
+        .log-summary-table th, .log-summary-table td { border: 2px solid #dbe4f0; padding: 6px 8px; text-align: center; font-weight: 800; }
+        .log-summary-table th { background: #eef4ff; color: var(--ink); }
+        .log-list { flex: 1; overflow-y: auto; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px 14px; font-size: 0.92rem; line-height: 1.55; text-align: left; font-family: ui-monospace, Consolas, monospace; min-height: 180px; max-height: 46vh; }
+        .log-entry { padding: 4px 0; border-bottom: 1px dashed #e2e8f0; color: #1e293b; }
+        .log-entry:last-child { border-bottom: 0; }
+        .log-entry.is-event { font-weight: 800; color: #5b21b6; }
+        .log-entry.is-trap { font-weight: 800; color: #be123c; }
+        .log-entry.is-win { font-weight: 900; color: #15803d; background: #dcfce7; padding: 6px 8px; border-radius: 8px; }
+        .log-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+
         #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9800; }
     </style>
     <script src="../../shared/js/prevent-reload.js"></script>
@@ -152,12 +168,30 @@
         </div>
     </div>
 
+    <!-- Modal Nhật Ký Ván Chơi (Theo dõi & Kiểm tra cân bằng Event) -->
+    <div id="logOverlay" class="log-overlay" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+        <div class="log-card">
+            <button type="button" class="secret-close-x" onclick="closeMatchLog()" title="Đóng nhật ký (Esc)">✖</button>
+            <h3 id="logTitle" class="log-title">📜 NHẬT KÝ VÁN CHƠI &amp; THỐNG KÊ SỰ KIỆN</h3>
+            <div id="logSummaryWrap" style="overflow-x: auto;"></div>
+            <div id="logListWrap" class="log-list"></div>
+            <div class="log-actions">
+                <button type="button" class="btn teal" style="padding: 9px 16px; font-size: 0.95rem; box-shadow: none;" onclick="copyMatchLog()">📋 Copy nhật ký</button>
+                <button type="button" class="btn yellow" style="padding: 9px 16px; font-size: 0.95rem; box-shadow: none;" onclick="downloadMatchLog()">💾 Tải file .txt</button>
+                <button type="button" class="btn gray" style="padding: 9px 16px; font-size: 0.95rem; box-shadow: none;" onclick="closeMatchLog()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
     <div class="app-shell" style="padding-top: 0;">
         <div id="screen-setup" class="screen active">
             <div class="panel center">
                 <div class="setup-top-row">
                     <div class="setup-brand-pill"><span>⭕</span><span>CỜ CARO TRÍ TUỆ 10×10</span></div>
-                    <a href="../index.html" class="btn gray" style="padding: 8px 15px; font-size: 0.95rem; box-shadow: none;">⬅ Trang chủ Hub</a>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button id="lastLogBtn" type="button" class="btn yellow" style="display: none; padding: 8px 14px; font-size: 0.92rem; box-shadow: none;" onclick="openMatchLog(true)">📜 Nhật ký ván trước</button>
+                        <a href="../index.html" class="btn gray" style="padding: 8px 15px; font-size: 0.95rem; box-shadow: none;">⬅ Trang chủ Hub</a>
+                    </div>
                 </div>
                 <h2 style="font-size: 2.2rem; margin: 6px 0 18px; color: var(--purple);">CÀI ĐẶT BÀN CỜ</h2>
                 <div id="data-success-alert" style="display: none; background: #eafaf1; border: 2px solid var(--green); padding: 15px; border-radius: 12px; margin-bottom: 20px; font-weight: 800; color: var(--green);">
@@ -227,6 +261,7 @@
                     <div id="teamsListWrapper"></div>
                     <div class="sidebar-footer">
                         <button class="btn orange" style="width: 100%; box-shadow: none; padding: 10px 14px; font-size: 1rem;" onclick="if(window.allowPageReload)window.allowPageReload();location.reload()">🔄 Chơi ván mới</button>
+                        <button type="button" class="btn yellow" style="width: 100%; box-shadow: none; padding: 9px 14px; font-size: 0.92rem;" onclick="openMatchLog(false)">📜 Nhật ký ván chơi</button>
                         <a href="../index.html" class="btn gray" style="width: 100%; box-shadow: none; padding: 9px 14px; font-size: 0.95rem;">⬅ Trang chủ Hub</a>
                     </div>
                 </aside>
@@ -260,10 +295,20 @@
                     { q: "Thủ đô của Việt Nam là gì?", correctAnswer: "Hà Nội", wrongAnswers: ["TP.HCM", "Đà Nẵng", "Huế"] }
                 ];
             }
+            try {
+                if (localStorage.getItem(MATCH_LOG_STORAGE_KEY)) {
+                    document.getElementById('lastLogBtn').style.display = 'inline-block';
+                }
+            } catch (e) {}
         };
 
-        // Phím Esc hoặc Enter để đóng pop-up sự kiện tiện lợi trên máy chiếu
+        // Phím Esc hoặc Enter để đóng pop-up sự kiện / nhật ký tiện lợi trên máy chiếu
         document.addEventListener('keydown', (e) => {
+            if (isLogModalOpen && e.key === 'Escape') {
+                e.preventDefault();
+                closeMatchLog();
+                return;
+            }
             if (!isSecretPopupOpen) return;
             if (e.key === 'Escape' || e.key === 'Enter') {
                 e.preventDefault();
@@ -434,11 +479,33 @@
         let lastShownQuestionText = null;
         let cancelledInThisTurn = false;
 
-        // Telemetry cân bằng game (Smart Event Director)
-        let teamStats = [];            // [{ luckScore, badStreak, frozen, turnsSinceEvent, bonusTurn }]
-        let recentEvents = [];         // Lưu 3 sự kiện gần nhất để tránh lặp nhàm chán
-        let turnsWithoutEvent = 0;
+        // Telemetry cân bằng game (Smart Event Director) & Nhật ký ván chơi
+        const MATCH_LOG_STORAGE_KEY = 'bgtieu_hoc_caro_last_match_log';
+        const EVENT_META = {
+            free:      { name: '⭐ Ô Quà Tặng',       cat: 'buff' },
+            double:    { name: '⚡ Nhân Đôi Lượt',    cat: 'buff' },
+            clone:     { name: '🌱 Phép Nhân Bản',    cat: 'buff' },
+            shield:    { name: '🛡️ Ô Khiên Vàng',     cat: 'buff' },
+            steal:     { name: '🧲 Nam Châm Cướp Ô',  cat: 'buff' },
+            hammer:    { name: '🔨 Búa Thần Phá Ô',   cat: 'buff' },
+            lightning: { name: '🌩️ Sấm Sét Kìm Hãm',  cat: 'buff' },
+            rainbow:   { name: '🌈 Phép Màu Lật Kèo', cat: 'buff' },
+            tornado:   { name: '🌪️ Lốc Xoáy',         cat: 'twist' },
+            swap:      { name: '🔀 Hoán Đổi Vị Trí',  cat: 'twist' },
+            charity:   { name: '🎁 Mưa Quà Tặng',     cat: 'twist' },
+            bomb:      { name: '💣 Bom Gỡ Mìn',       cat: 'trap' },
+            freeze:    { name: '❄️ Bẫy Băng Giá',     cat: 'trap' },
+            rock:      { name: '🪨 Bẫy Đá Tảng',      cat: 'trap' }
+        };
+
+        let teamStats = [];
+        let recentEvents = [];
         let totalTurnsPlayed = 0;
+        let matchLog = [];
+        let matchStartedAt = '';
+        let lastMoveStanding = 'EVEN';
+        let isLogModalOpen = false;
+        let viewingSavedLog = false;
 
         // Pop-up giữ nguyên tới khi bấm nút tắt
         let isSecretPopupOpen = false;
@@ -463,25 +530,174 @@
             lastShownQuestionText = null;
             cancelledInThisTurn = false;
             recentEvents = [];
-            turnsWithoutEvent = 0;
             totalTurnsPlayed = 0;
+            matchLog = [];
+            lastMoveStanding = 'EVEN';
             isSecretPopupOpen = false;
             secretPopupCallback = null;
 
+            const now = new Date();
+            matchStartedAt = now.toLocaleString('vi-VN');
+
             teamStats = Array.from({ length: numTeams }, () => ({
+                ownTurns: 0,
+                ownTurnsSinceEvent: 1,
+                eventCount: 0,
+                buffCount: 0,
+                twistCount: 0,
+                trapCount: 0,
                 luckScore: 0,
                 badStreak: 0,
                 frozen: false,
-                turnsSinceEvent: 2,
                 bonusTurn: false,
                 fragileDebt: 0
             }));
+
+            addMatchLog('system', `Bắt đầu ván mới (${numTeams} đội, cần ${winCondition} ô liên tiếp, ${masterQuestionBank.length} câu hỏi).`);
 
             activeBank = shuffle(masterQuestionBank);
             setupTeamsUI();
             initCaroBoard();
             document.getElementById('screen-setup').classList.remove('active');
             document.getElementById('screen-game').classList.add('active');
+        }
+
+        function persistMatchLog() {
+            try {
+                const snapshot = {
+                    startedAt: matchStartedAt,
+                    numTeams,
+                    winCondition,
+                    teams: teamStats.map((s, i) => ({
+                        team: i + 1,
+                        symbol: teamSymbols[i],
+                        cells: getTeamCellCount(i),
+                        ownTurns: s.ownTurns,
+                        eventCount: s.eventCount,
+                        buffCount: s.buffCount,
+                        twistCount: s.twistCount,
+                        trapCount: s.trapCount,
+                        luckScore: Number(s.luckScore.toFixed(1))
+                    })),
+                    entries: matchLog
+                };
+                localStorage.setItem(MATCH_LOG_STORAGE_KEY, JSON.stringify(snapshot));
+            } catch (e) {}
+        }
+
+        function addMatchLog(type, text) {
+            const step = matchLog.length + 1;
+            const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const entry = { step, time: timeStr, type, text };
+            matchLog.push(entry);
+            console.log(`[Caro #${step} ${timeStr}] ${text}`);
+            persistMatchLog();
+        }
+
+        function getLogSnapshot(useSaved) {
+            if (useSaved) {
+                try {
+                    const raw = localStorage.getItem(MATCH_LOG_STORAGE_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+            }
+            return {
+                startedAt: matchStartedAt || new Date().toLocaleString('vi-VN'),
+                numTeams: numTeams || teamStats.length,
+                winCondition: winCondition || 5,
+                teams: teamStats.map((s, i) => ({
+                    team: i + 1,
+                    symbol: teamSymbols[i],
+                    cells: getTeamCellCount(i),
+                    ownTurns: s.ownTurns,
+                    eventCount: s.eventCount,
+                    buffCount: s.buffCount,
+                    twistCount: s.twistCount,
+                    trapCount: s.trapCount,
+                    luckScore: Number(s.luckScore.toFixed(1))
+                })),
+                entries: matchLog
+            };
+        }
+
+        function openMatchLog(useSaved = false) {
+            viewingSavedLog = useSaved;
+            const snap = getLogSnapshot(useSaved);
+            const summaryWrap = document.getElementById('logSummaryWrap');
+            const listWrap = document.getElementById('logListWrap');
+
+            let tableHtml = `<table class="log-summary-table"><thead><tr>
+                <th>Đội</th><th>Số ô</th><th>Lượt đi</th><th>Tổng Event</th><th>🎁 Kho báu</th><th>🎭 Biến số</th><th>💣 Bẫy</th><th>Điểm may</th>
+            </tr></thead><tbody>`;
+            (snap.teams || []).forEach((t, idx) => {
+                tableHtml += `<tr>
+                    <td class="t-${idx}">ĐỘI ${t.team} (${t.symbol})</td>
+                    <td>${t.cells}</td><td>${t.ownTurns}</td><td><strong>${t.eventCount}</strong></td>
+                    <td style="color:#0f766e;">${t.buffCount}</td>
+                    <td style="color:#6d28d9;">${t.twistCount}</td>
+                    <td style="color:#be123c;">${t.trapCount}</td>
+                    <td>${t.luckScore}</td>
+                </tr>`;
+            });
+            tableHtml += `</tbody></table>`;
+            summaryWrap.innerHTML = tableHtml;
+
+            if (!snap.entries || snap.entries.length === 0) {
+                listWrap.innerHTML = '<div class="log-entry">Chưa có nước đi nào được ghi nhận.</div>';
+            } else {
+                listWrap.innerHTML = snap.entries.map(e => {
+                    const cls = e.type === 'win' ? 'is-win' : (e.type === 'trap' ? 'is-trap' : (e.type === 'event' ? 'is-event' : ''));
+                    return `<div class="log-entry ${cls}">[${e.time}] #${e.step} · ${e.text}</div>`;
+                }).join('');
+                listWrap.scrollTop = listWrap.scrollHeight;
+            }
+
+            isLogModalOpen = true;
+            document.getElementById('logOverlay').classList.add('show');
+        }
+
+        function closeMatchLog() {
+            isLogModalOpen = false;
+            document.getElementById('logOverlay').classList.remove('show');
+        }
+
+        function formatMatchLogText(snap) {
+            const lines = [
+                `=== NHẬT KÝ VÁN CỜ CARO 10x10 (${snap.startedAt}) ===`,
+                `Cấu hình: ${snap.numTeams} đội | Cần ${snap.winCondition} ô liên tiếp`,
+                '',
+                '--- THỐNG KÊ SỰ KIỆN THEO ĐỘI ---'
+            ];
+            (snap.teams || []).forEach(t => {
+                lines.push(`Đội ${t.team} (${t.symbol}): ${t.cells} ô | ${t.ownTurns} lượt | Tổng ${t.eventCount} event (Kho báu: ${t.buffCount}, Biến số: ${t.twistCount}, Bẫy: ${t.trapCount}) | Điểm may: ${t.luckScore}`);
+            });
+            lines.push('', '--- CHI TIẾT TỪNG LƯỢT ---');
+            (snap.entries || []).forEach(e => lines.push(`[${e.time}] #${e.step} ${e.text}`));
+            return lines.join('\r\n');
+        }
+
+        function copyMatchLog() {
+            const txt = formatMatchLogText(getLogSnapshot(viewingSavedLog));
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => showAlert('📋 Đã copy nhật ký ván chơi vào bộ nhớ tạm!')).catch(() => downloadMatchLog());
+            } else {
+                downloadMatchLog();
+            }
+        }
+
+        function downloadMatchLog() {
+            const txt = '\uFEFF' + formatMatchLogText(getLogSnapshot(viewingSavedLog));
+            const blob = new Blob([txt], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            a.href = url;
+            a.download = `NhatKy_Caro_${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}h${pad(now.getMinutes())}p.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
 
         // ================= PHÂN TÍCH THẾ CỜ & QUYẾT ĐỊNH SỰ KIỆN THÔNG MINH =================
@@ -518,16 +734,21 @@
                 const power = maxRun * 3 + cells;
                 teams.push({ id: i, cells, maxRun, power });
             }
-            const sorted = [...teams].sort((a, b) => b.power - a.power);
+            // Xáo trộn trước khi sort để khi các đội hòa nhau KHÔNG bị thiên vị Đội 1 đứng đầu hay Đội cuối đứng bét!
+            const sorted = shuffle(teams).sort((a, b) => b.power - a.power);
             const leader = sorted[0];
             const trailer = sorted[sorted.length - 1];
             const me = teams[forTeam];
-            const otherThreat = teams.some(t => t.id !== forTeam && t.maxRun >= winCondition - 1);
+            const others = teams.filter(t => t.id !== forTeam);
+            const maxOtherPower = others.length ? Math.max(...others.map(t => t.power)) : 0;
+            const minCells = Math.min(...teams.map(t => t.cells));
+            const otherThreat = others.some(t => t.maxRun >= winCondition - 1);
+            const st = teamStats[forTeam];
 
             let standing = 'EVEN';
-            if (me.maxRun >= winCondition - 1 || (me.id === leader.id && leader.power - trailer.power >= 2 && totalTurnsPlayed >= numTeams)) {
+            if (me.maxRun >= winCondition - 1 || (st.ownTurns >= 2 && me.cells >= minCells + 2 && me.power >= maxOtherPower + 3)) {
                 standing = 'LEADING';
-            } else if (leader.power - me.power >= 2 || teamStats[forTeam].luckScore <= -2 || teamStats[forTeam].badStreak >= 1) {
+            } else if (leader.power - me.power >= 4 || st.luckScore <= -1.5 || st.badStreak >= 1) {
                 standing = 'TRAILING';
             }
 
@@ -604,27 +825,41 @@
             return null;
         }
 
-        // BỘ NÃO ĐIỀU PHỐI EVENT CÂN BẰNG THEO NƯỚC CỜ HIỆN TẠI
+        // BỘ NÃO ĐIỀU PHỐI EVENT CÔNG BẰNG & CÂN BẰNG THEO NƯỚC CỜ HIỆN TẠI
         function decideEventForMove(teamIdx, cellIdx) {
             const st = teamStats[teamIdx];
+            const info = getBoardAnalytics(teamIdx);
+            lastMoveStanding = info.standing;
 
-            // Đang đi lượt thưởng (từ Nhân Đôi / Phép Màu) thì không chồng thêm event nữa
+            // 1. Đang đi lượt thưởng (Nhân Đôi / Phép Màu) -> không chồng thêm event
             if (st.bonusTurn) return null;
 
-            const info = getBoardAnalytics(teamIdx);
-            const occupiedCount = boardState.filter(v => v !== null).length;
+            // 2. QUOTA CÔNG BẰNG SỐ LƯỢNG EVENT GIỮA TẤT CẢ CÁC ĐỘI
+            const minEvents = Math.min(...teamStats.map(s => s.eventCount));
+            const maxEvents = Math.max(...teamStats.map(s => s.eventCount));
+            const minTraps = Math.min(...teamStats.map(s => s.trapCount));
+            const eventGap = st.eventCount - minEvents;
 
-            // Xác suất xuất hiện sự kiện linh hoạt theo nhịp trận
-            let triggerChance = 0.36;
-            if (occupiedCount < Math.min(numTeams, 3)) triggerChance = 0.16;
-            if (turnsWithoutEvent >= 3) triggerChance = 0.62;
-            if (turnsWithoutEvent >= 5) triggerChance = 0.85;
-            if (info.standing === 'TRAILING' && st.luckScore <= -2) triggerChance = Math.max(triggerChance, 0.58);
-            if (st.turnsSinceEvent === 0) triggerChance *= 0.45; // giảm lặp trên cùng 1 đội
+            // Cấm tuyệt đối 1 đội ăn vượt quá 2 event so với đội ít event nhất
+            if (eventGap >= 2) return null;
+            // Cooldown 1 lượt của CHÍNH đội đó (không bao giờ ra event 2 lượt liên tiếp cho cùng 1 đội)
+            if (st.ownTurnsSinceEvent === 0) return null;
+
+            // Xác suất công bằng theo lượt của TỪNG đội (loại bỏ hoàn toàn lỗi đồng bộ nhịp với Đội 1!)
+            let triggerChance = st.ownTurns === 0 ? 0.28 : 0.36;
+            if (eventGap === 1) {
+                triggerChance = 0.12; // Đang nhiều hơn đội ít nhất 1 event -> giảm mạnh để nhường đội khác
+            } else if (maxEvents > minEvents) {
+                // Đang nằm nhóm ít event nhất -> tăng mạnh để bắt kịp ngay!
+                triggerChance = Math.min(0.88, 0.58 + (maxEvents - minEvents) * 0.18);
+            }
+            // Pity theo lượt riêng của chính đội này (không bị lệch theo số đội)
+            if (st.ownTurnsSinceEvent >= 2) triggerChance = Math.max(triggerChance, 0.68);
+            if (st.ownTurnsSinceEvent >= 3) triggerChance = Math.max(triggerChance, 0.90);
 
             if (Math.random() > triggerChance) return null;
 
-            // Kiểm tra điều kiện khả thi trên bàn cờ hiện tại
+            // 3. Kiểm tra điều kiện khả thi & khóa chống dồn xui tuyệt đối
             const myVuln = getVulnerableCellsOf(teamIdx);
             const oppStealable = getOpponentStealableCells(teamIdx);
             const hammerTargets = getHammerTargets(teamIdx);
@@ -632,15 +867,16 @@
             const emptyNeighbors = getEmptyNeighbors(cellIdx);
             const charityTarget = getTrailingRecipient(teamIdx);
             const emptyOtherCount = boardState.filter((v, i) => v === null && i !== cellIdx).length;
+
             const protectFromBadLuck = (info.standing === 'TRAILING' || st.badStreak >= 1 || st.luckScore <= -1.5);
+            // Không bao giờ ra bẫy ở vòng 1, không ra bẫy cho đội đã dính nhiều bẫy hơn đội khác hoặc bẫy > kho báu!
+            const allowTrap = !protectFromBadLuck && st.ownTurns >= 1 && st.trapCount <= minTraps && st.trapCount <= st.buffCount;
 
             const hasFragileDebt = st.fragileDebt > 0;
             const candidates = [];
             const add = (id, weight) => {
                 if (weight <= 0) return;
-                // Khi đang bị phạt ô mỏng manh thì tạm tắt miễn phí/khiên/cầu vồng để án phạt có tác dụng
                 if (hasFragileDebt && (id === 'free' || id === 'shield' || id === 'rainbow')) return;
-                // Tránh lặp các event vừa xuất hiện gần đây
                 const recentPenalty = recentEvents.includes(id) ? 0.25 : 1;
                 candidates.push({ id, w: weight * recentPenalty });
             };
@@ -657,54 +893,68 @@
                 if (st.luckScore <= -2 || info.leader.power - info.me.power >= 4) add('rainbow', 16);
                 if (myVuln.length > 0 && leadVictim) add('swap', 8);
             } else if (info.standing === 'LEADING') {
-                // ĐỘI ĐANG DẪN ĐẦU / SẮP THẮNG: ưu tiên bẫy thử thách & biến số cân bằng (vẫn gỡ được nếu thuộc bài!)
-                if (myVuln.length > 0) add('bomb', 22);
-                if (totalTurnsPlayed >= numTeams) add('freeze', 18);
-                if (emptyOtherCount >= 3) add('rock', 12);
-                if (emptyOtherCount >= 2) add('tornado', 15);
-                if (charityTarget !== null && emptyOtherCount >= 2) add('charity', 16);
-                add('shield', 8);
-                if (hammerTargets.length > 0) add('hammer', 6);
+                // ĐỘI THỰC SỰ DẪN ĐẦU / SẮP THẮNG: cân bằng thử thách (55%) và hiệu ứng vui/bảo vệ (45%)
+                if (allowTrap && myVuln.length > 0) add('bomb', 16);
+                if (allowTrap && st.ownTurns >= 2) add('freeze', 12);
+                if (allowTrap && emptyOtherCount >= 3) add('rock', 8);
+                if (allowTrap && emptyOtherCount >= 2) add('tornado', 10);
+                if (charityTarget !== null && emptyOtherCount >= 2) add('charity', 14);
+                add('shield', 12);
+                if (hammerTargets.length > 0) add('hammer', 10);
+                if (myVuln.length > 0 && oppStealable.length > 0) add('swap', 8);
             } else {
-                // THẾ CỜ CÂN BẰNG: pha trộn vui nhộn cả Kho báu, Biến số và Bẫy nhẹ
-                if (!cancelledInThisTurn) add('free', 10);
-                add('double', 10);
-                add('shield', 10);
+                // THẾ CỜ CÂN BẰNG: chủ yếu Kho báu + Biến số vui, chỉ pha ít Bẫy khi đủ điều kiện allowTrap
+                if (!cancelledInThisTurn) add('free', 11);
+                add('double', 11);
+                add('shield', 11);
                 if (emptyNeighbors.length > 0) add('clone', 12);
                 if (oppStealable.length > 0) add('steal', info.otherThreat ? 18 : 10);
                 if (hammerTargets.length > 0) add('hammer', info.otherThreat ? 18 : 10);
                 if (leadVictim && info.otherThreat) add('lightning', 16);
-                if (emptyOtherCount >= 2) add('tornado', 10);
-                if (myVuln.length > 0 && oppStealable.length > 0) add('swap', 10);
-                if (charityTarget !== null && emptyOtherCount >= 2) add('charity', 9);
-                if (myVuln.length > 0 && totalTurnsPlayed >= numTeams) add('bomb', 10);
-                if (totalTurnsPlayed >= numTeams + 1) add('freeze', 8);
-                if (emptyOtherCount >= 4) add('rock', 7);
+                if (myVuln.length > 0 && oppStealable.length > 0) add('swap', 9);
+                if (charityTarget !== null && emptyOtherCount >= 2) add('charity', 8);
+                if (allowTrap && emptyOtherCount >= 2) add('tornado', 7);
+                if (allowTrap && myVuln.length > 0 && st.ownTurns >= 2) add('bomb', 7);
+                if (allowTrap && st.ownTurns >= 2) add('freeze', 6);
+                if (allowTrap && emptyOtherCount >= 4) add('rock', 5);
             }
 
             return weightedPick(candidates);
         }
 
-        function recordEventUsed(eventId, teamIdx, luckDelta, isBadEvent) {
-            turnsWithoutEvent = 0;
+        function recordEventUsed(eventId, teamIdx, luckDelta, isBadEvent, note = '') {
             recentEvents.push(eventId);
             if (recentEvents.length > 3) recentEvents.shift();
 
-            for (let i = 0; i < numTeams; i++) {
-                if (i === teamIdx) teamStats[i].turnsSinceEvent = 0;
-                else teamStats[i].turnsSinceEvent++;
-            }
+            const meta = EVENT_META[eventId] || { name: eventId, cat: 'twist' };
             if (teamIdx !== null && teamStats[teamIdx]) {
-                teamStats[teamIdx].luckScore += luckDelta;
-                if (isBadEvent) teamStats[teamIdx].badStreak += 1;
-                else if (luckDelta > 0) teamStats[teamIdx].badStreak = 0;
+                const st = teamStats[teamIdx];
+                st.ownTurnsSinceEvent = 0;
+                if (eventId !== 'rock') st.ownTurns += 1;
+                st.eventCount += 1;
+                if (meta.cat === 'buff') st.buffCount += 1;
+                else if (meta.cat === 'trap') st.trapCount += 1;
+                else st.twistCount += 1;
+
+                st.luckScore += luckDelta;
+                if (isBadEvent) st.badStreak += 1;
+                else if (luckDelta > 0) st.badStreak = 0;
             }
+            const coordStr = selectedCellId !== null ? `Ô ${cellCoord(selectedCellId)}` : '';
+            addMatchLog(
+                meta.cat === 'trap' ? 'trap' : 'event',
+                `ĐỘI ${teamIdx + 1} | ${coordStr} | Thế cờ: ${lastMoveStanding} | ${meta.name}${note ? ' — ' + note : ''}`
+            );
         }
 
-        function recordQuietTurn(teamIdx) {
-            turnsWithoutEvent++;
-            for (let i = 0; i < numTeams; i++) teamStats[i].turnsSinceEvent++;
-            if (teamStats[teamIdx]) teamStats[teamIdx].bonusTurn = false;
+        function recordQuietTurn(teamIdx, outcomeText = '') {
+            if (teamStats[teamIdx]) {
+                teamStats[teamIdx].ownTurns += 1;
+                teamStats[teamIdx].ownTurnsSinceEvent += 1;
+                teamStats[teamIdx].bonusTurn = false;
+            }
+            const coordStr = selectedCellId !== null ? `Ô ${cellCoord(selectedCellId)}` : '';
+            addMatchLog('normal', `ĐỘI ${teamIdx + 1} | ${coordStr} | Thế cờ: ${lastMoveStanding} | Ô thường${outcomeText ? ' — ' + outcomeText : ''}`);
         }
 
         // ================= GIAO DIỆN ĐỘI & BÀN CỜ =================
@@ -1223,7 +1473,7 @@
                     const won = placeTeamMark(selectedCellId, activeTeam, false, true);
                     showAlert(`⚔️ ĐỘI ${activeTeam + 1} vừa chiếm thành công ô mỏng manh ${cellCoord(selectedCellId)} của ĐỘI ${prevOwner + 1}!`);
                     if (!won && !checkDrawCondition()) {
-                        recordQuietTurn(activeTeam);
+                        recordQuietTurn(activeTeam, `⚔️ Chiếm thành công ô mỏng manh của ĐỘI ${prevOwner + 1}`);
                         advanceTurn();
                     }
                     finishQuestionScroll();
@@ -1252,13 +1502,13 @@
                 qArea.style.borderColor = 'var(--coral)';
 
                 if (preEvt === 'bomb') {
-                    recordEventUsed('bomb', activeTeam, -2.5, true);
+                    recordEventUsed('bomb', activeTeam, -2.5, true, 'Trả lời SAI → Bom nổ');
                     feedback.innerText = `💥 BÙM! SAI RỒI! 👉 Đáp án đúng: ${correctAnswerSummary}`;
                     playSfx('bomb');
                     shakeBoard();
                     triggerBombPenalty(activeTeam, correctAnswerSummary);
                 } else if (preEvt === 'freeze') {
-                    recordEventUsed('freeze', activeTeam, -2.2, true);
+                    recordEventUsed('freeze', activeTeam, -2.2, true, 'Trả lời SAI → Đóng băng');
                     teamStats[activeTeam].frozen = true;
                     updateTeamCardsUI();
                     feedback.innerText = `❄️ SAI RỒI! ĐỘI BỊ ĐÓNG BĂNG! 👉 Đáp án đúng: ${correctAnswerSummary}`;
@@ -1277,7 +1527,7 @@
                         }
                     });
                 } else {
-                    recordQuietTurn(activeTeam);
+                    recordQuietTurn(activeTeam, wasAttackingFragile ? 'Đánh ô mỏng manh SAI' : 'Trả lời SAI');
                     feedback.innerText = wasAttackingFragile
                         ? `❌ SAI RỒI! Chưa chiếm được ô mỏng manh. 👉 Đáp án đúng: ${correctAnswerSummary}`
                         : `❌ SAI RỒI! Mất lượt. 👉 Đáp án đúng: ${correctAnswerSummary}`;
@@ -1630,7 +1880,7 @@
             }
 
             // Ô THƯỜNG (không có sự kiện)
-            recordQuietTurn(activeTeam);
+            recordQuietTurn(activeTeam, 'Trả lời ĐÚNG');
             playSfx('correct');
             advanceTurn();
             finishQuestionScroll();
@@ -1804,6 +2054,7 @@
             const statusEl = document.getElementById('gameStatus');
             statusEl.className = `caro-status turn-t-${teamIdx}`;
             statusEl.innerText = `🏆 ĐỘI ${teamIdx + 1} (${teamSymbols[teamIdx]}) CHIẾN THẮNG!`;
+            addMatchLog('win', `🏆 ĐỘI ${teamIdx + 1} (${teamSymbols[teamIdx]}) CHIẾN THẮNG!`);
             winningCells.forEach(i => document.getElementById(`c-${i}`).classList.add('winning-cell'));
             document.querySelectorAll('.caro-cell').forEach(c => c.disabled = true);
             playSfx('win');
@@ -1882,12 +2133,14 @@
                         refreshBoardInteractivity();
                     }, 950);
                     showAlert(`🚨 ĐỘI ${teamIdx + 1} mất trật tự → bị trừ ô ${cellCoord(randomCell)}!`);
+                    addMatchLog('trap', `🚨 Giáo viên phạt ĐỘI ${teamIdx + 1} mất trật tự → trừ ô ${cellCoord(randomCell)}`);
                 }, 300);
             } else {
                 teamStats[teamIdx].fragileDebt = (teamStats[teamIdx].fragileDebt || 0) + 1;
                 updateTeamCardsUI();
                 playSfx('wrong');
                 showAlert(`💔 ĐỘI ${teamIdx + 1} chưa có ô cờ → bị phạt ${teamStats[teamIdx].fragileDebt} ô mỏng manh (dễ bị đội khác chiếm)!`);
+                addMatchLog('trap', `💔 Giáo viên phạt ĐỘI ${teamIdx + 1} mất trật tự → gắn nợ ${teamStats[teamIdx].fragileDebt} ô mỏng manh`);
             }
         }
     </script>
