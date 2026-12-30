@@ -5,7 +5,7 @@ Các bài giảng Tin học khối 3 có cùng khung lớp học theo chuẩn gi
 ## Thành phần hiện có
 
 - `style.css`: Giao diện cơ sở định nghĩa theo Tiết 06 (Quicksand, màu sắc tươi sáng: `--primary: #4361ee`, `--secondary: #ffb703`, `--navy: #101b35`, `--green: #2a9d8f`, `--red: #e63946`, ...), bố cục `.main` và `.side` (cho phép menu điều khiển, thanh công cụ hoặc sidebar ẩn/hiện bằng nút Hamburger `☰` để tối ưu diện tích màn chiếu), các thẻ `.tcard`, linh kiện 4 ô `.core-slots-grid`, kho đồ cuộn ngang `.inv-scroll`, modal, toast và Kanban.
-- Tiện ích & Web Components dùng chung được hợp nhất tại gốc repo (`../../shared/js/core.js`, `../../shared/js/ui-components.js`, `../../shared/js/prevent-reload.js`, `../../shared/template.html`).
+- Tiện ích & Web Components dùng chung được hợp nhất tại gốc repo (`../../shared/js/core.js`, `../../shared/js/ui-components.js`, `../../shared/js/prevent-reload.js`, `../../shared/template.html`). Các tiết phòng máy tuân thủ đồng bộ quy chuẩn nút Hoàn tác (`↩️ Undo`) phạt `-10%` và Bộ Hiệu Lệnh Điều Hành Phòng Máy trên máy GV (xem `AGENTS.md` §1.12, §24.8 và `STANDARDS.md` §10.3, §16.8).
 
 ## Cơ chế Xuất Báo Cáo CSV & Đồng Bộ Google Drive
 

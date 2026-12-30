@@ -37,8 +37,8 @@ khoi-4/
    - `window.getClassStudents(classId, '4_1')` & `../../assets/data/students_all_2026_2027.js`.
 3. **Bộ Sinh & Chấm Tệp Office Offline (`../../shared/js/ooxml-core.js` + `../../shared/js/pptx-grader.js`):**
    - Nạp `ooxml-core.js` trước `pptx-grader.js` để dùng chung lõi ZIP/Color/XML/Dropzone (tránh lặp code với `docx-grader.js`).
-4. **Phòng máy `TeamHub` & Rà soát Slide 6–7 (100% tiết dạy):**
-   - Nạp `../../shared/js/team-hub.js` và `../../shared/js/review-export.js` để hỗ trợ chế độ máy HS tự chấm cục bộ (`Local Grade → Auto-Sync`), chiếu Bảng Live trên máy GV và rà soát TT27/SMAS ở Slide 6–7.
+4. **Phòng máy `TeamHub`, Hiệu lệnh GV & Rà soát Slide 6–7 (100% tiết dạy):**
+   - Nạp `../../shared/js/team-hub.js` và `../../shared/js/review-export.js` để hỗ trợ chế độ máy HS tự chấm cục bộ (`Local Grade → Auto-Sync`), chiếu Bảng Live trên máy GV, rà soát TT27/SMAS ở Slide 6–7 và tích hợp Bộ Hiệu Lệnh Điều Hành Phòng Máy trên máy GV (chỉ hiển thị trên máy GV, danh sách cấu hình mở theo `AGENTS.md` §24.8 / `STANDARDS.md` §16.8).
 
 ---
 
@@ -93,7 +93,7 @@ khoi-4/
 2. **Điểm Sàn 1000đ & Bố trí 2–6 Tổ linh hoạt:**
    - Điểm số khởi đầu: `STARTING_SCORE = 1000;` để chống điểm âm, duy trì tinh thần cạnh tranh lành mạnh.
    - UI có sẵn nút `[+ Thêm Tổ]` / `[- Bớt Tổ]` (hỗ trợ linh hoạt từ 2 đến 6 tổ).
-   - Có công cụ cho Giáo viên **sửa điểm / sửa chuỗi thắng (streak)** ngay tại chỗ khi lỡ tay bấm nhầm.
+   - Có công cụ cho Giáo viên **sửa điểm / sửa chuỗi thắng (streak)** ngay tại chỗ khi lỡ tay bấm nhầm, và **nút Hoàn tác (`↩️ Undo`) phạt `-10%`** (ngay trên Toast phạt + 1 nút `↩️` gọn khi có lịch sử, trả chính xác số điểm đã trừ và đồng bộ `TeamHub.recordManualOffset`).
 3. **Xếp hạng Đồng hạng Chuẩn Sư phạm (Tie-Ranking):**
    - Bằng điểm nhau $\rightarrow$ Cùng thứ hạng, cùng nhận cúp vàng 🥇 và danh hiệu `🏆 ĐỒNG QUÁN QUÂN`. Tuyệt đối không phân biệt đối xử khi bằng điểm.
 

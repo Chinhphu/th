@@ -2,7 +2,7 @@
 
 Repo GitHub Pages: `https://chinhphu.github.io/th/` (Repo `Chinhphu/th`).
 
-Tất cả chỉ thị bắt buộc, quy chuẩn kỹ thuật, khung sư phạm và kiến trúc phòng máy (`TeamHub`, `Student Shell`, `review-export.js`, `ooxml-core.js`, Phe Quỷ Khối 5...) của repo này được quy định đầy đủ và đồng bộ tại:
+Tất cả chỉ thị bắt buộc, quy chuẩn kỹ thuật, khung sư phạm và kiến trúc phòng máy (`TeamHub`, `Student Shell`, `review-export.js`, `ooxml-core.js`, nút Hoàn tác `Undo` phạt `-10%`, Bộ Hiệu Lệnh Điều Hành Phòng Máy trên máy GV, Phe Quỷ Khối 5...) của repo này được quy định đầy đủ và đồng bộ tại:
 - 👉 **[AGENTS.md](./AGENTS.md)** — Chỉ thị bắt buộc & Checklist kiểm tra dành cho AI Agent.
 - 👉 **[STANDARDS.md](./STANDARDS.md)** — Cẩm nang quy chuẩn kỹ thuật & sư phạm toàn hệ thống.
 - 👉 **[arena/README.md](./arena/README.md)** — Quy chuẩn phát triển phân khu Đấu Trường Toàn Trường (`arena/*`) và quy trình đóng sổ mùa giải.

@@ -20,6 +20,7 @@
    - 7.4 [Quy Chuẩn Tinh Lọc Giao Diện (Zero-Clutter UI Copy), Chống Lỗi Scrollbar Bóp Nghẹt Element & Bố Cục 2 Cột Tỉ Lệ Vàng (1/3 — 2/3)](#74-quy-chuẩn-tinh-lọc-giao-diện-zero-clutter-ui-copy-chống-lỗi-scrollbar-bóp-nghẹt-element--ba-cục-2-cột-tỉ-lệ-vàng-13--23)
 8. [Hệ thống Âm thanh Web Audio API (Offline Synthesizer) & Giọng đọc Tên Tổ (TTS)](#8-hệ-thống-âm-thanh-web-audio-api-offline-synthesizer--giọng-đọc-tên-tổ-tts)
    - 8.1 [Quy Chuẩn Bắt Buộc Khi Bấm Trừ Điểm: Tiếng Động Cảnh Báo + Chỉ Đọc Nhanh Tên Tổ Bằng Tiếng Anh Mặc Định (Web Speech API)](#81-quy-chuẩn-bắt-buộc-khi-bấm-trừ-điểm-tiếng-động-cảnh-báo--chỉ-đọc-nhanh-tên-tổ-bằng-tiếng-anh-mặc-định-web-speech-api)
+   - 8.2 [Âm Thanh Hiệu Lệnh Điều Hành Phòng Máy Trên Máy Giáo Viên (Teacher Classroom Signals)](#82-âm-thanh-hiệu-lệnh-điều-hành-phòng-máy-trên-máy-giáo-viên-teacher-classroom-signals)
 9. [Hệ thống Lưu trữ LocalStorage Bắt Buộc & Phục Hồi Khi Cúp Điện (Crash Recovery & Auto-Save)](#9-hệ-thống-lưu-trữ-localstorage-bắt-buộc--phục-hồi-khi-cúp-điện-crash-recovery--auto-save)
 10. [Hệ thống Điểm Khởi Đầu 1000đ, Xếp Rank Đồng Hạng & Can Thiệp Sửa Điểm/Chuỗi Dây Khi Thao Tác Nhầm](#10-hệ-thống-điểm-khởi-đầu-1000đ-xếp-rank-đồng-hạng--can-thiệp-sửa-điểmchuỗi-dây-khi-thao-tác-nhầm)
 11. [Hệ thống Quản lý Quests & Câu hỏi bằng File quests.js Duy Nhất](#11-hệ-thống-quản-lý-quests--câu-hỏi-bằng-file-questsjs-duy-nhất)
@@ -27,7 +28,7 @@
 13. [Hệ thống Dàn Dựng Bàn Phím Máy Tính Ảo Chuẩn Công Thái Học (Realistic ANSI Keyboard Layout)](#13-hệ-thống-dàn-dựng-bàn-phím-máy-tính-ảo-chuẩn-công-thái-học-realistic-ansi-keyboard-layout)
 14. [Hệ thống Chọn Lớp Đa Khối Linh Hoạt & Nạp Dữ Liệu Học Sinh Toàn Repo](#14-hệ-thống-chọn-lớp-đa-khối-linh-hoạt--nạp-dữ-liệu-học-sinh-toàn-repo)
 15. [Giao thức Cập nhật Quy chuẩn (Living Document Protocol)](#15-giao-thức-cập-nhật-quy-chuẩn-living-document-protocol)
-16. [Quy Chuẩn Phòng Máy (`TeamHub`), Chấm Local Mọi Dạng Bài (`Local Grade → Auto-Sync`), Cổng Vào (`/vao/`) & Rà Soát Slide 6–7 (`review-export.js`)](#16-quy-chuẩn-phòng-máy-teamhub-chấm-local-mọi-dạng-bài-local-grade--auto-sync-cổng-vào-vao--rà-soát-slide-67-review-exportjs)
+16. [Quy Chuẩn Phòng Máy (`TeamHub`), Chấm Local Mọi Dạng Bài (`Local Grade → Auto-Sync`), Cổng Vào (`/vao/`), Rà Soát Slide 6–7 (`review-export.js`) & Hiệu Lệnh Máy Giáo Viên](#16-quy-chuẩn-phòng-máy-teamhub-chấm-local-mọi-dạng-bài-local-grade--auto-sync-cổng-vào-vao--rà-soát-slide-67-review-exportjs)
 17. [Quy Chuẩn Riêng Môn Công Nghệ (TV-only, Không Phòng Máy)](#17-quy-chuẩn-riêng-môn-công-nghệ-tv-only-không-phòng-máy)
 
 ---
@@ -647,6 +648,13 @@ Sự khác biệt giữa các khối là **chủ đích thiết kế**, nhưng *
   }
   ```
 
+### 8.2 Âm Thanh Hiệu Lệnh Điều Hành Phòng Máy Trên Máy Giáo Viên (Teacher Classroom Signals)
+* **Mục đích:** Hỗ trợ bộ **Hiệu Lệnh Điều Hành Phòng Máy** trên máy Giáo viên (chi tiết tại Mục 16.8) giúp Thầy ra tín hiệu gọi tập trung hoặc nhắc thao tác cho cả phòng máy mà không cần lớn tiếng.
+* **Quy chuẩn kỹ thuật:**
+  1. **100% Web Audio API offline (tuyệt đối không dùng file `.mp3` ngoài):** Âm thanh hiệu lệnh được tổng hợp từ sóng âm (`sine` / `triangle`) ngay trong module dùng chung (`shared/js/sfx.js` hoặc `shared/js/teacher-signals.js`), có âm sắc **trong trẻo, vang rõ và tách biệt hoàn toàn** với tiếng đúng (`correct`), tiếng sai (`wrong`) và tiếng phạt (`penalty`) — ví dụ: chuông trường / chime 2–3 nốt cho hiệu lệnh tập trung, tiếng gõ nhịp kép cho dừng thao tác, hồi báo ngắn cho sắp hết giờ.
+  2. **Chỉ phát trên máy Giáo viên:** Tín hiệu âm thanh chỉ chạy khi Thầy chủ động bấm trên giao diện Giáo viên (`index.html`), tôn trọng nút Mute, có cơ chế chống spam khi bấm liên tiếp (hiệu lệnh mới ngắt/thay thế hiệu lệnh cũ).
+  3. **Tùy chọn giọng đọc (`ttsText`, không bắt buộc):** Nếu hiệu lệnh có cấu hình đọc nhắc qua `window.speechSynthesis`, bắt buộc gọi `speechSynthesis.cancel()` trước khi phát, bọc `try...catch` và **không được phụ thuộc** vào giọng Tiếng Việt có sẵn trên Windows — tín hiệu cốt lõi luôn là **âm thanh chuông Web Audio API + Banner/Overlay chữ cực lớn trên TV**.
+
 ---
 
 ## 9. HỆ THỐNG LƯU TRỮ LOCALSTORAGE BẮT BUỘC & PHỤC HỒI KHI CÚP ĐIỆN (CRASH RECOVERY & AUTO-SAVE)
@@ -926,13 +934,42 @@ function resetLessonSession() {
            input.onblur = finish;
        }
        ```
-  2. **Tính năng Phạt ồn 1-chạm (Noise Penalty — Trừ 10% khi mất trật tự):**
+  2. **Tính năng Phạt ồn 1-chạm (Noise Penalty — Trừ 10% khi mất trật tự) & Nút Hoàn Tác (`↩️ Undo`) Khi Bấm Nhầm:**
      * Mỗi thẻ tổ bố trí **DUY NHẤT 1 nút phạt ồn nhỏ gọn** (`🤫 -10%`).
      * Khi tổ học sinh ồn ào hoặc mất trật tự, giáo viên bấm nút này để trừ chính xác 10% trên tổng điểm hiện tại của tổ:  
        $$\text{Điểm trừ} = \text{round}(\text{Score} \times 0.1), \quad \text{Score mới} = \max(0, \text{Score} - \text{Điểm trừ})$$
      * **BẮT BUỘC có Toast + Âm thanh cảnh báo + Giọng đọc tên tổ Tiếng Anh mặc định (Mục 8.1):** Mọi thao tác bấm trừ điểm (bao gồm nút phạt ồn `🤫 -10%` và các nút trừ điểm trong game) bắt buộc kích hoạt âm thanh cảnh báo (`SFX.penalty()` / `playNoiseAlert()`), giọng đọc nhanh qua `window.speechSynthesis` (`en-US`, `rate = 1.25`) **chỉ đọc tên tổ quy đổi sang Tiếng Anh mặc định** (`"Team 1"`, `"Team 2"`, ... để chạy chuẩn trên mọi máy Windows/Chrome), và hiện thông báo Toast rõ ràng trên màn hình lớn:  
        *Ví dụ: `📢 [Tổ 1] Mất trật tự / Ồn ào: Đã bị trừ 10% (-100 Xu), điểm hiện tại còn: 900 Xu! 🤫`*  
        Giúp cả lớp tự giác nhắc nhau trật tự mà giáo viên không cần phải la rầy.
+     * **BẮT BUỘC có Cơ chế Hoàn Tác (`↩️ Undo`) Phạt `-10%` Khi Lỡ Bấm Nhầm Tổ / Bấm Đúp:**
+       * **Nguyên tắc hoàn điểm chính xác tuyệt đối (Exact Delta Restore — CẤM tính ngược `+10%`):** Mỗi lần bấm phạt `-10%`, đẩy 1 bản ghi vào ngăn xếp `STATE.penaltyUndoStack` (lưu tối thiểu 10–20 thao tác gần nhất theo LIFO, đồng bộ lưu trong `localStorage`):
+         ```javascript
+         // Khi phạt -10%
+         const deducted = Math.round(team.score * 0.1);
+         const prevScore = team.score;
+         team.score = Math.max(0, team.score - deducted);
+         STATE.penaltyUndoStack = STATE.penaltyUndoStack || [];
+         STATE.penaltyUndoStack.push({
+             teamId: team.id,
+             teamName: team.name,
+             deducted,
+             prevScore,
+             newScore: team.score,
+             logId,
+             timestamp: Date.now()
+         });
+         if (STATE.penaltyUndoStack.length > 20) STATE.penaltyUndoStack.shift();
+         ```
+         Khi Thầy bấm **Hoàn tác**, pop mục gần nhất và cộng trả **đúng `entry.deducted`** (`team.score += entry.deducted`), tuyệt đối không tính lại `round(newScore * 0.1)` (sẽ gây sai số làm tròn).
+       * **Vị trí UI tinh gọn (Zero-Clutter — KHÔNG gắn nút Undo cố định lên từng thẻ tổ):**
+         1. **Nút `↩️ Hoàn tác` đặt ngay trên Toast thông báo phạt** (giữ hiển thị ~6–8 giây ngay sau khi bấm phạt để Thầy hoàn tác 1 chạm tức thì khi lỡ tay).
+         2. **Duy nhất 1 nút `↩️` (`title="Hoàn tác lần trừ -10% gần nhất"`)** ở tiêu đề bảng điểm Sidebar hoặc thanh công cụ `📡 Bảng Đua Live` (chỉ hiện hoặc bật sáng khi `penaltyUndoStack.length > 0`, gọi `event.stopPropagation()` để không đổi lượt tổ) nhằm hoàn tác kể cả khi Toast đã ẩn hoặc khi bấm nhầm liên tiếp nhiều lần.
+       * **Đồng bộ đủ 4 tầng khi Hoàn tác:**
+         1. Cập nhật điểm tổ & gọi lại `window.calculateRankings(STATE.teams)`.
+         2. Ở chế độ Phòng máy `TeamHub`, **bắt buộc gọi `TeamHub.recordManualOffset(STATE, entry.teamName, +entry.deducted)`** để khi nạp Live không bị trừ lại phần đã hoàn tác.
+         3. Xóa hoặc đánh dấu `[Đã hoàn tác]` bản ghi phạt tương ứng (`logId`) trong nhật ký telemetry và gọi `saveSessionState()` lưu `localStorage`.
+         4. Hiện Toast xác nhận nhẹ nhàng (`↩️ Đã hoàn tác phạt -10% cho Tổ 1 (+100 Xu, còn lại: 1000 Xu).`) — **không** phát tiếng còi phạt hay đọc `"Team X"`.
+       * *(Khối 5 có Phe Quỷ: nên hỗ trợ nút Undo 1-chạm tương tự khi bấm phạt nhầm cá nhân Phe Quỷ.)*
   3. **Tự động tính toán lại và đồng bộ tức thì:**
      * Ngay khi điểm hoặc chuỗi streak được chỉnh sửa / phạt:
        1. Gọi lại `window.calculateRankings(STATE.teams)` để cập nhật lại tức thì bảng xếp hạng, huy chương 🥇🥈🥉, và danh hiệu vinh danh.
@@ -1333,7 +1370,7 @@ Mẫu CSS chuẩn:
 
 ### 16.4 Gom Logic Nạp Live & Bảo Toàn Điểm Chỉnh Tay
 * Dùng chung `TeamHub.applyLiveSubmissions(state, items, opts)` để nạp bài Live vào Bảng vàng & Nhật ký (hỗ trợ cả mô hình 4–6 Tổ lẫn 20–35 Máy).
-* Mọi thao tác phạt ồn (`-10%`) hoặc sửa điểm trực tiếp (Sidebar / Slide 7) phải gọi `TeamHub.recordManualOffset(state, teamName, delta)` để áp dụng công thức `startingScore + liveScore + manualOffset`, tuyệt đối không bị ghi đè mất điểm phạt/thưởng khi nạp Live lại.
+* Mọi thao tác phạt ồn (`-10%`), **hoàn tác phạt `-10%` (`Undo`)** hoặc sửa điểm trực tiếp (Sidebar / Slide 7) phải gọi `TeamHub.recordManualOffset(state, teamName, delta)` (`-deducted` khi phạt, `+deducted` khi hoàn tác) để áp dụng công thức `startingScore + liveScore + manualOffset`, tuyệt đối không bị ghi đè mất điểm phạt/hoàn tác/thưởng khi nạp Live lại.
 
 ### 16.5 Slide 6–7 Rà Soát TT27 / SMAS & Xuất CSV Dùng Chung (`shared/js/review-export.js`)
 * Chỉ máy Giáo viên thực hiện khâu tổng kết: **100% các tiết dạy toàn repo** nhúng `../../shared/js/review-export.js` và khởi tạo `ReviewExport.createController(...)` để quản lý thống nhất:
@@ -1378,6 +1415,43 @@ Mẫu CSS chuẩn:
   * **Khối 4:** Lưới 2 cột vừa 1 màn hình `1366×768` khi làm cùng PowerPoint toàn màn hình (không khóa `100vh`): **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp 1 trang có sẵn chữ, hình mẫu Slide thu gọn + 2–3 ý đánh số tròn tĩnh (`1, 2, 3`, cỡ `16–17px`, máy chấm tự bật ✅/❌ trực tiếp) + hướng dẫn tệp tách đôi + 1 khung thả `.pptx` chấm cục bộ & Auto-Sync (mẫu chuẩn `khoi-4/tiet-14`). Mục AI bắt lỗi: bỏ `<textarea readonly>`, bấm thẻ lệnh là chạy và hiện luôn 4 slide để bấm tìm lỗi.
   * **Khối 5:** Lưới 2 cột vừa 1 màn hình `1366×768` khi làm cùng Word toàn màn hình: **tối đa 1 bước chính duy nhất (= hoàn thành 100%)** trên tệp có sẵn văn bản (không Stepper nhiều mốc, không bắt gõ thêm, không bắt tải thêm tệp ảnh), 2–3 ý đánh số tròn tĩnh (`1, 2, 3`, cỡ `16–17px`, tách dòng ngắn, nổi bật phím tắt; máy chấm tự bật ✅/❌ trực tiếp lên từng ý) + hướng dẫn tệp tách đôi + khóa nút tải + tự chấm cục bộ & Auto-Sync ngay (mẫu chuẩn `khoi-5/tiet-14`).
 
+### 16.8 Bộ Hiệu Lệnh Điều Hành Phòng Máy Trên Máy Giáo Viên (`Teacher Classroom Signals` — Danh Sách Đang Mở)
+* **Bối cảnh thực tế phòng máy:** Khi 30–40 học sinh đang dán mắt vào màn hình máy con, gõ phím hoặc thảo luận nhóm, giáo viên nói chay thường khó kéo sự chú ý đồng loạt và rất dễ mệt giọng. Bộ **Hiệu Lệnh Điều Hành Phòng Máy** cho phép Thầy bấm **1 chạm** ngay trên máy Giáo viên để phát tín hiệu âm thanh + bật khẩu lệnh cỡ lớn lên màn chiếu TV, nhắc cả lớp nghe và làm theo tức thì.
+* **1. Phạm vi hiển thị (CHỈ TRÊN MÁY GIÁO VIÊN):**
+  * Chỉ nạp và hiển thị trên trang Giáo viên (`index.html`, đặc biệt khi dạy `Mode Phòng máy`, đồng thời dùng được ở `Mode 1 TV`).
+  * **TUYỆT ĐỐI KHÔNG** hiển thị trên máy học sinh (`hoc-sinh.html`, `role === 'team'`, `vao/index.html`).
+* **2. Kiến trúc mở theo danh sách cấu hình dùng chung (Data-Driven Registry — Chưa chốt cứng danh sách hiệu lệnh):**
+  * **Trạng thái danh sách hiệu lệnh: ĐANG MỞ** — Thầy sẽ chốt, chỉnh sửa hoặc bổ sung các hiệu lệnh cụ thể dần theo nhu cầu thực tế trên lớp.
+  * **CẤM hardcode rời rạc từng nút hiệu lệnh trong từng file `tiet-XX/index.html`.** Toàn bộ danh sách hiệu lệnh và bộ hiển thị Overlay phải được đặt tập trung trong module dùng chung ở `shared/js/` (VD: `shared/js/teacher-signals.js` kết hợp `shared/js/sfx.js`) để khi Thầy bổ sung hoặc sửa 1 hiệu lệnh, toàn bộ các tiết phòng máy tự đồng bộ.
+  * **Schema chuẩn cho mỗi mục hiệu lệnh:**
+    ```javascript
+    // Danh sách mẫu mở rộng linh hoạt (chờ Thầy chốt danh sách chính thức)
+    const TEACHER_SIGNALS = [
+      {
+        id: 'look_tv',
+        icon: '👀',
+        label: 'Nhìn lên TV',
+        subtitle: 'Các em dừng tay, hướng mắt lên TV nghe Thầy hướng dẫn nha.',
+        tone: 'info',        // 'info' | 'warn' | 'action' | 'urgent'
+        soundType: 'chime',  // Khóa âm thanh Web Audio API (100% offline)
+        ttsText: '',         // Tùy chọn; mặc định không lệ thuộc voice vi-VN
+        durationMs: 0,       // 0 = giữ tới khi Thầy đóng/Esc; >0 = tự ẩn sau ms
+        shortcut: ''         // Phím tắt tùy chọn trên máy GV
+      }
+    ];
+    ```
+  * **Các nhóm hiệu lệnh gợi ý tham khảo (chưa chốt cố định — chờ Thầy lựa chọn/thêm bớt):**
+    * *Nhóm tập trung / trật tự:* `👀 Nhìn lên TV`, `🤫 Giữ trật tự / Nghe Thầy nói`.
+    * *Nhóm thao tác máy:* `✋ Dừng tay / Bỏ tay khỏi chuột và bàn phím`, `💾 Lưu bài ngay (Ctrl + S)`.
+    * *Nhóm nhịp độ / cuối giờ:* `⏳ Sắp hết giờ`, `📤 Kiểm tra và nộp bài`, `🔌 Tắt máy, xếp ghế gọn`.
+* **3. Trải nghiệm UI/UX Zero-Clutter & Màn chiếu TV (8–10m):**
+  * **1 nút gọi gọn trên máy GV:** Bố trí **duy nhất 1 nút** (`📣 Hiệu lệnh` hoặc icon `🔔`) trên thanh điều khiển GV / Sidebar / thanh công cụ Bảng Đua Live (`TeamHub`), bấm để bật Popover/thanh chọn hiệu lệnh nhanh; tuyệt đối không trải dàn hàng nút che mất bài giảng.
+  * **Banner / Overlay cỡ lớn trên TV:** Khi kích hoạt, hiện thông báo nổi bật đọc rõ từ cự ly 8–10m (icon lớn + tiêu đề khẩu lệnh ngắn gọn, dứt khoát theo văn phong Thầy giáo trẻ miền Nam Mục 3.9 — *Hành động + Đối tượng*, không sến); hỗ trợ đóng nhanh bằng 1 chạm hoặc phím `Esc`; bấm hiệu lệnh mới sẽ thay thế mượt hiệu lệnh đang hiện (chống chồng overlay/dồn âm).
+  * **Âm thanh offline chuẩn Mục 8.2:** Dùng 100% Web Audio API synthesizer, tôn trọng Mute, không phụ thuộc `.mp3` hay mạng Internet.
+* **4. Định hướng mở rộng (Tùy chọn sau này):**
+  * Mặc định vận hành **100% cục bộ tức thì (0ms) trên máy Giáo viên + loa/TV phòng máy** (không tốn quota Google Apps Script, hoạt động cả khi mất mạng).
+  * Nhờ mỗi hiệu lệnh có `id` thống nhất, nếu sau này Thầy muốn phát đồng thời hiệu lệnh xuống màn hình máy học sinh (`hoc-sinh.html`) qua `TeamHub`, chỉ cần nối thêm kênh truyền `signalId` mà không phải viết lại giao diện.
+
 ---
 
 ## 17. QUY CHUẨN RIÊNG MÔN CÔNG NGHỆ (TV-only, Không Phòng Máy)
@@ -1406,7 +1480,7 @@ Mẫu CSS chuẩn:
 * Ở Khởi động, Khám phá, Vấn đáp, Chốt bài và Game đều có ô chọn học sinh + nút Gacha `🎲`.
 * Phát biểu tự do chỉ ghi nhật ký TT27 cá nhân, không cộng/trừ điểm tổ.
 * Điểm thi đua chính thức bắt đầu 1000 Xu/tổ, hỗ trợ 2–6 tổ.
-* Dùng sửa điểm inline `<input type="number">` và nút phạt ồn duy nhất `🤫 -10%`; tuyệt đối không nhồi nút `+50/-50` rác UI.
+* Dùng sửa điểm inline `<input type="number">` và nút phạt ồn duy nhất `🤫 -10%` (kèm nút hoàn tác `↩️ Undo` nếu bấm nhầm); tuyệt đối không nhồi nút `+50/-50` rác UI.
 * Không gán tổ cố định cho học sinh; Gacha nhiều lần cho tới khi trúng tổ đang có lượt thì dừng.
 
 ### 17.5 Luồng Sư Phạm Bắt Buộc

@@ -9,7 +9,7 @@ Các bài giảng có cùng khung lớp học theo chuẩn Tiết 07. Nội dung
 - Các module chuyên biệt dùng chung ở gốc repo:
   - `../../shared/js/ooxml-core.js` (nạp trước `../../shared/js/docx-grader.js` để sinh/chấm tệp `.docx` offline và thống nhất `OoxmlCore.setupOfficeDropzone`).
   - `../../shared/js/demon-mode.js`: logic Phe Quỷ v2 (áp dụng **độc quyền cho Khối 5**, mỗi em là cá thể độc lập 1000 Xu, phạt `-100/-150 Xu` chia đều cho Loài Người, Nổ Tung 💥 → Slime Câm Lặng 🟢🔇).
-  - `../../shared/js/team-hub.js` & `../../shared/js/review-export.js` (100% tiết dạy): đồng bộ phòng máy `Local Grade → Auto-Sync`, Bảng Chiếu Live trên máy GV, rà soát Slide 6–7 và xuất CSV Multi-Section.
+  - `../../shared/js/team-hub.js` & `../../shared/js/review-export.js` (100% tiết dạy): đồng bộ phòng máy `Local Grade → Auto-Sync`, Bảng Chiếu Live trên máy GV, nút Hoàn tác (`↩️ Undo`) phạt `-10%` (trả đúng số điểm đã trừ + đồng bộ `TeamHub.recordManualOffset`), Bộ Hiệu Lệnh Điều Hành Phòng Máy trên máy GV (chỉ hiển thị trên máy GV, cấu hình mở theo `AGENTS.md` §24.8 / `STANDARDS.md` §16.8), rà soát Slide 6–7 và xuất CSV Multi-Section.
 - Khung tạo tiết mới chuẩn dùng chung tại `../../shared/template.html`.
 
 ## Cách dùng component

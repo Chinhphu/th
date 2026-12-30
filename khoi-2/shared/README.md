@@ -39,7 +39,7 @@ Sự khác biệt của Khối 2 so với các khối khác là chủ đích thi
    - BẮT BUỘC có duy nhất 1 nút **"🔄 Dạy Lớp Mới"** trong Sidebar (kèm xác nhận `confirm()`, chỉ xóa đúng key của bài).
 4. **Dữ liệu học sinh & Phòng máy (100% tiết dạy):**
    - Nạp danh sách học sinh toàn trường (48 lớp) từ tệp tập trung `../../assets/data/students_all_2026_2027.js` qua `shared/js/core.js`.
-   - Toàn bộ tiết dạy đều nhúng `../../shared/js/team-hub.js` và `../../shared/js/review-export.js` để hỗ trợ chấm local tại máy học sinh (`Local Grade → Auto-Sync`), chiếu Live trên máy GV và rà soát Slide 6–7.
+   - Toàn bộ tiết dạy đều nhúng `../../shared/js/team-hub.js` và `../../shared/js/review-export.js` để hỗ trợ chấm local tại máy học sinh (`Local Grade → Auto-Sync`), chiếu Live trên máy GV, rà soát Slide 6–7 và tích hợp Bộ Hiệu Lệnh Điều Hành Phòng Máy trên máy GV (chỉ hiển thị trên máy GV, cấu hình danh sách mở theo `AGENTS.md` §24.8 / `STANDARDS.md` §16.8).
 
 ---
 
@@ -76,7 +76,7 @@ Học sinh lớp 2 (7 tuổi) vừa qua giai đoạn tập đọc tập viết, 
 2. **Điểm Sàn 1000đ & Bố trí 2–6 Tổ linh hoạt:**
    - Điểm số khởi đầu: `STARTING_SCORE = 1000;` để chống điểm âm, tạo tâm thế phấn khởi tự tin.
    - UI có sẵn nút `[+ Thêm Tổ]` / `[- Bớt Tổ]` (hỗ trợ linh hoạt từ 2 đến 6 tổ).
-   - Có công cụ cho Giáo viên **sửa điểm / sửa chuỗi thắng (streak)** ngay tại chỗ khi lỡ tay bấm nhầm.
+   - Có công cụ cho Giáo viên **sửa điểm / sửa chuỗi thắng (streak)** ngay tại chỗ khi lỡ tay bấm nhầm, và **nút Hoàn tác (`↩️ Undo`) phạt `-10%`** (ngay trên Toast phạt + 1 nút `↩️` gọn khi có lịch sử, trả chính xác số điểm đã trừ và đồng bộ `TeamHub.recordManualOffset`).
 3. **Xếp hạng Đồng hạng Chuẩn Sư phạm (Tie-Ranking):**
    - Bằng điểm nhau $\rightarrow$ Cùng thứ hạng, cùng nhận cúp vàng 🥇 và danh hiệu `🏆 ĐỒNG QUÁN QUÂN`. Tuyệt đối không dùng thứ tự ngẫu nhiên để ép một bên xuống hạng nhì.
 

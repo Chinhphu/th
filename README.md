@@ -105,7 +105,7 @@ Phòng máy tính tiểu học thường xuyên gặp sự cố cúp điện đ�
 
 Để tránh tâm lý ức chế cho học sinh khi bấm nhầm hoặc cần điều chỉnh điểm công bằng:
 1. **Sửa nhanh tại chỗ (Inline `<input type="number">` — Không `prompt()`, không icon bút)**: Nhấp trực tiếp vào con số điểm (hoặc chuỗi dây streak) trên thẻ tổ để biến đổi thành ô `<input type="number">`, gõ số mới rồi nhấn `Enter`/blur để lưu hoặc `Esc` để hủy. Không nhồi nhét nút mini `+50`, `+100`, `-50`, `-100`.
-2. **Nút phạt ồn 1-chạm (`🤫 -10%`)**: Mỗi thẻ tổ chỉ có duy nhất 1 nút phạt ồn trừ 10% tổng điểm hiện tại, phát âm thanh cảnh báo + đọc nhanh tên tổ Tiếng Anh (`"Team 1"`, ...) kèm Toast nhắc nhở trên màn chiếu.
+2. **Nút phạt ồn 1-chạm (`🤫 -10%`) & Hoàn tác (`↩️ Undo`) khi bấm nhầm**: Mỗi thẻ tổ chỉ có duy nhất 1 nút phạt ồn trừ 10% tổng điểm hiện tại, phát âm thanh cảnh báo + đọc nhanh tên tổ Tiếng Anh (`"Team 1"`, ...) kèm Toast nhắc nhở trên màn chiếu. Khi lỡ trừ nhầm tổ hoặc bấm đúp, Thầy bấm nút **`↩️ Hoàn tác`** ngay trên Toast phạt (hoặc 1 nút `↩️` gọn ở tiêu đề bảng điểm / Bảng Đua Live khi có lịch sử) để trả lại chính xác số điểm đã trừ (không tính ngược `+10%`, tự đồng bộ `TeamHub.recordManualOffset`, nhật ký & `localStorage`).
 3. **Đồng bộ tự động tức thì**: Bảng xếp hạng (Rank, Đồng hạng Tie-Ranking), `localStorage` (`TeamHub.recordManualOffset` nếu dùng Live) và báo cáo CSV tự động tính toán lại ngay khi điểm số được điều chỉnh.
 
 ---
@@ -187,6 +187,7 @@ node tools/new-lesson.mjs --subject cn --grade 4 --lesson 01 --dry-run
   * Chuyển từ 1 máy TV (`legacy`) sang mô hình phòng máy tổng quát cho **100% mọi dạng bài** (trắc nghiệm, ghép chuột, luyện gõ phím WPM/Telex, Visual Novel/tình huống, mini-game tương tác, và thực hành Office `.docx`/`.pptx` dùng `ooxml-core.js`):
     **Trình duyệt máy HS chấm cục bộ (`Local Grade`) → Tự động gửi JSON kết quả (`Auto-Sync`) về máy Giáo viên → Máy GV chiếu Bảng Live (`summaryMetric`) cho cả lớp quan sát → Chỉ máy GV rà soát Slide 6–7 (`shared/js/review-export.js`) & xuất CSV lên Drive.**
   * **Cổng vào `vao/index.html` & Vỏ Học Sinh (`Student Shell`):** Học sinh vào trực tiếp qua `vao/index.html` (`role === 'team'`), bỏ qua màn Setup 3 vai trò và công cụ GV, hiển thị thanh trạng thái đỉnh ~48px, hỗ trợ sân khấu Full-focus hoặc 1 cột chia đôi màn hình (`500–600px`), tuyệt đối không lộ nút tải CSV dự phòng trước mặt học sinh.
+  * **Bộ Hiệu Lệnh Điều Hành Phòng Máy trên máy Giáo viên (`Teacher Classroom Signals`):** Đặt 1 nút gọi gọn (`📣 Hiệu lệnh` / `🔔`) chỉ có trên giao diện Giáo viên (`index.html`, ẩn hoàn toàn trên máy học sinh), phát âm thanh Web Audio API 100% offline kèm Banner/Overlay cỡ lớn trên TV (đọc rõ từ 8–10m) để nhắc cả lớp tập trung và làm theo. Danh sách hiệu lệnh được thiết kế theo mảng cấu hình mở dùng chung (hiện đang mở chờ Thầy chốt/tùy biến thêm).
 * **Phân khu Đấu Trường Toàn Trường (`arena/`) & Kho Mini-games Độc Lập (`games/`):**
   * `arena/`: Độc lập hoàn toàn với `khoi-1..5` và `games/`, tổng hợp Bảng vàng 2 tầng theo từng năm học. Xem [arena/README.md](./arena/README.md).
   * `games/`: Kho mini-game chia sẻ độc lập cho người dùng khác, tuyệt đối không làm ảnh hưởng tới bài giảng `khoi-1..5` và `arena/`. Xem [games/README.md](./games/README.md).
