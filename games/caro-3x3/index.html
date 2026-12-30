@@ -10,16 +10,14 @@
         .setup-group { background: #edf3fb; padding: 20px; border-radius: 16px; border: 2px solid #c8d6e8; }
         .setup-group label { display: block; font-weight: 900; font-size: 1.2rem; margin-bottom: 10px; color: var(--purple); }
         .setup-group select { width: 100%; padding: 12px; border-radius: 10px; border: 2px solid var(--ink); font-weight: 700; font-size: 1.1rem; }
-        .secret-intro-badge { max-width: 600px; margin: 0 auto 26px; background: #fff8e6; border: 3px dashed var(--orange); border-radius: 16px; padding: 14px 18px; font-weight: 800; color: #9a4710; font-size: 1.05rem; line-height: 1.5; }
+        .secret-intro-badge { max-width: 640px; margin: 0 auto 26px; background: #fff8e6; border: 3px dashed var(--orange); border-radius: 16px; padding: 14px 18px; font-weight: 800; color: #9a4710; font-size: 1.03rem; line-height: 1.55; }
 
         .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
         @media (max-width: 1080px) { .game-layout { grid-template-columns: 1fr; } }
 
         .status-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
-        .caro-status { font-size: 1.3rem; font-weight: 900; padding: 10px 22px; border: 4px solid var(--ink); border-radius: 12px; display: inline-block; background: #fff; }
-        .caro-status.steal-banner { background: #fff3cd; border-color: var(--orange); color: #9a4710; animation: stealPulse 0.8s infinite alternate; }
-        .direction-pill { font-size: 1rem; font-weight: 900; padding: 8px 14px; border-radius: 999px; background: #eef4ff; border: 3px solid var(--purple); color: var(--purple); }
-        .direction-pill.reversed { background: #ffe6f0; border-color: var(--pink); color: var(--pink); }
+        .caro-status { font-size: 1.28rem; font-weight: 900; padding: 10px 22px; border: 4px solid var(--ink); border-radius: 12px; display: inline-block; background: #fff; }
+        .caro-status.target-banner { background: #fff3cd; border-color: var(--orange); color: #9a4710; animation: targetPulse 0.8s infinite alternate; }
 
         .caro-board { display: grid; grid-template-columns: 28px repeat(10, 1fr); gap: 5px; background: var(--ink); padding: 10px; border-radius: 16px; width: max-content; max-width: 100%; margin: 12px auto; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
         .caro-board.board-shake { animation: boardShake 0.45s ease; }
@@ -33,23 +31,34 @@
         .caro-cell.cell-rock { background: #3b485e !important; color: #e2e8f0 !important; box-shadow: inset 0 -4px 0 #1e293b; font-size: clamp(1.1rem, 2vw, 1.7rem); }
         .caro-cell.cell-shield { box-shadow: inset 0 0 0 3px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.45); background: #fffbeb; }
         .caro-cell.cell-shield::after { content: "🛡️"; position: absolute; top: -4px; right: -4px; font-size: 0.72rem; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35)); }
-        .caro-cell.cell-stealable { cursor: pointer !important; animation: stealPulse 0.7s infinite alternate; border: 3px dashed var(--coral); background: #fff5f5; z-index: 6; }
-        .caro-cell.cell-stealable:hover { transform: scale(1.16); background: #ffd84d; }
-        @keyframes stealPulse { from { box-shadow: 0 0 0 2px rgba(255, 92, 108, 0.4); } to { box-shadow: 0 0 16px rgba(255, 145, 77, 0.95); } }
 
-        .caro-cell.cell-pop { animation: cellPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        @keyframes cellPop { 0% { transform: scale(0.4) rotate(-12deg); } 70% { transform: scale(1.22) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+        .caro-cell.cell-targetable { cursor: pointer !important; animation: targetPulse 0.7s infinite alternate; border: 3px dashed var(--coral); background: #fff5f5; z-index: 6; }
+        .caro-cell.cell-targetable:hover { transform: scale(1.16); background: #ffd84d !important; color: var(--ink) !important; }
+        .caro-cell.cell-rock.cell-targetable { border: 3px dashed #ffd84d; background: #4c5d78 !important; }
+        @keyframes targetPulse { from { box-shadow: 0 0 0 2px rgba(255, 92, 108, 0.45); } to { box-shadow: 0 0 16px rgba(255, 145, 77, 0.95); } }
+
+        .caro-cell.cell-pop { animation: cellPop 0.48s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes cellPop { 0% { transform: scale(0.35) rotate(-14deg); } 70% { transform: scale(1.24) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+
+        .caro-cell.cell-swap-flash { animation: swapFlash 0.9s ease; }
+        @keyframes swapFlash { 0% { transform: scale(1); background: #fff; } 35% { transform: scale(1.25) rotate(180deg); background: #d8b4fe; } 100% { transform: scale(1) rotate(360deg); } }
 
         .caro-cell.cell-penalty { animation: penaltyBlast 0.95s ease-out forwards; pointer-events: none; z-index: 10; position: relative; }
         @keyframes penaltyBlast { 0% { transform: scale(1); } 20% { transform: scale(1.32) rotate(-12deg); background: var(--coral); color: white; } 45% { transform: scale(1.32) rotate(12deg); background: var(--coral); color: white; } 75% { transform: scale(1.2) rotate(0deg); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
+
+        .caro-cell.cell-lightning { animation: lightningStrike 0.95s ease-out forwards; pointer-events: none; z-index: 10; position: relative; }
+        @keyframes lightningStrike { 0% { background: #fef08a; transform: scale(1.25); } 25% { background: #38bdf8; color: #fff; transform: scale(1.35) rotate(-10deg); } 50% { background: #fef08a; color: #17233c; transform: scale(1.2) rotate(10deg); } 100% { transform: scale(0); opacity: 0; } }
 
         .winning-cell { animation: winPulse 0.8s infinite alternate !important; background: var(--yellow) !important; color: var(--ink) !important; border: 4px solid var(--orange) !important; z-index: 10; }
         @keyframes winPulse { from { transform: scale(1); box-shadow: 0 0 10px var(--yellow); } to { transform: scale(1.18); box-shadow: 0 0 26px var(--orange); } }
 
         .question-area { background: #eef4ff; border: 4px dashed var(--purple); border-radius: 20px; padding: 24px; margin-top: 18px; display: none; text-align: center; transition: 0.3s; }
         .question-area.bomb-mode { background: #fff0f0 !important; border: 4px solid var(--coral) !important; box-shadow: 0 0 22px rgba(255, 92, 108, 0.35); }
-        .bomb-warning { display: none; background: var(--coral); color: #fff; font-weight: 900; font-size: 1.1rem; padding: 10px 16px; border-radius: 12px; margin-bottom: 14px; animation: stealPulse 0.7s infinite alternate; }
-        .question-area.bomb-mode .bomb-warning { display: block; }
+        .question-area.freeze-mode { background: #ecfeff !important; border: 4px solid #0284c7 !important; box-shadow: 0 0 22px rgba(2, 132, 199, 0.32); }
+
+        .trap-warning { display: none; color: #fff; font-weight: 900; font-size: 1.08rem; padding: 10px 16px; border-radius: 12px; margin-bottom: 14px; animation: targetPulse 0.8s infinite alternate; }
+        .question-area.bomb-mode .trap-warning { display: block; background: var(--coral); }
+        .question-area.freeze-mode .trap-warning { display: block; background: #0284c7; }
 
         .modal-title { font-weight: 900; color: var(--purple); margin-top: 0; font-size: 1.35rem; }
         .question-text { font-size: 1.5rem; font-weight: 900; margin: 12px 0 20px; color: var(--ink); line-height: 1.4; }
@@ -59,19 +68,34 @@
 
         .team-card { cursor: pointer; }
         .team-card:hover { background: #f6f9ff; }
-        .team-meta { font-size: 0.9rem; font-weight: 800; color: #53617b; }
+        .team-card.frozen { background: #e0f2fe !important; border-left: 8px solid #0284c7 !important; }
+        .team-meta { font-size: 0.9rem; font-weight: 800; color: #53617b; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .frozen-tag { display: inline-block; background: #0284c7; color: #fff; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
 
-        .secret-overlay { position: fixed; inset: 0; background: rgba(23, 35, 60, 0.72); display: flex; align-items: center; justify-content: center; z-index: 9500; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; padding: 20px; }
+        /* POP-UP EVENT GIỮ NGUYÊN TỚI KHI BẤM NÚT TẮT */
+        .secret-overlay { position: fixed; inset: 0; background: rgba(23, 35, 60, 0.78); display: flex; align-items: center; justify-content: center; z-index: 9500; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; padding: 20px; }
         .secret-overlay.show { opacity: 1; pointer-events: auto; }
-        .secret-card { background: #fffdf7; border: 5px solid var(--ink); border-radius: 26px; padding: 28px 36px; max-width: 560px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); transform: scale(0.8); transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .secret-card { position: relative; background: #fffdf7; border: 5px solid var(--ink); border-radius: 28px; padding: 34px 36px 28px; max-width: 600px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); transform: scale(0.84); transition: transform 0.26s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .secret-overlay.show .secret-card { transform: scale(1); }
-        .secret-card.type-buff { border-color: var(--teal); background: linear-gradient(180deg, #ffffff 0%, #eafaf6 100%); }
+        .secret-card.type-buff { border-color: var(--teal); background: linear-gradient(180deg, #ffffff 0%, #e7faf6 100%); }
         .secret-card.type-trap { border-color: var(--coral); background: linear-gradient(180deg, #ffffff 0%, #fff0f1 100%); }
+        .secret-card.type-freeze { border-color: #0284c7; background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%); }
         .secret-card.type-twist { border-color: var(--purple); background: linear-gradient(180deg, #ffffff 0%, #f3efff 100%); }
-        .secret-icon { font-size: 4.5rem; line-height: 1; margin-bottom: 12px; }
-        .secret-title { font-size: 1.9rem; font-weight: 900; margin: 0 0 10px; color: var(--ink); }
-        .secret-desc { font-size: 1.2rem; font-weight: 700; color: #334155; margin: 0 0 16px; line-height: 1.45; }
-        .secret-hint { font-size: 0.9rem; font-weight: 700; color: #64748b; }
+        .secret-card.type-comeback { border-color: #f59e0b; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); }
+
+        .secret-close-x { position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; border-radius: 50%; background: #eef2f7; border: 2px solid #cbd5e1; color: var(--ink); font-size: 1.25rem; font-weight: 900; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
+        .secret-close-x:hover { background: var(--coral); border-color: var(--coral); color: #fff; transform: scale(1.08); }
+
+        .secret-tag { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 900; margin-bottom: 10px; letter-spacing: 0.03em; background: #eef4ff; color: var(--purple); }
+        .secret-card.type-buff .secret-tag { background: #ccfbf1; color: #0f766e; }
+        .secret-card.type-trap .secret-tag { background: #ffe4e6; color: #be123c; }
+        .secret-card.type-freeze .secret-tag { background: #bae6fd; color: #0369a1; }
+        .secret-card.type-comeback .secret-tag { background: #fef3c7; color: #b45309; }
+
+        .secret-icon { font-size: 4.8rem; line-height: 1; margin-bottom: 10px; }
+        .secret-title { font-size: 2rem; font-weight: 900; margin: 0 0 12px; color: var(--ink); }
+        .secret-desc { font-size: 1.25rem; font-weight: 700; color: #26354d; margin: 0 0 24px; line-height: 1.5; }
+        .secret-confirm-btn { font-size: 1.2rem; padding: 14px 32px; min-width: 240px; }
 
         #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9800; }
     </style>
@@ -92,13 +116,15 @@
     <!-- Alert Chống Treo -->
     <div id="customAlert" class="custom-alert"><span style="font-size: 2rem;">⚠</span> <span id="customAlertMessage"></span></div>
 
-    <!-- Pop-up Ô Bí Ẩn (Tự đóng hoặc bấm để đóng ngay) -->
-    <div id="secretOverlay" class="secret-overlay" onclick="hideSecretPopup()">
+    <!-- Pop-up Sự Kiện Bí Ẩn (Giữ nguyên trên màn hình tới khi bấm nút tắt) -->
+    <div id="secretOverlay" class="secret-overlay" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
         <div id="secretCard" class="secret-card">
+            <button type="button" class="secret-close-x" onclick="closeSecretPopup()" title="Đóng thông báo (Esc)">✖</button>
+            <div id="secretTag" class="secret-tag">🎁 SỰ KIỆN BÍ MẬT</div>
             <div id="secretIcon" class="secret-icon">🎁</div>
             <h3 id="secretTitle" class="secret-title">Ô BÍ ẨN!</h3>
             <p id="secretDesc" class="secret-desc"></p>
-            <div class="secret-hint">(Bấm bất kỳ đâu để tiếp tục ngay)</div>
+            <button id="secretConfirmBtn" type="button" class="btn teal secret-confirm-btn" onclick="closeSecretPopup()">✅ Đã hiểu — Tiếp tục</button>
         </div>
     </div>
 
@@ -132,7 +158,7 @@
                 </div>
 
                 <div class="secret-intro-badge">
-                    🎲 Bàn cờ mở rộng <strong>10×10 (100 ô)</strong> tự động gài ngẫu nhiên các <strong>Ô Bí Ẩn</strong> ẩn hoàn toàn dưới mặt cờ: ⭐ Quà Tặng, ⚡ Thêm Lượt, 🧲 Cướp Ô, 🛡️ Khiên Vàng, 💣 Bom Gỡ Mìn, 🌪️ Lốc Xoáy, 🪨 Đá Tảng &amp; 🔁 Đảo Chiều!
+                    🎲 Bàn cờ mở rộng <strong>10×10 (100 ô)</strong> tích hợp <strong>14 Sự Kiện Bí Ẩn tự cân bằng thông minh</strong> theo thế cờ thực tế (⭐ Quà Tặng, 🌱 Nhân Bản, ⚡ Thêm Lượt, 🧲 Cướp Ô, 🔨 Búa Thần, 🛡️ Khiên Vàng, 🌩️ Sấm Sét, 🌈 Phép Màu, 🌪️ Lốc Xoáy, 🔀 Hoán Đổi, 🎁 Mưa Quà, 💣 Bom Gỡ Mìn, ❄️ Bẫy Băng Giá, 🪨 Đá Tảng) — đảm bảo kịch tính, không dồn xui vào một đội!
                 </div>
 
                 <button class="btn teal" style="font-size: 1.5rem; padding: 15px 40px;" onclick="startGame()">BẮT ĐẦU CHƠI</button>
@@ -144,14 +170,13 @@
                 <div class="panel center" style="min-width: 0; padding: clamp(14px, 2vw, 24px);">
                     <div class="status-row">
                         <div id="gameStatus" class="caro-status"></div>
-                        <div id="directionBadge" class="direction-pill" style="display: none;">⬇ Lượt xuôi</div>
-                        <button id="skipStealBtn" class="btn gray" style="display: none; padding: 8px 14px; font-size: 0.95rem; box-shadow: none;" onclick="skipSteal()">Bỏ qua cướp ô</button>
+                        <button id="skipTargetBtn" class="btn gray" style="display: none; padding: 8px 14px; font-size: 0.95rem; box-shadow: none;" onclick="skipTargetMode()">Bỏ qua</button>
                     </div>
 
                     <div id="caroBoard" class="caro-board"></div>
 
                     <div id="questionArea" class="question-area">
-                        <div id="bombWarning" class="bomb-warning">💣 CẢNH BÁO Ô BOM! Trả lời ĐÚNG để gỡ bom &amp; chiếm ô — Trả lời SAI sẽ nổ bay 1 ô của đội!</div>
+                        <div id="trapWarning" class="trap-warning"></div>
                         <h3 id="modalTeamTurn" class="modal-title">Lượt của đội</h3>
                         <p id="modalQuestion" class="question-text"></p>
                         <div id="modalAnswers" class="answers-grid"></div>
@@ -204,6 +229,15 @@
             }
         };
 
+        // Phím Esc hoặc Enter để đóng pop-up sự kiện tiện lợi trên máy chiếu
+        document.addEventListener('keydown', (e) => {
+            if (!isSecretPopupOpen) return;
+            if (e.key === 'Escape' || e.key === 'Enter') {
+                e.preventDefault();
+                closeSecretPopup();
+            }
+        });
+
         // ================= ÂM THANH SFX OFFLINE (WEB AUDIO API) =================
         let audioCtx = null;
         function getAudioCtx() {
@@ -240,9 +274,17 @@
                 playTone(190, 0.26, 'sawtooth', 0.14, 0.12);
             } else if (kind === 'gift') {
                 [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.16, 'sine', i * 0.07, 0.15));
+            } else if (kind === 'rainbow') {
+                [523, 659, 784, 988, 1175, 1568].forEach((f, i) => playTone(f, 0.18, 'triangle', i * 0.06, 0.15));
             } else if (kind === 'bomb') {
                 playTone(130, 0.35, 'sawtooth', 0, 0.2);
                 playTone(85, 0.4, 'square', 0.08, 0.16);
+            } else if (kind === 'freeze') {
+                [1200, 980, 1420, 880].forEach((f, i) => playTone(f, 0.14, 'sine', i * 0.06, 0.12));
+            } else if (kind === 'lightning') {
+                playTone(900, 0.08, 'sawtooth', 0, 0.16);
+                playTone(210, 0.28, 'square', 0.06, 0.18);
+                playTone(120, 0.3, 'sawtooth', 0.14, 0.15);
             } else if (kind === 'tornado') {
                 const ctx = getAudioCtx();
                 if (!ctx) return;
@@ -276,12 +318,12 @@
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
             const colors = ['#ffd84d', '#ff5c6c', '#19b7a5', '#7357d9', '#ff914d', '#63bf58', '#1c9dff'];
-            const pieces = Array.from({ length: 120 }, () => ({
+            const pieces = Array.from({ length: 130 }, () => ({
                 x: Math.random() * canvas.width,
                 y: -20 - Math.random() * canvas.height * 0.4,
                 w: 8 + Math.random() * 8,
                 h: 6 + Math.random() * 6,
-                vx: (Math.random() - 0.5) * 5,
+                vx: (Math.random() - 0.5) * 5.2,
                 vy: 3 + Math.random() * 5,
                 rot: Math.random() * Math.PI * 2,
                 vr: (Math.random() - 0.5) * 0.2,
@@ -300,13 +342,13 @@
                     ctx.restore();
                 });
                 frames++;
-                if (frames < 170) requestAnimationFrame(step);
+                if (frames < 175) requestAnimationFrame(step);
                 else ctx.clearRect(0, 0, canvas.width, canvas.height);
             }
             requestAnimationFrame(step);
         }
 
-        // ================= TRẠNG THÁI TRÒ CHƠI & Ô BÍ ẨN =================
+        // ================= HÀM TIỆN ÍCH =================
         function shuffle(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -314,6 +356,17 @@
                 [copy[i], copy[j]] = [copy[j], copy[i]];
             }
             return copy;
+        }
+
+        function weightedPick(weightedList) {
+            const total = weightedList.reduce((sum, item) => sum + item.w, 0);
+            if (total <= 0) return null;
+            let roll = Math.random() * total;
+            for (const item of weightedList) {
+                roll -= item.w;
+                if (roll <= 0) return item.id;
+            }
+            return weightedList[weightedList.length - 1].id;
         }
 
         function generateOptions(qData) {
@@ -328,61 +381,292 @@
             return `${COL_LABELS[idx % BOARD_SIZE]}${Math.floor(idx / BOARD_SIZE) + 1}`;
         }
 
+        // ================= TRẠNG THÁI TRÒ CHƠI & BỘ ĐIỀU PHỐI CÂN BẰNG =================
         const teamSymbols = ['X', 'O', '✔', '🔺', '⬛', '⭐'];
         let numTeams, winCondition;
         let activeTeam = 0;
-        let turnDirection = 1; // 1: xuôi, -1: ngược
         let boardState = Array(TOTAL_CELLS).fill(null);
         let shieldedCells = new Set();
-        let secretMap = {}; // { cellIdx: 'free' | 'double' | 'steal' | 'shield' | 'bomb' | 'tornado' | 'rock' | 'reverse' }
         let gameActive = true;
         let selectedCellId = null;
         let currentQData = null;
-        let currentCellIsBomb = false;
+        let activePreEvent = null;     // 'bomb' | 'freeze' | null
+        let pendingPostEvent = null;   // event được tính sẵn nhưng chỉ lộ khi trả lời ĐÚNG
         let isWaitingForNextTurn = false;
-        let stealMode = false;
+        let targetMode = null;         // null | 'steal' | 'hammer'
         let activeBank = [];
+        let cellQuestionHistory = new Map(); // cellIdx -> Set(câu hỏi đã từng xuất hiện ở ô này)
+        let lastShownQuestionText = null;
+        let cancelledInThisTurn = false;
 
-        function generateRandomSecrets() {
-            secretMap = {};
-            const pool = [
-                'free', 'free', 'free', 'free',
-                'double', 'double', 'double', 'double',
-                'steal', 'steal', 'steal',
-                'shield', 'shield', 'shield',
-                'bomb', 'bomb', 'bomb', 'bomb',
-                'tornado', 'tornado', 'tornado',
-                'rock', 'rock',
-                ...(numTeams >= 3 ? ['reverse', 'reverse', 'reverse'] : ['double', 'free', 'steal'])
-            ];
-            const indices = shuffle(Array.from({ length: TOTAL_CELLS }, (_, i) => i));
-            pool.forEach((type, i) => {
-                secretMap[indices[i]] = type;
-            });
-        }
+        // Telemetry cân bằng game (Smart Event Director)
+        let teamStats = [];            // [{ luckScore, badStreak, frozen, turnsSinceEvent, bonusTurn }]
+        let recentEvents = [];         // Lưu 3 sự kiện gần nhất để tránh lặp nhàm chán
+        let turnsWithoutEvent = 0;
+        let totalTurnsPlayed = 0;
+
+        // Pop-up giữ nguyên tới khi bấm nút tắt
+        let isSecretPopupOpen = false;
+        let secretPopupCallback = null;
 
         function startGame() {
             numTeams = parseInt(document.getElementById('setup-team-count').value, 10);
             winCondition = parseInt(document.getElementById('setup-win-condition').value, 10);
             activeTeam = 0;
-            turnDirection = 1;
             boardState = Array(TOTAL_CELLS).fill(null);
             shieldedCells = new Set();
             gameActive = true;
             selectedCellId = null;
             currentQData = null;
-            currentCellIsBomb = false;
+            activePreEvent = null;
+            pendingPostEvent = null;
             isWaitingForNextTurn = false;
-            stealMode = false;
+            targetMode = null;
+            cellQuestionHistory = new Map();
+            lastShownQuestionText = null;
+            cancelledInThisTurn = false;
+            recentEvents = [];
+            turnsWithoutEvent = 0;
+            totalTurnsPlayed = 0;
+            isSecretPopupOpen = false;
+            secretPopupCallback = null;
+
+            teamStats = Array.from({ length: numTeams }, () => ({
+                luckScore: 0,
+                badStreak: 0,
+                frozen: false,
+                turnsSinceEvent: 2,
+                bonusTurn: false
+            }));
+
             activeBank = shuffle(masterQuestionBank);
-            generateRandomSecrets();
             setupTeamsUI();
             initCaroBoard();
-            document.getElementById('directionBadge').style.display = numTeams >= 3 ? 'inline-block' : 'none';
             document.getElementById('screen-setup').classList.remove('active');
             document.getElementById('screen-game').classList.add('active');
         }
 
+        // ================= PHÂN TÍCH THẾ CỜ & QUYẾT ĐỊNH SỰ KIỆN THÔNG MINH =================
+        function getTeamCellCount(teamIdx) {
+            let count = 0;
+            for (let i = 0; i < TOTAL_CELLS; i++) if (boardState[i] === teamIdx) count++;
+            return count;
+        }
+
+        function getTeamMaxRun(teamIdx) {
+            let best = 0;
+            const dirs = [[0, 1], [1, 0], [1, 1], [1, -1]];
+            for (let r = 0; r < BOARD_SIZE; r++) {
+                for (let c = 0; c < BOARD_SIZE; c++) {
+                    if (boardState[r * BOARD_SIZE + c] !== teamIdx) continue;
+                    for (const [dr, dc] of dirs) {
+                        let len = 1;
+                        let nr = r + dr, nc = c + dc;
+                        while (nr >= 0 && nr < BOARD_SIZE && nc >= 0 && nc < BOARD_SIZE && boardState[nr * BOARD_SIZE + nc] === teamIdx) {
+                            len++; nr += dr; nc += dc;
+                        }
+                        if (len > best) best = len;
+                    }
+                }
+            }
+            return best;
+        }
+
+        function getBoardAnalytics(forTeam) {
+            const teams = [];
+            for (let i = 0; i < numTeams; i++) {
+                const cells = getTeamCellCount(i);
+                const maxRun = getTeamMaxRun(i);
+                const power = maxRun * 3 + cells;
+                teams.push({ id: i, cells, maxRun, power });
+            }
+            const sorted = [...teams].sort((a, b) => b.power - a.power);
+            const leader = sorted[0];
+            const trailer = sorted[sorted.length - 1];
+            const me = teams[forTeam];
+            const otherThreat = teams.some(t => t.id !== forTeam && t.maxRun >= winCondition - 1);
+
+            let standing = 'EVEN';
+            if (me.maxRun >= winCondition - 1 || (me.id === leader.id && leader.power - trailer.power >= 2 && totalTurnsPlayed >= numTeams)) {
+                standing = 'LEADING';
+            } else if (leader.power - me.power >= 2 || teamStats[forTeam].luckScore <= -2 || teamStats[forTeam].badStreak >= 1) {
+                standing = 'TRAILING';
+            }
+
+            return { teams, leader, trailer, me, standing, otherThreat };
+        }
+
+        function getEmptyNeighbors(idx) {
+            const r = Math.floor(idx / BOARD_SIZE), c = idx % BOARD_SIZE;
+            const list = [];
+            for (let dr = -1; dr <= 1; dr++) {
+                for (let dc = -1; dc <= 1; dc++) {
+                    if (dr === 0 && dc === 0) continue;
+                    const nr = r + dr, nc = c + dc;
+                    if (nr >= 0 && nr < BOARD_SIZE && nc >= 0 && nc < BOARD_SIZE) {
+                        const nIdx = nr * BOARD_SIZE + nc;
+                        if (boardState[nIdx] === null) list.push(nIdx);
+                    }
+                }
+            }
+            return list;
+        }
+
+        function getVulnerableCellsOf(teamIdx) {
+            const res = [];
+            for (let i = 0; i < TOTAL_CELLS; i++) {
+                if (boardState[i] === teamIdx && !shieldedCells.has(i)) res.push(i);
+            }
+            return res;
+        }
+
+        function getOpponentStealableCells(teamIdx) {
+            const res = [];
+            for (let i = 0; i < TOTAL_CELLS; i++) {
+                if (boardState[i] !== null && boardState[i] !== ROCK_VALUE && boardState[i] !== teamIdx && !shieldedCells.has(i)) {
+                    res.push(i);
+                }
+            }
+            return res;
+        }
+
+        function getHammerTargets(teamIdx) {
+            const res = [];
+            for (let i = 0; i < TOTAL_CELLS; i++) {
+                if (boardState[i] === ROCK_VALUE) {
+                    res.push(i);
+                } else if (boardState[i] !== null && boardState[i] !== teamIdx && !shieldedCells.has(i)) {
+                    res.push(i);
+                }
+            }
+            return res;
+        }
+
+        function getLeadingOpponentVictim(teamIdx) {
+            const info = getBoardAnalytics(teamIdx);
+            const candidates = info.teams
+                .filter(t => t.id !== teamIdx)
+                .sort((a, b) => b.power - a.power);
+            for (const cand of candidates) {
+                const cells = getVulnerableCellsOf(cand.id);
+                if (cells.length > 0) {
+                    return { teamId: cand.id, cells };
+                }
+            }
+            return null;
+        }
+
+        function getTrailingRecipient(teamIdx) {
+            const info = getBoardAnalytics(teamIdx);
+            const others = info.teams
+                .filter(t => t.id !== teamIdx)
+                .sort((a, b) => a.cells - b.cells || a.power - b.power);
+            if (others.length === 0) return null;
+            if (others[0].cells < info.me.cells) return others[0].id;
+            return null;
+        }
+
+        // BỘ NÃO ĐIỀU PHỐI EVENT CÂN BẰNG THEO NƯỚC CỜ HIỆN TẠI
+        function decideEventForMove(teamIdx, cellIdx) {
+            const st = teamStats[teamIdx];
+
+            // Đang đi lượt thưởng (từ Nhân Đôi / Phép Màu) thì không chồng thêm event nữa
+            if (st.bonusTurn) return null;
+
+            const info = getBoardAnalytics(teamIdx);
+            const occupiedCount = boardState.filter(v => v !== null).length;
+
+            // Xác suất xuất hiện sự kiện linh hoạt theo nhịp trận
+            let triggerChance = 0.36;
+            if (occupiedCount < Math.min(numTeams, 3)) triggerChance = 0.16;
+            if (turnsWithoutEvent >= 3) triggerChance = 0.62;
+            if (turnsWithoutEvent >= 5) triggerChance = 0.85;
+            if (info.standing === 'TRAILING' && st.luckScore <= -2) triggerChance = Math.max(triggerChance, 0.58);
+            if (st.turnsSinceEvent === 0) triggerChance *= 0.45; // giảm lặp trên cùng 1 đội
+
+            if (Math.random() > triggerChance) return null;
+
+            // Kiểm tra điều kiện khả thi trên bàn cờ hiện tại
+            const myVuln = getVulnerableCellsOf(teamIdx);
+            const oppStealable = getOpponentStealableCells(teamIdx);
+            const hammerTargets = getHammerTargets(teamIdx);
+            const leadVictim = getLeadingOpponentVictim(teamIdx);
+            const emptyNeighbors = getEmptyNeighbors(cellIdx);
+            const charityTarget = getTrailingRecipient(teamIdx);
+            const emptyOtherCount = boardState.filter((v, i) => v === null && i !== cellIdx).length;
+            const protectFromBadLuck = (info.standing === 'TRAILING' || st.badStreak >= 1 || st.luckScore <= -1.5);
+
+            const candidates = [];
+            const add = (id, weight) => {
+                if (weight <= 0) return;
+                // Tránh lặp các event vừa xuất hiện gần đây
+                const recentPenalty = recentEvents.includes(id) ? 0.25 : 1;
+                candidates.push({ id, w: weight * recentPenalty });
+            };
+
+            if (info.standing === 'TRAILING' || protectFromBadLuck) {
+                // ĐỘI YẾU THẾ / VỪA DÍNH XUI: 100% KHO BÁU & LẬT KÈO — TUYỆT ĐỐI KHÔNG RA BẪY!
+                if (!cancelledInThisTurn) add('free', 14);
+                add('double', 14);
+                add('shield', 12);
+                if (emptyNeighbors.length > 0) add('clone', 18);
+                if (oppStealable.length > 0) add('steal', info.otherThreat ? 22 : 15);
+                if (hammerTargets.length > 0) add('hammer', info.otherThreat ? 20 : 12);
+                if (leadVictim) add('lightning', info.otherThreat ? 22 : 14);
+                if (st.luckScore <= -2 || info.leader.power - info.me.power >= 4) add('rainbow', 16);
+                if (myVuln.length > 0 && leadVictim) add('swap', 8);
+            } else if (info.standing === 'LEADING') {
+                // ĐỘI ĐANG DẪN ĐẦU / SẮP THẮNG: ưu tiên bẫy thử thách & biến số cân bằng (vẫn gỡ được nếu thuộc bài!)
+                if (myVuln.length > 0) add('bomb', 22);
+                if (totalTurnsPlayed >= numTeams) add('freeze', 18);
+                if (emptyOtherCount >= 3) add('rock', 12);
+                if (emptyOtherCount >= 2) add('tornado', 15);
+                if (charityTarget !== null && emptyOtherCount >= 2) add('charity', 16);
+                add('shield', 8);
+                if (hammerTargets.length > 0) add('hammer', 6);
+            } else {
+                // THẾ CỜ CÂN BẰNG: pha trộn vui nhộn cả Kho báu, Biến số và Bẫy nhẹ
+                if (!cancelledInThisTurn) add('free', 10);
+                add('double', 10);
+                add('shield', 10);
+                if (emptyNeighbors.length > 0) add('clone', 12);
+                if (oppStealable.length > 0) add('steal', info.otherThreat ? 18 : 10);
+                if (hammerTargets.length > 0) add('hammer', info.otherThreat ? 18 : 10);
+                if (leadVictim && info.otherThreat) add('lightning', 16);
+                if (emptyOtherCount >= 2) add('tornado', 10);
+                if (myVuln.length > 0 && oppStealable.length > 0) add('swap', 10);
+                if (charityTarget !== null && emptyOtherCount >= 2) add('charity', 9);
+                if (myVuln.length > 0 && totalTurnsPlayed >= numTeams) add('bomb', 10);
+                if (totalTurnsPlayed >= numTeams + 1) add('freeze', 8);
+                if (emptyOtherCount >= 4) add('rock', 7);
+            }
+
+            return weightedPick(candidates);
+        }
+
+        function recordEventUsed(eventId, teamIdx, luckDelta, isBadEvent) {
+            turnsWithoutEvent = 0;
+            recentEvents.push(eventId);
+            if (recentEvents.length > 3) recentEvents.shift();
+
+            for (let i = 0; i < numTeams; i++) {
+                if (i === teamIdx) teamStats[i].turnsSinceEvent = 0;
+                else teamStats[i].turnsSinceEvent++;
+            }
+            if (teamIdx !== null && teamStats[teamIdx]) {
+                teamStats[teamIdx].luckScore += luckDelta;
+                if (isBadEvent) teamStats[teamIdx].badStreak += 1;
+                else if (luckDelta > 0) teamStats[teamIdx].badStreak = 0;
+            }
+        }
+
+        function recordQuietTurn(teamIdx) {
+            turnsWithoutEvent++;
+            for (let i = 0; i < numTeams; i++) teamStats[i].turnsSinceEvent++;
+            if (teamStats[teamIdx]) teamStats[teamIdx].bonusTurn = false;
+        }
+
+        // ================= GIAO DIỆN ĐỘI & BÀN CỜ =================
         function setupTeamsUI() {
             const wrapper = document.getElementById('teamsListWrapper');
             wrapper.innerHTML = "";
@@ -391,7 +675,7 @@
                     <div class="team-card" id="team-card-${i}" onclick="switchTeamTurn(${i})" title="Bấm để chuyển lượt sang Đội ${i + 1}">
                         <div class="team-info">
                             <div class="team-name t-${i}">ĐỘI ${i + 1} (${teamSymbols[i]})</div>
-                            <div class="team-meta" id="team-count-${i}">0 ô</div>
+                            <div class="team-meta" id="team-meta-${i}"><span>0 ô</span></div>
                         </div>
                         <button class="btn coral" style="padding: 6px 10px; font-size: 0.85rem; text-transform:none; border-radius:8px; box-shadow:0 3px 0 #c53443;" onclick="event.stopPropagation(); punishTeam(${i})">Phạt -1 Ô</button>
                     </div>`;
@@ -399,7 +683,7 @@
         }
 
         function switchTeamTurn(teamIdx) {
-            if (!gameActive || stealMode) return;
+            if (!gameActive || targetMode || isSecretPopupOpen) return;
             if (document.getElementById('questionArea').style.display === 'block' && !isWaitingForNextTurn) {
                 showAlert("⚠️ Đang mở câu hỏi! Hãy trả lời hoặc bấm Đổi ô khác trước.");
                 return;
@@ -437,39 +721,63 @@
             updateStatus();
         }
 
-        function updateTeamCounts() {
+        function updateTeamCardsUI() {
             for (let i = 0; i < numTeams; i++) {
-                const count = boardState.filter(v => v === i).length;
-                const el = document.getElementById(`team-count-${i}`);
-                if (el) el.innerText = `${count} ô`;
+                const count = getTeamCellCount(i);
+                const metaEl = document.getElementById(`team-meta-${i}`);
+                const cardEl = document.getElementById(`team-card-${i}`);
+                if (metaEl) {
+                    metaEl.innerHTML = `<span>${count} ô</span>${teamStats[i]?.frozen ? ' <span class="frozen-tag">❄️ Đóng băng</span>' : ''}`;
+                }
+                if (cardEl) {
+                    cardEl.classList.toggle('frozen', !!teamStats[i]?.frozen);
+                    cardEl.classList.toggle('active', i === activeTeam && gameActive);
+                }
             }
         }
 
         function updateStatus() {
-            updateTeamCounts();
-            document.querySelectorAll('.team-card').forEach((el, idx) => {
-                if (idx === activeTeam && gameActive) el.classList.add('active');
-                else el.classList.remove('active');
-            });
+            updateTeamCardsUI();
             const statusEl = document.getElementById('gameStatus');
-            const dirEl = document.getElementById('directionBadge');
-            if (dirEl && numTeams >= 3) {
-                dirEl.innerText = turnDirection === 1 ? '⬇ Lượt xuôi' : '⬆ Lượt ngược';
-                dirEl.classList.toggle('reversed', turnDirection === -1);
-            }
             if (!gameActive) return;
-            if (stealMode) {
-                statusEl.classList.add('steal-banner');
-                statusEl.innerText = `🧲 ĐỘI ${activeTeam + 1}: Bấm 1 ô đối thủ để CƯỚP!`;
+            if (targetMode === 'steal') {
+                statusEl.classList.add('target-banner');
+                statusEl.innerText = `🧲 ĐỘI ${activeTeam + 1}: Bấm 1 ô đối thủ nhấp nháy để CƯỚP!`;
+            } else if (targetMode === 'hammer') {
+                statusEl.classList.add('target-banner');
+                statusEl.innerText = `🔨 ĐỘI ${activeTeam + 1}: Bấm 1 ô đối thủ hoặc Đá 🪨 để ĐẬP TAN!`;
             } else {
-                statusEl.classList.remove('steal-banner');
+                statusEl.classList.remove('target-banner');
                 statusEl.innerText = `Lượt ĐỘI ${activeTeam + 1} (${teamSymbols[activeTeam]}) — Cần ${winCondition} ô liên tiếp`;
             }
         }
 
         function advanceTurn() {
-            activeTeam = (activeTeam + turnDirection + numTeams) % numTeams;
+            if (!gameActive) return;
+            if (teamStats[activeTeam]) teamStats[activeTeam].bonusTurn = false;
+            cancelledInThisTurn = false;
+            totalTurnsPlayed++;
+            activeTeam = (activeTeam + 1) % numTeams;
             updateStatus();
+
+            // Nếu đội kế tiếp đang bị Đóng Băng -> thông báo tan băng và nhảy sang đội tiếp theo sau khi đóng pop-up!
+            if (teamStats[activeTeam] && teamStats[activeTeam].frozen) {
+                const frozenTeam = activeTeam;
+                teamStats[frozenTeam].frozen = false;
+                updateTeamCardsUI();
+                playSfx('freeze');
+                showSecretPopup({
+                    icon: '❄️',
+                    tag: '❄️ HIỆU ỨNG ĐÓNG BĂNG',
+                    title: `ĐỘI ${frozenTeam + 1} BỊ MẤT LƯỢT NÀY!`,
+                    desc: `Do bị dính Bẫy Băng Giá ở lượt trước, ĐỘI ${frozenTeam + 1} phải nghỉ lượt này để tan băng. Sau lượt này đội sẽ chơi lại bình thường!`,
+                    kind: 'freeze',
+                    btnText: '✅ Đã hiểu — Chuyển lượt kế tiếp',
+                    onClose: () => {
+                        advanceTurn();
+                    }
+                });
+            }
         }
 
         function shakeBoard() {
@@ -485,33 +793,44 @@
             alertBox.className = 'custom-alert show';
             document.getElementById('customAlertMessage').innerText = msg;
             if (alertTimer) clearTimeout(alertTimer);
-            alertTimer = setTimeout(() => alertBox.classList.remove('show'), 3600);
+            alertTimer = setTimeout(() => alertBox.classList.remove('show'), 3800);
         }
 
-        let secretPopupTimer = null;
-        function showSecretPopup(icon, title, desc, kind = 'buff', duration = 2600) {
+        // ================= POP-UP SỰ KIỆN BÍ ẨN (KHÔNG TỰ TẮT!) =================
+        function showSecretPopup({ icon, tag, title, desc, kind = 'buff', btnText = '✅ Đã hiểu — Tiếp tục', onClose = null }) {
             const overlay = document.getElementById('secretOverlay');
             const card = document.getElementById('secretCard');
             card.className = `secret-card type-${kind}`;
+            document.getElementById('secretTag').innerText = tag || '🎁 SỰ KIỆN BÍ ẨN';
             document.getElementById('secretIcon').innerText = icon;
             document.getElementById('secretTitle').innerText = title;
             document.getElementById('secretDesc').innerText = desc;
+            const btn = document.getElementById('secretConfirmBtn');
+            btn.innerText = btnText;
+            btn.className = `btn secret-confirm-btn ${kind === 'trap' ? 'coral' : (kind === 'freeze' ? '' : (kind === 'comeback' ? 'orange' : 'teal'))}`;
+            if (kind === 'freeze') btn.style.background = '#0284c7';
+            else btn.style.background = '';
+
+            secretPopupCallback = onClose;
+            isSecretPopupOpen = true;
             overlay.classList.add('show');
-            if (secretPopupTimer) clearTimeout(secretPopupTimer);
-            secretPopupTimer = setTimeout(hideSecretPopup, duration);
         }
-        function hideSecretPopup() {
-            if (secretPopupTimer) clearTimeout(secretPopupTimer);
+
+        function closeSecretPopup() {
+            if (!isSecretPopupOpen) return;
+            isSecretPopupOpen = false;
             document.getElementById('secretOverlay').classList.remove('show');
+            const cb = secretPopupCallback;
+            secretPopupCallback = null;
+            if (typeof cb === 'function') cb();
         }
 
         // ================= XỬ LÝ CHỌN Ô =================
         function handleCellClick(idx) {
-            if (!gameActive) return;
+            if (!gameActive || isSecretPopupOpen) return;
 
-            // Đang trong chế độ CƯỚP Ô
-            if (stealMode) {
-                executeSteal(idx);
+            if (targetMode) {
+                executeTargetAction(idx);
                 return;
             }
 
@@ -527,11 +846,14 @@
             if (boardState[idx] !== null) return;
 
             selectedCellId = idx;
-            const secret = secretMap[idx];
+            activePreEvent = null;
+            pendingPostEvent = null;
 
-            // 1. Ô ĐÁ TẢNG: khóa cứng ô, đội được chọn lại ô khác
-            if (secret === 'rock') {
-                delete secretMap[idx];
+            const chosenEvent = decideEventForMove(activeTeam, idx);
+
+            // 1. BẪY ĐÁ TẢNG: khóa ô thành đá, đội chọn lại ô khác (không mất lượt)
+            if (chosenEvent === 'rock') {
+                recordEventUsed('rock', activeTeam, -0.5, false);
                 boardState[idx] = ROCK_VALUE;
                 const cell = document.getElementById(`c-${idx}`);
                 cell.innerText = '🪨';
@@ -539,56 +861,127 @@
                 cell.disabled = true;
                 shakeBoard();
                 playSfx('rock');
-                showSecretPopup(
-                    '🪨',
-                    'BẪY ĐÁ TẢNG!',
-                    `Ô ${cellCoord(idx)} là hòn đá khổng lồ, không ai chiếm được nữa! ĐỘI ${activeTeam + 1} không mất lượt — hãy chọn ngay ô khác.`,
-                    'trap',
-                    2700
-                );
-                checkDrawCondition();
+                showSecretPopup({
+                    icon: '🪨',
+                    tag: '⚠️ BẪY ĐỊA HÌNH',
+                    title: 'BẪY ĐÁ TẢNG KHỔNG LỒ!',
+                    desc: `Ô ${cellCoord(idx)} bất ngờ biến thành tảng đá cứng, không ai đặt quân vào được nữa! ĐỘI ${activeTeam + 1} KHÔNG bị mất lượt — hãy chọn ngay một ô khác.`,
+                    kind: 'trap',
+                    btnText: '✅ Đã hiểu — Chọn ô khác',
+                    onClose: () => { checkDrawCondition(); }
+                });
                 return;
             }
 
-            // 2. Ô QUÀ TẶNG: chiếm ngay không cần trả lời câu hỏi!
-            if (secret === 'free') {
-                delete secretMap[idx];
+            // 2. Ô QUÀ TẶNG: chiếm ngay miễn phí không cần trả lời câu hỏi!
+            if (chosenEvent === 'free') {
+                recordEventUsed('free', activeTeam, 2, false);
                 const won = placeTeamMark(idx, activeTeam, false);
                 if (!won) {
                     playSfx('gift');
-                    showSecretPopup(
-                        '⭐',
-                        'Ô QUÀ TẶNG BÍ MẬT!',
-                        `Tuyệt vời! ĐỘI ${activeTeam + 1} nhận miễn phí ô ${cellCoord(idx)} mà KHÔNG cần trả lời câu hỏi!`,
-                        'buff',
-                        2600
-                    );
-                    if (!checkDrawCondition()) advanceTurn();
+                    showSecretPopup({
+                        icon: '⭐',
+                        tag: '🎁 KHO BÁU MAY MẮN',
+                        title: 'Ô QUÀ TẶNG MIỄN PHÍ!',
+                        desc: `Quá may mắn! ĐỘI ${activeTeam + 1} chiếm trọn ô ${cellCoord(idx)} ngay lập tức mà KHÔNG cần trả lời câu hỏi!`,
+                        kind: 'buff',
+                        btnText: '🎉 Tuyệt vời — Tiếp tục',
+                        onClose: () => {
+                            if (!checkDrawCondition()) advanceTurn();
+                        }
+                    });
                 } else {
                     showAlert(`⭐ Ô Quà Tặng tại ${cellCoord(idx)} giúp ĐỘI ${activeTeam + 1} CHIẾN THẮNG!`);
                 }
                 return;
             }
 
-            // 3. Ô BOM hoặc Ô THƯỜNG / Ô BÍ ẨN KÍCH HOẠT SAU KHI TRẢ LỜI ĐÚNG
-            currentCellIsBomb = (secret === 'bomb');
-            if (currentCellIsBomb) {
+            // 3. BOM GỠ MÌN: pop-up cảnh báo trước, bấm nút mới mở câu hỏi!
+            if (chosenEvent === 'bomb') {
+                activePreEvent = 'bomb';
                 shakeBoard();
                 playSfx('bomb');
+                showSecretPopup({
+                    icon: '💣',
+                    tag: '🚨 BẪY THỬ THÁCH',
+                    title: `CHẠM PHẢI BOM TẠI Ô ${cellCoord(idx)}!`,
+                    desc: `ĐỘI ${activeTeam + 1} phải trả lời câu hỏi để GỠ BOM (không được đổi ô khác)! Trả lời ĐÚNG sẽ gỡ bom và chiếm ô bình thường — Trả lời SAI bom sẽ nổ bay mất 1 ô của đội!`,
+                    kind: 'trap',
+                    btnText: '🧯 Bắt đầu gỡ bom!',
+                    onClose: () => { openQuestionPanel(); }
+                });
+                return;
             }
+
+            // 4. BẪY BĂNG GIÁ: pop-up cảnh báo trước, bấm nút mới mở câu hỏi!
+            if (chosenEvent === 'freeze') {
+                activePreEvent = 'freeze';
+                shakeBoard();
+                playSfx('freeze');
+                showSecretPopup({
+                    icon: '❄️',
+                    tag: '❄️ BẪY THỬ THÁCH',
+                    title: `BẪY BĂNG GIÁ TẠI Ô ${cellCoord(idx)}!`,
+                    desc: `ĐỘI ${activeTeam + 1} phải trả lời câu hỏi để PHÁ BĂNG (không được đổi ô khác)! Trả lời ĐÚNG sẽ phá băng và chiếm ô — Trả lời SAI sẽ bị ĐÓNG BĂNG mất 1 lượt kế tiếp!`,
+                    kind: 'freeze',
+                    btnText: '🔥 Bắt đầu phá băng!',
+                    onClose: () => { openQuestionPanel(); }
+                });
+                return;
+            }
+
+            // 5. Các event kích hoạt SAU KHI TRẢ LỜI ĐÚNG (hoặc ô thường)
+            pendingPostEvent = chosenEvent;
             openQuestionPanel();
+        }
+
+        function drawQuestionForCell(cellIdx) {
+            if (!cellQuestionHistory.has(cellIdx)) cellQuestionHistory.set(cellIdx, new Set());
+            const seenOnCell = cellQuestionHistory.get(cellIdx);
+
+            const findCandidateIndex = (list, strictCellHistory) => {
+                for (let i = list.length - 1; i >= 0; i--) {
+                    const qText = list[i].q;
+                    if (qText === lastShownQuestionText) continue;
+                    if (strictCellHistory && seenOnCell.has(qText)) continue;
+                    return i;
+                }
+                return -1;
+            };
+
+            if (activeBank.length === 0) {
+                showAlert("🔄 Hết câu hỏi! Tự động xào lại bộ đề.");
+                activeBank = shuffle(masterQuestionBank);
+            }
+
+            let pickIdx = findCandidateIndex(activeBank, true);
+
+            if (pickIdx === -1 && masterQuestionBank.length > 1) {
+                const freshPool = shuffle(masterQuestionBank.filter(item => !seenOnCell.has(item.q) && item.q !== lastShownQuestionText));
+                if (freshPool.length > 0) {
+                    const chosen = freshPool[0];
+                    const existingIdx = activeBank.findIndex(item => item.q === chosen.q);
+                    if (existingIdx !== -1) activeBank.splice(existingIdx, 1);
+                    seenOnCell.add(chosen.q);
+                    lastShownQuestionText = chosen.q;
+                    return chosen;
+                }
+                seenOnCell.clear();
+                pickIdx = findCandidateIndex(activeBank, false);
+            }
+
+            if (pickIdx === -1) pickIdx = activeBank.length - 1;
+            const chosen = activeBank.splice(pickIdx, 1)[0];
+            seenOnCell.add(chosen.q);
+            lastShownQuestionText = chosen.q;
+            return chosen;
         }
 
         function openQuestionPanel() {
             const coord = cellCoord(selectedCellId);
             document.getElementById('modalTeamTurn').innerText = `Lượt ĐỘI ${activeTeam + 1} (Chọn ô ${coord})`;
 
-            currentQData = activeBank.pop();
-            if (!currentQData) {
-                showAlert("🔄 Hết câu hỏi! Tự động xào lại bộ đề.");
-                activeBank = shuffle(masterQuestionBank);
-                currentQData = activeBank.pop();
-            }
+            currentQData = drawQuestionForCell(selectedCellId);
 
             document.getElementById('modalQuestion').innerText = currentQData.q;
             let options = generateOptions(currentQData);
@@ -604,12 +997,20 @@
 
             document.getElementById('modalFeedback').innerText = "";
             const qArea = document.getElementById('questionArea');
+            const trapWarn = document.getElementById('trapWarning');
             qArea.style.display = 'block';
             qArea.style.background = '#eef4ff';
             qArea.style.borderColor = 'var(--purple)';
-            qArea.classList.toggle('bomb-mode', currentCellIsBomb);
-            // Đã chạm ô Bom thì không được chạy trốn đổi ô khác!
-            document.getElementById('modalCancelBtn').style.display = currentCellIsBomb ? 'none' : 'inline-block';
+            qArea.classList.toggle('bomb-mode', activePreEvent === 'bomb');
+            qArea.classList.toggle('freeze-mode', activePreEvent === 'freeze');
+
+            if (activePreEvent === 'bomb') {
+                trapWarn.innerText = '💣 Ô BOM! Trả lời ĐÚNG để gỡ bom & chiếm ô — Trả lời SAI sẽ nổ bay 1 ô của đội!';
+            } else if (activePreEvent === 'freeze') {
+                trapWarn.innerText = '❄️ BẪY BĂNG GIÁ! Trả lời ĐÚNG để phá băng & chiếm ô — Trả lời SAI sẽ bị đóng băng mất 1 lượt kế tiếp!';
+            }
+
+            document.getElementById('modalCancelBtn').style.display = activePreEvent ? 'none' : 'inline-block';
             qArea.scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
@@ -618,20 +1019,25 @@
             const qArea = document.getElementById('questionArea');
             const feedback = document.getElementById('modalFeedback');
             document.getElementById('modalCancelBtn').style.display = 'none';
-            qArea.classList.remove('bomb-mode');
+            qArea.classList.remove('bomb-mode', 'freeze-mode');
 
-            const secret = secretMap[selectedCellId];
+            const preEvt = activePreEvent;
+            const postEvt = pendingPostEvent;
+            activePreEvent = null;
+            pendingPostEvent = null;
+            cancelledInThisTurn = false;
 
             if (isCorrect) {
                 btnEl.style.borderColor = 'var(--green)';
                 btnEl.style.background = '#eafaf1';
                 feedback.style.color = 'var(--green)';
-                feedback.innerText = currentCellIsBomb ? "🧯 GỠ BOM THÀNH CÔNG! CHÍNH XÁC!" : "🎉 CHÍNH XÁC!";
+                if (preEvt === 'bomb') feedback.innerText = "🧯 GỠ BOM THÀNH CÔNG! CHÍNH XÁC!";
+                else if (preEvt === 'freeze') feedback.innerText = "🔥 PHÁ BĂNG THÀNH CÔNG! CHÍNH XÁC!";
+                else feedback.innerText = "🎉 CHÍNH XÁC!";
                 qArea.style.background = '#eafaf1';
                 qArea.style.borderColor = 'var(--green)';
 
-                if (secret) delete secretMap[selectedCellId];
-                resolveCorrectClaim(selectedCellId, secret);
+                resolveCorrectClaim(selectedCellId, preEvt, postEvt);
             } else {
                 btnEl.style.borderColor = 'var(--coral)';
                 btnEl.style.background = '#ffe6e0';
@@ -639,99 +1045,133 @@
                 qArea.style.background = '#ffe6e0';
                 qArea.style.borderColor = 'var(--coral)';
 
-                if (currentCellIsBomb) {
-                    delete secretMap[selectedCellId];
+                if (preEvt === 'bomb') {
+                    recordEventUsed('bomb', activeTeam, -2.5, true);
                     feedback.innerText = "💥 BÙM! TRẢ LỜI SAI — BOM PHÁT NỔ!";
                     playSfx('bomb');
                     shakeBoard();
                     triggerBombPenalty(activeTeam);
+                } else if (preEvt === 'freeze') {
+                    recordEventUsed('freeze', activeTeam, -2.2, true);
+                    teamStats[activeTeam].frozen = true;
+                    updateTeamCardsUI();
+                    feedback.innerText = "❄️ SAI RỒI! ĐỘI BỊ ĐÓNG BĂNG!";
+                    playSfx('freeze');
+                    shakeBoard();
+                    showSecretPopup({
+                        icon: '❄️',
+                        tag: '❄️ DÍNH BẪY BĂNG GIÁ',
+                        title: `ĐỘI ${activeTeam + 1} BỊ ĐÓNG BĂNG!`,
+                        desc: `Phá băng không thành công! ĐỘI ${activeTeam + 1} sẽ bị đóng băng mất 1 lượt kế tiếp (và vẫn được hệ thống ưu tiên may mắn hơn ở các lượt sau).`,
+                        kind: 'freeze',
+                        btnText: '✅ Đã hiểu — Tiếp tục',
+                        onClose: () => {
+                            advanceTurn();
+                            finishQuestionScroll();
+                        }
+                    });
                 } else {
+                    recordQuietTurn(activeTeam);
                     feedback.innerText = "❌ SAI RỒI! Mất lượt.";
                     playSfx('wrong');
+                    advanceTurn();
+                    finishQuestionScroll();
                 }
-                currentCellIsBomb = false;
-                advanceTurn();
-                isWaitingForNextTurn = true;
-                document.getElementById('turnGuide').style.display = 'block';
-                document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
             }
         }
 
         function triggerBombPenalty(teamIdx) {
-            const vulnerable = [];
-            boardState.forEach((val, idx) => {
-                if (val === teamIdx && !shieldedCells.has(idx)) vulnerable.push(idx);
-            });
+            const vulnerable = getVulnerableCellsOf(teamIdx);
             if (vulnerable.length > 0) {
                 const victim = vulnerable[Math.floor(Math.random() * vulnerable.length)];
                 const cellEl = document.getElementById(`c-${victim}`);
                 cellEl.classList.add('cell-penalty');
-                showSecretPopup(
-                    '💥',
-                    'BOM PHÁT NỔ!',
-                    `Ôi không! Bom nổ làm bay mất ô ${cellCoord(victim)} của ĐỘI ${teamIdx + 1}!`,
-                    'trap',
-                    2600
-                );
                 setTimeout(() => {
                     boardState[victim] = null;
                     cellEl.innerText = "";
                     cellEl.className = 'caro-cell';
-                    cellEl.disabled = false;
-                    updateTeamCounts();
+                    cellEl.disabled = !gameActive || !!targetMode;
+                    updateTeamCardsUI();
                 }, 950);
+                showSecretPopup({
+                    icon: '💥',
+                    tag: '💣 BOM PHÁT NỔ',
+                    title: 'BÙM! NỔ BAY 1 Ô CỜ!',
+                    desc: `Ôi không! Bom nổ làm bay mất ô ${cellCoord(victim)} của ĐỘI ${teamIdx + 1}! (Đội sẽ được bảo vệ khỏi xui xẻo ở các lượt tiếp theo).`,
+                    kind: 'trap',
+                    btnText: '✅ Đã hiểu — Tiếp tục',
+                    onClose: () => {
+                        advanceTurn();
+                        finishQuestionScroll();
+                    }
+                });
             } else {
-                showSecretPopup(
-                    '💨',
-                    'BOM NỔ HỤT!',
-                    `ĐỘI ${teamIdx + 1} may mắn thoát nạn vì chưa có ô nào bị phá (hoặc các ô đều có Khiên 🛡️)! Chỉ bị mất lượt.`,
-                    'twist',
-                    2400
-                );
+                showSecretPopup({
+                    icon: '💨',
+                    tag: '💣 BOM NỔ HỤT',
+                    title: 'THOÁT NẠN TRONG GANG TẤC!',
+                    desc: `ĐỘI ${teamIdx + 1} may mắn không mất ô nào (chưa có ô hoặc các ô đều có Khiên 🛡️)! Chỉ bị mất lượt này.`,
+                    kind: 'twist',
+                    btnText: '✅ Đã hiểu — Tiếp tục',
+                    onClose: () => {
+                        advanceTurn();
+                        finishQuestionScroll();
+                    }
+                });
             }
         }
 
-        function resolveCorrectClaim(idx, secret) {
-            currentCellIsBomb = false;
-
-            // TORNADO: thổi bay quân cờ sang 1 ô trống ngẫu nhiên khác!
-            if (secret === 'tornado') {
-                const emptyNonSecret = [];
-                const emptyAny = [];
-                for (let i = 0; i < TOTAL_CELLS; i++) {
-                    if (i !== idx && boardState[i] === null) {
-                        emptyAny.push(i);
-                        if (!secretMap[i]) emptyNonSecret.push(i);
-                    }
-                }
-                const targetPool = emptyNonSecret.length > 0 ? emptyNonSecret : emptyAny;
-                const landingIdx = targetPool.length > 0 ? targetPool[Math.floor(Math.random() * targetPool.length)] : idx;
-                if (secretMap[landingIdx]) delete secretMap[landingIdx];
-
-                shakeBoard();
-                const won = placeTeamMark(landingIdx, activeTeam, false);
-                if (!won) {
-                    playSfx('tornado');
-                    showSecretPopup(
-                        '🌪️',
-                        'BẪY LỐC XOÁY!',
-                        landingIdx !== idx
-                            ? `Trả lời đúng nhưng cơn lốc đã thổi quân cờ của ĐỘI ${activeTeam + 1} từ ${cellCoord(idx)} bay sang tận ô ${cellCoord(landingIdx)}!`
-                            : `Lốc xoáy thổi nhẹ nhưng hết chỗ bay, quân cờ vẫn đáp tại ô ${cellCoord(idx)}!`,
-                        'twist',
-                        2900
-                    );
-                    if (!checkDrawCondition()) advanceTurn();
-                } else {
-                    showAlert(`🌪️ Lốc xoáy thổi quân vào ô ${cellCoord(landingIdx)} giúp ĐỘI ${activeTeam + 1} CHIẾN THẮNG!`);
+        // ================= GIẢI QUYẾT KHI TRẢ LỜI ĐÚNG =================
+        function resolveCorrectClaim(idx, preEvt, postEvt) {
+            // Đã vượt qua thử thách Bom hoặc Băng
+            if (preEvt === 'bomb' || preEvt === 'freeze') {
+                recordEventUsed(preEvt, activeTeam, 0.5, false);
+                const won = placeTeamMark(idx, activeTeam, false);
+                if (!won && !checkDrawCondition()) {
+                    playSfx('gift');
+                    showAlert(preEvt === 'bomb'
+                        ? `🧯 ĐỘI ${activeTeam + 1} gỡ bom thành công tại ô ${cellCoord(idx)}!`
+                        : `🔥 ĐỘI ${activeTeam + 1} phá băng thành công tại ô ${cellCoord(idx)}!`);
+                    advanceTurn();
                 }
                 finishQuestionScroll();
                 return;
             }
 
-            // Các ô còn lại đều đặt quân ngay tại idx
-            const isShield = (secret === 'shield');
-            const won = placeTeamMark(idx, activeTeam, isShield);
+            // 1. LỐC XOÁY TRƯỢT TAY
+            if (postEvt === 'tornado') {
+                const empties = [];
+                for (let i = 0; i < TOTAL_CELLS; i++) if (i !== idx && boardState[i] === null) empties.push(i);
+                const landingIdx = empties.length > 0 ? empties[Math.floor(Math.random() * empties.length)] : idx;
+                recordEventUsed('tornado', activeTeam, -1, true);
+                shakeBoard();
+                const won = placeTeamMark(landingIdx, activeTeam, false);
+                if (!won) {
+                    playSfx('tornado');
+                    showSecretPopup({
+                        icon: '🌪️',
+                        tag: '🎭 BIẾN SỐ HÀI HƯỚC',
+                        title: 'BẪY LỐC XOÁY TRƯỢT TAY!',
+                        desc: landingIdx !== idx
+                            ? `Trả lời đúng rồi nhưng cơn lốc bất ngờ thổi quân cờ của ĐỘI ${activeTeam + 1} từ ô ${cellCoord(idx)} bay vèo sang ô ${cellCoord(landingIdx)}!`
+                            : `Lốc xoáy thổi nhẹ nhưng hết chỗ bay, quân cờ vẫn đáp tại ô ${cellCoord(idx)}!`,
+                        kind: 'twist',
+                        btnText: '😂 Đã hiểu — Tiếp tục',
+                        onClose: () => {
+                            if (!checkDrawCondition()) advanceTurn();
+                            finishQuestionScroll();
+                        }
+                    });
+                } else {
+                    showAlert(`🌪️ Lốc xoáy thổi quân vào ô ${cellCoord(landingIdx)} giúp ĐỘI ${activeTeam + 1} CHIẾN THẮNG!`);
+                    finishQuestionScroll();
+                }
+                return;
+            }
+
+            // Đặt quân tại ô vừa chọn
+            const withShield = (postEvt === 'shield' || postEvt === 'rainbow');
+            const won = placeTeamMark(idx, activeTeam, withShield);
             if (won) {
                 finishQuestionScroll();
                 return;
@@ -741,75 +1181,280 @@
                 return;
             }
 
-            if (secret === 'shield') {
+            // 2. Ô KHIÊN VÀNG
+            if (postEvt === 'shield') {
+                recordEventUsed('shield', activeTeam, 1.5, false);
                 playSfx('gift');
-                showSecretPopup(
-                    '🛡️',
-                    'Ô KHIÊN VÀNG!',
-                    `Ô ${cellCoord(idx)} của ĐỘI ${activeTeam + 1} được bọc Khiên Vàng — KHÔNG THỂ bị cướp hay bị bom phá!`,
-                    'buff',
-                    2500
-                );
-                advanceTurn();
-            } else if (secret === 'double') {
-                playSfx('gift');
-                showSecretPopup(
-                    '⚡',
-                    'NHÂN ĐÔI LƯỢT!',
-                    `Quá đỉnh! ĐỘI ${activeTeam + 1} được thưởng THÊM 1 LƯỢT đánh tiếp ngay lập tức!`,
-                    'buff',
-                    2500
-                );
-                updateStatus(); // giữ nguyên activeTeam
-            } else if (secret === 'reverse' && numTeams >= 3) {
-                turnDirection *= -1;
-                playSfx('steal');
-                showSecretPopup(
-                    '🔁',
-                    'ĐẢO CHIỀU LƯỢT!',
-                    `UNO REVERSE! Thứ tự thi đấu các đội vừa bị đảo ngược thành ${turnDirection === 1 ? 'chiều XUÔI ⬇' : 'chiều NGƯỢC ⬆'}!`,
-                    'twist',
-                    2600
-                );
-                advanceTurn();
-            } else if (secret === 'steal') {
-                const stealTargets = getStealableCells(activeTeam);
-                if (stealTargets.length > 0) {
-                    playSfx('steal');
-                    enterStealMode(stealTargets);
-                    showSecretPopup(
-                        '🧲',
-                        'KÍCH HOẠT CƯỚP Ô!',
-                        `ĐỘI ${activeTeam + 1} hãy bấm chọn 1 ô nhấp nháy của đội khác để BIẾN THÀNH QUÂN CỦA MÌNH!`,
-                        'buff',
-                        2800
-                    );
-                } else {
-                    // Chưa có ô đối thủ để cướp → đổi thành +1 Lượt
-                    playSfx('gift');
-                    showSecretPopup(
-                        '⚡',
-                        'CƯỚP Ô → THÊM LƯỢT!',
-                        `Chưa có ô đối thủ nào để cướp nên ĐỘI ${activeTeam + 1} được thưởng THÊM 1 LƯỢT đánh tiếp!`,
-                        'buff',
-                        2500
-                    );
-                    updateStatus();
-                }
-            } else if (secret === 'bomb') {
-                playSfx('gift');
-                showAlert(`🧯 ĐỘI ${activeTeam + 1} đã gỡ bom thành công tại ô ${cellCoord(idx)}!`);
-                advanceTurn();
-            } else {
-                playSfx('correct');
-                advanceTurn();
+                showSecretPopup({
+                    icon: '🛡️',
+                    tag: '🎁 KHO BÁU BẢO VỆ',
+                    title: 'Ô KHIÊN VÀNG BẤT KHẢ XÂM PHẠM!',
+                    desc: `Ô ${cellCoord(idx)} của ĐỘI ${activeTeam + 1} được trang bị Khiên Vàng 🛡️ — KHÔNG THỂ bị bom nổ, sét đánh, đập búa hay bị đội khác cướp!`,
+                    kind: 'buff',
+                    btnText: '🛡️ Đã hiểu — Tiếp tục',
+                    onClose: () => { advanceTurn(); finishQuestionScroll(); }
+                });
+                return;
             }
 
+            // 3. NHÂN ĐÔI LƯỢT
+            if (postEvt === 'double') {
+                recordEventUsed('double', activeTeam, 2, false);
+                teamStats[activeTeam].bonusTurn = true;
+                playSfx('gift');
+                showSecretPopup({
+                    icon: '⚡',
+                    tag: '🎁 KHO BÁU TĂNG TỐC',
+                    title: 'NHÂN ĐÔI LƯỢT ĐÁNH!',
+                    desc: `Xuất sắc! ĐỘI ${activeTeam + 1} được thưởng THÊM 1 LƯỢT đánh tiếp ngay lập tức!`,
+                    kind: 'buff',
+                    btnText: '⚡ Đánh tiếp lượt thưởng!',
+                    onClose: () => { updateStatus(); finishQuestionScroll(); }
+                });
+                return;
+            }
+
+            // 4. PHÉP MÀU LẬT KÈO (Chỉ xuất hiện cho đội đang yếu thế!)
+            if (postEvt === 'rainbow') {
+                recordEventUsed('rainbow', activeTeam, 3, false);
+                teamStats[activeTeam].bonusTurn = true;
+                playSfx('rainbow');
+                showSecretPopup({
+                    icon: '🌈',
+                    tag: '🌈 CỨU TRỢ LẬT KÈO',
+                    title: 'PHÉP MÀU CẦU VỒNG!',
+                    desc: `Chúc mừng ĐỘI ${activeTeam + 1}! Ô ${cellCoord(idx)} vừa được bọc Khiên Vàng 🛡️ vừa được thưởng THÊM 1 LƯỢT đánh ngay để bứt phá!`,
+                    kind: 'comeback',
+                    btnText: '🌈 Bứt phá ngay!',
+                    onClose: () => { updateStatus(); finishQuestionScroll(); }
+                });
+                return;
+            }
+
+            // 5. NHÂN BẢN Ô (Mọc thêm 1 quân ở ô trống liền kề!)
+            if (postEvt === 'clone') {
+                const neighbors = getEmptyNeighbors(idx);
+                if (neighbors.length > 0) {
+                    recordEventUsed('clone', activeTeam, 2.2, false);
+                    // Ưu tiên chọn ô hàng xóm nằm gần quân cùng đội để tạo chuỗi đẹp
+                    const bestNeighbor = pickSmartCloneCell(neighbors, activeTeam);
+                    const wonClone = placeTeamMark(bestNeighbor, activeTeam, false);
+                    if (!wonClone) {
+                        playSfx('gift');
+                        showSecretPopup({
+                            icon: '🌱',
+                            tag: '🎁 KHO BÁU NHÂN ĐÔI',
+                            title: 'PHÉP NHÂN BẢN QUÂN CỜ!',
+                            desc: `1 câu trả lời đúng được tận 2 ô! Ô ${cellCoord(idx)} vừa nảy mầm thêm một quân cờ mới cho ĐỘI ${activeTeam + 1} ngay bên cạnh tại ô ${cellCoord(bestNeighbor)}!`,
+                            kind: 'buff',
+                            btnText: '🌱 Tuyệt vời — Tiếp tục',
+                            onClose: () => {
+                                if (!checkDrawCondition()) advanceTurn();
+                                finishQuestionScroll();
+                            }
+                        });
+                    } else {
+                        showAlert(`🌱 Ô nhân bản tại ${cellCoord(bestNeighbor)} giúp ĐỘI ${activeTeam + 1} CHIẾN THẮNG!`);
+                        finishQuestionScroll();
+                    }
+                    return;
+                }
+            }
+
+            // 6. CƯỚP Ô ĐỐI THỦ
+            if (postEvt === 'steal') {
+                const targets = getOpponentStealableCells(activeTeam);
+                if (targets.length > 0) {
+                    recordEventUsed('steal', activeTeam, 2.2, false);
+                    playSfx('steal');
+                    showSecretPopup({
+                        icon: '🧲',
+                        tag: '🎁 KHO BÁU LẬT KÈO',
+                        title: 'NAM CHÂM CƯỚP Ô!',
+                        desc: `ĐỘI ${activeTeam + 1} nhận quyền chọn 1 ô nhấp nháy bất kỳ của đội khác (không có Khiên 🛡️) để BIẾN THÀNH QUÂN CỦA MÌNH!`,
+                        kind: 'comeback',
+                        btnText: '🧲 Chọn ô để cướp ngay!',
+                        onClose: () => { enterTargetMode('steal', targets); }
+                    });
+                    return;
+                }
+            }
+
+            // 7. BÚA THẦN PHÁ Ô (Đập ô đối thủ hoặc Đá Tảng)
+            if (postEvt === 'hammer') {
+                const targets = getHammerTargets(activeTeam);
+                if (targets.length > 0) {
+                    recordEventUsed('hammer', activeTeam, 2, false);
+                    playSfx('steal');
+                    showSecretPopup({
+                        icon: '🔨',
+                        tag: '🎁 VŨ KHÍ PHÁ CHẶN',
+                        title: 'BÚA THẦN PHÁ HỦY!',
+                        desc: `ĐỘI ${activeTeam + 1} nhận được Búa Thần! Hãy bấm chọn 1 ô của đối thủ (không có Khiên 🛡️) hoặc 1 ô Đá Tảng 🪨 để ĐẬP TAN thành ô trống!`,
+                        kind: 'comeback',
+                        btnText: '🔨 Chọn ô để đập ngay!',
+                        onClose: () => { enterTargetMode('hammer', targets); }
+                    });
+                    return;
+                }
+            }
+
+            // 8. SẤM SÉT KÌM HÃM ĐỘI DẪN ĐẦU
+            if (postEvt === 'lightning') {
+                const victimInfo = getLeadingOpponentVictim(activeTeam);
+                if (victimInfo) {
+                    recordEventUsed('lightning', activeTeam, 1.5, false);
+                    teamStats[victimInfo.teamId].luckScore -= 1.5;
+                    const targetCell = victimInfo.cells[Math.floor(Math.random() * victimInfo.cells.length)];
+                    const cellEl = document.getElementById(`c-${targetCell}`);
+                    cellEl.classList.add('cell-lightning');
+                    shakeBoard();
+                    playSfx('lightning');
+                    setTimeout(() => {
+                        boardState[targetCell] = null;
+                        cellEl.innerText = "";
+                        cellEl.className = 'caro-cell';
+                        cellEl.disabled = !gameActive || !!targetMode;
+                        updateTeamCardsUI();
+                    }, 950);
+                    showSecretPopup({
+                        icon: '🌩️',
+                        tag: '⚡ CÂN BẰNG THẾ CỜ',
+                        title: 'SẤM SÉT THIÊN LÔI!',
+                        desc: `Tia sét bất ngờ đánh trúng ô ${cellCoord(targetCell)} của đội đang mạnh là ĐỘI ${victimInfo.teamId + 1}, xóa sạch ô này khỏi bàn cờ!`,
+                        kind: 'comeback',
+                        btnText: '⚡ Đã hiểu — Tiếp tục',
+                        onClose: () => { advanceTurn(); finishQuestionScroll(); }
+                    });
+                    return;
+                }
+            }
+
+            // 9. HOÁN ĐỔI BẤT NGỜ (Đổi chỗ 1 ô của mình với 1 ô đối thủ)
+            if (postEvt === 'swap') {
+                const myCells = getVulnerableCellsOf(activeTeam);
+                const oppInfo = getLeadingOpponentVictim(activeTeam);
+                if (myCells.length > 0 && oppInfo) {
+                    recordEventUsed('swap', activeTeam, 0.5, false);
+                    const myPick = myCells.find(c => c !== idx) ?? myCells[0];
+                    const oppPick = oppInfo.cells[Math.floor(Math.random() * oppInfo.cells.length)];
+                    const oppTeam = oppInfo.teamId;
+
+                    // Thực hiện hoán đổi
+                    boardState[myPick] = oppTeam;
+                    boardState[oppPick] = activeTeam;
+                    renderSwappedCell(myPick, oppTeam);
+                    renderSwappedCell(oppPick, activeTeam);
+                    updateTeamCardsUI();
+
+                    const myWin = getWinningCells(oppPick, activeTeam);
+                    if (myWin) {
+                        declareWinner(activeTeam, myWin);
+                        showAlert(`🔀 Pha hoán đổi ô ${cellCoord(oppPick)} giúp ĐỘI ${activeTeam + 1} CHIẾN THẮNG!`);
+                        finishQuestionScroll();
+                        return;
+                    }
+                    const oppWin = getWinningCells(myPick, oppTeam);
+                    if (oppWin) {
+                        declareWinner(oppTeam, oppWin);
+                        showAlert(`🔀 Pha hoán đổi ô ${cellCoord(myPick)} bất ngờ giúp ĐỘI ${oppTeam + 1} CHIẾN THẮNG!`);
+                        finishQuestionScroll();
+                        return;
+                    }
+
+                    playSfx('steal');
+                    shakeBoard();
+                    showSecretPopup({
+                        icon: '🔀',
+                        tag: '🎭 BIẾN SỐ BẤT NGỜ',
+                        title: 'HOÁN ĐỔI VỊ TRÍ!',
+                        desc: `Phép dịch chuyển tức thời vừa tráo đổi ô ${cellCoord(myPick)} của ĐỘI ${activeTeam + 1} với ô ${cellCoord(oppPick)} của ĐỘI ${oppTeam + 1}!`,
+                        kind: 'twist',
+                        btnText: '🔀 Đã hiểu — Tiếp tục',
+                        onClose: () => { advanceTurn(); finishQuestionScroll(); }
+                    });
+                    return;
+                }
+            }
+
+            // 10. MƯA QUÀ TẶNG CHUNG (Đội dẫn đầu chia lộc 1 ô cho đội ít ô nhất!)
+            if (postEvt === 'charity') {
+                const recipient = getTrailingRecipient(activeTeam);
+                const empties = [];
+                for (let i = 0; i < TOTAL_CELLS; i++) if (boardState[i] === null) empties.push(i);
+                if (recipient !== null && empties.length > 0) {
+                    recordEventUsed('charity', activeTeam, 0, false);
+                    teamStats[recipient].luckScore += 1.5;
+                    teamStats[recipient].badStreak = 0;
+                    // Chọn ô trống ngẫu nhiên (tránh vô tình làm thắng tức thì ngoài lượt nếu có ô khác)
+                    const safeEmpties = empties.filter(pos => !wouldWinIfPlaced(pos, recipient));
+                    const giftPool = safeEmpties.length > 0 ? safeEmpties : empties;
+                    const giftIdx = giftPool[Math.floor(Math.random() * giftPool.length)];
+                    const recWon = placeTeamMark(giftIdx, recipient, false);
+                    if (!recWon) {
+                        playSfx('gift');
+                        showSecretPopup({
+                            icon: '🎁',
+                            tag: '🤝 CÂN BẰNG ĐỒNG ĐỘI',
+                            title: 'MƯA QUÀ TẶNG SẺ CHIA!',
+                            desc: `ĐỘI ${activeTeam + 1} vừa chiếm ô ${cellCoord(idx)} và kích hoạt Mưa Quà Tặng: hệ thống tặng thêm 1 ô may mắn tại ${cellCoord(giftIdx)} cho đội đang ít ô nhất là ĐỘI ${recipient + 1}!`,
+                            kind: 'twist',
+                            btnText: '🎁 Thật tuyệt — Tiếp tục',
+                            onClose: () => {
+                                if (!checkDrawCondition()) advanceTurn();
+                                finishQuestionScroll();
+                            }
+                        });
+                    } else {
+                        finishQuestionScroll();
+                    }
+                    return;
+                }
+            }
+
+            // Ô THƯỜNG (không có sự kiện)
+            recordQuietTurn(activeTeam);
+            playSfx('correct');
+            advanceTurn();
             finishQuestionScroll();
         }
 
+        function pickSmartCloneCell(neighbors, teamIdx) {
+            let best = neighbors[0];
+            let bestScore = -1;
+            for (const n of neighbors) {
+                const r = Math.floor(n / BOARD_SIZE), c = n % BOARD_SIZE;
+                let score = Math.random();
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        if (dr === 0 && dc === 0) continue;
+                        const nr = r + dr, nc = c + dc;
+                        if (nr >= 0 && nr < BOARD_SIZE && nc >= 0 && nc < BOARD_SIZE && boardState[nr * BOARD_SIZE + nc] === teamIdx) {
+                            score += 2;
+                        }
+                    }
+                }
+                if (score > bestScore) { bestScore = score; best = n; }
+            }
+            return best;
+        }
+
+        function wouldWinIfPlaced(idx, teamIdx) {
+            boardState[idx] = teamIdx;
+            const win = !!getWinningCells(idx, teamIdx);
+            boardState[idx] = null;
+            return win;
+        }
+
+        function renderSwappedCell(idx, newTeam) {
+            const cell = document.getElementById(`c-${idx}`);
+            cell.className = `caro-cell t-${newTeam} cell-swap-flash`;
+            cell.innerText = teamSymbols[newTeam];
+            cell.disabled = true;
+        }
+
         function finishQuestionScroll() {
-            if (!stealMode && gameActive) {
+            if (!targetMode && gameActive) {
                 isWaitingForNextTurn = true;
                 document.getElementById('turnGuide').style.display = 'block';
             }
@@ -826,7 +1471,7 @@
                 shieldedCells.add(idx);
                 cell.classList.add('cell-shield');
             }
-            updateTeamCounts();
+            updateTeamCardsUI();
 
             const winningCells = getWinningCells(idx, teamIdx);
             if (winningCells) {
@@ -836,72 +1481,99 @@
             return false;
         }
 
-        function getStealableCells(currentTeam) {
-            const list = [];
-            boardState.forEach((val, idx) => {
-                if (val !== null && val !== ROCK_VALUE && val !== currentTeam && !shieldedCells.has(idx)) {
-                    list.push(idx);
-                }
-            });
-            return list;
-        }
-
-        function enterStealMode(targets) {
-            stealMode = true;
+        // ================= CHẾ ĐỘ CHỌN MỤC TIÊU (CƯỚP Ô / BÚA THẦN) =================
+        function enterTargetMode(mode, targets) {
+            targetMode = mode;
             isWaitingForNextTurn = false;
             document.getElementById('questionArea').style.display = 'none';
             document.getElementById('turnGuide').style.display = 'none';
-            document.getElementById('skipStealBtn').style.display = 'inline-block';
+            const skipBtn = document.getElementById('skipTargetBtn');
+            skipBtn.style.display = 'inline-block';
+            skipBtn.innerText = mode === 'steal' ? 'Bỏ qua cướp ô' : 'Bỏ qua đập búa';
 
             for (let i = 0; i < TOTAL_CELLS; i++) {
                 const cell = document.getElementById(`c-${i}`);
                 if (targets.includes(i)) {
                     cell.disabled = false;
-                    cell.classList.add('cell-stealable');
+                    cell.classList.add('cell-targetable');
                 } else {
                     cell.disabled = true;
-                    cell.classList.remove('cell-stealable');
+                    cell.classList.remove('cell-targetable');
                 }
             }
             updateStatus();
+            document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
-        function exitStealMode() {
-            stealMode = false;
-            document.getElementById('skipStealBtn').style.display = 'none';
+        function exitTargetMode() {
+            targetMode = null;
+            document.getElementById('skipTargetBtn').style.display = 'none';
             for (let i = 0; i < TOTAL_CELLS; i++) {
                 const cell = document.getElementById(`c-${i}`);
-                cell.classList.remove('cell-stealable');
+                cell.classList.remove('cell-targetable');
                 cell.disabled = (boardState[i] !== null || !gameActive);
             }
         }
 
-        function executeSteal(targetIdx) {
-            if (!stealMode) return;
-            if (boardState[targetIdx] === null || boardState[targetIdx] === ROCK_VALUE || boardState[targetIdx] === activeTeam || shieldedCells.has(targetIdx)) return;
+        function executeTargetAction(targetIdx) {
+            if (!targetMode) return;
+            const mode = targetMode;
 
-            const prevOwner = boardState[targetIdx];
-            exitStealMode();
-            playSfx('steal');
-            const won = placeTeamMark(targetIdx, activeTeam, false);
-            showAlert(`🧲 ĐỘI ${activeTeam + 1} vừa cướp ô ${cellCoord(targetIdx)} từ ĐỘI ${prevOwner + 1}!`);
-            if (!won) {
+            if (mode === 'steal') {
+                if (boardState[targetIdx] === null || boardState[targetIdx] === ROCK_VALUE || boardState[targetIdx] === activeTeam || shieldedCells.has(targetIdx)) return;
+                const prevOwner = boardState[targetIdx];
+                teamStats[prevOwner].luckScore -= 1.8;
+                teamStats[prevOwner].badStreak += 1;
+                exitTargetMode();
+                playSfx('steal');
+                const won = placeTeamMark(targetIdx, activeTeam, false);
+                showAlert(`🧲 ĐỘI ${activeTeam + 1} vừa cướp ô ${cellCoord(targetIdx)} từ ĐỘI ${prevOwner + 1}!`);
+                if (!won) advanceTurn();
+                return;
+            }
+
+            if (mode === 'hammer') {
+                const val = boardState[targetIdx];
+                if (val === null || val === activeTeam || (val !== ROCK_VALUE && shieldedCells.has(targetIdx))) return;
+                const wasRock = (val === ROCK_VALUE);
+                if (!wasRock) {
+                    teamStats[val].luckScore -= 1.5;
+                    teamStats[val].badStreak += 1;
+                }
+                exitTargetMode();
+                playSfx('bomb');
+                shakeBoard();
+                const cellEl = document.getElementById(`c-${targetIdx}`);
+                cellEl.classList.add('cell-penalty');
+                showAlert(wasRock
+                    ? `🔨 ĐỘI ${activeTeam + 1} vừa đập tan Đá Tảng tại ô ${cellCoord(targetIdx)}!`
+                    : `🔨 ĐỘI ${activeTeam + 1} vừa đập tan ô ${cellCoord(targetIdx)} của ĐỘI ${val + 1}!`);
+                setTimeout(() => {
+                    boardState[targetIdx] = null;
+                    cellEl.innerText = "";
+                    cellEl.className = 'caro-cell';
+                    cellEl.disabled = !gameActive || !!targetMode;
+                    updateTeamCardsUI();
+                }, 950);
                 advanceTurn();
             }
         }
 
-        function skipSteal() {
-            if (!stealMode) return;
-            exitStealMode();
+        function skipTargetMode() {
+            if (!targetMode) return;
+            exitTargetMode();
             advanceTurn();
         }
 
+        // ================= KẾT THÚC & XỬ LÝ THẮNG / HÒA / PHẠT =================
         function declareWinner(teamIdx, winningCells) {
             gameActive = false;
-            exitStealMode();
-            hideSecretPopup();
+            exitTargetMode();
+            isSecretPopupOpen = false;
+            secretPopupCallback = null;
+            document.getElementById('secretOverlay').classList.remove('show');
             document.getElementById('turnGuide').style.display = 'none';
-            document.getElementById('gameStatus').classList.remove('steal-banner');
+            document.getElementById('gameStatus').classList.remove('target-banner');
             document.getElementById('gameStatus').innerText = `🏆 ĐỘI ${teamIdx + 1} (${teamSymbols[teamIdx]}) CHIẾN THẮNG!`;
             winningCells.forEach(i => document.getElementById(`c-${i}`).classList.add('winning-cell'));
             document.querySelectorAll('.caro-cell').forEach(c => c.disabled = true);
@@ -922,10 +1594,15 @@
         }
 
         function cancelQuestion() {
-            if (currentCellIsBomb) return;
+            if (activePreEvent) return;
+            pendingPostEvent = null;
+            cancelledInThisTurn = true;
             document.getElementById('questionArea').style.display = 'none';
             document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
-            if (currentQData) activeBank.unshift(currentQData);
+            if (currentQData) {
+                activeBank.unshift(currentQData);
+                currentQData = null;
+            }
         }
 
         function getWinningCells(lastIdx, teamIdx) {
@@ -946,7 +1623,7 @@
         }
 
         function punishTeam(teamIdx) {
-            if (!gameActive || stealMode) return;
+            if (!gameActive || targetMode || isSecretPopupOpen) return;
             document.getElementById('caroBoard').scrollIntoView({ behavior: "smooth", block: "center" });
             let ownedCells = [];
             let nonShielded = [];
@@ -969,13 +1646,13 @@
                         shieldedCells.delete(randomCell);
                         cellEl.innerText = "";
                         cellEl.className = 'caro-cell';
-                        cellEl.disabled = false;
-                        updateTeamCounts();
+                        cellEl.disabled = !gameActive || !!targetMode;
+                        updateTeamCardsUI();
                     }, 950);
                     showAlert(`🚨 ĐỘI ${teamIdx + 1} bị trừ ô ${cellCoord(randomCell)}!`);
-                }, 400);
+                }, 350);
             } else {
-                setTimeout(() => showAlert(`🚨 ĐỘI ${teamIdx + 1} bị cảnh cáo!`), 400);
+                setTimeout(() => showAlert(`🚨 ĐỘI ${teamIdx + 1} bị cảnh cáo!`), 350);
             }
         }
     </script>
