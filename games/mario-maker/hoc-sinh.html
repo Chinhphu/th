@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xưởng Tạo Màn Chơi Game 12×8 – Máy Học Sinh</title>
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/art-gallery.js"></script>
+    <script src="./engine.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #e8f4f8;
+            color: #0f172a;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+            font-size: 16px;
+            min-height: 100vh;
+        }
+
+        button, input, select { font: inherit; }
+        button { cursor: pointer; }
+
+        /* ================= GATE SCREEN (CHỌN LỚP & TỔ) ================= */
+        .gate-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .gate-card {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            border-radius: 26px;
+            box-shadow: 0 12px 0 rgba(15, 23, 42, 0.14), 0 24px 50px rgba(15, 23, 42, 0.12);
+            max-width: 720px;
+            width: 100%;
+            padding: 26px 28px;
+        }
+
+        .gate-title {
+            font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+            font-weight: 900;
+            color: #1d4ed8;
+            margin: 0 0 6px;
+            text-align: center;
+        }
+
+        .gate-sub {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #475569;
+            text-align: center;
+            margin: 0 0 18px;
+        }
+
+        .field-box {
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .field-box.need-pick {
+            border: 3px dashed #f97316;
+            background: #fff7ed;
+        }
+
+        .field-box.shake-err {
+            border-color: #ef4444 !important;
+            background: #fef2f2 !important;
+            animation: shakeX 0.35s ease;
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .field-label {
+            display: block;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .field-select, .field-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 2.5px solid #94a3b8;
+            font-weight: 800;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        .team-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 560px) {
+            .team-row { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .team-pick-btn {
+            min-height: 48px;
+            border-radius: 14px;
+            border: 3px solid #cbd5e1;
+            background: #fff;
+            font-weight: 900;
+            font-size: 1rem;
+            color: #0f172a;
+            box-shadow: 0 4px 0 #cbd5e1;
+            transition: transform 0.12s, border-color 0.12s;
+        }
+
+        .team-pick-btn:hover { transform: translateY(-2px); border-color: #2563eb; }
+        .team-pick-btn.selected {
+            background: #2563eb;
+            color: #fff;
+            border-color: #1d4ed8;
+            box-shadow: 0 4px 0 #1e3a8a;
+        }
+
+        /* Tactile Buttons */
+        .tactile-btn {
+            min-height: 50px;
+            padding: 10px 18px;
+            border-radius: 14px;
+            border: 3px solid #0f172a;
+            font-weight: 900;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 5px 0 #0f172a;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .tactile-btn:hover:enabled { transform: translateY(-2px); box-shadow: 0 7px 0 #0f172a; }
+        .tactile-btn:active:enabled { transform: translateY(3px); box-shadow: 0 2px 0 #0f172a; }
+        .tactile-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 0 3px 0 #64748b; }
+
+        .btn-blue { background: #2563eb; color: #fff; }
+        .btn-green { background: #16a34a; color: #fff; }
+        .btn-orange { background: #f97316; color: #fff; }
+        .btn-yellow { background: #facc15; color: #0f172a; }
+        .btn-pink { background: #ec4899; color: #fff; }
+        .btn-white { background: #ffffff; color: #0f172a; }
+
+        /* ================= TOP STATUS BAR (~50px) ================= */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: #0f172a;
+            color: #fff;
+            min-height: 52px;
+            padding: 6px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .top-left, .top-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .status-chip {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            background: #1e293b;
+            border: 1.5px solid #334155;
+        }
+
+        .timer-chip {
+            background: #fef08a;
+            color: #0f172a;
+            border: 2px solid #eab308;
+            font-size: 1.05rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-chip.urgent {
+            background: #ef4444;
+            color: #fff;
+            border-color: #fca5a5;
+            animation: urgentPulse 0.7s infinite alternate;
+        }
+
+        @keyframes urgentPulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.06); }
+        }
+
+        .top-mini-btn {
+            padding: 5px 10px;
+            border-radius: 10px;
+            border: 1.5px solid #64748b;
+            background: #1e293b;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .top-mini-btn:hover { background: #334155; }
+
+        /* ================= WORKSPACE (VỪA 1 MÀN HÌNH 1366x768) ================= */
+        .app-main {
+            max-width: 1280px;
+            width: 95%;
+            margin: 12px auto 24px;
+        }
+
+        .phase-view { display: none; }
+        .phase-view.active { display: block; }
+
+        .editor-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+            gap: 16px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .editor-grid { grid-template-columns: 1fr; }
+        }
+
+        .canvas-card {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            border-radius: 22px;
+            padding: 12px 14px;
+            box-shadow: 0 8px 0 rgba(15, 23, 42, 0.12);
+        }
+
+        .canvas-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mode-pill {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.92rem;
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .mode-pill.playing {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .stage-canvas {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            display: block;
+            border-radius: 14px;
+            border: 3px solid #0f172a;
+            background: #bae6fd;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .stage-canvas.playing { cursor: default; }
+
+        .canvas-foot {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .play-pad {
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .play-pad.show { display: flex; }
+
+        .pad-btn {
+            min-width: 48px;
+            min-height: 44px;
+            border-radius: 10px;
+            border: 2.5px solid #0f172a;
+            background: #f8fafc;
+            font-weight: 900;
+            font-size: 1.05rem;
+            box-shadow: 0 3px 0 #0f172a;
+        }
+
+        .pad-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        /* Right Toolbox */
+        .tool-card {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            border-radius: 22px;
+            padding: 14px 16px;
+            box-shadow: 0 8px 0 rgba(15, 23, 42, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .tile-btn {
+            min-height: 54px;
+            padding: 6px 6px;
+            border-radius: 12px;
+            border: 2.5px solid #cbd5e1;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-weight: 800;
+            font-size: 0.84rem;
+            color: #0f172a;
+            transition: transform 0.1s, border-color 0.1s;
+        }
+
+        .tile-btn:hover { border-color: #2563eb; background: #eff6ff; }
+        .tile-btn.active {
+            border-color: #ea580c;
+            background: #fff7ed;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .tile-btn-icon { font-size: 1.35rem; line-height: 1; }
+
+        .mini-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .mini-act-btn {
+            min-height: 40px;
+            border-radius: 10px;
+            border: 2px solid #94a3b8;
+            background: #f1f5f9;
+            font-weight: 800;
+            font-size: 0.84rem;
+            color: #0f172a;
+        }
+
+        .mini-act-btn:hover { background: #e2e8f0; }
+
+        .verify-box {
+            padding: 10px 12px;
+            border-radius: 14px;
+            border: 2.5px dashed #f59e0b;
+            background: #fffbeb;
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: #92400e;
+            line-height: 1.45;
+        }
+
+        .verify-box.verified {
+            border-style: solid;
+            border-color: #16a34a;
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .submit-result {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.94rem;
+        }
+
+        .submit-result.ok { display: block; background: #dcfce7; border: 2px solid #16a34a; color: #166534; }
+        .submit-result.err { display: block; background: #fee2e2; border: 2px solid #ef4444; color: #991b1b; }
+
+        /* ================= VOTING GALLERY ================= */
+        .vote-header-card {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            border-radius: 20px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+            padding-bottom: 84px;
+        }
+
+        .level-card {
+            background: #ffffff;
+            border: 3.5px solid #cbd5e1;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+            transition: transform 0.14s, border-color 0.14s;
+        }
+
+        .level-card:hover { transform: translateY(-3px); border-color: #2563eb; }
+        .level-card.voted {
+            border-color: #ec4899;
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.28);
+            background: #fdf2f8;
+        }
+
+        .level-card.is-mine {
+            border-color: #94a3b8;
+            background: #f8fafc;
+        }
+
+        .level-thumb-wrap {
+            position: relative;
+            background: #bae6fd;
+            aspect-ratio: 3 / 2;
+            overflow: hidden;
+        }
+
+        .level-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+
+        .level-code-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #fde047;
+            font-weight: 900;
+            font-size: 0.9rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .level-cleared-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #16a34a;
+            color: #fff;
+            font-weight: 900;
+            font-size: 0.8rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .level-body {
+            padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .level-title {
+            font-weight: 900;
+            font-size: 1.02rem;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .level-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .card-mini-btn {
+            min-height: 44px;
+            border-radius: 12px;
+            border: 2.5px solid #0f172a;
+            font-weight: 900;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 0 #0f172a;
+        }
+
+        .card-mini-btn:active:enabled { transform: translateY(2px); box-shadow: none; }
+        .card-mini-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+        .vote-sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            z-index: 50;
+            box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.25);
+            flex-wrap: wrap;
+        }
+
+        .vote-sticky-bar.show { display: flex; }
+
+        /* ================= PLAY OTHER LEVEL MODAL ================= */
+        .play-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.86);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .play-modal.show { display: flex; }
+
+        .play-modal-card {
+            background: #ffffff;
+            border: 5px solid #0f172a;
+            border-radius: 24px;
+            max-width: 780px;
+            width: 100%;
+            padding: 16px 20px 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .center-notice {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            border-radius: 24px;
+            padding: 36px 26px;
+            max-width: 720px;
+            margin: 30px auto;
+            text-align: center;
+            box-shadow: 0 10px 0 rgba(15, 23, 42, 0.12);
+        }
+
+        .top3-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        .top3-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 3px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 900;
+            gap: 10px;
+        }
+
+        .top3-row.rank-1 {
+            background: linear-gradient(90deg, #fef9c3, #fde68a);
+            border-color: #eab308;
+        }
+
+        .toast-bar {
+            position: fixed;
+            bottom: 78px;
+            left: 50%;
+            transform: translateX(-50%) translateY(140px);
+            background: #0f172a;
+            color: #fff;
+            border: 3px solid #facc15;
+            border-radius: 14px;
+            padding: 11px 18px;
+            font-weight: 800;
+            z-index: 200;
+            transition: transform 0.25s ease;
+            max-width: 90vw;
+        }
+
+        .toast-bar.show { transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- ==================== CỔNG VÀO 2 CHẠM ==================== -->
+<div id="gateScreen" class="gate-wrap">
+    <div class="gate-card">
+        <h1 class="gate-title">🕹️ XƯỞNG TẠO MÀN CHƠI GAME 12×8</h1>
+        <p class="gate-sub">Tự thiết kế màn chơi của nhóm → Phá đảo → Gửi lên cho cả lớp chơi thử &amp; bình chọn!</p>
+
+        <div class="field-box">
+            <label class="field-label" for="gateClassSel">1. Chọn Lớp của em:</label>
+            <select id="gateClassSel" class="field-select"></select>
+        </div>
+
+        <div class="field-box need-pick" id="gateTeamBox">
+            <label class="field-label">2. Chạm chọn Tổ của nhóm (bắt buộc):</label>
+            <div class="team-row" id="gateTeamRow"></div>
+        </div>
+
+        <div class="field-box">
+            <label class="field-label" for="gateNameInput">3. Tên các bạn ngồi chung máy (gõ nhanh, VD: Minh Khôi, Bảo Ngọc):</label>
+            <input id="gateNameInput" class="field-input" type="text" maxlength="60" placeholder="Gõ tên các bạn trong máy (có thể điền sau cũng được)...">
+        </div>
+
+        <button type="button" id="btnEnterStudio" class="tactile-btn btn-blue" style="width: 100%; min-height: 58px; font-size: 1.2rem;">
+            👆 Chạm chọn Tổ của em trước nha
+        </button>
+    </div>
+</div>
+
+<!-- ==================== GIAO DIỆN CHÍNH MÁY HỌC SINH ==================== -->
+<div id="mainApp" style="display: none;">
+    <header class="top-bar">
+        <div class="top-left">
+            <span class="status-chip" id="topIdentityChip">🕹️ Lớp · Tổ</span>
+            <span class="status-chip timer-chip" id="topTimerChip">⏱️ --:--</span>
+            <span class="status-chip" id="topPhaseChip">🛠️ Pha Thiết kế</span>
+        </div>
+        <div class="top-right">
+            <span class="status-chip" id="topSubmitChip">☁️ Chưa gửi màn</span>
+            <button type="button" class="top-mini-btn" id="btnChangeGroup">✏️ Đổi tên/tổ</button>
+            <button type="button" class="top-mini-btn" id="btnToggleMute">🔊 Loa</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- PHA 1: THIẾT KẾ & TỰ PHÁ ĐẢO -->
+        <section id="viewDrawing" class="phase-view active">
+            <div class="editor-grid">
+                <div class="canvas-card">
+                    <div class="canvas-head">
+                        <span id="editorModePill" class="mode-pill">🛠️ Đang thiết kế (bấm hoặc kéo chuột để đặt khối)</span>
+                        <span id="playHudLabel" style="font-weight: 900; color: #0f172a; font-size: 0.95rem;">🪙 0 xu</span>
+                    </div>
+
+                    <canvas id="studioCanvas" class="stage-canvas" width="600" height="400"></canvas>
+
+                    <div class="canvas-foot">
+                        <span id="canvasTip">Mẹo: Chuột trái đặt khối · Chuột phải xóa nhanh · Khi chơi thử dùng phím ⬅️ ➡️ ⬆️ hoặc W A D.</span>
+                        <div id="studioPlayPad" class="play-pad">
+                            <button type="button" class="pad-btn" data-pad="left">⬅️</button>
+                            <button type="button" class="pad-btn" data-pad="right">➡️</button>
+                            <button type="button" class="pad-btn" data-pad="jump">⬆️ Nhảy</button>
+                            <button type="button" class="pad-btn" id="btnRestartOwn">🔄</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div>
+                        <div style="font-weight: 900; margin-bottom: 6px; font-size: 0.98rem;">🧰 Chọn khối để đặt lên màn chơi:</div>
+                        <div id="paletteGrid" class="palette-grid"></div>
+                    </div>
+
+                    <div class="mini-actions">
+                        <button type="button" class="mini-act-btn" id="btnUndoEdit">↩️ Hoàn tác</button>
+                        <button type="button" class="mini-act-btn" id="btnLoadSample">✨ Nạp mẫu</button>
+                        <button type="button" class="mini-act-btn" id="btnClearGrid">🗑️ Xóa hết</button>
+                    </div>
+
+                    <div>
+                        <label for="levelTitleInput" style="display: block; font-weight: 900; margin-bottom: 5px; font-size: 0.95rem;">🏷️ Đặt tên cho màn chơi của nhóm:</label>
+                        <input id="levelTitleInput" class="field-input" type="text" maxlength="50" placeholder="VD: Hang Động Dung Nham, Tháp Siêu Quái...">
+                    </div>
+
+                    <div id="verifyBox" class="verify-box">
+                        🔒 <strong>Bước bắt buộc:</strong> Bấm <strong>Chơi thử</strong> và tự đi tới cờ 🚩 1 lần để chứng minh màn chơi qua được!
+                    </div>
+
+                    <button type="button" id="btnToggleTest" class="tactile-btn btn-orange" style="width: 100%;">
+                        ▶ CHƠI THỬ ĐỂ KIỂM CHỨNG
+                    </button>
+
+                    <button type="button" id="btnSubmitLevel" class="tactile-btn btn-green" style="width: 100%;" disabled>
+                        📤 GỬI MÀN CHƠI LÊN TRIỂN LÃM
+                    </button>
+
+                    <div id="submitResultBox" class="submit-result"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHA 2: KHÓA NỘP CHỜ MỞ BÌNH CHỌN -->
+        <section id="viewLocked" class="phase-view">
+            <div class="center-notice">
+                <div style="font-size: 4.2rem; margin-bottom: 8px;">🔒</div>
+                <h2 style="font-size: 1.9rem; font-weight: 900; margin: 0 0 10px;">Thầy đã khóa cổng nộp màn chơi!</h2>
+                <p style="font-size: 1.1rem; font-weight: 700; color: #475569; margin: 0;">
+                    Các em chờ vài giây để Thầy mở <strong>Pha Bình Chọn</strong> — màn hình sẽ tự động hiện kho màn chơi của cả lớp nha!
+                </p>
+            </div>
+        </section>
+
+        <!-- PHA 3: CHƠI THỬ MÀN CÁC MÁY KHÁC & BÌNH CHỌN ẨN DANH -->
+        <section id="viewVoting" class="phase-view">
+            <div class="vote-header-card">
+                <div>
+                    <h2 style="margin: 0 0 4px; font-size: 1.4rem; font-weight: 900; color: #be185d;">
+                        🗳️ CHƠI THỬ &amp; BÌNH CHỌN MÀN CHƠI HAY NHẤT!
+                    </h2>
+                    <div style="font-weight: 700; color: #475569; font-size: 0.96rem;">
+                        Thứ tự đã xáo trộn ngẫu nhiên và ẩn tên tác giả. Chơi thử 3–5 màn em thích rồi chọn tối đa <strong id="maxVotesSpan">2</strong> màn nha!
+                    </div>
+                </div>
+                <button type="button" class="tactile-btn btn-white" id="btnRefreshGallery" style="min-height: 44px; font-size: 0.92rem;">
+                    🔄 Tải lại danh sách
+                </button>
+            </div>
+
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </section>
+
+        <!-- PHA 4: CÔNG BỐ KẾT QUẢ -->
+        <section id="viewRevealed" class="phase-view">
+            <div class="center-notice">
+                <div style="font-size: 4.2rem; margin-bottom: 6px;">🏆</div>
+                <h2 style="font-size: 2rem; font-weight: 900; margin: 0 0 8px; color: #1d4ed8;">ĐÃ KẾT THÚC BÌNH CHỌN!</h2>
+                <p style="font-size: 1.1rem; font-weight: 700; color: #475569; margin: 0;">
+                    Các em dừng tay, nhìn lên TV xem Thầy công bố Top 3 và trình diễn Màn Vô Địch nha!
+                </p>
+                <div id="studentTop3Box" class="top3-stack"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- THANH GỬI PHIẾU BÌNH CHỌN CỐ ĐỊNH ĐÁY -->
+<div id="voteStickyBar" class="vote-sticky-bar">
+    <span id="voteCountStatus" style="font-weight: 900; font-size: 1.08rem;">❤️ Đã chọn: 0 / 2 màn</span>
+    <button type="button" id="btnSendVotes" class="tactile-btn btn-pink" disabled>
+        🗳️ GỬI PHIẾU BÌNH CHỌN
+    </button>
+</div>
+
+<!-- MODAL CHƠI THỬ MÀN CỦA BẠN KHÁC -->
+<div id="playOtherModal" class="play-modal" role="dialog" aria-modal="true">
+    <div class="play-modal-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+            <div>
+                <h3 id="playOtherTitle" style="margin: 0; font-size: 1.3rem; font-weight: 900;">Màn chơi #01</h3>
+                <div id="playOtherHud" style="font-weight: 800; color: #475569; font-size: 0.92rem;">Dùng phím ⬅️ ➡️ ⬆️ (hoặc W A D) · R để chơi lại</div>
+            </div>
+            <button type="button" class="tactile-btn btn-white" id="btnClosePlayOther" style="min-height: 42px; padding: 6px 14px;">✖ Đóng</button>
+        </div>
+
+        <canvas id="otherCanvas" class="stage-canvas playing" width="600" height="400"></canvas>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="pad-btn" data-other-pad="left">⬅️</button>
+                <button type="button" class="pad-btn" data-other-pad="right">➡️</button>
+                <button type="button" class="pad-btn" data-other-pad="jump">⬆️ Nhảy</button>
+                <button type="button" class="pad-btn" id="btnRestartOther">🔄 Chơi lại</button>
+            </div>
+            <button type="button" id="btnModalVoteToggle" class="tactile-btn btn-pink">
+                ❤️ BÌNH CHỌN MÀN NÀY
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="toastBar" class="toast-bar"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    const E = window.MarioMakerEngine;
+    const LS_PROFILE_KEY = 'bgtieu_hoc_mario_maker_hs_profile_v1';
+    const LS_DRAFT_KEY = 'bgtieu_hoc_mario_maker_hs_draft_v1';
+
+    let profile = {
+        classId: '',
+        teamName: '',
+        stationName: '',
+        clientId: ''
+    };
+
+    let grid = E.createEmptyGrid();
+    let undoStack = [];
+    let selectedTile = 1;
+    let templateCursor = 0;
+    let isDrawingMouse = false;
+    let mouseButtonMode = 0;
+    let hoverCell = null;
+
+    let verifiedByPlay = false;
+    let hasSubmitted = false;
+    let isTestingOwn = false;
+    let ownPlaySession = null;
+
+    let serverConfig = { phase: 'drawing', maxVotes: 2, updatedAt: '' };
+    let galleryItems = [];
+    let selectedVoteIds = new Set();
+    let hasSentVotes = false;
+    let clearedClientIds = new Set();
+
+    let otherPlaySession = null;
+    let activeOtherItem = null;
+    let pollInterval = null;
+    let timerInterval = null;
+    let toastTimeout = null;
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg, ms = 3200) {
+        const el = $('toastBar');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => el.classList.remove('show'), ms);
+    }
+
+    function buildClassList() {
+        const sel = $('gateClassSel');
+        const params = new URLSearchParams(window.location.search);
+        const urlClass = params.get('class') || '';
+        const school = window.SCHOOL_STUDENTS_2026_2027 || {};
+        const keys = Object.keys(school);
+
+        sel.innerHTML = '';
+        if (keys.length > 0) {
+            const groups = { '4': [], '5': [], '3': [], '2': [], '1': [] };
+            keys.forEach((k) => {
+                const g = k.charAt(0);
+                if (groups[g]) groups[g].push(k);
+            });
+            ['4', '5', '3', '2', '1'].forEach((g) => {
+                if (!groups[g].length) return;
+                const og = document.createElement('optgroup');
+                og.label = `Khối ${g}`;
+                groups[g].forEach((cls) => {
+                    const opt = document.createElement('option');
+                    opt.value = cls;
+                    opt.textContent = `Lớp ${cls.replace('_', '/')}`;
+                    og.appendChild(opt);
+                });
+                sel.appendChild(og);
+            });
+        } else {
+            ['4_1', '4_2', '4_3', '5_1', '5_2', '5_3'].forEach((cls) => {
+                const opt = document.createElement('option');
+                opt.value = cls;
+                opt.textContent = `Lớp ${cls.replace('_', '/')}`;
+                sel.appendChild(opt);
+            });
+        }
+
+        if (urlClass && Array.from(sel.options).some(o => o.value === urlClass)) {
+            sel.value = urlClass;
+            sel.disabled = true;
+            sel.title = 'Lớp đã được tự động chọn từ cổng /vao/';
+        } else {
+            sel.disabled = false;
+            if (profile.classId && Array.from(sel.options).some(o => o.value === profile.classId)) {
+                sel.value = profile.classId;
+            }
+        }
+    }
+
+    function initGateUI() {
+        buildClassList();
+        const row = $('gateTeamRow');
+        row.innerHTML = '';
+        for (let i = 1; i <= 6; i++) {
+            const tName = `Tổ ${i}`;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'team-pick-btn' + (profile.teamName === tName ? ' selected' : '');
+            b.textContent = tName;
+            b.addEventListener('click', () => {
+                profile.teamName = tName;
+                row.querySelectorAll('.team-pick-btn').forEach(x => x.classList.remove('selected'));
+                b.classList.add('selected');
+                $('gateTeamBox').classList.remove('need-pick', 'shake-err');
+                updateGateButton();
+            });
+            row.appendChild(b);
+        }
+
+        if (profile.stationName && profile.stationName !== 'Nhóm chưa ghi tên') {
+            $('gateNameInput').value = profile.stationName;
+        }
+        $('gateNameInput').addEventListener('input', updateGateButton);
+        updateGateButton();
+    }
+
+    function updateGateButton() {
+        const btn = $('btnEnterStudio');
+        if (!profile.teamName) {
+            btn.textContent = '👆 Chạm chọn Tổ của em trước nha';
+            btn.className = 'tactile-btn btn-orange';
+            return;
+        }
+        const nm = $('gateNameInput').value.trim();
+        btn.className = 'tactile-btn btn-green';
+        btn.textContent = nm
+            ? `🚀 VÀO TẠO MÀN CHƠI · ${profile.teamName} (${nm})`
+            : `⚡ VÀO TẠO MÀN CHƠI NGAY · ${profile.teamName}`;
+    }
+
+    function saveProfile() {
+        try { localStorage.setItem(LS_PROFILE_KEY, JSON.stringify(profile)); } catch (_) {}
+    }
+
+    function loadProfile() {
+        try {
+            const raw = localStorage.getItem(LS_PROFILE_KEY);
+            if (raw) {
+                const p = JSON.parse(raw);
+                if (p && p.clientId) profile = p;
+            }
+        } catch (_) {}
+    }
+
+    function saveDraft() {
+        try {
+            localStorage.setItem(LS_DRAFT_KEY, JSON.stringify({
+                grid,
+                title: $('levelTitleInput').value.trim(),
+                verifiedByPlay,
+                hasSubmitted
+            }));
+        } catch (_) {}
+    }
+
+    function loadDraft() {
+        try {
+            const raw = localStorage.getItem(LS_DRAFT_KEY);
+            if (!raw) return;
+            const d = JSON.parse(raw);
+            if (d && Array.isArray(d.grid) && d.grid.length === E.ROWS) {
+                grid = d.grid;
+                if (d.title) $('levelTitleInput').value = d.title;
+                verifiedByPlay = Boolean(d.verifiedByPlay);
+                hasSubmitted = Boolean(d.hasSubmitted);
+            }
+        } catch (_) {}
+    }
+
+    function enterStudio() {
+        if (!profile.teamName) {
+            $('gateTeamBox').classList.add('shake-err');
+            setTimeout(() => $('gateTeamBox').classList.remove('shake-err'), 450);
+            showToast('⚠️ Em chạm chọn Tổ của nhóm trước nha!');
+            return;
+        }
+        const cls = $('gateClassSel').value || '4_1';
+        const rawName = $('gateNameInput').value.trim();
+        const teamNum = (profile.teamName.match(/\d+/) || ['1'])[0];
+
+        if (!profile.clientId || profile.classId !== cls) {
+            profile.clientId = `MM-T${teamNum}-${Date.now().toString(36).toUpperCase().slice(-5)}${Math.random().toString(36).toUpperCase().slice(2, 5)}`;
+        }
+        profile.classId = cls;
+        profile.stationName = rawName || `${profile.teamName} (Máy #${profile.clientId.slice(-3)})`;
+        saveProfile();
+
+        $('gateScreen').style.display = 'none';
+        $('mainApp').style.display = 'block';
+        updateTopChips();
+        renderPalette();
+        drawStudio();
+        updateVerifyUI();
+
+        startPollingServer();
+        startTimerLoop();
+    }
+
+    function updateTopChips() {
+        const clsLabel = (profile.classId || '').replace('_', '/');
+        $('topIdentityChip').textContent = `🕹️ Lớp ${clsLabel} · ${profile.teamName} · ${profile.stationName}`;
+        $('topSubmitChip').textContent = hasSubmitted ? '✅ Đã gửi màn chơi' : '☁️ Chưa gửi màn';
+        $('topSubmitChip').style.background = hasSubmitted ? '#15803d' : '#1e293b';
+    }
+
+    /* ================= EDITOR & SELF-TEST ================= */
+    function renderPalette() {
+        const box = $('paletteGrid');
+        box.innerHTML = '';
+        E.TILES.forEach((tile) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tile-btn' + (selectedTile === tile.id ? ' active' : '');
+            b.title = tile.desc;
+            b.innerHTML = `<span class="tile-btn-icon">${tile.icon}</span><span>${tile.name}</span>`;
+            b.addEventListener('click', () => {
+                if (isTestingOwn) stopOwnTest();
+                selectedTile = tile.id;
+                renderPalette();
+            });
+            box.appendChild(b);
+        });
+    }
+
+    function pushUndoSnapshot() {
+        undoStack.push(E.cloneGrid(grid));
+        if (undoStack.length > 25) undoStack.shift();
+    }
+
+    function drawStudio() {
+        if (isTestingOwn) return;
+        const canvas = $('studioCanvas');
+        const ctx = canvas.getContext('2d');
+        E.drawEditorGrid(ctx, grid, canvas.width / E.COLS, hoverCell, true);
+        const counts = E.countTiles(grid);
+        $('playHudLabel').textContent = `🪙 ${counts.coins} xu · 🧑 ${counts.starts} · 🚩 ${counts.flags}`;
+    }
+
+    function setCellAt(r, c, tileId) {
+        if (r < 0 || r >= E.ROWS || c < 0 || c >= E.COLS) return;
+        if (grid[r][c] === tileId) return;
+
+        // Xuất phát (2) và Cờ đích (3) chỉ có duy nhất 1 ô trên bản đồ
+        if (tileId === 2 || tileId === 3) {
+            for (let rr = 0; rr < E.ROWS; rr++) {
+                for (let cc = 0; cc < E.COLS; cc++) {
+                    if (grid[rr][cc] === tileId) grid[rr][cc] = 0;
+                }
+            }
+        }
+        grid[r][c] = tileId;
+        verifiedByPlay = false;
+        updateVerifyUI();
+        drawStudio();
+        saveDraft();
+    }
+
+    function canvasEventToCell(canvas, evt) {
+        const rect = canvas.getBoundingClientRect();
+        const x = (evt.clientX - rect.left) * (canvas.width / rect.width);
+        const y = (evt.clientY - rect.top) * (canvas.height / rect.height);
+        return {
+            r: Math.floor(y / (canvas.height / E.ROWS)),
+            c: Math.floor(x / (canvas.width / E.COLS))
+        };
+    }
+
+    function updateVerifyUI() {
+        const box = $('verifyBox');
+        const submitBtn = $('btnSubmitLevel');
+        const counts = E.countTiles(grid);
+        const missing = [];
+        if (counts.starts < 1) missing.push('🧑 Xuất phát');
+        if (counts.flags < 1) missing.push('🚩 Cờ Đích');
+
+        if (missing.length > 0) {
+            box.className = 'verify-box';
+            box.innerHTML = `⚠️ Màn chơi đang thiếu: <strong>${missing.join(' và ')}</strong>. Em đặt đủ rồi bấm Chơi thử nha!`;
+            submitBtn.disabled = true;
+            return;
+        }
+
+        if (verifiedByPlay) {
+            box.className = 'verify-box verified';
+            box.innerHTML = '✅ <strong>ĐÃ KIỂM CHỨNG QUA MÀN!</strong> Nhóm có thể đặt tên rồi bấm <strong>Gửi màn chơi</strong> ngay.';
+            submitBtn.disabled = serverConfig.phase !== 'drawing';
+        } else {
+            box.className = 'verify-box';
+            box.innerHTML = '🔒 <strong>Bước bắt buộc:</strong> Bấm <strong>Chơi thử</strong> và tự chạm cờ 🚩 1 lần để mở khóa nút Gửi màn chơi!';
+            submitBtn.disabled = true;
+        }
+    }
+
+    function startOwnTest() {
+        const counts = E.countTiles(grid);
+        if (counts.starts < 1 || counts.flags < 1) {
+            showToast('⚠️ Cần đặt đủ 1 ô 🧑 Xuất phát và 1 ô 🚩 Cờ Đích trước khi chơi thử nha!');
+            return;
+        }
+        isTestingOwn = true;
+        const canvas = $('studioCanvas');
+        canvas.classList.add('playing');
+        $('editorModePill').className = 'mode-pill playing';
+        $('editorModePill').textContent = '🎮 Đang chơi thử (⬅️ ➡️ ⬆️ hoặc W A D · R chơi lại)';
+        $('studioPlayPad').classList.add('show');
+        $('btnToggleTest').textContent = '🛠️ QUAY LẠI SỬA MÀN CHƠI';
+        $('btnToggleTest').className = 'tactile-btn btn-yellow';
+
+        ownPlaySession = E.createPlaySession(canvas, grid, {
+            onHud(info) {
+                $('playHudLabel').textContent = `🪙 ${info.coins}/${info.totalCoins} xu · 💥 Thử lại: ${info.deaths}`;
+            },
+            onWin() {
+                verifiedByPlay = true;
+                saveDraft();
+                updateVerifyUI();
+                if (typeof window.confetti === 'function') {
+                    window.confetti({ particleCount: 70, spread: 80, origin: { y: 0.65 } });
+                }
+                showToast('🎉 Đã phá đảo! Nút Gửi màn chơi đã mở khóa rồi nha!');
+            }
+        });
+    }
+
+    function stopOwnTest() {
+        if (ownPlaySession) {
+            ownPlaySession.stop();
+            ownPlaySession = null;
+        }
+        isTestingOwn = false;
+        const canvas = $('studioCanvas');
+        canvas.classList.remove('playing');
+        $('editorModePill').className = 'mode-pill';
+        $('editorModePill').textContent = '🛠️ Đang thiết kế (bấm hoặc kéo chuột để đặt khối)';
+        $('studioPlayPad').classList.remove('show');
+        $('btnToggleTest').textContent = '▶ CHƠI THỬ ĐỂ KIỂM CHỨNG';
+        $('btnToggleTest').className = 'tactile-btn btn-orange';
+        drawStudio();
+    }
+
+    async function submitMyLevel() {
+        if (!verifiedByPlay) {
+            showToast('⚠️ Em cần tự chơi qua màn 1 lần trước khi gửi nha!');
+            return;
+        }
+        if (serverConfig.phase !== 'drawing') {
+            showToast('🔒 Thầy đã khóa cổng nộp màn chơi rồi!');
+            return;
+        }
+        const btn = $('btnSubmitLevel');
+        const resBox = $('submitResultBox');
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang gửi màn chơi lên Thầy...';
+        resBox.className = 'submit-result';
+
+        try {
+            const title = $('levelTitleInput').value.trim() || `Màn chơi của ${profile.stationName}`;
+            const encoded = E.encodeLevelPreviewPng(grid);
+            const members = profile.stationName.split(/\s*,\s*/).filter(Boolean);
+
+            const res = await window.ArtGallery.submitArtwork({
+                projectKey: E.PROJECT_KEY,
+                classId: profile.classId,
+                clientId: profile.clientId,
+                teamName: profile.teamName,
+                stationName: profile.stationName,
+                members,
+                title,
+                stage: 'final',
+                processedImage: encoded,
+                lessonKey: E.PROJECT_KEY
+            });
+
+            if (res && res.status === 'success') {
+                hasSubmitted = true;
+                saveDraft();
+                updateTopChips();
+                resBox.className = 'submit-result ok';
+                resBox.textContent = `✅ Đã gửi "${title}" lúc ${res.displayTime || ''}! Nếu muốn chỉnh cho hay hơn, em cứ sửa, chơi thử lại rồi gửi đè lên nha.`;
+                showToast('🚀 Đã gửi màn chơi lên Triển lãm thành công!');
+                if (typeof window.confetti === 'function') {
+                    window.confetti({ particleCount: 60, spread: 70, origin: { y: 0.7 } });
+                }
+            } else {
+                resBox.className = 'submit-result err';
+                resBox.textContent = (res && res.message) || 'Chưa gửi được bài, em bấm thử lại nha!';
+            }
+        } catch (err) {
+            resBox.className = 'submit-result err';
+            resBox.textContent = `⚠️ Lỗi mạng: ${err.message || err}. Em bấm gửi lại sau vài giây nha!`;
+        } finally {
+            btn.textContent = '📤 GỬI MÀN CHƠI LÊN TRIỂN LÃM';
+            updateVerifyUI();
+        }
+    }
+
+    /* ================= PHASE SYNC, SHARED TIMER & VOTING ================= */
+    async function pollServer() {
+        if (!profile.classId || !window.ArtGallery) return;
+        try {
+            const data = await window.ArtGallery.listArtworks({
+                projectKey: E.PROJECT_KEY,
+                classId: profile.classId,
+                view: 'student',
+                clientId: profile.clientId,
+                includePreview: true
+            });
+            if (!data || data.status !== 'success') return;
+
+            const prevPhase = serverConfig.phase;
+            serverConfig = data.config || { phase: 'drawing', maxVotes: 2, updatedAt: '' };
+            galleryItems = Array.isArray(data.items) ? data.items : [];
+
+            if (Array.isArray(data.myVotes) && data.myVotes.length > 0 && !hasSentVotes) {
+                selectedVoteIds = new Set(data.myVotes);
+                hasSentVotes = true;
+            }
+
+            if (prevPhase !== serverConfig.phase) {
+                onPhaseChanged(serverConfig.phase);
+            } else if (serverConfig.phase === 'voting') {
+                renderVotingGallery();
+            } else if (serverConfig.phase === 'revealed') {
+                renderRevealedTop3();
+            }
+            updateTimerUI();
+        } catch (_) {}
+    }
+
+    function onPhaseChanged(phase) {
+        if (phase !== 'drawing' && isTestingOwn) stopOwnTest();
+        if (phase !== 'voting') closePlayOtherModal();
+
+        ['viewDrawing', 'viewLocked', 'viewVoting', 'viewRevealed'].forEach(id => $(id).classList.remove('active'));
+        $('voteStickyBar').classList.remove('show');
+
+        if (phase === 'drawing') {
+            $('viewDrawing').classList.add('active');
+            $('topPhaseChip').textContent = '🛠️ Pha Thiết kế';
+            updateVerifyUI();
+        } else if (phase === 'locked') {
+            $('viewLocked').classList.add('active');
+            $('topPhaseChip').textContent = '🔒 Đã khóa nộp';
+            showToast('🔒 Thầy đã khóa cổng nộp bài, chuẩn bị mở bình chọn nha!');
+        } else if (phase === 'voting') {
+            $('viewVoting').classList.add('active');
+            $('topPhaseChip').textContent = '🗳️ Pha Bình chọn';
+            $('maxVotesSpan').textContent = String(serverConfig.maxVotes || 2);
+            $('voteStickyBar').classList.add('show');
+            renderVotingGallery();
+            updateVoteStickyBar();
+            showToast('🗳️ Đã mở bình chọn! Em bấm Chơi thử màn của các bạn rồi chọn màn hay nhất nha!');
+        } else if (phase === 'revealed') {
+            $('viewRevealed').classList.add('active');
+            $('topPhaseChip').textContent = '🏆 Công bố Top 3';
+            renderRevealedTop3();
+            if (typeof window.confetti === 'function') {
+                window.confetti({ particleCount: 90, spread: 90, origin: { y: 0.55 } });
+            }
+        }
+    }
+
+    function updateTimerUI() {
+        const chip = $('topTimerChip');
+        const phase = serverConfig.phase;
+        if (phase === 'drawing' || phase === 'voting') {
+            const rem = E.computePhaseRemainingSeconds(serverConfig);
+            chip.textContent = `⏱️ Còn ${E.formatTimer(rem)}`;
+            chip.classList.toggle('urgent', rem > 0 && rem <= 120);
+        } else if (phase === 'locked') {
+            chip.textContent = '⏱️ Hết giờ nộp';
+            chip.classList.remove('urgent');
+        } else {
+            chip.textContent = '🏆 Đã tổng kết';
+            chip.classList.remove('urgent');
+        }
+    }
+
+    function renderVotingGallery() {
+        const box = $('galleryGrid');
+        if (!galleryItems.length) {
+            box.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-weight:800;color:#475569;padding:30px;">Chưa có màn chơi nào được gửi lên. Em bấm Tải lại sau vài giây nha!</div>';
+            return;
+        }
+
+        // Xáo trộn cố định theo clientId của máy mình -> mỗi máy thấy thứ tự khác nhau để cả 15 màn đều được chơi thử công bằng!
+        const shuffled = E.seededShuffle(galleryItems, `${profile.clientId}|${profile.classId}`);
+        box.innerHTML = '';
+
+        shuffled.forEach((item) => {
+            const isMine = Boolean(item.isMine || item.clientId === profile.clientId);
+            const isVoted = selectedVoteIds.has(item.clientId);
+            const isCleared = clearedClientIds.has(item.clientId);
+
+            const card = document.createElement('div');
+            card.className = `level-card${isVoted ? ' voted' : ''}${isMine ? ' is-mine' : ''}`;
+            card.innerHTML = `
+                <div class="level-thumb-wrap">
+                    <img class="level-thumb" src="${item.previewDataUrl || ''}" alt="${window.ArtGallery.esc(item.title)}">
+                    <span class="level-code-badge">${window.ArtGallery.esc(item.displayCode || '#')}</span>
+                    ${isCleared ? '<span class="level-cleared-badge">👑 Đã phá đảo</span>' : ''}
+                </div>
+                <div class="level-body">
+                    <h3 class="level-title">${window.ArtGallery.esc(item.title || 'Màn chơi bí mật')}</h3>
+                    <div class="level-actions">
+                        <button type="button" class="card-mini-btn btn-orange" data-play-id="${window.ArtGallery.esc(item.clientId)}">▶ Chơi thử</button>
+                        ${isMine
+                            ? '<button type="button" class="card-mini-btn btn-white" disabled>📌 Của nhóm</button>'
+                            : `<button type="button" class="card-mini-btn ${isVoted ? 'btn-pink' : 'btn-white'}" data-vote-id="${window.ArtGallery.esc(item.clientId)}">${isVoted ? '❤️ Đã chọn' : '🤍 Chọn'}</button>`}
+                    </div>
+                </div>
+            `;
+
+            card.querySelector(`[data-play-id]`).addEventListener('click', () => openPlayOtherModal(item));
+            const voteBtn = card.querySelector(`[data-vote-id]`);
+            if (voteBtn) {
+                voteBtn.addEventListener('click', () => toggleVoteFor(item.clientId));
+            }
+            box.appendChild(card);
+        });
+    }
+
+    function toggleVoteFor(targetClientId) {
+        if (targetClientId === profile.clientId) return;
+        const maxVotes = serverConfig.maxVotes || 2;
+        if (selectedVoteIds.has(targetClientId)) {
+            selectedVoteIds.delete(targetClientId);
+        } else {
+            if (selectedVoteIds.size >= maxVotes) {
+                showToast(`⚠️ Em chỉ được chọn tối đa ${maxVotes} màn chơi thôi nha! Bỏ bớt 1 màn để đổi.`);
+                return;
+            }
+            selectedVoteIds.add(targetClientId);
+        }
+        hasSentVotes = false;
+        renderVotingGallery();
+        updateVoteStickyBar();
+        if (activeOtherItem && activeOtherItem.clientId === targetClientId) {
+            updateModalVoteBtn();
+        }
+    }
+
+    function updateVoteStickyBar() {
+        const maxVotes = serverConfig.maxVotes || 2;
+        const count = selectedVoteIds.size;
+        $('voteCountStatus').textContent = hasSentVotes
+            ? `✅ Đã gửi ${count} phiếu bình chọn! (Có thể chơi thử thêm hoặc đổi phiếu trước khi hết giờ)`
+            : `❤️ Đã chọn: ${count} / ${maxVotes} màn chơi`;
+        const btn = $('btnSendVotes');
+        btn.disabled = count === 0;
+        btn.textContent = hasSentVotes ? '🔄 CẬP NHẬT PHIẾU BẦU' : '🗳️ GỬI PHIẾU BÌNH CHỌN';
+    }
+
+    async function sendMyVotes() {
+        if (selectedVoteIds.size === 0) return;
+        const btn = $('btnSendVotes');
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang gửi phiếu...';
+        try {
+            const res = await window.ArtGallery.submitVote({
+                projectKey: E.PROJECT_KEY,
+                classId: profile.classId,
+                voterClientId: profile.clientId,
+                teamName: profile.teamName,
+                stationName: profile.stationName,
+                members: profile.stationName.split(/\s*,\s*/).filter(Boolean),
+                votedIds: Array.from(selectedVoteIds)
+            });
+            if (res && res.status === 'success') {
+                hasSentVotes = true;
+                showToast('✅ Đã ghi nhận phiếu bình chọn của nhóm!');
+                if (typeof window.confetti === 'function') {
+                    window.confetti({ particleCount: 55, spread: 70, origin: { y: 0.8 } });
+                }
+            } else {
+                showToast((res && res.message) || 'Chưa gửi được phiếu, thử lại nha!');
+            }
+        } catch (err) {
+            showToast(`⚠️ Lỗi mạng: ${err.message || err}`);
+        } finally {
+            updateVoteStickyBar();
+        }
+    }
+
+    async function openPlayOtherModal(item) {
+        activeOtherItem = item;
+        $('playOtherTitle').textContent = `${item.displayCode || ''} · ${item.title || 'Màn chơi bí mật'}`;
+        $('playOtherHud').textContent = '⏳ Đang nạp màn chơi...';
+        $('playOtherModal').classList.add('show');
+        updateModalVoteBtn();
+
+        try {
+            const decodedGrid = await E.decodeLevelFromDataUrl(item.previewDataUrl);
+            if (otherPlaySession) otherPlaySession.stop();
+            otherPlaySession = E.createPlaySession($('otherCanvas'), decodedGrid, {
+                onHud(info) {
+                    $('playOtherHud').textContent = `🪙 ${info.coins}/${info.totalCoins} xu · 💥 Thử lại: ${info.deaths} · (Phím ⬅️ ➡️ ⬆️ · R chơi lại)`;
+                },
+                onWin() {
+                    clearedClientIds.add(item.clientId);
+                    renderVotingGallery();
+                    showToast(`👑 Em vừa phá đảo màn ${item.displayCode || ''}! Thấy hay thì bấm ❤️ Bình chọn nha!`);
+                }
+            });
+        } catch (err) {
+            $('playOtherHud').textContent = '⚠️ Không đọc được dữ liệu màn chơi này.';
+        }
+    }
+
+    function updateModalVoteBtn() {
+        const btn = $('btnModalVoteToggle');
+        if (!activeOtherItem) return;
+        const isMine = Boolean(activeOtherItem.isMine || activeOtherItem.clientId === profile.clientId);
+        if (isMine) {
+            btn.disabled = true;
+            btn.textContent = '📌 Màn của nhóm mình';
+            btn.className = 'tactile-btn btn-white';
+            return;
+        }
+        const voted = selectedVoteIds.has(activeOtherItem.clientId);
+        btn.disabled = false;
+        btn.textContent = voted ? '❤️ ĐÃ CHỌN (BẤM ĐỂ BỎ)' : '🤍 BÌNH CHỌN MÀN NÀY';
+        btn.className = voted ? 'tactile-btn btn-pink' : 'tactile-btn btn-orange';
+    }
+
+    function closePlayOtherModal() {
+        if (otherPlaySession) {
+            otherPlaySession.stop();
+            otherPlaySession = null;
+        }
+        activeOtherItem = null;
+        $('playOtherModal').classList.remove('show');
+    }
+
+    function renderRevealedTop3() {
+        const box = $('studentTop3Box');
+        const sorted = galleryItems.slice().sort((a, b) => (Number(b.voteCount) || 0) - (Number(a.voteCount) || 0));
+        const top3 = sorted.slice(0, 3);
+        if (!top3.length) {
+            box.innerHTML = '';
+            return;
+        }
+        let rank = 1;
+        box.innerHTML = top3.map((it, idx) => {
+            if (idx > 0 && (Number(it.voteCount) || 0) < (Number(top3[idx - 1].voteCount) || 0)) rank = idx + 1;
+            const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉';
+            const author = [it.teamName, it.stationName].filter(Boolean).join(' · ') || it.displayCode;
+            return `
+                <div class="top3-row ${rank === 1 ? 'rank-1' : ''}">
+                    <span>${medal} Hạng ${rank}: ${window.ArtGallery.esc(it.title || it.displayCode)} <small style="color:#475569;">(${window.ArtGallery.esc(author)})</small></span>
+                    <span>❤️ ${Number(it.voteCount) || 0} phiếu</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function startPollingServer() {
+        pollServer();
+        clearInterval(pollInterval);
+        pollInterval = setInterval(pollServer, 6000);
+    }
+
+    function startTimerLoop() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(updateTimerUI, 1000);
+    }
+
+    /* ================= BIND EVENTS ================= */
+    function bindAll() {
+        $('btnEnterStudio').addEventListener('click', enterStudio);
+        $('btnChangeGroup').addEventListener('click', () => {
+            if (isTestingOwn) stopOwnTest();
+            $('mainApp').style.display = 'none';
+            $('gateScreen').style.display = 'flex';
+            initGateUI();
+        });
+
+        $('btnToggleMute').addEventListener('click', () => {
+            window.isMuted = !window.isMuted;
+            $('btnToggleMute').textContent = window.isMuted ? '🔇 Tắt loa' : '🔊 Loa';
+        });
+
+        const canvas = $('studioCanvas');
+        canvas.addEventListener('contextmenu', e => e.preventDefault());
+        canvas.addEventListener('pointerdown', (e) => {
+            if (isTestingOwn) return;
+            pushUndoSnapshot();
+            isDrawingMouse = true;
+            mouseButtonMode = e.button === 2 ? 0 : selectedTile;
+            const cell = canvasEventToCell(canvas, e);
+            setCellAt(cell.r, cell.c, mouseButtonMode);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+            if (isTestingOwn) return;
+            const cell = canvasEventToCell(canvas, e);
+            hoverCell = cell;
+            if (isDrawingMouse) {
+                setCellAt(cell.r, cell.c, mouseButtonMode);
+            } else {
+                drawStudio();
+            }
+        });
+        window.addEventListener('pointerup', () => { isDrawingMouse = false; });
+        canvas.addEventListener('pointerleave', () => { hoverCell = null; drawStudio(); });
+
+        $('btnUndoEdit').addEventListener('click', () => {
+            if (isTestingOwn) stopOwnTest();
+            if (!undoStack.length) { showToast('Chưa có thao tác nào để hoàn tác.'); return; }
+            grid = undoStack.pop();
+            verifiedByPlay = false;
+            updateVerifyUI();
+            drawStudio();
+            saveDraft();
+        });
+
+        $('btnLoadSample').addEventListener('click', () => {
+            if (isTestingOwn) stopOwnTest();
+            pushUndoSnapshot();
+            grid = E.gridFromTemplate(templateCursor % E.TEMPLATES.length);
+            const tplName = E.TEMPLATES[templateCursor % E.TEMPLATES.length].name;
+            templateCursor++;
+            verifiedByPlay = false;
+            updateVerifyUI();
+            drawStudio();
+            saveDraft();
+            showToast(`✨ Đã nạp ${tplName} — em hãy sửa thêm theo ý thích nha!`);
+        });
+
+        $('btnClearGrid').addEventListener('click', () => {
+            if (isTestingOwn) stopOwnTest();
+            if (!confirm('Em có chắc muốn xóa màn chơi này để vẽ lại từ đầu không?')) return;
+            pushUndoSnapshot();
+            grid = E.createEmptyGrid();
+            verifiedByPlay = false;
+            updateVerifyUI();
+            drawStudio();
+            saveDraft();
+        });
+
+        $('levelTitleInput').addEventListener('input', saveDraft);
+        $('btnToggleTest').addEventListener('click', () => {
+            if (isTestingOwn) stopOwnTest();
+            else startOwnTest();
+        });
+        $('btnRestartOwn').addEventListener('click', () => { if (ownPlaySession) ownPlaySession.restart(); });
+        $('btnSubmitLevel').addEventListener('click', submitMyLevel);
+
+        // Nút cảm ứng điều khiển cho cả sân khấu chính và modal chơi màn bạn
+        document.querySelectorAll('[data-pad]').forEach((btn) => {
+            const key = btn.getAttribute('data-pad');
+            btn.addEventListener('pointerdown', () => { if (ownPlaySession) ownPlaySession.setKey(key, true); });
+            btn.addEventListener('pointerup', () => { if (ownPlaySession) ownPlaySession.setKey(key, false); });
+            btn.addEventListener('pointerleave', () => { if (ownPlaySession) ownPlaySession.setKey(key, false); });
+        });
+        document.querySelectorAll('[data-other-pad]').forEach((btn) => {
+            const key = btn.getAttribute('data-other-pad');
+            btn.addEventListener('pointerdown', () => { if (otherPlaySession) otherPlaySession.setKey(key, true); });
+            btn.addEventListener('pointerup', () => { if (otherPlaySession) otherPlaySession.setKey(key, false); });
+            btn.addEventListener('pointerleave', () => { if (otherPlaySession) otherPlaySession.setKey(key, false); });
+        });
+
+        $('btnRefreshGallery').addEventListener('click', () => { pollServer(); showToast('🔄 Đang cập nhật danh sách màn chơi...'); });
+        $('btnSendVotes').addEventListener('click', sendMyVotes);
+        $('btnClosePlayOther').addEventListener('click', closePlayOtherModal);
+        $('btnRestartOther').addEventListener('click', () => { if (otherPlaySession) otherPlaySession.restart(); });
+        $('btnModalVoteToggle').addEventListener('click', () => {
+            if (activeOtherItem) toggleVoteFor(activeOtherItem.clientId);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && $('playOtherModal').classList.contains('show')) {
+                closePlayOtherModal();
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProfile();
+        loadDraft();
+        initGateUI();
+        bindAll();
+    });
+})();
+</script>
+</body>
+</html>

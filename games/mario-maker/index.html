@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xưởng Tạo Màn Chơi Game 12×8 – Bảng Điều Hành Giáo Viên</title>
+    <link rel="stylesheet" href="../../shared/css/core.css">
+    <script src="../../shared/js/prevent-reload.js"></script>
+    <script src="../../assets/data/students_all_2026_2027.js"></script>
+    <script src="../../shared/js/subjects.js"></script>
+    <script src="../../shared/js/core.js"></script>
+    <script src="../../shared/js/lesson-catalog.js"></script>
+    <script src="../../shared/js/confetti.js"></script>
+    <script src="../../shared/js/team-hub.js"></script>
+    <script src="../../shared/js/art-gallery.js"></script>
+    <script src="./engine.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #eef6fb;
+            color: #0f172a;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+            font-size: 16px;
+            min-height: 100vh;
+            padding: 14px 18px 40px;
+        }
+
+        button, select, input { font: inherit; }
+        button { cursor: pointer; }
+
+        .shell {
+            max-width: 1520px;
+            margin: 0 auto;
+        }
+
+        /* ================= TOP COMMAND BAR ================= */
+        .tv-header {
+            background: #0f172a;
+            color: #fff;
+            border-radius: 20px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+            margin-bottom: 14px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand-title {
+            font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+            font-weight: 900;
+            margin: 0;
+            color: #fde047;
+        }
+
+        .class-picker {
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 2.5px solid #facc15;
+            background: #1e293b;
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.05rem;
+        }
+
+        .big-timer-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fef08a;
+            color: #0f172a;
+            border: 3px solid #eab308;
+            border-radius: 16px;
+            padding: 6px 16px;
+            font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .big-timer-box.urgent {
+            background: #ef4444;
+            color: #fff;
+            border-color: #fca5a5;
+            animation: pulseFast 0.75s infinite alternate;
+        }
+
+        @keyframes pulseFast {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .hdr-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .hdr-btn {
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 2px solid #475569;
+            background: #1e293b;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hdr-btn:hover { background: #334155; }
+        .hdr-btn.signal { background: #f59e0b; border-color: #fde047; color: #0f172a; }
+        .hdr-btn.signal:hover { background: #fbbf24; }
+        .hdr-btn.portal { background: #16a34a; border-color: #86efac; color: #fff; }
+        .hdr-btn.portal:hover { background: #15803d; }
+
+        /* ================= PHASE CONTROL BAR ================= */
+        .control-strip {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            border-radius: 20px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 7px 0 rgba(15, 23, 42, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .phase-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .phase-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .phase-btn {
+            min-height: 48px;
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 3px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 900;
+            font-size: 0.98rem;
+            box-shadow: 0 4px 0 #cbd5e1;
+            transition: transform 0.1s;
+        }
+
+        .phase-btn:hover { transform: translateY(-2px); border-color: #0f172a; }
+        .phase-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        .phase-btn.active-drawing { background: #2563eb; color: #fff; border-color: #0f172a; box-shadow: 0 4px 0 #0f172a; }
+        .phase-btn.active-locked  { background: #64748b; color: #fff; border-color: #0f172a; box-shadow: 0 4px 0 #0f172a; }
+        .phase-btn.active-voting  { background: #ec4899; color: #fff; border-color: #0f172a; box-shadow: 0 4px 0 #0f172a; }
+        .phase-btn.active-revealed{ background: #f59e0b; color: #0f172a; border-color: #0f172a; box-shadow: 0 4px 0 #0f172a; }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 10px;
+            border-top: 2px dashed #e2e8f0;
+        }
+
+        .stats-pills {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.98rem;
+            background: #eff6ff;
+            border: 2px solid #93c5fd;
+            color: #1e40af;
+        }
+
+        .stat-pill.votes {
+            background: #fdf2f8;
+            border-color: #f9a8d4;
+            color: #be185d;
+        }
+
+        .student-link-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #166534;
+            flex-wrap: wrap;
+        }
+
+        .mini-btn {
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 2px solid #0f172a;
+            background: #fff;
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 0.85rem;
+        }
+
+        .mini-btn:hover { background: #fef08a; }
+
+        /* ================= PODIUM VERTICAL STACK (REVEALED) ================= */
+        .podium-box {
+            display: none;
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+            border: 5px solid #f59e0b;
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.25);
+        }
+
+        .podium-box.show { display: block; }
+
+        .podium-title {
+            margin: 0 0 14px;
+            font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+            font-weight: 900;
+            color: #92400e;
+            text-align: center;
+        }
+
+        .podium-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .podium-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: #fff;
+            border: 3.5px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 12px 20px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .podium-row.rank-1 {
+            background: linear-gradient(90deg, #fef9c3, #fde047);
+            border-color: #d97706;
+            font-size: 1.38rem;
+        }
+
+        /* ================= LIVE GALLERY GRID ================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+        }
+
+        .tv-card {
+            background: #ffffff;
+            border: 3.5px solid #0f172a;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 0 rgba(15, 23, 42, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tv-card.is-hidden {
+            opacity: 0.45;
+            border-style: dashed;
+        }
+
+        .tv-thumb-wrap {
+            position: relative;
+            aspect-ratio: 3 / 2;
+            background: #bae6fd;
+            overflow: hidden;
+        }
+
+        .tv-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+
+        .tv-code {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #fde047;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+        }
+
+        .tv-votes {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ec4899;
+            color: #fff;
+            font-weight: 900;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+        }
+
+        .tv-body {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .tv-title {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .tv-author {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #475569;
+        }
+
+        .tv-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .tv-play-btn {
+            min-height: 44px;
+            border-radius: 12px;
+            border: 2.5px solid #0f172a;
+            background: #f97316;
+            color: #fff;
+            font-weight: 900;
+            font-size: 0.96rem;
+            box-shadow: 0 3px 0 #0f172a;
+        }
+
+        .tv-play-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        .tv-hide-btn {
+            min-height: 44px;
+            padding: 0 12px;
+            border-radius: 12px;
+            border: 2px solid #94a3b8;
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 800;
+            font-size: 0.88rem;
+        }
+
+        /* ================= PLAY ON TV MODAL ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.88);
+            z-index: 900;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .tv-play-card {
+            background: #fff;
+            border: 5px solid #0f172a;
+            border-radius: 26px;
+            max-width: 920px;
+            width: 100%;
+            padding: 18px 22px 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .tv-canvas {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            border-radius: 16px;
+            border: 4px solid #0f172a;
+            display: block;
+            background: #bae6fd;
+        }
+
+        /* ================= TEACHER SIGNALS POPOVER & TV OVERLAY ================= */
+        .signal-popover {
+            position: fixed;
+            top: 76px;
+            right: 26px;
+            background: #fffdf7;
+            border: 4px solid #0f172a;
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3);
+            z-index: 950;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 290px;
+        }
+
+        .signal-popover.show { display: flex; }
+
+        .signal-opt {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #fff;
+            font-weight: 800;
+            font-size: 0.96rem;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .signal-opt:hover { background: #fef3c7; border-color: #d97706; }
+
+        .signal-banner-card {
+            background: #fffdf7;
+            border: 6px solid #f59e0b;
+            border-radius: 30px;
+            padding: 44px 48px;
+            max-width: 920px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .toast-bar {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(140px);
+            background: #0f172a;
+            color: #fff;
+            border: 3px solid #facc15;
+            border-radius: 14px;
+            padding: 12px 20px;
+            font-weight: 800;
+            z-index: 1200;
+            transition: transform 0.25s ease;
+        }
+
+        .toast-bar.show { transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+<div class="shell">
+    <!-- TOP BAR -->
+    <header class="tv-header">
+        <div class="brand-wrap">
+            <h1 class="brand-title">🕹️ MINI MARIO MAKER · BẢNG ĐIỀU HÀNH GV</h1>
+            <select id="classSelect" class="class-picker" aria-label="Chọn lớp đang dạy"></select>
+        </div>
+
+        <div id="bigTimerBox" class="big-timer-box" title="Đồng hồ chung đồng bộ với tất cả máy học sinh">
+            <span>⏱️</span>
+            <span id="bigTimerText">15:00</span>
+        </div>
+
+        <div class="hdr-actions">
+            <button type="button" id="btnPublishPortal" class="hdr-btn portal" title="Phát phòng lên cổng /vao/ cho lớp đang chọn">📡 Mở cổng /vao/</button>
+            <button type="button" id="btnClosePortal" class="hdr-btn" title="Đóng cổng /vao/ khi hết tiết">🔕 Đóng /vao/</button>
+            <button type="button" id="btnSignals" class="hdr-btn signal">📣 Hiệu lệnh</button>
+            <button type="button" id="btnResetPhaseTimer" class="hdr-btn" title="Khởi động lại đồng hồ pha hiện tại cho cả 15 máy">🔄 Đếm lại giờ</button>
+            <button type="button" id="btnRefreshNow" class="hdr-btn">↻ Tải lại</button>
+            <a href="../../gv/index.html" class="hdr-btn">🏠 Cổng GV</a>
+        </div>
+    </header>
+
+    <!-- PHASE CONTROL STRIP -->
+    <section class="control-strip">
+        <div class="phase-row">
+            <div class="phase-btn-group">
+                <button type="button" class="phase-btn" data-phase="drawing">🛠️ 1. Thiết kế (15 phút)</button>
+                <button type="button" class="phase-btn" data-phase="locked">🔒 2. Khóa nộp</button>
+                <button type="button" class="phase-btn" data-phase="voting">🗳️ 3. Mở Bình Chọn (8 phút)</button>
+                <button type="button" class="phase-btn" data-phase="revealed">🏆 4. Công Bố Top 3</button>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px; font-weight: 800;">
+                <label for="maxVotesSel">Số phiếu/máy:</label>
+                <select id="maxVotesSel" style="padding: 6px 10px; border-radius: 10px; border: 2px solid #0f172a; font-weight: 900;">
+                    <option value="1">1 phiếu</option>
+                    <option value="2" selected>2 phiếu</option>
+                    <option value="3">3 phiếu</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="meta-row">
+            <div class="stats-pills">
+                <span class="stat-pill" id="statSubmitted">📦 Đã nộp: 0 màn</span>
+                <span class="stat-pill votes" id="statVoters">🗳️ Đã bầu: 0 máy</span>
+                <span style="font-size: 0.9rem; font-weight: 700; color: #64748b;" id="syncStatusText">🔄 Tự cập nhật mỗi 6 giây</span>
+            </div>
+
+            <div class="student-link-box">
+                <span>💻 Link máy HS:</span>
+                <code id="studentUrlCode" style="background:#fff;padding:2px 8px;border-radius:6px;font-size:0.86rem;">hoc-sinh.html</code>
+                <button type="button" class="mini-btn" id="btnCopyStudentLink">📋 Copy</button>
+                <a id="btnOpenStudentPreview" href="./hoc-sinh.html" target="_blank" class="mini-btn" style="text-decoration:none;">👁️ Mở thử</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PODIUM TOP 3 (HIỆN KHI CÔNG BỐ) -->
+    <section id="podiumBox" class="podium-box">
+        <h2 class="podium-title">🏆 VINH DANH TOP 3 MÀN CHƠI ĐƯỢC YÊU THÍCH NHẤT! 🏆</h2>
+        <div id="podiumStack" class="podium-stack"></div>
+    </section>
+
+    <!-- LIVE GALLERY -->
+    <section id="galleryGrid" class="gallery-grid"></section>
+</div>
+
+<!-- MODAL CHƠI THỬ TRÊN TV -->
+<div id="tvPlayModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="tv-play-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+                <h2 id="tvPlayTitle" style="margin:0;font-size:1.5rem;font-weight:900;">Màn chơi #01</h2>
+                <div id="tvPlaySub" style="font-weight:800;color:#475569;font-size:0.98rem;">Dùng phím ⬅️ ➡️ ⬆️ (hoặc W A D) · R để chơi lại</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="mini-btn" id="btnTvRestart" style="padding:8px 14px;font-size:0.95rem;">🔄 Chơi lại (R)</button>
+                <button type="button" class="mini-btn" id="btnTvClose" style="padding:8px 14px;font-size:0.95rem;background:#fee2e2;color:#b91c1c;">✖ Đóng (Esc)</button>
+            </div>
+        </div>
+        <canvas id="tvCanvas" class="tv-canvas" width="720" height="480"></canvas>
+    </div>
+</div>
+
+<!-- POPOVER & OVERLAY HIỆU LỆNH ĐIỀU HÀNH PHÒNG MÁY (CHỈ MÁY GV) -->
+<div id="signalPopover" class="signal-popover"></div>
+<div id="signalOverlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="signal-banner-card">
+        <div id="sigIcon" style="font-size: 6rem; line-height: 1; margin-bottom: 14px;">👀</div>
+        <h2 id="sigTitle" style="font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 900; margin: 0 0 12px;">NHÌN LÊN TV</h2>
+        <p id="sigSub" style="font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-weight: 700; color: #334155; margin: 0 0 28px;"></p>
+        <button type="button" id="btnSigClose" style="padding: 14px 36px; border-radius: 16px; border: 3px solid #0f172a; background: #f97316; color: #fff; font-weight: 900; font-size: 1.2rem;">
+            ✅ Tiếp tục (Esc)
+        </button>
+    </div>
+</div>
+
+<div id="toastBar" class="toast-bar"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    const E = window.MarioMakerEngine;
+    const LS_CLASS_KEY = 'bgtieu_hoc_mario_maker_gv_class_v1';
+
+    /* Bộ hiệu lệnh điều hành phòng máy trên máy GV (mảng cấu hình mở) */
+    const TEACHER_SIGNALS = [
+        { id: 'look_tv',   icon: '👀', label: 'Nhìn lên TV',            subtitle: 'Các em dừng tay, nhìn lên TV nghe Thầy hướng dẫn nha.' },
+        { id: 'hands_off', icon: '✋', label: 'Bỏ tay khỏi bàn phím',    subtitle: 'Tất cả các máy tạm bỏ tay khỏi chuột và bàn phím nha.' },
+        { id: 'hurry',     icon: '⏳', label: 'Còn 2 phút — Nộp bài!',   subtitle: 'Nhóm nào xong bấm Chơi thử qua cờ 🚩 rồi bấm Gửi màn chơi ngay nha!' },
+        { id: 'vote_open', icon: '🗳️', label: 'Mở Bình Chọn rồi!',       subtitle: 'Các em chơi thử 3–5 màn của bạn khác rồi bấm ❤️ chọn 2 màn hay nhất nha.' },
+        { id: 'shutdown',  icon: '🔌', label: 'Tắt máy, xếp ghế gọn',    subtitle: 'Giờ học kết thúc rồi! Các em tắt máy đúng cách và xếp ghế ngay ngắn nha.' }
+    ];
+
+    let currentClassId = '4_1';
+    let serverConfig = { phase: 'drawing', maxVotes: 2, updatedAt: '' };
+    let items = [];
+    let voterCount = 0;
+    let tvPlaySession = null;
+    let pollTimer = null;
+    let tickTimer = null;
+    let lastAlertedKey = '';
+    let toastTimeout = null;
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg, ms = 3200) {
+        const el = $('toastBar');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => el.classList.remove('show'), ms);
+    }
+
+    function playChime() {
+        try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const c = new Ctx();
+            [[783.99, 0], [1046.5, 0.16]].forEach(([f, d]) => {
+                const o = c.createOscillator();
+                const g = c.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(f, c.currentTime + d);
+                g.gain.setValueAtTime(0.16, c.currentTime + d);
+                g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d + 0.3);
+                o.connect(g);
+                g.connect(c.destination);
+                o.start(c.currentTime + d);
+                o.stop(c.currentTime + d + 0.32);
+            });
+        } catch (_) {}
+    }
+
+    function buildClassPicker() {
+        const sel = $('classSelect');
+        const school = window.SCHOOL_STUDENTS_2026_2027 || {};
+        const keys = Object.keys(school);
+        sel.innerHTML = '';
+
+        if (keys.length > 0) {
+            const groups = { '4': [], '5': [], '3': [], '2': [], '1': [] };
+            keys.forEach((k) => {
+                const g = k.charAt(0);
+                if (groups[g]) groups[g].push(k);
+            });
+            ['4', '5', '3', '2', '1'].forEach((g) => {
+                if (!groups[g].length) return;
+                const og = document.createElement('optgroup');
+                og.label = `Khối ${g}`;
+                groups[g].forEach((cls) => {
+                    const opt = document.createElement('option');
+                    opt.value = cls;
+                    opt.textContent = `Lớp ${cls.replace('_', '/')}`;
+                    og.appendChild(opt);
+                });
+                sel.appendChild(og);
+            });
+        } else {
+            ['4_1', '4_2', '5_1', '5_2'].forEach((cls) => {
+                const opt = document.createElement('option');
+                opt.value = cls;
+                opt.textContent = `Lớp ${cls.replace('_', '/')}`;
+                sel.appendChild(opt);
+            });
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlClass = urlParams.get('class') || '';
+        const saved = localStorage.getItem(LS_CLASS_KEY);
+        if (urlClass && Array.from(sel.options).some(o => o.value === urlClass)) {
+            currentClassId = urlClass;
+        } else if (saved && Array.from(sel.options).some(o => o.value === saved)) {
+            currentClassId = saved;
+        } else if (sel.options.length > 0) {
+            currentClassId = sel.options[0].value;
+        }
+        sel.value = currentClassId;
+        updateStudentLinkBox();
+    }
+
+    function getLessonKeyForClass(classId) {
+        const g = String(classId || '4_1').charAt(0);
+        return g === '5' ? 'K5_T99' : 'K4_T99';
+    }
+
+    async function publishPortalForCurrentClass(silent = false) {
+        if (!window.TeamHub || typeof window.TeamHub.publishActiveRoom !== 'function') return;
+        const ok = await window.TeamHub.publishActiveRoom({
+            lessonPath: 'games/mario-maker',
+            lessonKey: getLessonKeyForClass(currentClassId),
+            lessonTitle: 'Tiết Ngoại khóa: Xưởng Tạo Màn Chơi Game 12×8',
+            classId: currentClassId,
+            subjectId: 'tin-hoc',
+            hasStudentPage: true,
+            silent
+        });
+        if (ok) {
+            $('btnPublishPortal').textContent = `✅ Đang mở /vao/ (${currentClassId.replace('_', '/')})`;
+        }
+    }
+
+    function getStudentFullUrl() {
+        const url = new URL('./hoc-sinh.html', window.location.href);
+        url.searchParams.set('class', currentClassId);
+        return url.href;
+    }
+
+    function updateStudentLinkBox() {
+        const full = getStudentFullUrl();
+        $('studentUrlCode').textContent = `games/mario-maker/hoc-sinh.html?class=${currentClassId}`;
+        $('btnOpenStudentPreview').href = full;
+    }
+
+    function renderPhaseButtons() {
+        document.querySelectorAll('.phase-btn').forEach((btn) => {
+            const p = btn.getAttribute('data-phase');
+            btn.className = 'phase-btn' + (serverConfig.phase === p ? ` active-${p}` : '');
+        });
+        $('maxVotesSel').value = String(serverConfig.maxVotes || 2);
+    }
+
+    function updateBigTimer() {
+        const box = $('bigTimerBox');
+        const txt = $('bigTimerText');
+        const phase = serverConfig.phase;
+
+        if (phase === 'drawing' || phase === 'voting') {
+            const rem = E.computePhaseRemainingSeconds(serverConfig);
+            txt.textContent = E.formatTimer(rem);
+            box.classList.toggle('urgent', rem > 0 && rem <= 120);
+
+            // Báo chuông nhẹ khi chạm mốc 2:00 hoặc 0:00
+            const mark2 = `${phase}|${serverConfig.updatedAt}|120`;
+            const mark0 = `${phase}|${serverConfig.updatedAt}|0`;
+            if (rem === 120 && lastAlertedKey !== mark2) {
+                lastAlertedKey = mark2;
+                playChime();
+                showToast('⏳ Còn đúng 2 phút nữa! Nhắc các em chốt bài / phiếu bầu nha.');
+            } else if (rem === 0 && serverConfig.updatedAt && lastAlertedKey !== mark0) {
+                lastAlertedKey = mark0;
+                playChime();
+                showToast(phase === 'drawing'
+                    ? '🔔 Hết 15 phút Thiết kế! Thầy có thể bấm Khóa nộp → Mở Bình Chọn.'
+                    : '🔔 Hết 8 phút Bình chọn! Thầy bấm Công Bố Top 3 nha!');
+            }
+        } else if (phase === 'locked') {
+            txt.textContent = 'ĐÃ KHÓA';
+            box.classList.remove('urgent');
+        } else {
+            txt.textContent = 'TOP 3 🏆';
+            box.classList.remove('urgent');
+        }
+    }
+
+    async function setClassPhase(phase) {
+        try {
+            const maxVotes = parseInt($('maxVotesSel').value, 10) || 2;
+            showToast('⏳ Đang đồng bộ pha mới tới cả phòng máy...');
+            const res = await window.ArtGallery.setPhase({
+                projectKey: E.PROJECT_KEY,
+                classId: currentClassId,
+                phase,
+                maxVotes
+            });
+            if (res && res.status === 'success') {
+                serverConfig = res.config || { phase, maxVotes, updatedAt: new Date().toISOString() };
+                renderPhaseButtons();
+                updateBigTimer();
+                playChime();
+                if (phase === 'revealed' && typeof window.confetti === 'function') {
+                    window.confetti({ particleCount: 110, spread: 100, origin: { y: 0.55 } });
+                }
+                const labels = {
+                    drawing: '🛠️ Đã bật Pha Thiết kế (15 phút) — đồng hồ chung đã chạy!',
+                    locked: '🔒 Đã khóa nộp màn chơi trên tất cả máy HS.',
+                    voting: '🗳️ Đã mở Pha Bình chọn (8 phút) — cả phòng máy tự chuyển sang chơi thử & vote!',
+                    revealed: '🏆 Đã công bố Top 3 trên TV và tất cả máy HS!'
+                };
+                showToast(labels[phase] || 'Đã đổi pha!');
+                if (phase === 'drawing') {
+                    publishPortalForCurrentClass(true);
+                }
+                await fetchLiveGallery();
+            } else {
+                showToast((res && res.message) || 'Không đổi được pha, thử lại nha!');
+            }
+        } catch (err) {
+            showToast(`⚠️ Lỗi mạng: ${err.message || err}`);
+        }
+    }
+
+    async function fetchLiveGallery() {
+        try {
+            const data = await window.ArtGallery.listArtworks({
+                projectKey: E.PROJECT_KEY,
+                classId: currentClassId,
+                view: 'teacher',
+                includePreview: true
+            });
+            if (!data || data.status !== 'success') return;
+            serverConfig = data.config || serverConfig;
+            items = Array.isArray(data.items) ? data.items : [];
+            voterCount = Number(data.voterCount) || 0;
+
+            renderPhaseButtons();
+            updateBigTimer();
+            renderStatsAndGallery();
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            $('syncStatusText').textContent = `✅ Cập nhật lúc ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        } catch (_) {
+            $('syncStatusText').textContent = '⚠️ Chờ kết nối mạng...';
+        }
+    }
+
+    function renderStatsAndGallery() {
+        const visibleCount = items.filter(x => !x.hidden).length;
+        $('statSubmitted').textContent = `📦 Đã nộp: ${visibleCount} màn`;
+        $('statVoters').textContent = `🗳️ Đã bầu: ${voterCount} máy`;
+
+        // Podium Top 3 (hiện khi ở pha revealed)
+        const podiumBox = $('podiumBox');
+        const podiumStack = $('podiumStack');
+        const showPodium = serverConfig.phase === 'revealed' && visibleCount > 0;
+        podiumBox.classList.toggle('show', showPodium);
+
+        const sorted = items
+            .filter(x => !x.hidden)
+            .slice()
+            .sort((a, b) => (Number(b.voteCount) || 0) - (Number(a.voteCount) || 0));
+
+        if (showPodium) {
+            const top3 = sorted.slice(0, 3);
+            let rank = 1;
+            podiumStack.innerHTML = '';
+            top3.forEach((it, idx) => {
+                if (idx > 0 && (Number(it.voteCount) || 0) < (Number(top3[idx - 1].voteCount) || 0)) {
+                    rank = idx + 1;
+                }
+                const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉';
+                const author = [it.teamName, it.stationName].filter(Boolean).join(' · ');
+                const row = document.createElement('div');
+                row.className = `podium-row ${rank === 1 ? 'rank-1' : ''}`;
+                row.innerHTML = `
+                    <div>
+                        <span>${medal} Hạng ${rank}: ${window.ArtGallery.esc(it.title || it.displayCode)}</span>
+                        <span style="font-size:0.95rem;color:#475569;margin-left:8px;">(${window.ArtGallery.esc(author)})</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span style="color:#be185d;">❤️ ${Number(it.voteCount) || 0} phiếu</span>
+                        <button type="button" class="tv-play-btn" style="padding:0 14px;" data-podium-play="${window.ArtGallery.esc(it.clientId)}">▶ Chơi trên TV</button>
+                    </div>
+                `;
+                row.querySelector('[data-podium-play]').addEventListener('click', () => openTvPlayModal(it));
+                podiumStack.appendChild(row);
+            });
+        }
+
+        // Lưới toàn bộ màn chơi
+        const grid = $('galleryGrid');
+        if (!items.length) {
+            grid.innerHTML = `
+                <div style="grid-column:1/-1;background:#fff;border:3px dashed #94a3b8;border-radius:20px;padding:42px 20px;text-align:center;font-weight:800;color:#475569;font-size:1.15rem;">
+                    🕹️ Chưa có màn chơi nào của Lớp ${currentClassId.replace('_', '/')} được nộp lên.<br>
+                    <span style="font-size:0.96rem;font-weight:700;">Thầy bấm nút <strong>🛠️ 1. Thiết kế (15 phút)</strong> để khởi động đồng hồ chung và cho các em vào tạo màn nha!</span>
+                </div>
+            `;
+            return;
+        }
+
+        const listForGrid = serverConfig.phase === 'revealed'
+            ? items.slice().sort((a, b) => (Number(b.voteCount) || 0) - (Number(a.voteCount) || 0))
+            : items;
+
+        grid.innerHTML = '';
+        listForGrid.forEach((it) => {
+            const author = [it.teamName, it.stationName].filter(Boolean).join(' · ');
+            const card = document.createElement('div');
+            card.className = `tv-card${it.hidden ? ' is-hidden' : ''}`;
+            card.innerHTML = `
+                <div class="tv-thumb-wrap">
+                    <img class="tv-thumb" src="${it.previewDataUrl || ''}" alt="${window.ArtGallery.esc(it.title)}">
+                    <span class="tv-code">${window.ArtGallery.esc(it.displayCode || '#')}</span>
+                    <span class="tv-votes">❤️ ${Number(it.voteCount) || 0}</span>
+                </div>
+                <div class="tv-body">
+                    <h3 class="tv-title">${window.ArtGallery.esc(it.title || 'Chưa đặt tên')}</h3>
+                    <div class="tv-author">👥 ${window.ArtGallery.esc(author)} · ⏰ ${window.ArtGallery.esc(it.displayTime || '')}</div>
+                    <div class="tv-actions">
+                        <button type="button" class="tv-play-btn" data-tv-play="1">▶ Chơi trên TV</button>
+                        <button type="button" class="tv-hide-btn" data-tv-hide="1">${it.hidden ? '👁️ Hiện' : '🙈 Ẩn'}</button>
+                    </div>
+                </div>
+            `;
+            card.querySelector('[data-tv-play]').addEventListener('click', () => openTvPlayModal(it));
+            card.querySelector('[data-tv-hide]').addEventListener('click', () => toggleHideArtwork(it));
+            grid.appendChild(card);
+        });
+    }
+
+    async function toggleHideArtwork(item) {
+        try {
+            const nextHidden = !item.hidden;
+            await window.ArtGallery.moderateArtwork({
+                projectKey: E.PROJECT_KEY,
+                classId: currentClassId,
+                targetClientId: item.clientId,
+                hidden: nextHidden
+            });
+            showToast(nextHidden ? `🙈 Đã ẩn màn ${item.displayCode}` : `👁️ Đã hiện lại màn ${item.displayCode}`);
+            fetchLiveGallery();
+        } catch (err) {
+            showToast(`⚠️ Không cập nhật được: ${err.message || err}`);
+        }
+    }
+
+    async function openTvPlayModal(item) {
+        const author = [item.teamName, item.stationName].filter(Boolean).join(' · ');
+        $('tvPlayTitle').textContent = `${item.displayCode || ''} · ${item.title || 'Màn chơi'} (${author})`;
+        $('tvPlaySub').textContent = '⏳ Đang nạp màn chơi lên TV...';
+        $('tvPlayModal').classList.add('show');
+
+        try {
+            const grid = await E.decodeLevelFromDataUrl(item.previewDataUrl);
+            if (tvPlaySession) tvPlaySession.stop();
+            tvPlaySession = E.createPlaySession($('tvCanvas'), grid, {
+                onHud(info) {
+                    $('tvPlaySub').textContent = `🪙 ${info.coins}/${info.totalCoins} xu · 💥 Thử lại: ${info.deaths} · (Phím ⬅️ ➡️ ⬆️ hoặc W A D · R chơi lại)`;
+                },
+                onWin() {
+                    if (typeof window.confetti === 'function') {
+                        window.confetti({ particleCount: 90, spread: 90, origin: { y: 0.55 } });
+                    }
+                    showToast(`🏆 Đã phá đảo màn "${item.title}" của ${author}!`);
+                }
+            });
+        } catch (_) {
+            $('tvPlaySub').textContent = '⚠️ Không giải mã được dữ liệu màn chơi này.';
+        }
+    }
+
+    function closeTvPlayModal() {
+        if (tvPlaySession) {
+            tvPlaySession.stop();
+            tvPlaySession = null;
+        }
+        $('tvPlayModal').classList.remove('show');
+    }
+
+    function initSignalsUI() {
+        const pop = $('signalPopover');
+        pop.innerHTML = '<div style="font-weight:900;font-size:0.86rem;color:#64748b;padding:2px 6px;">📣 Bấm phát hiệu lệnh lên TV</div>';
+        TEACHER_SIGNALS.forEach((sig) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'signal-opt';
+            b.innerHTML = `<span style="font-size:1.3rem;">${sig.icon}</span><span>${sig.label}</span>`;
+            b.addEventListener('click', () => {
+                pop.classList.remove('show');
+                playChime();
+                $('sigIcon').textContent = sig.icon;
+                $('sigTitle').textContent = sig.label.toUpperCase();
+                $('sigSub').textContent = sig.subtitle;
+                $('signalOverlay').classList.add('show');
+            });
+            pop.appendChild(b);
+        });
+    }
+
+    function bindEvents() {
+        $('classSelect').addEventListener('change', (e) => {
+            currentClassId = e.target.value;
+            localStorage.setItem(LS_CLASS_KEY, currentClassId);
+            updateStudentLinkBox();
+            $('btnPublishPortal').textContent = '📡 Mở cổng /vao/';
+            fetchLiveGallery();
+            publishPortalForCurrentClass(true);
+        });
+
+        $('btnPublishPortal').addEventListener('click', () => publishPortalForCurrentClass(false));
+        $('btnClosePortal').addEventListener('click', async () => {
+            if (!window.TeamHub || typeof window.TeamHub.closePortalRoom !== 'function') return;
+            const ok = await window.TeamHub.closePortalRoom();
+            if (ok) $('btnPublishPortal').textContent = '📡 Mở cổng /vao/';
+        });
+
+        document.querySelectorAll('.phase-btn').forEach((btn) => {
+            btn.addEventListener('click', () => setClassPhase(btn.getAttribute('data-phase')));
+        });
+
+        $('btnResetPhaseTimer').addEventListener('click', () => {
+            const p = (serverConfig.phase === 'drawing' || serverConfig.phase === 'voting') ? serverConfig.phase : 'drawing';
+            setClassPhase(p);
+        });
+
+        $('btnRefreshNow').addEventListener('click', () => {
+            fetchLiveGallery();
+            showToast('↻ Đang tải dữ liệu mới nhất...');
+        });
+
+        $('btnCopyStudentLink').addEventListener('click', () => {
+            const url = getStudentFullUrl();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => showToast('📋 Đã copy link máy Học sinh!'));
+            } else {
+                showToast(`Link: ${url}`);
+            }
+        });
+
+        $('btnTvRestart').addEventListener('click', () => { if (tvPlaySession) tvPlaySession.restart(); });
+        $('btnTvClose').addEventListener('click', closeTvPlayModal);
+
+        $('btnSignals').addEventListener('click', (e) => {
+            e.stopPropagation();
+            $('signalPopover').classList.toggle('show');
+        });
+        $('btnSigClose').addEventListener('click', () => $('signalOverlay').classList.remove('show'));
+        document.addEventListener('click', (e) => {
+            const pop = $('signalPopover');
+            if (pop.classList.contains('show') && !pop.contains(e.target) && e.target !== $('btnSignals')) {
+                pop.classList.remove('show');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeTvPlayModal();
+                $('signalOverlay').classList.remove('show');
+                $('signalPopover').classList.remove('show');
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        buildClassPicker();
+        initSignalsUI();
+        bindEvents();
+        fetchLiveGallery();
+        // Nếu Thầy mở từ Cổng GV ở chế độ Phòng máy (?mode=lab) -> tự động phát cổng /vao/ luôn
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('mode') === 'lab') {
+            publishPortalForCurrentClass(true);
+        }
+        pollTimer = setInterval(fetchLiveGallery, 6000);
+        tickTimer = setInterval(updateBigTimer, 1000);
+    });
+})();
+</script>
+</body>
+</html>

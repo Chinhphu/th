@@ -102,13 +102,14 @@
             align-items: start;
         }
 
-        @media (max-width: 1020px) {
+        @media (max-width: 1200px) {
             .game-layout {
                 grid-template-columns: 1fr;
             }
         }
 
         .stage-panel {
+            --board-size: min(900px, calc(100vh - 165px), calc(100vw - 700px));
             background: var(--paper);
             border: 4px solid var(--ink);
             border-radius: 22px;
@@ -188,10 +189,20 @@
             align-items: center;
         }
 
-        @media (max-width: 1180px) {
+        @media (max-width: 1200px) {
+            .stage-panel {
+                --board-size: min(900px, calc(100vh - 165px), calc(100vw - 380px));
+            }
+        }
+
+        @media (max-width: 850px) {
             .play-arena {
                 grid-template-columns: 1fr;
                 justify-items: center;
+            }
+
+            .stage-panel {
+                --board-size: min(900px, calc(100vh - 165px), calc(100vw - 76px));
             }
         }
 
@@ -206,8 +217,10 @@
 
         .ludo-board {
             display: grid;
-            grid-template-columns: repeat(7, clamp(54px, min(6.8vw, 8.6vh), 82px));
-            grid-template-rows: repeat(7, clamp(54px, min(6.8vw, 8.6vh), 82px));
+            width: var(--board-size);
+            height: var(--board-size);
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-rows: repeat(7, minmax(0, 1fr));
             gap: 4px;
             background: var(--ink);
             padding: 8px;
@@ -475,15 +488,15 @@
 
         /* ================= HORSE TOKENS ================= */
         .token {
-            width: clamp(32px, min(4.2vw, 5.2vh), 48px);
-            height: clamp(32px, min(4.2vw, 5.2vh), 48px);
+            width: clamp(32px, calc(var(--board-size) * 0.075), 64px);
+            height: clamp(32px, calc(var(--board-size) * 0.075), 64px);
             border-radius: 50%;
             border: 3px solid #fff;
             box-shadow: 0 4px 0 rgba(23, 35, 60, 0.35), 0 6px 10px rgba(0, 0, 0, 0.22);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(1.1rem, min(2vw, 2.5vh), 1.65rem);
+            font-size: clamp(1.1rem, calc(var(--board-size) * 0.04), 2.2rem);
             position: relative;
             transition: transform 0.16s, box-shadow 0.16s;
             cursor: default;
@@ -651,7 +664,7 @@
             align-items: center;
             justify-content: center;
             gap: 18px;
-            margin-bottom: 14px;
+            margin-top: 14px;
         }
 
         .dice-face {
@@ -717,7 +730,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-top: 12px;
             line-height: 1.4;
         }
 
@@ -1433,6 +1446,14 @@
 
                     <div class="action-dock">
                         <div class="dice-box">
+                            <button type="button" class="btn orange action-btn-main" id="btn-main-action">
+                                ❓ MỞ CÂU HỎI
+                            </button>
+
+                            <div id="phaseHint" class="phase-hint">
+                                Bấm nút phía trên để mở câu hỏi cho Tổ 1.
+                            </div>
+
                             <div class="dice-stage">
                                 <div id="diceFace" class="dice-face" aria-label="Xúc xắc">
                                     <span class="pip"></span><span class="pip"></span><span class="pip"></span>
@@ -1441,14 +1462,6 @@
                                 </div>
                                 <div id="diceNumBig" class="dice-num-big">?</div>
                             </div>
-
-                            <div id="phaseHint" class="phase-hint">
-                                Bấm nút bên dưới để mở câu hỏi cho Tổ 1.
-                            </div>
-
-                            <button type="button" class="btn orange action-btn-main" id="btn-main-action">
-                                ❓ MỞ CÂU HỎI
-                            </button>
 
                             <div id="moveChoices" class="move-choices"></div>
                         </div>
@@ -2791,7 +2804,48 @@
         }, 70);
     }
 
-    function onDiceLanded(val) {
+    function scrollBoardIntoView() {
+        const rect = $('ludoBoard').getBoundingClientRect();
+        const margin = 12;
+        let offset = 0;
+        if (rect.top < margin || rect.height > window.innerHeight - margin * 2) {
+            offset = rect.top - margin;
+        } else if (rect.bottom > window.innerHeight - margin) {
+            offset = rect.bottom - window.innerHeight + margin;
+        }
+
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const target = Math.max(0, Math.min(maxScroll, window.scrollY + offset));
+        if (Math.abs(target - window.scrollY) < 1) return Promise.resolve();
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: target, behavior: reducedMotion ? 'instant' : 'smooth' });
+        if (reducedMotion) return Promise.resolve();
+
+        return new Promise((resolve) => {
+            const start = performance.now();
+            let lastY = window.scrollY;
+            let stableSince = start;
+            function waitForScroll(now) {
+                if (Math.abs(window.scrollY - lastY) > 0.5) {
+                    lastY = window.scrollY;
+                    stableSince = now;
+                }
+                if (now - stableSince >= 150 && now - start >= 150) {
+                    resolve();
+                } else if (now - start >= 2000) {
+                    window.scrollTo({ top: target, behavior: 'instant' });
+                    resolve();
+                } else {
+                    requestAnimationFrame(waitForScroll);
+                }
+            }
+            requestAnimationFrame(waitForScroll);
+        });
+    }
+
+    async function onDiceLanded(val) {
+        const turnState = STATE;
         const team = STATE.teams[STATE.currentTeam];
         let effectiveVal = val;
         let hadShackle = false;
@@ -2813,6 +2867,8 @@
         const moves = getValidMoves(team.id, effectiveVal);
         renderDice(effectiveVal);
         renderSidebar();
+        await scrollBoardIntoView();
+        if (STATE !== turnState || !STATE.started || STATE.phase !== 'rolling') return;
 
         if (moves.length === 0) {
             addLog(`🎲 ${team.name} tung ra ${effectiveVal} nhưng không có quân đi hợp lệ.`);
@@ -2830,7 +2886,8 @@
         }
     }
 
-    function executeMove(teamId, pieceId, diceVal, allowSixBonus) {
+    async function executeMove(teamId, pieceId, diceVal, allowSixBonus) {
+        const turnState = STATE;
         const team = STATE.teams[teamId];
         const piece = team.pieces[pieceId];
         const threshold = getFinishThreshold(team);
@@ -2839,6 +2896,8 @@
 
         STATE.phase = 'animating';
         renderStageControls();
+        await scrollBoardIntoView();
+        if (STATE !== turnState || !STATE.started || STATE.phase !== 'animating') return;
 
         // Trường hợp xuất quân từ chuồng
         if (piece.progress === -1) {

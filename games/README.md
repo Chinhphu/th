@@ -32,8 +32,12 @@ games/
 │   └── index.html             # Cờ Cá Ngựa Đấu Trí (đường đua 24 ô, tung xúc xắc, đá ngựa về chuồng)
 ├── go-phim-tiep-suc/
 │   └── index.html             # Gõ Phím Tiếp Sức (tốc độ nhập từ/chuỗi ký tự)
-└── lat-the-gacha/
-    └── index.html             # Lật Thẻ Gacha (trả lời câu hỏi & mở hộp quà)
+├── lat-the-gacha/
+│   └── index.html             # Lật Thẻ Gacha (trả lời câu hỏi & mở hộp quà)
+└── mario-maker/
+    ├── engine.js              # Lõi vật lý 12×8, mã hóa màn chơi PNG & đồng hồ chung
+    ├── index.html             # Bảng điều hành GV (chọn lớp, đồng hồ chung, pha Vote, chơi trên TV)
+    └── hoc-sinh.html          # Máy HS phòng máy (thiết kế 12×8, tự phá đảo, chơi thử & vote ẩn danh)
 ```
 
 ---

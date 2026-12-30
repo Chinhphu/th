@@ -89,6 +89,7 @@
         { key: 'K3_T14', code: '314', grade: 3, tiet: '14', path: 'khoi-3/tiet-14', title: 'Tiết 14: Bài 6 – Khám phá thông tin trên Internet (Tiết 2)', type: 'story', hasStudentPage: false, tvOnly: true },
         { key: 'K3_T15', code: '315', grade: 3, tiet: '15', path: 'khoi-3/tiet-15', title: 'Tiết 15: Bài 7 – Sắp xếp để dễ tìm', type: 'game', hasStudentPage: false, tvOnly: true },
         { key: 'K3_T16', code: '316', grade: 3, tiet: '16', path: 'khoi-3/tiet-16', title: 'Tiết 16: Bài 8 – Sơ đồ hình cây & Ôn tập cuối học kì I', type: 'quiz', hasStudentPage: false, tvOnly: true },
+        { key: 'K3_T99', code: '399', grade: 3, tiet: '99', path: 'games/co-ca-ngua', title: 'Tiết Ngoại khóa: Cờ Cá Ngựa Đấu Trí (Cuối Học kì I)', type: 'game', hasStudentPage: false, tvOnly: true },
 
         // ================= KHỐI 4 (13 TIẾT ĐÃ PHÁT HÀNH) =================
         { key: 'K4_T03', code: '403', grade: 4, tiet: '03', path: 'khoi-4/tiet-03', title: 'Tiết 03: Bài 2 – Gõ bàn phím đúng cách (Tiết 1)', type: 'typing', hasStudentPage: false },
@@ -107,6 +108,7 @@
         { key: 'K4_T16', code: '416', grade: 4, tiet: '16', path: 'khoi-4/tiet-16', title: 'Tiết 16: Bài 9 – Hiệu ứng chuyển trang', type: 'pptx', hasStudentPage: true, tvOnly: false },
         { key: 'K4_T17', code: '417', grade: 4, tiet: '17', path: 'khoi-4/tiet-17', title: 'Tiết 17: Bài 8 – Định dạng văn bản trên trang chiếu (Tiết 2)', type: 'quiz', hasStudentPage: false },
         { key: 'K4_T18', code: '418', grade: 4, tiet: '18', path: 'khoi-4/tiet-18', title: 'Kiểm tra Thực hành Cuối Học kì I – Tuần 16–17 (PowerPoint)', type: 'exam', hasStudentPage: true },
+        { key: 'K4_T99', code: '499', grade: 4, tiet: '99', path: 'games/mario-maker', title: 'Tiết Ngoại khóa: Xưởng Tạo Màn Chơi Game 12×8 (Thiết kế & Bình chọn)', type: 'game', hasStudentPage: true, tvOnly: false },
 
         // ================= KHỐI 5 (12 TIẾT ĐÃ PHÁT HÀNH) =================
         { key: 'K5_T03', code: '503', grade: 5, tiet: '03', path: 'khoi-5/tiet-03', title: 'Tiết 03: Bài 2 – Tìm kiếm thông tin trên website (Tiết 1)', type: 'quiz', hasStudentPage: false },
@@ -125,6 +127,7 @@
         { key: 'K5_T16', code: '516', grade: 5, tiet: '16', path: 'khoi-5/tiet-16', title: 'Tiết 16–17: Kiểm tra Thực hành Cuối Học kì I (Word & Cây thư mục)', type: 'exam', hasStudentPage: true, tvOnly: false },
         { key: 'K5_T17', code: '517', grade: 5, tiet: '17', path: 'khoi-5/tiet-17', title: 'Tiết 17: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 1)', type: 'paint', hasStudentPage: true },
         { key: 'K5_T18', code: '518', grade: 5, tiet: '18', path: 'khoi-5/tiet-18', title: 'Tiết 18: Bài 8A – Làm quen với phần mềm đồ họa (Tiết 2: Triển lãm & Bình chọn)', type: 'paint', hasStudentPage: true },
+        { key: 'K5_T99', code: '599', grade: 5, tiet: '99', path: 'games/mario-maker', title: 'Tiết Ngoại khóa: Xưởng Tạo Màn Chơi Game 12×8 (Thiết kế & Bình chọn)', type: 'game', hasStudentPage: true, tvOnly: false },
         { key: "CN_K3_T01", code: "CN301", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "01", path: "cn/khoi-3/tiet-01", title: "Nhận diện nguồn điện", type: "quiz", hasStudentPage: false, tvOnly: true },
         { key: "CN_K3_T15", code: "CN315", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "15", path: "cn/khoi-3/tiet-15", title: "Bài 6: An toàn với môi trường công nghệ trong gia đình (Tiết 1)", type: "game", hasStudentPage: false, tvOnly: true },
         { key: "CN_K3_T16", code: "CN316", subjectId: "cong-nghe", subjectName: "Công nghệ", grade: 3, tiet: "16", path: "cn/khoi-3/tiet-16", title: "Bài 6: An toàn với môi trường công nghệ trong gia đình (Tiết 2)", type: "quiz", hasStudentPage: false, tvOnly: true },

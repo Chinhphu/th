@@ -48,11 +48,11 @@ test('/gv/ nạp subjects trước lesson-catalog và có bộ chọn môn', () 
 test('/gv/ lọc Tin học đã bổ sung T15–T16; Công nghệ có CN_K3_T01, CN_K3_T15–T17 và CN_K4_T16', () => {
     const window = loadCatalog();
     const catalog = window.LessonCatalog;
-    assert.equal(catalog.listBySubject('tin-hoc').length, 65);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 68);
     assert.equal(catalog.listBySubject('cong-nghe').length, 5);
-    assert.equal(catalog.listByGrade(3, 'tin-hoc').length, 15);
+    assert.equal(catalog.listByGrade(3, 'tin-hoc').length, 16);
     assert.equal(catalog.listByGrade(3, 'cong-nghe').length, 4);
-    assert.equal(catalog.listByGrade(4, 'tin-hoc').length, 16);
+    assert.equal(catalog.listByGrade(4, 'tin-hoc').length, 17);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
 
     catalog.registerLesson({
@@ -66,7 +66,7 @@ test('/gv/ lọc Tin học đã bổ sung T15–T16; Công nghệ có CN_K3_T01,
         type: 'quiz',
         hasStudentPage: false
     });
-    assert.equal(catalog.listBySubject('tin-hoc').length, 65);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 68);
     assert.equal(catalog.listBySubject('cong-nghe').length, 6);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 2);
 });

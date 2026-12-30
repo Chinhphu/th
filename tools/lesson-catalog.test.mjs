@@ -32,14 +32,22 @@ function loadLocation(location = 'http://127.0.0.1:8765/th/gv/index.html') {
 test('Tin học giữ các khóa, lớp và mã cũ; bổ sung K3_T15, K3_T16, K4_T15 và CN_K3_T15–T17, CN_K4_T16', () => {
     const window = loadLocation();
     const catalog = window.LessonCatalog;
-    assert.equal(catalog.all().length, 70);
-    assert.equal(catalog.listBySubject('tin-hoc').length, 65);
+    assert.equal(catalog.all().length, 73);
+    assert.equal(catalog.listBySubject('tin-hoc').length, 68);
     assert.equal(catalog.listBySubject('cong-nghe').length, 5);
-    assert.equal(catalog.listBySubject('all').length, 70);
-    assert.equal(catalog.listByGrade(3).length, 15);
+    assert.equal(catalog.listBySubject('all').length, 73);
+    assert.equal(catalog.listByGrade(3).length, 16);
     assert.equal(catalog.listByGrade(3, 'cong-nghe').length, 4);
-    assert.equal(catalog.listByGrade(4).length, 16);
+    assert.equal(catalog.listByGrade(4).length, 17);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 1);
+    assert.equal(catalog.findByKey('K3_T99').path, 'games/co-ca-ngua');
+    assert.equal(catalog.isTvOnly('K3_T99'), true);
+    assert.equal(catalog.findByKey('K4_T99').path, 'games/mario-maker');
+    assert.equal(catalog.findByKey('K5_T99').path, 'games/mario-maker');
+    assert.equal(
+        catalog.buildStudentUrl('games/mario-maker', { classId: '4_1', basePrefix: '../', forceStudentPage: true }),
+        '../games/mario-maker/hoc-sinh.html?class=4_1'
+    );
     assert.equal(catalog.findByKey('K4_T18').path, 'khoi-4/tiet-18');
     assert.equal(catalog.findByKey('K5_T16').path, 'khoi-5/tiet-16');
     assert.equal(catalog.findByKey('CN_K3_T15').path, 'cn/khoi-3/tiet-15');
@@ -118,8 +126,8 @@ test('Đăng ký tiết Công nghệ và tvOnly không phòng máy', () => {
     assert.equal(catalog.findByPath('cn/khoi-4/tiet-01/index.html').key, 'CN_K4_T01');
     assert.equal(catalog.parseCodeInput('CN401').lesson.key, 'CN_K4_T01');
     assert.equal(catalog.listBySubject('cong-nghe').length, 6);
-    assert.equal(catalog.listBySubject('all').length, 71);
-    assert.equal(catalog.listByGrade(4).length, 16);
+    assert.equal(catalog.listBySubject('all').length, 74);
+    assert.equal(catalog.listByGrade(4).length, 17);
     assert.equal(catalog.listByGrade(4, 'cong-nghe').length, 2);
     assert.equal(catalog.isTvOnly(lesson), true);
     assert.equal(catalog.isTvOnly('CN_K4_T01'), true);
