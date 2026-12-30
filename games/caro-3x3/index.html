@@ -6,6 +6,16 @@
     <title>Cờ Caro Trí Tuệ - Game Hub</title>
     <link rel="stylesheet" href="../shared/style.css">
     <style>
+        body { padding: 14px 20px; }
+        .scoreboard { top: 14px; }
+        .sidebar-brand { background: var(--ink); color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .sidebar-brand-mark { font-size: 1.35rem; background: var(--yellow); color: var(--ink); padding: 3px 8px; border-radius: 9px; font-weight: 900; line-height: 1; transform: rotate(-4deg); }
+        .sidebar-brand-title { font-size: 1.15rem; font-weight: 900; margin: 0; letter-spacing: 0.02em; text-transform: uppercase; }
+        .sidebar-subhead { background: var(--coral); color: #fff; padding: 8px 12px; text-align: center; font-weight: 900; font-size: 1.05rem; letter-spacing: 0.03em; }
+        .sidebar-footer { padding: 12px 14px; border-top: 2px solid #e4e8ef; display: flex; flex-direction: column; gap: 8px; }
+        .setup-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+        .setup-brand-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 14px; font-weight: 900; font-size: 1.15rem; }
+
         .setup-grid { display: grid; gap: 20px; max-width: 600px; margin: 0 auto 24px; text-align: left; }
         .setup-group { background: #edf3fb; padding: 20px; border-radius: 16px; border: 2px solid #c8d6e8; }
         .setup-group label { display: block; font-weight: 900; font-size: 1.2rem; margin-bottom: 10px; color: var(--purple); }
@@ -16,24 +26,32 @@
         @media (max-width: 1080px) { .game-layout { grid-template-columns: 1fr; } }
 
         .status-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
-        .caro-status { font-size: 1.28rem; font-weight: 900; padding: 10px 22px; border: 4px solid var(--ink); border-radius: 12px; display: inline-block; background: #fff; }
+        .caro-status { font-size: 1.28rem; font-weight: 900; padding: 10px 22px; border: 4px solid var(--ink); border-radius: 12px; display: inline-block; background: #fff; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+        .caro-status.turn-t-0 { color: #d62839; border-color: var(--coral); background: #fff0f2; }
+        .caro-status.turn-t-1 { color: #5b3cc4; border-color: var(--purple); background: #f3f0ff; }
+        .caro-status.turn-t-2 { color: #2b8222; border-color: var(--green); background: #edfbf0; }
+        .caro-status.turn-t-3 { color: #0369a1; border-color: var(--blue); background: #eaf6ff; }
+        .caro-status.turn-t-4 { color: #c2520e; border-color: var(--orange); background: #fff3ea; }
+        .caro-status.turn-t-5 { color: #c2186a; border-color: var(--pink); background: #fdf0f7; }
         .caro-status.target-banner { background: #fff3cd; border-color: var(--orange); color: #9a4710; animation: targetPulse 0.8s infinite alternate; }
 
-        .caro-board { display: grid; grid-template-columns: 28px repeat(10, 1fr); gap: 5px; background: var(--ink); padding: 10px; border-radius: 16px; width: max-content; max-width: 100%; margin: 12px auto; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .caro-board { display: grid; grid-template-columns: 34px repeat(10, 1fr); gap: 5px; background: var(--ink); padding: 10px; border-radius: 16px; width: max-content; max-width: 100%; margin: 12px auto; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
         .caro-board.board-shake { animation: boardShake 0.45s ease; }
         @keyframes boardShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px) rotate(-0.6deg); } 40% { transform: translateX(8px) rotate(0.6deg); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
 
-        .grid-label { display: flex; align-items: center; justify-content: center; font-size: clamp(0.85rem, 1.3vw, 1.1rem); font-weight: 900; color: #fff; user-select: none; }
-        .caro-cell { position: relative; width: clamp(32px, min(4.3vw, 5.5vh), 54px); height: clamp(32px, min(4.3vw, 5.5vh), 54px); background: #fff; border-radius: 8px; font-size: clamp(1.2rem, min(2.3vw, 2.9vh), 2.1rem); font-weight: 900; transition: 0.18s; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+        .grid-corner { display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; color: transparent; border-radius: 7px; user-select: none; transition: 0.12s; }
+        .grid-corner.active { background: var(--yellow); color: var(--ink); box-shadow: 0 0 8px rgba(255, 216, 77, 0.7); }
+        .grid-label { display: flex; align-items: center; justify-content: center; font-size: clamp(0.85rem, 1.3vw, 1.1rem); font-weight: 900; color: #fff; user-select: none; border-radius: 7px; transition: 0.12s; }
+        .grid-label.axis-active { background: var(--yellow); color: var(--ink); transform: scale(1.1); box-shadow: 0 0 10px rgba(255, 216, 77, 0.75); }
+        .caro-cell { position: relative; width: clamp(32px, min(4.3vw, 5.5vh), 54px); height: clamp(32px, min(4.3vw, 5.5vh), 54px); background: #fff; border-radius: 8px; font-size: clamp(1.2rem, min(2.3vw, 2.9vh), 2.1rem); font-weight: 900; transition: 0.14s; display: flex; align-items: center; justify-content: center; padding: 0; line-height: 1; }
+        .caro-cell.axis-guide { background: #fef9c3; }
         .caro-cell:hover:enabled { transform: scale(1.12); background: var(--yellow); box-shadow: 0 0 14px var(--yellow); z-index: 5; }
         .caro-cell:disabled { cursor: not-allowed; }
 
         .caro-cell.cell-rock { background: #3b485e !important; color: #e2e8f0 !important; box-shadow: inset 0 -4px 0 #1e293b; font-size: clamp(1.1rem, 2vw, 1.7rem); }
         .caro-cell.cell-shield { box-shadow: inset 0 0 0 3px #f59e0b, 0 0 8px rgba(245, 158, 11, 0.45); background: #fffbeb; }
         .caro-cell.cell-shield::after { content: "🛡️"; position: absolute; top: -4px; right: -4px; font-size: 0.72rem; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35)); }
-        .caro-cell.cell-fragile { border: 2px dashed #ef4444; background: #fff1f2; box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.35); }
         .caro-cell.cell-fragile::after { content: "💔"; position: absolute; top: -4px; right: -4px; font-size: 0.72rem; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35)); }
-        .caro-cell.cell-fragile:hover:enabled { background: #fecdd3; box-shadow: 0 0 14px rgba(239, 68, 68, 0.8); }
 
         .caro-cell.cell-targetable { cursor: pointer !important; animation: targetPulse 0.7s infinite alternate; border: 3px dashed var(--coral); background: #fff5f5; z-index: 6; }
         .caro-cell.cell-targetable:hover { transform: scale(1.16); background: #ffd84d !important; color: var(--ink) !important; }
@@ -73,6 +91,12 @@
 
         .team-card { cursor: pointer; }
         .team-card:hover { background: #f6f9ff; }
+        .team-card.active.active-t-0 { background: #fff0f2; border-left-color: var(--coral); }
+        .team-card.active.active-t-1 { background: #f3f0ff; border-left-color: var(--purple); }
+        .team-card.active.active-t-2 { background: #edfbf0; border-left-color: var(--green); }
+        .team-card.active.active-t-3 { background: #eaf6ff; border-left-color: var(--blue); }
+        .team-card.active.active-t-4 { background: #fff3ea; border-left-color: var(--orange); }
+        .team-card.active.active-t-5 { background: #fdf0f7; border-left-color: var(--pink); }
         .team-card.frozen { background: #e0f2fe !important; border-left: 8px solid #0284c7 !important; }
         .team-meta { font-size: 0.9rem; font-weight: 800; color: #53617b; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .frozen-tag { display: inline-block; background: #0284c7; color: #fff; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
@@ -102,7 +126,7 @@
 
         .secret-icon { font-size: 4.8rem; line-height: 1; margin-bottom: 10px; }
         .secret-title { font-size: 2rem; font-weight: 900; margin: 0 0 12px; color: var(--ink); }
-        .secret-desc { font-size: 1.25rem; font-weight: 700; color: #26354d; margin: 0 0 24px; line-height: 1.5; }
+        .secret-desc { font-size: 1.25rem; font-weight: 700; color: #26354d; margin: 0 0 24px; line-height: 1.5; white-space: pre-line; }
         .secret-confirm-btn { font-size: 1.2rem; padding: 14px 32px; min-width: 240px; }
 
         #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9800; }
@@ -112,14 +136,6 @@
 </head>
 <body>
     <canvas id="confettiCanvas"></canvas>
-
-    <div class="topbar">
-        <div class="brand">
-            <div class="brand-mark">⭕</div>
-            <h1>CỜ CARO TRÍ TUỆ 10×10</h1>
-        </div>
-        <a href="../index.html" class="btn gray" style="padding: 8px 15px; font-size: 1rem; box-shadow: none;">⬅ Trang chủ Hub</a>
-    </div>
 
     <!-- Alert Chống Treo -->
     <div id="customAlert" class="custom-alert"><span style="font-size: 2rem;">⚠</span> <span id="customAlertMessage"></span></div>
@@ -139,7 +155,11 @@
     <div class="app-shell" style="padding-top: 0;">
         <div id="screen-setup" class="screen active">
             <div class="panel center">
-                <h2 style="font-size: 2.4rem; margin-bottom: 18px; color: var(--purple);">CÀI ĐẶT BÀN CỜ</h2>
+                <div class="setup-top-row">
+                    <div class="setup-brand-pill"><span>⭕</span><span>CỜ CARO TRÍ TUỆ 10×10</span></div>
+                    <a href="../index.html" class="btn gray" style="padding: 8px 15px; font-size: 0.95rem; box-shadow: none;">⬅ Trang chủ Hub</a>
+                </div>
+                <h2 style="font-size: 2.2rem; margin: 6px 0 18px; color: var(--purple);">CÀI ĐẶT BÀN CỜ</h2>
                 <div id="data-success-alert" style="display: none; background: #eafaf1; border: 2px solid var(--green); padding: 15px; border-radius: 12px; margin-bottom: 20px; font-weight: 800; color: var(--green);">
                     ✅ Đã nạp <span id="data-success-count">0</span> câu hỏi thông minh!
                 </div>
@@ -196,13 +216,18 @@
                 </div>
 
                 <aside class="scoreboard">
-                    <div class="score-head">DANH SÁCH ĐỘI</div>
-                    <div style="padding: 8px 14px; background: #fff8e6; border-bottom: 2px solid #f0e2c0; font-size: 0.88rem; font-weight: 800; color: #9a4710; text-align: center;">
+                    <div class="sidebar-brand">
+                        <span class="sidebar-brand-mark">⭕</span>
+                        <h1 class="sidebar-brand-title">CỜ CARO TRÍ TUỆ 10×10</h1>
+                    </div>
+                    <div class="sidebar-subhead">DANH SÁCH ĐỘI</div>
+                    <div style="padding: 7px 12px; background: #fff8e6; border-bottom: 2px solid #f0e2c0; font-size: 0.85rem; font-weight: 800; color: #9a4710; text-align: center;">
                         💡 Bấm vào tên đội để chuyển lượt nhanh
                     </div>
                     <div id="teamsListWrapper"></div>
-                    <div style="padding: 15px; text-align: center; border-top: 2px solid #e4e8ef;">
-                        <button class="btn orange" style="width: 100%; box-shadow: none;" onclick="if(window.allowPageReload)window.allowPageReload();location.reload()">🔄 Chơi ván mới</button>
+                    <div class="sidebar-footer">
+                        <button class="btn orange" style="width: 100%; box-shadow: none; padding: 10px 14px; font-size: 1rem;" onclick="if(window.allowPageReload)window.allowPageReload();location.reload()">🔄 Chơi ván mới</button>
+                        <a href="../index.html" class="btn gray" style="width: 100%; box-shadow: none; padding: 9px 14px; font-size: 0.95rem;">⬅ Trang chủ Hub</a>
                     </div>
                 </aside>
             </div>
@@ -709,19 +734,59 @@
             showAlert(`🎯 Đã chuyển lượt sang ĐỘI ${teamIdx + 1}!`);
         }
 
+        let hoveredRow = -1, hoveredCol = -1;
+
+        function clearCrosshair() {
+            if (hoveredRow === -1 && hoveredCol === -1) return;
+            document.querySelectorAll('.grid-label.axis-active').forEach(el => el.classList.remove('axis-active'));
+            document.querySelectorAll('.caro-cell.axis-guide').forEach(el => el.classList.remove('axis-guide'));
+            const corner = document.getElementById('cornerCoord');
+            if (corner) { corner.innerText = ''; corner.classList.remove('active'); }
+            hoveredRow = -1; hoveredCol = -1;
+        }
+
+        function highlightCrosshair(r, c) {
+            if (r === hoveredRow && c === hoveredCol) return;
+            clearCrosshair();
+            hoveredRow = r; hoveredCol = c;
+            const colLbl = document.getElementById(`col-lbl-${c}`);
+            const rowLbl = document.getElementById(`row-lbl-${r}`);
+            if (colLbl) colLbl.classList.add('axis-active');
+            if (rowLbl) rowLbl.classList.add('axis-active');
+            for (let i = 0; i < BOARD_SIZE; i++) {
+                const rowCell = document.getElementById(`c-${r * BOARD_SIZE + i}`);
+                const colCell = document.getElementById(`c-${i * BOARD_SIZE + c}`);
+                if (rowCell) rowCell.classList.add('axis-guide');
+                if (colCell) colCell.classList.add('axis-guide');
+            }
+            const corner = document.getElementById('cornerCoord');
+            if (corner) {
+                corner.innerText = `${COL_LABELS[c]}${r + 1}`;
+                corner.classList.add('active');
+            }
+        }
+
         function initCaroBoard() {
             const board = document.getElementById('caroBoard');
             board.innerHTML = "";
-            board.appendChild(document.createElement('div'));
-            COL_LABELS.forEach(c => {
+            hoveredRow = -1; hoveredCol = -1;
+
+            const corner = document.createElement('div');
+            corner.id = 'cornerCoord';
+            corner.className = 'grid-corner';
+            board.appendChild(corner);
+
+            COL_LABELS.forEach((c, cIdx) => {
                 let lbl = document.createElement('div');
                 lbl.className = 'grid-label';
+                lbl.id = `col-lbl-${cIdx}`;
                 lbl.innerText = c;
                 board.appendChild(lbl);
             });
             for (let r = 0; r < BOARD_SIZE; r++) {
                 let lbl = document.createElement('div');
                 lbl.className = 'grid-label';
+                lbl.id = `row-lbl-${r}`;
                 lbl.innerText = r + 1;
                 board.appendChild(lbl);
                 for (let c = 0; c < BOARD_SIZE; c++) {
@@ -729,11 +794,34 @@
                     let cell = document.createElement('button');
                     cell.className = 'caro-cell';
                     cell.id = `c-${idx}`;
+                    cell.dataset.r = r;
+                    cell.dataset.c = c;
                     cell.title = `Ô ${cellCoord(idx)}`;
+                    cell.onfocus = () => highlightCrosshair(r, c);
                     cell.onclick = () => handleCellClick(idx);
                     board.appendChild(cell);
                 }
             }
+
+            // Gióng hàng ngang & cột dọc mượt trên cả ô trống lẫn ô đã đánh (kể cả nút disabled)
+            board.onmousemove = (e) => {
+                const targetCell = e.target.closest ? e.target.closest('.caro-cell') : null;
+                if (targetCell) {
+                    highlightCrosshair(Number(targetCell.dataset.r), Number(targetCell.dataset.c));
+                    return;
+                }
+                const cells = board.querySelectorAll('.caro-cell');
+                for (let i = 0; i < cells.length; i++) {
+                    const rect = cells[i].getBoundingClientRect();
+                    if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                        highlightCrosshair(Number(cells[i].dataset.r), Number(cells[i].dataset.c));
+                        return;
+                    }
+                }
+                clearCrosshair();
+            };
+            board.onmouseleave = clearCrosshair;
+
             updateStatus();
         }
 
@@ -751,8 +839,11 @@
                     metaEl.innerHTML = `<span>${count} ô</span>${frozenHtml}${fragileHtml}`;
                 }
                 if (cardEl) {
+                    cardEl.classList.remove('active-t-0', 'active-t-1', 'active-t-2', 'active-t-3', 'active-t-4', 'active-t-5');
                     cardEl.classList.toggle('frozen', !!teamStats[i]?.frozen);
-                    cardEl.classList.toggle('active', i === activeTeam && gameActive);
+                    const isTurn = (i === activeTeam && gameActive);
+                    cardEl.classList.toggle('active', isTurn);
+                    if (isTurn) cardEl.classList.add(`active-t-${i}`);
                 }
             }
         }
@@ -801,6 +892,7 @@
             refreshBoardInteractivity();
             const statusEl = document.getElementById('gameStatus');
             if (!gameActive) return;
+            statusEl.classList.remove('turn-t-0', 'turn-t-1', 'turn-t-2', 'turn-t-3', 'turn-t-4', 'turn-t-5');
             if (targetMode === 'steal') {
                 statusEl.classList.add('target-banner');
                 statusEl.innerText = `🧲 ĐỘI ${activeTeam + 1}: Bấm 1 ô đối thủ nhấp nháy để CƯỚP!`;
@@ -809,6 +901,7 @@
                 statusEl.innerText = `🔨 ĐỘI ${activeTeam + 1}: Bấm 1 ô đối thủ hoặc Đá 🪨 để ĐẬP TAN!`;
             } else {
                 statusEl.classList.remove('target-banner');
+                statusEl.classList.add(`turn-t-${activeTeam}`);
                 statusEl.innerText = `Lượt ĐỘI ${activeTeam + 1} (${teamSymbols[activeTeam]}) — Cần ${winCondition} ô liên tiếp`;
             }
         }
@@ -1066,8 +1159,12 @@
             ansGrid.innerHTML = "";
             options.forEach((o, i) => {
                 const btn = document.createElement('button');
+                const letter = String.fromCharCode(65 + i);
                 btn.className = 'ans-btn';
-                btn.innerText = `${String.fromCharCode(65 + i)}. ${o.text}`;
+                btn.dataset.correct = o.isCorrect ? '1' : '0';
+                btn.dataset.label = letter;
+                btn.dataset.text = o.text;
+                btn.innerText = `${letter}. ${o.text}`;
                 btn.onclick = () => checkAnswer(o.isCorrect, btn);
                 ansGrid.appendChild(btn);
             });
@@ -1136,28 +1233,42 @@
             } else {
                 btnEl.style.borderColor = 'var(--coral)';
                 btnEl.style.background = '#ffe6e0';
+                btnEl.innerText = `❌ ${btnEl.innerText}`;
+
+                // Bật sáng ngay nút ĐÁP ÁN ĐÚNG màu xanh để cả lớp học luôn!
+                const correctBtn = document.querySelector('#modalAnswers .ans-btn[data-correct="1"]');
+                let correctAnswerSummary = currentQData ? currentQData.correctAnswer : '';
+                if (correctBtn) {
+                    correctBtn.style.borderColor = '#16a34a';
+                    correctBtn.style.background = '#dcfce7';
+                    correctBtn.style.color = '#14532d';
+                    correctBtn.style.boxShadow = '0 0 0 4px rgba(22, 163, 74, 0.35)';
+                    correctBtn.innerText = `✅ ${correctBtn.dataset.label}. ${correctBtn.dataset.text}`;
+                    correctAnswerSummary = `${correctBtn.dataset.label}. ${correctBtn.dataset.text}`;
+                }
+
                 feedback.style.color = 'var(--coral)';
                 qArea.style.background = '#ffe6e0';
                 qArea.style.borderColor = 'var(--coral)';
 
                 if (preEvt === 'bomb') {
                     recordEventUsed('bomb', activeTeam, -2.5, true);
-                    feedback.innerText = "💥 BÙM! TRẢ LỜI SAI — BOM PHÁT NỔ!";
+                    feedback.innerText = `💥 BÙM! SAI RỒI! 👉 Đáp án đúng: ${correctAnswerSummary}`;
                     playSfx('bomb');
                     shakeBoard();
-                    triggerBombPenalty(activeTeam);
+                    triggerBombPenalty(activeTeam, correctAnswerSummary);
                 } else if (preEvt === 'freeze') {
                     recordEventUsed('freeze', activeTeam, -2.2, true);
                     teamStats[activeTeam].frozen = true;
                     updateTeamCardsUI();
-                    feedback.innerText = "❄️ SAI RỒI! ĐỘI BỊ ĐÓNG BĂNG!";
+                    feedback.innerText = `❄️ SAI RỒI! ĐỘI BỊ ĐÓNG BĂNG! 👉 Đáp án đúng: ${correctAnswerSummary}`;
                     playSfx('freeze');
                     shakeBoard();
                     showSecretPopup({
                         icon: '❄️',
                         tag: '❄️ DÍNH BẪY BĂNG GIÁ',
                         title: `ĐỘI ${activeTeam + 1} BỊ ĐÓNG BĂNG!`,
-                        desc: `Phá băng không thành công! ĐỘI ${activeTeam + 1} sẽ bị đóng băng mất 1 lượt kế tiếp (và vẫn được hệ thống ưu tiên may mắn hơn ở các lượt sau).`,
+                        desc: `Phá băng không thành công! ĐỘI ${activeTeam + 1} sẽ mất 1 lượt kế tiếp.\n✅ Đáp án đúng: ${correctAnswerSummary}`,
                         kind: 'freeze',
                         btnText: '✅ Đã hiểu — Tiếp tục',
                         onClose: () => {
@@ -1168,16 +1279,21 @@
                 } else {
                     recordQuietTurn(activeTeam);
                     feedback.innerText = wasAttackingFragile
-                        ? "❌ SAI RỒI! Chưa chiếm được ô mỏng manh — mất lượt."
-                        : "❌ SAI RỒI! Mất lượt.";
+                        ? `❌ SAI RỒI! Chưa chiếm được ô mỏng manh. 👉 Đáp án đúng: ${correctAnswerSummary}`
+                        : `❌ SAI RỒI! Mất lượt. 👉 Đáp án đúng: ${correctAnswerSummary}`;
                     playSfx('wrong');
                     advanceTurn();
-                    finishQuestionScroll();
+                    // Giữ nguyên khung câu hỏi trên màn hình để cả lớp kịp đọc đáp án đúng màu xanh!
+                    if (gameActive) {
+                        isWaitingForNextTurn = true;
+                        document.getElementById('turnGuide').style.display = 'block';
+                    }
                 }
             }
         }
 
-        function triggerBombPenalty(teamIdx) {
+        function triggerBombPenalty(teamIdx, correctAnswerSummary = '') {
+            const ansNote = correctAnswerSummary ? `\n✅ Đáp án đúng: ${correctAnswerSummary}` : '';
             const vulnerable = getVulnerableCellsOf(teamIdx);
             if (vulnerable.length > 0) {
                 const victim = vulnerable[Math.floor(Math.random() * vulnerable.length)];
@@ -1195,7 +1311,7 @@
                     icon: '💥',
                     tag: '💣 BOM PHÁT NỔ',
                     title: 'BÙM! NỔ BAY 1 Ô CỜ!',
-                    desc: `Ôi không! Bom nổ làm bay mất ô ${cellCoord(victim)} của ĐỘI ${teamIdx + 1}! (Đội sẽ được bảo vệ khỏi xui xẻo ở các lượt tiếp theo).`,
+                    desc: `Ôi không! Bom nổ làm bay mất ô ${cellCoord(victim)} của ĐỘI ${teamIdx + 1}!${ansNote}`,
                     kind: 'trap',
                     btnText: '✅ Đã hiểu — Tiếp tục',
                     onClose: () => {
@@ -1208,7 +1324,7 @@
                     icon: '💨',
                     tag: '💣 BOM NỔ HỤT',
                     title: 'THOÁT NẠN TRONG GANG TẤC!',
-                    desc: `ĐỘI ${teamIdx + 1} may mắn không mất ô nào (chưa có ô hoặc các ô đều có Khiên 🛡️)! Chỉ bị mất lượt này.`,
+                    desc: `ĐỘI ${teamIdx + 1} may mắn không mất ô nào (chưa có ô hoặc các ô đều có Khiên 🛡️)! Chỉ bị mất lượt này.${ansNote}`,
                     kind: 'twist',
                     btnText: '✅ Đã hiểu — Tiếp tục',
                     onClose: () => {
@@ -1685,8 +1801,9 @@
             secretPopupCallback = null;
             document.getElementById('secretOverlay').classList.remove('show');
             document.getElementById('turnGuide').style.display = 'none';
-            document.getElementById('gameStatus').classList.remove('target-banner');
-            document.getElementById('gameStatus').innerText = `🏆 ĐỘI ${teamIdx + 1} (${teamSymbols[teamIdx]}) CHIẾN THẮNG!`;
+            const statusEl = document.getElementById('gameStatus');
+            statusEl.className = `caro-status turn-t-${teamIdx}`;
+            statusEl.innerText = `🏆 ĐỘI ${teamIdx + 1} (${teamSymbols[teamIdx]}) CHIẾN THẮNG!`;
             winningCells.forEach(i => document.getElementById(`c-${i}`).classList.add('winning-cell'));
             document.querySelectorAll('.caro-cell').forEach(c => c.disabled = true);
             playSfx('win');
