@@ -497,16 +497,43 @@
             align-items: center;
             justify-content: space-between;
             padding: 12px 16px;
-            border-radius: 14px;
+            border-radius: 16px;
             border: 3px solid #cbd5e1;
             background: #f8fafc;
             font-weight: 900;
-            gap: 10px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .top3-row.rank-1 {
             background: linear-gradient(90deg, #fef9c3, #fde68a);
             border-color: #eab308;
+        }
+
+        .top3-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .top3-thumb {
+            width: 84px;
+            height: 56px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            border: 2px solid #0f172a;
+            background: #bae6fd;
+            flex-shrink: 0;
+        }
+
+        .top3-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
     </style>
 </head>
@@ -601,11 +628,11 @@
 
     <!-- PHA 4: CÔNG BỐ KẾT QUẢ -->
     <section id="viewRevealed" class="phase-view">
-        <div class="center-notice">
+        <div class="center-notice" style="max-width: 860px;">
             <div style="font-size: 4.2rem; margin-bottom: 6px;">🏆</div>
             <h2 style="font-size: 2rem; font-weight: 900; margin: 0 0 8px; color: #1d4ed8;">ĐÃ KẾT THÚC BÌNH CHỌN!</h2>
-            <p style="font-size: 1.1rem; font-weight: 700; color: #475569; margin: 0;">
-                Các em dừng tay, nhìn lên TV xem Thầy công bố Top 3 và trình diễn Màn Vô Địch nha!
+            <p style="font-size: 1.08rem; font-weight: 700; color: #475569; margin: 0;">
+                Các em có thể bấm <strong>▶ Chơi thử</strong> ngay Top 3 màn chơi xuất sắc nhất bên dưới hoặc nhìn lên TV xem Thầy trình diễn nha!
             </p>
             <div id="studentTop3Box" class="top3-stack"></div>
         </div>
@@ -1050,7 +1077,7 @@
 
     function onPhaseChanged(phase) {
         if (phase !== 'drawing' && isTestingOwn) stopOwnTest();
-        if (phase !== 'voting') closePlayOtherModal();
+        if (phase !== 'voting' && phase !== 'revealed') closePlayOtherModal();
 
         ['viewDrawing', 'viewLocked', 'viewVoting', 'viewRevealed'].forEach(id => $(id).classList.remove('active'));
         $('voteStickyBar').classList.remove('show');
@@ -1087,6 +1114,11 @@
         if (!pill) return;
         const phase = serverConfig.phase;
         if (phase === 'drawing' || phase === 'voting') {
+            if (!serverConfig.updatedAt) {
+                pill.textContent = phase === 'drawing' ? '⏱️ Chờ bấm giờ (15p)' : '⏱️ Chờ bấm giờ (8p)';
+                pill.classList.remove('urgent');
+                return;
+            }
             const rem = E.computePhaseRemainingSeconds(serverConfig);
             pill.textContent = `⏱️ ${E.formatTimer(rem)}`;
             pill.classList.toggle('urgent', rem > 0 && rem <= 120);
@@ -1208,7 +1240,9 @@
 
     async function openPlayOtherModal(item) {
         activeOtherItem = item;
-        $('playOtherTitle').textContent = `${item.displayCode || ''} · ${item.title || 'Màn chơi bí mật'}`;
+        const isRevealed = serverConfig.phase === 'revealed';
+        const author = isRevealed ? [item.teamName, item.stationName].filter(Boolean).join(' · ') : '';
+        $('playOtherTitle').textContent = `${item.displayCode || ''} · ${item.title || 'Màn chơi bí mật'}${author ? ` (${author})` : ''}`;
         $('playOtherHud').textContent = '⏳ Đang nạp màn chơi...';
         $('playOtherModal').classList.add('show');
         updateModalVoteBtn();
@@ -1222,8 +1256,13 @@
                 },
                 onWin() {
                     clearedClientIds.add(item.clientId);
-                    renderVotingGallery();
-                    notify(`👑 Em vừa phá đảo màn ${item.displayCode || ''}! Thấy hay thì bấm ❤️ Bình chọn nha!`, 'ok');
+                    if (serverConfig.phase === 'revealed') {
+                        renderRevealedTop3();
+                        notify(`👑 Xuất sắc! Em vừa phá đảo màn Top 3 "${item.title || item.displayCode}"!`, 'ok');
+                    } else {
+                        renderVotingGallery();
+                        notify(`👑 Em vừa phá đảo màn ${item.displayCode || ''}! Thấy hay thì bấm ❤️ Bình chọn nha!`, 'ok');
+                    }
                 }
             });
         } catch (_) {
@@ -1234,6 +1273,12 @@
     function updateModalVoteBtn() {
         const btn = $('btnModalVoteToggle');
         if (!activeOtherItem) return;
+        if (serverConfig.phase === 'revealed') {
+            btn.disabled = true;
+            btn.textContent = `🏆 Top 3 · ❤️ ${Number(activeOtherItem.voteCount) || 0} phiếu`;
+            btn.className = 'tactile-btn btn-yellow';
+            return;
+        }
         const prof = getProf();
         const isMine = Boolean(activeOtherItem.isMine || activeOtherItem.clientId === prof.groupId);
         if (isMine) {
@@ -1260,23 +1305,51 @@
     function renderRevealedTop3() {
         const box = $('studentTop3Box');
         const sorted = galleryItems.slice().sort((a, b) => (Number(b.voteCount) || 0) - (Number(a.voteCount) || 0));
-        const top3 = sorted.slice(0, 3);
-        if (!top3.length) {
+        if (!sorted.length) {
             box.innerHTML = '';
             return;
         }
+
+        // Lấy tất cả các màn đạt Hạng 1, 2, 3 (hỗ trợ đồng hạng, tối đa 5 màn để gọn màn hình)
+        const rankedTop = [];
         let rank = 1;
-        box.innerHTML = top3.map((it, idx) => {
-            if (idx > 0 && (Number(it.voteCount) || 0) < (Number(top3[idx - 1].voteCount) || 0)) rank = idx + 1;
-            const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉';
+        for (let idx = 0; idx < sorted.length; idx++) {
+            const it = sorted[idx];
+            if (idx > 0 && (Number(it.voteCount) || 0) < (Number(sorted[idx - 1].voteCount) || 0)) {
+                rank = idx + 1;
+            }
+            if (rank > 3 || rankedTop.length >= 5) break;
+            rankedTop.push({ item: it, rank });
+        }
+
+        box.innerHTML = '';
+        rankedTop.forEach(({ item: it, rank: r }) => {
+            const medal = r === 1 ? '🥇' : r === 2 ? '🥈' : '🥉';
             const author = [it.teamName, it.stationName].filter(Boolean).join(' · ') || it.displayCode;
-            return `
-                <div class="top3-row ${rank === 1 ? 'rank-1' : ''}">
-                    <span>${medal} Hạng ${rank}: ${window.ArtGallery.esc(it.title || it.displayCode)} <small style="color:#475569;">(${window.ArtGallery.esc(author)})</small></span>
-                    <span>❤️ ${Number(it.voteCount) || 0} phiếu</span>
+            const cleared = clearedClientIds.has(it.clientId);
+
+            const row = document.createElement('div');
+            row.className = `top3-row ${r === 1 ? 'rank-1' : ''}`;
+            row.innerHTML = `
+                <div class="top3-left">
+                    <img class="top3-thumb" src="${it.previewDataUrl || ''}" alt="${window.ArtGallery.esc(it.title)}">
+                    <div style="min-width:0;">
+                        <div style="font-size:1.05rem;">${medal} Hạng ${r}: ${window.ArtGallery.esc(it.title || it.displayCode)}</div>
+                        <div style="font-size:0.88rem;color:#475569;font-weight:800;">
+                            👥 ${window.ArtGallery.esc(author)}${cleared ? ' · <span style="color:#15803d;">👑 Đã phá đảo</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+                <div class="top3-right">
+                    <span style="color:#be185d;font-size:1rem;">❤️ ${Number(it.voteCount) || 0} phiếu</span>
+                    <button type="button" class="tactile-btn btn-orange" style="min-height:44px;padding:8px 16px;font-size:0.95rem;">
+                        ▶ Chơi thử
+                    </button>
                 </div>
             `;
-        }).join('');
+            row.querySelector('button').addEventListener('click', () => openPlayOtherModal(it));
+            box.appendChild(row);
+        });
     }
 
     function bindWorkspaceEventsOnce() {
