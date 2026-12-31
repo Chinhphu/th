@@ -791,11 +791,34 @@
         };
     }
 
-    /* ================= TIỆN ÍCH ĐỒNG HỒ CHUNG & XÁO TRỘN ================= */
+    /* ================= TIỆN ÍCH ĐỒNG HỒ CHUNG LINH HOẠT & XÁO TRỘN ================= */
+    function buildRoomTitleWithDurations(baseTitle, drawingMin, votingMin) {
+        const dMin = Math.max(0, Math.min(60, Math.round(Number(drawingMin) || 0)));
+        const vMin = Math.max(0, Math.min(60, Math.round(Number(votingMin) || 0)));
+        const dText = dMin > 0 ? `Thiết kế ${dMin}p` : 'Thiết kế tự do';
+        const vText = vMin > 0 ? `Bình chọn ${vMin}p` : 'Bình chọn tự do';
+        const cleanBase = String(baseTitle || 'Tiết Ngoại khóa: Xưởng Tạo Màn Chơi Game 12×8')
+            .replace(/\s*\(Thiết kế [^)]*\)\s*$/i, '')
+            .trim();
+        return `${cleanBase} (${dText} · ${vText})`;
+    }
+
+    function parseDurationsFromRoomTitle(lessonTitle) {
+        const s = String(lessonTitle || '');
+        const out = { drawingMin: null, votingMin: null };
+        const mDraw = s.match(/Thiết kế\s+(?:(\d+)\s*p|(tự do))/i);
+        if (mDraw) out.drawingMin = mDraw[2] ? 0 : Math.max(0, Math.min(60, Number(mDraw[1])));
+        const mVote = s.match(/Bình chọn\s+(?:(\d+)\s*p|(tự do))/i);
+        if (mVote) out.votingMin = mVote[2] ? 0 : Math.max(0, Math.min(60, Number(mVote[1])));
+        return out;
+    }
+
     function computePhaseRemainingSeconds(config, overrideSec) {
         const phase = (config && config.phase) || 'drawing';
-        const totalSec = Number(overrideSec) || PHASE_DURATIONS_SEC[phase] || 0;
-        if (!totalSec || !config || !config.updatedAt) return totalSec;
+        const hasOverride = overrideSec !== undefined && overrideSec !== null;
+        const totalSec = hasOverride ? Math.max(0, Number(overrideSec) || 0) : (PHASE_DURATIONS_SEC[phase] || 0);
+        if (totalSec === 0) return -1; // -1 = Không giới hạn thời gian (tự do)
+        if (!config || !config.updatedAt) return totalSec;
         const startMs = Date.parse(config.updatedAt);
         if (!Number.isFinite(startMs)) return totalSec;
         const elapsed = Math.floor((Date.now() - startMs) / 1000);
@@ -849,6 +872,8 @@
         encodeLevelPreviewPng,
         decodeLevelFromDataUrl,
         createPlaySession,
+        buildRoomTitleWithDurations,
+        parseDurationsFromRoomTitle,
         computePhaseRemainingSeconds,
         formatTimer,
         seededShuffle

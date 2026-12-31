@@ -187,6 +187,68 @@
         .btn-timer-sub:hover { background: #fef08a; border-color: #eab308; }
         .btn-timer-sub:active { transform: translateY(2px); box-shadow: none; }
 
+        .btn-timer-next {
+            min-height: 48px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 2.5px solid #f472b6;
+            background: #ec4899;
+            color: #fff;
+            font-weight: 900;
+            font-size: 0.96rem;
+            box-shadow: 0 4px 0 #9d174d;
+        }
+
+        .btn-timer-next:hover { background: #db2777; transform: translateY(-1px); }
+        .btn-timer-next:active { transform: translateY(2px); box-shadow: none; }
+
+        .dur-settings-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .dur-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dur-step-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 2px solid #0f172a;
+            background: #fff;
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 1rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dur-step-btn:hover { background: #fef08a; }
+
+        .dur-num-input {
+            width: 54px;
+            padding: 4px 6px;
+            border-radius: 8px;
+            border: 2px solid #0f172a;
+            text-align: center;
+            font-weight: 900;
+            font-size: 0.98rem;
+            background: #fff;
+        }
+
         @keyframes pulseFast {
             from { transform: scale(1); }
             to { transform: scale(1.015); }
@@ -616,6 +678,7 @@
             </div>
             <div class="timer-hero-controls">
                 <button type="button" id="btnStartSharedTimer" class="btn-timer-start">▶ BẮT ĐẦU BẤM GIỜ (15 PHÚT)</button>
+                <button type="button" id="btnNextPhaseNow" class="btn-timer-next" title="Chuyển sang pha tiếp theo ngay lập tức (không cần đợi hết giờ)">⏭️ Qua pha tiếp</button>
                 <button type="button" id="btnPauseTvTimer" class="btn-timer-sub" style="display:none;">⏸️ Tạm dừng</button>
                 <button type="button" id="btnAddTwoMin" class="btn-timer-sub" style="display:none;">➕ +2 phút</button>
             </div>
@@ -623,19 +686,35 @@
 
         <div class="phase-row">
             <div class="phase-btn-group">
-                <button type="button" class="phase-btn" data-phase="drawing">🛠️ 1. Thiết kế (15 phút)</button>
-                <button type="button" class="phase-btn" data-phase="locked">🔒 2. Khóa nộp</button>
-                <button type="button" class="phase-btn" data-phase="voting">🗳️ 3. Mở Bình Chọn (8 phút)</button>
-                <button type="button" class="phase-btn" data-phase="revealed">🏆 4. Công Bố Top 3</button>
+                <button type="button" class="phase-btn" data-phase="drawing" id="phaseBtnDrawing">🛠️ 1. Thiết kế (15p)</button>
+                <button type="button" class="phase-btn" data-phase="locked" id="phaseBtnLocked">🔒 2. Khóa nộp</button>
+                <button type="button" class="phase-btn" data-phase="voting" id="phaseBtnVoting">🗳️ 3. Mở Bình Chọn (8p)</button>
+                <button type="button" class="phase-btn" data-phase="revealed" id="phaseBtnRevealed">🏆 4. Công Bố Top 3</button>
             </div>
 
-            <div style="display: flex; align-items: center; gap: 8px; font-weight: 800;">
-                <label for="maxVotesSel">Số phiếu/máy:</label>
-                <select id="maxVotesSel" style="padding: 6px 10px; border-radius: 10px; border: 2px solid #0f172a; font-weight: 900;">
-                    <option value="1">1 phiếu</option>
-                    <option value="2" selected>2 phiếu</option>
-                    <option value="3">3 phiếu</option>
-                </select>
+            <div class="dur-settings-bar" title="Chỉnh số phút linh hoạt cho từng pha (đặt 0 = Không giới hạn thời gian) — tự đồng bộ cả 15 máy">
+                <div class="dur-group">
+                    <span>🛠️ Thiết kế:</span>
+                    <button type="button" class="dur-step-btn" data-dur-delta="drawing:-1">−</button>
+                    <input type="number" id="drawMinInput" class="dur-num-input" min="0" max="45" value="15">
+                    <button type="button" class="dur-step-btn" data-dur-delta="drawing:1">+</button>
+                    <span>phút</span>
+                </div>
+                <div class="dur-group">
+                    <span>🗳️ Bình chọn:</span>
+                    <button type="button" class="dur-step-btn" data-dur-delta="voting:-1">−</button>
+                    <input type="number" id="voteMinInput" class="dur-num-input" min="0" max="30" value="8">
+                    <button type="button" class="dur-step-btn" data-dur-delta="voting:1">+</button>
+                    <span>phút</span>
+                </div>
+                <div class="dur-group">
+                    <label for="maxVotesSel">Phiếu/máy:</label>
+                    <select id="maxVotesSel" style="padding: 4px 8px; border-radius: 8px; border: 2px solid #0f172a; font-weight: 900;">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
             </div>
         </div>
 
@@ -703,6 +782,7 @@
 
     const E = window.MarioMakerEngine;
     const LS_CLASS_KEY = 'bgtieu_hoc_mario_maker_gv_class_v1';
+    const LS_DURATIONS_KEY = 'bgtieu_hoc_mario_maker_gv_durations_v1';
 
     /* Bộ hiệu lệnh điều hành phòng máy trên máy GV (mảng cấu hình mở) */
     const TEACHER_SIGNALS = [
@@ -725,6 +805,54 @@
     let tvExtraSec = 0;
     let tvPaused = false;
     let tvPausedRemaining = 0;
+    let phaseDurationsMin = { drawing: 15, voting: 8 };
+    let phaseMutationSeq = 0;
+    let lastLocalPhaseChangeAt = 0;
+    let durationSyncTimer = null;
+
+    function loadSavedDurations() {
+        try {
+            const raw = localStorage.getItem(LS_DURATIONS_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (parsed && Number.isFinite(Number(parsed.drawing))) {
+                phaseDurationsMin.drawing = Math.max(0, Math.min(45, Math.round(Number(parsed.drawing))));
+            }
+            if (parsed && Number.isFinite(Number(parsed.voting))) {
+                phaseDurationsMin.voting = Math.max(0, Math.min(30, Math.round(Number(parsed.voting))));
+            }
+        } catch (_) {}
+    }
+
+    function saveDurations() {
+        try { localStorage.setItem(LS_DURATIONS_KEY, JSON.stringify(phaseDurationsMin)); } catch (_) {}
+    }
+
+    function syncDurationInputsUi() {
+        $('drawMinInput').value = String(phaseDurationsMin.drawing);
+        $('voteMinInput').value = String(phaseDurationsMin.voting);
+        $('phaseBtnDrawing').textContent = phaseDurationsMin.drawing > 0
+            ? `🛠️ 1. Thiết kế (${phaseDurationsMin.drawing}p)`
+            : '🛠️ 1. Thiết kế (Tự do)';
+        $('phaseBtnVoting').textContent = phaseDurationsMin.voting > 0
+            ? `🗳️ 3. Mở Bình Chọn (${phaseDurationsMin.voting}p)`
+            : '🗳️ 3. Mở Bình Chọn (Tự do)';
+    }
+
+    function setDurationMinutes(phaseName, nextVal, syncNow = true) {
+        const maxM = phaseName === 'voting' ? 30 : 45;
+        const clean = Math.max(0, Math.min(maxM, Math.round(Number(nextVal) || 0)));
+        phaseDurationsMin[phaseName] = clean;
+        saveDurations();
+        syncDurationInputsUi();
+        updateBigTimer();
+        if (syncNow) {
+            clearTimeout(durationSyncTimer);
+            durationSyncTimer = setTimeout(() => {
+                publishPortalForCurrentClass(true);
+            }, 350);
+        }
+    }
 
     const $ = id => document.getElementById(id);
 
@@ -810,10 +938,15 @@
 
     async function publishPortalForCurrentClass(silent = false) {
         if (!window.TeamHub || typeof window.TeamHub.publishActiveRoom !== 'function') return;
+        const titleWithDurations = E.buildRoomTitleWithDurations(
+            'Tiết Ngoại khóa: Xưởng Tạo Màn Chơi Game 12×8',
+            phaseDurationsMin.drawing,
+            phaseDurationsMin.voting
+        );
         const ok = await window.TeamHub.publishActiveRoom({
             lessonPath: 'games/mario-maker',
             lessonKey: getLessonKeyForClass(currentClassId),
-            lessonTitle: 'Tiết Ngoại khóa: Xưởng Tạo Màn Chơi Game 12×8',
+            lessonTitle: titleWithDurations,
             classId: currentClassId,
             subjectId: 'tin-hoc',
             hasStudentPage: true,
@@ -850,20 +983,37 @@
         const stTitle = $('timerStatusTitle');
         const stSub = $('timerStatusSub');
         const startBtn = $('btnStartSharedTimer');
+        const nextBtn = $('btnNextPhaseNow');
         const pauseBtn = $('btnPauseTvTimer');
         const addBtn = $('btnAddTwoMin');
         const phase = serverConfig.phase;
 
         if (phase === 'drawing' || phase === 'voting') {
-            const mins = phase === 'drawing' ? 15 : 8;
+            const mins = phase === 'drawing' ? phaseDurationsMin.drawing : phaseDurationsMin.voting;
             const phaseLabel = phase === 'drawing' ? 'Pha Thiết kế' : 'Pha Bình chọn';
             const hasStartedOnServer = Boolean(serverConfig.updatedAt);
+
+            nextBtn.style.display = 'inline-block';
+            nextBtn.textContent = phase === 'drawing' ? '⏭️ Sang Khóa / Bình chọn' : '🏆 Công bố Top 3 ngay';
+
+            // Chế độ không giới hạn thời gian (0 phút)
+            if (mins === 0) {
+                txt.textContent = '∞ TỰ DO';
+                bar.className = 'timer-hero-bar running';
+                stTitle.textContent = `🟢 ${phaseLabel.toUpperCase()} · KHÔNG GIỚI HẠN THỜI GIAN`;
+                stSub.textContent = 'Chế độ tự do (0 phút). Thầy chuyển sang bất kỳ pha nào bên dưới bất cứ lúc nào!';
+                startBtn.className = 'btn-timer-start restart-mode';
+                startBtn.textContent = `🔄 ĐỒNG BỘ LẠI ${phaseLabel.toUpperCase()}`;
+                pauseBtn.style.display = 'none';
+                addBtn.style.display = 'none';
+                return;
+            }
 
             if (!hasStartedOnServer) {
                 txt.textContent = E.formatTimer(mins * 60);
                 bar.className = 'timer-hero-bar';
                 stTitle.textContent = `⏸️ CHỜ THẦY BẤM BẮT ĐẦU · ${phaseLabel} (${mins} phút)`;
-                stSub.textContent = 'Bấm nút xanh bên phải để khởi động đồng hồ đếm ngược chung cho cả 15 máy!';
+                stSub.textContent = 'Bấm nút xanh bên phải để khởi động đồng hồ chung — hoặc chuyển pha tự do bất cứ lúc nào!';
                 startBtn.className = 'btn-timer-start';
                 startBtn.textContent = `▶ BẮT ĐẦU BẤM GIỜ (${mins} PHÚT)`;
                 pauseBtn.style.display = 'none';
@@ -871,9 +1021,8 @@
                 return;
             }
 
-            let rem = tvPaused
-                ? tvPausedRemaining
-                : Math.max(0, E.computePhaseRemainingSeconds(serverConfig) + tvExtraSec);
+            const baseRem = E.computePhaseRemainingSeconds(serverConfig, mins * 60);
+            const rem = tvPaused ? tvPausedRemaining : Math.max(0, baseRem + tvExtraSec);
 
             txt.textContent = E.formatTimer(rem);
             pauseBtn.style.display = 'inline-block';
@@ -884,35 +1033,35 @@
                 bar.className = 'timer-hero-bar urgent';
                 stTitle.textContent = `🔔 ĐÃ HẾT GIỜ ${phaseLabel.toUpperCase()}!`;
                 stSub.textContent = phase === 'drawing'
-                    ? 'Thầy bấm nút "🔒 2. Khóa nộp" rồi mở "🗳️ 3. Mở Bình Chọn" nha!'
-                    : 'Thầy bấm nút "🏆 4. Công Bố Top 3" để trao giải nha!';
+                    ? 'Thầy có thể bấm "⏭️ Sang Khóa / Bình chọn" hoặc chọn thẳng pha bên dưới!'
+                    : 'Thầy bấm "🏆 Công bố Top 3 ngay" để trao giải nha!';
                 startBtn.className = 'btn-timer-start';
                 startBtn.textContent = `▶ BẤM GIỜ LẠI (${mins} PHÚT)`;
             } else if (tvPaused) {
                 bar.className = 'timer-hero-bar';
                 stTitle.textContent = `⏸️ ĐANG TẠM DỪNG TRÊN TV · ${phaseLabel}`;
-                stSub.textContent = 'Bấm "▶ Tiếp tục" hoặc bấm "🔄 Bắt đầu lại" để đồng bộ lại mốc mới.';
+                stSub.textContent = 'Thầy vẫn có thể bấm chuyển sang pha khác bất cứ lúc nào (không cần đợi hết giờ).';
                 startBtn.className = 'btn-timer-start restart-mode';
                 startBtn.textContent = `🔄 BẮT ĐẦU LẠI (${mins} PHÚT)`;
             } else if (rem <= 120) {
                 bar.className = 'timer-hero-bar urgent';
                 stTitle.textContent = `⚠️ SẮP HẾT GIỜ (${phaseLabel})!`;
                 stSub.textContent = phase === 'drawing'
-                    ? 'Nhắc các em bấm Chơi thử và Gửi màn chơi ngay trước khi khóa cổng!'
-                    : 'Nhắc các em bấm Gửi phiếu bình chọn ngay!';
+                    ? 'Nhắc các em bấm Chơi thử và Gửi màn chơi ngay! (Thầy có thể bấm chuyển pha bất cứ lúc nào.)'
+                    : 'Nhắc các em bấm Gửi phiếu bình chọn ngay! (Thầy có thể công bố Top 3 bất cứ lúc nào.)';
                 startBtn.className = 'btn-timer-start restart-mode';
                 startBtn.textContent = `🔄 BẮT ĐẦU LẠI (${mins} PHÚT)`;
             } else {
                 bar.className = 'timer-hero-bar running';
-                stTitle.textContent = `🟢 ĐANG ĐẾM GIỜ ĐỒNG BỘ 15 MÁY · ${phaseLabel}`;
-                stSub.textContent = 'Mọi máy học sinh đang thấy đúng thời gian đếm ngược này trên màn hình.';
+                stTitle.textContent = `🟢 ĐANG ĐẾM GIỜ ĐỒNG BỘ 15 MÁY · ${phaseLabel} (${mins}p)`;
+                stSub.textContent = 'Thầy có thể chỉnh số phút hoặc bấm chuyển pha khác ngay bất cứ lúc nào (không cần đợi hết giờ).';
                 startBtn.className = 'btn-timer-start restart-mode';
                 startBtn.textContent = `🔄 BẮT ĐẦU LẠI (${mins} PHÚT)`;
             }
 
             // Báo chuông nhẹ khi chạm mốc 2:00 hoặc 0:00
-            const mark2 = `${phase}|${serverConfig.updatedAt}|120`;
-            const mark0 = `${phase}|${serverConfig.updatedAt}|0`;
+            const mark2 = `${phase}|${serverConfig.updatedAt}|${mins}|120`;
+            const mark0 = `${phase}|${serverConfig.updatedAt}|${mins}|0`;
             if (!tvPaused && rem === 120 && lastAlertedKey !== mark2) {
                 lastAlertedKey = mark2;
                 playChime();
@@ -921,71 +1070,99 @@
                 lastAlertedKey = mark0;
                 playChime();
                 showToast(phase === 'drawing'
-                    ? '🔔 Hết 15 phút Thiết kế! Thầy có thể bấm Khóa nộp → Mở Bình Chọn.'
-                    : '🔔 Hết 8 phút Bình chọn! Thầy bấm Công Bố Top 3 nha!');
+                    ? `🔔 Hết ${mins} phút Thiết kế! Thầy có thể bấm Khóa nộp hoặc Mở Bình Chọn.`
+                    : `🔔 Hết ${mins} phút Bình chọn! Thầy bấm Công Bố Top 3 nha!`);
             }
         } else if (phase === 'locked') {
+            const vMins = phaseDurationsMin.voting;
             txt.textContent = 'ĐÃ KHÓA';
             bar.className = 'timer-hero-bar';
             stTitle.textContent = '🔒 ĐÃ KHÓA CỔNG NỘP MÀN CHƠI';
-            stSub.textContent = 'Thầy lướt xem nhanh các màn đã nộp rồi bấm nút xanh bên phải để mở 8 phút Bình chọn!';
+            stSub.textContent = 'Thầy lướt xem nhanh các màn đã nộp rồi bấm nút xanh để mở Bình chọn ngay!';
             startBtn.className = 'btn-timer-start';
-            startBtn.textContent = '▶ MỞ BÌNH CHỌN & BẤM 8 PHÚT';
+            startBtn.textContent = vMins > 0 ? `▶ MỞ BÌNH CHỌN (${vMins} PHÚT)` : '▶ MỞ BÌNH CHỌN (TỰ DO)';
+            nextBtn.style.display = 'none';
             pauseBtn.style.display = 'none';
             addBtn.style.display = 'none';
         } else {
+            const dMins = phaseDurationsMin.drawing;
             txt.textContent = 'TOP 3 🏆';
             bar.className = 'timer-hero-bar running';
             stTitle.textContent = '🏆 ĐÃ CÔNG BỐ KẾT QUẢ BÌNH CHỌN';
             stSub.textContent = 'Bấm "▶ Chơi trên TV" ở Top 3 bên dưới để trình diễn Màn Vô Địch cho cả lớp xem!';
             startBtn.className = 'btn-timer-start restart-mode';
-            startBtn.textContent = '🔄 MỞ VÒNG THIẾT KẾ MỚI (15 PHÚT)';
+            startBtn.textContent = dMins > 0 ? `🔄 MỞ VÒNG MỚI (${dMins} PHÚT)` : '🔄 MỞ VÒNG MỚI (TỰ DO)';
+            nextBtn.style.display = 'none';
             pauseBtn.style.display = 'none';
             addBtn.style.display = 'none';
         }
     }
 
     async function setClassPhase(phase) {
+        const mySeq = ++phaseMutationSeq;
+        lastLocalPhaseChangeAt = Date.now();
+        const maxVotes = parseInt($('maxVotesSel').value, 10) || 2;
+        const prevConfig = { ...serverConfig };
+
+        // Optimistic UI: chuyển pha & cập nhật giao diện NGAY TỨC KHẮC (không bắt chờ mạng hay hết giờ)
+        serverConfig = {
+            phase,
+            maxVotes,
+            updatedAt: new Date().toISOString()
+        };
+        tvExtraSec = 0;
+        tvPaused = false;
+        tvPausedRemaining = 0;
+        renderPhaseButtons();
+        updateBigTimer();
+        renderStatsAndGallery();
+        playChime();
+        if (phase === 'revealed' && typeof window.confetti === 'function') {
+            window.confetti({ particleCount: 110, spread: 100, origin: { y: 0.55 } });
+        }
+
+        const dText = phaseDurationsMin.drawing > 0 ? `${phaseDurationsMin.drawing} phút` : 'tự do';
+        const vText = phaseDurationsMin.voting > 0 ? `${phaseDurationsMin.voting} phút` : 'tự do';
+        const labels = {
+            drawing: `🛠️ Đã chuyển sang Pha Thiết kế (${dText})!`,
+            locked: '🔒 Đã khóa nộp màn chơi ngay lập tức!',
+            voting: `🗳️ Đã mở Pha Bình chọn (${vText}) cho cả phòng máy!`,
+            revealed: '🏆 Đã công bố Top 3 trên TV và tất cả máy HS!'
+        };
+        showToast(`⏳ ${labels[phase] || 'Đang chuyển pha...'} (đang đồng bộ máy HS)`);
+
         try {
-            const maxVotes = parseInt($('maxVotesSel').value, 10) || 2;
-            showToast('⏳ Đang đồng bộ pha mới tới cả phòng máy...');
-            const res = await window.ArtGallery.setPhase({
-                projectKey: E.PROJECT_KEY,
-                classId: currentClassId,
-                phase,
-                maxVotes
-            });
+            const [res] = await Promise.all([
+                window.ArtGallery.setPhase({
+                    projectKey: E.PROJECT_KEY,
+                    classId: currentClassId,
+                    phase,
+                    maxVotes
+                }),
+                publishPortalForCurrentClass(true)
+            ]);
+            if (mySeq !== phaseMutationSeq) return;
             if (res && res.status === 'success') {
-                serverConfig = res.config || { phase, maxVotes, updatedAt: new Date().toISOString() };
-                tvExtraSec = 0;
-                tvPaused = false;
-                tvPausedRemaining = 0;
+                serverConfig = res.config || serverConfig;
+                lastLocalPhaseChangeAt = Date.now();
                 renderPhaseButtons();
                 updateBigTimer();
-                playChime();
-                if (phase === 'revealed' && typeof window.confetti === 'function') {
-                    window.confetti({ particleCount: 110, spread: 100, origin: { y: 0.55 } });
-                }
-                const labels = {
-                    drawing: '🛠️ Đã bật Pha Thiết kế (15 phút) — đồng hồ chung đã chạy!',
-                    locked: '🔒 Đã khóa nộp màn chơi trên tất cả máy HS.',
-                    voting: '🗳️ Đã mở Pha Bình chọn (8 phút) — cả phòng máy tự chuyển sang chơi thử & vote!',
-                    revealed: '🏆 Đã công bố Top 3 trên TV và tất cả máy HS!'
-                };
-                showToast(labels[phase] || 'Đã đổi pha!');
-                if (phase === 'drawing') {
-                    publishPortalForCurrentClass(true);
-                }
+                showToast(`✅ ${labels[phase] || 'Đã đồng bộ pha mới!'}`);
                 await fetchLiveGallery();
             } else {
-                showToast((res && res.message) || 'Không đổi được pha, thử lại nha!');
+                serverConfig = prevConfig;
+                renderPhaseButtons();
+                updateBigTimer();
+                showToast((res && res.message) || '⚠️ Server chưa nhận pha mới, Thầy bấm lại 1 lần nha!');
             }
         } catch (err) {
-            showToast(`⚠️ Lỗi mạng: ${err.message || err}`);
+            if (mySeq !== phaseMutationSeq) return;
+            showToast(`⚠️ Đã chuyển trên TV nhưng lỗi mạng đồng bộ máy HS: ${err.message || err}`);
         }
     }
 
     async function fetchLiveGallery() {
+        const startSeq = phaseMutationSeq;
         try {
             const data = await window.ArtGallery.listArtworks({
                 projectKey: E.PROJECT_KEY,
@@ -994,7 +1171,12 @@
                 includePreview: true
             });
             if (!data || data.status !== 'success') return;
-            serverConfig = data.config || serverConfig;
+            // Chống race condition: không cho phản hồi polling cũ ghi đè pha Thầy vừa bấm đổi
+            if (startSeq !== phaseMutationSeq) return;
+            const recentlyChanged = (Date.now() - lastLocalPhaseChangeAt) < 6000;
+            if (data.config && !recentlyChanged) {
+                serverConfig = data.config;
+            }
             items = Array.isArray(data.items) ? data.items : [];
             voterCount = Number(data.voterCount) || 0;
 
@@ -1195,12 +1377,21 @@
             }
         });
 
+        $('btnNextPhaseNow').addEventListener('click', () => {
+            const cur = serverConfig.phase;
+            if (cur === 'drawing') setClassPhase('locked');
+            else if (cur === 'locked') setClassPhase('voting');
+            else if (cur === 'voting') setClassPhase('revealed');
+            else setClassPhase('drawing');
+        });
+
         $('btnPauseTvTimer').addEventListener('click', () => {
+            const curMins = serverConfig.phase === 'voting' ? phaseDurationsMin.voting : phaseDurationsMin.drawing;
             if (!tvPaused) {
-                tvPausedRemaining = Math.max(0, E.computePhaseRemainingSeconds(serverConfig) + tvExtraSec);
+                tvPausedRemaining = Math.max(0, E.computePhaseRemainingSeconds(serverConfig, curMins * 60) + tvExtraSec);
                 tvPaused = true;
             } else {
-                const liveBase = E.computePhaseRemainingSeconds(serverConfig);
+                const liveBase = E.computePhaseRemainingSeconds(serverConfig, curMins * 60);
                 tvExtraSec = tvPausedRemaining - liveBase;
                 tvPaused = false;
             }
@@ -1208,11 +1399,24 @@
         });
 
         $('btnAddTwoMin').addEventListener('click', () => {
+            const p = serverConfig.phase === 'voting' ? 'voting' : 'drawing';
+            setDurationMinutes(p, phaseDurationsMin[p] + 2, true);
             if (tvPaused) tvPausedRemaining += 120;
-            else tvExtraSec += 120;
             playChime();
-            updateBigTimer();
-            showToast('➕ Đã cộng thêm 2 phút trên đồng hồ TV!');
+            showToast(`➕ Đã cộng thêm 2 phút (tổng ${phaseDurationsMin[p]}p) và đồng bộ xuống 15 máy HS!`);
+        });
+
+        document.querySelectorAll('[data-dur-delta]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const [phaseName, deltaStr] = btn.getAttribute('data-dur-delta').split(':');
+                const delta = parseInt(deltaStr, 10) || 0;
+                setDurationMinutes(phaseName, (phaseDurationsMin[phaseName] || 0) + delta, true);
+            });
+        });
+        $('drawMinInput').addEventListener('change', (e) => setDurationMinutes('drawing', e.target.value, true));
+        $('voteMinInput').addEventListener('change', (e) => setDurationMinutes('voting', e.target.value, true));
+        $('maxVotesSel').addEventListener('change', () => {
+            if (serverConfig.phase === 'voting') setClassPhase('voting');
         });
 
         $('btnRefreshNow').addEventListener('click', () => {
@@ -1254,7 +1458,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        loadSavedDurations();
         buildClassPicker();
+        syncDurationInputsUi();
         initSignalsUI();
         bindEvents();
         fetchLiveGallery();
@@ -1263,7 +1469,7 @@
         if (params.get('mode') === 'lab') {
             publishPortalForCurrentClass(true);
         }
-        pollTimer = setInterval(fetchLiveGallery, 6000);
+        pollTimer = setInterval(fetchLiveGallery, 5000);
         tickTimer = setInterval(updateBigTimer, 1000);
     });
 })();

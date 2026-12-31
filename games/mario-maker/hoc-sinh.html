@@ -697,6 +697,7 @@
     let ownPlaySession = null;
 
     let serverConfig = { phase: 'drawing', maxVotes: 2, updatedAt: '' };
+    let syncedDurationsMin = { drawing: 15, voting: 8 };
     let galleryItems = [];
     let selectedVoteIds = new Set();
     let hasSentVotes = false;
@@ -1042,17 +1043,37 @@
     }
 
     /* ================= PHASE SYNC, SHARED TIMER & VOTING ================= */
+    async function fetchRoomDurations(classId) {
+        try {
+            const gasUrl = window.TeamHub && typeof window.TeamHub.getGasUrl === 'function'
+                ? window.TeamHub.getGasUrl()
+                : '';
+            if (!gasUrl) return;
+            const res = await fetch(`${gasUrl}?action=get_room&_t=${Date.now()}`);
+            const json = await res.json();
+            const room = json && json.room;
+            if (!room || !room.lessonTitle) return;
+            if (room.classId && String(room.classId) !== String(classId)) return;
+            const parsed = E.parseDurationsFromRoomTitle(room.lessonTitle);
+            if (parsed.drawingMin !== null) syncedDurationsMin.drawing = parsed.drawingMin;
+            if (parsed.votingMin !== null) syncedDurationsMin.voting = parsed.votingMin;
+        } catch (_) {}
+    }
+
     async function pollServer() {
         const prof = getProf();
         if (!prof.classId || !window.ArtGallery) return;
         try {
-            const data = await window.ArtGallery.listArtworks({
-                projectKey: E.PROJECT_KEY,
-                classId: prof.classId,
-                view: 'student',
-                clientId: prof.groupId,
-                includePreview: true
-            });
+            const [data] = await Promise.all([
+                window.ArtGallery.listArtworks({
+                    projectKey: E.PROJECT_KEY,
+                    classId: prof.classId,
+                    view: 'student',
+                    clientId: prof.groupId,
+                    includePreview: true
+                }),
+                fetchRoomDurations(prof.classId)
+            ]);
             if (!data || data.status !== 'success') return;
 
             const prevPhase = serverConfig.phase;
@@ -1114,12 +1135,18 @@
         if (!pill) return;
         const phase = serverConfig.phase;
         if (phase === 'drawing' || phase === 'voting') {
-            if (!serverConfig.updatedAt) {
-                pill.textContent = phase === 'drawing' ? '⏱️ Chờ bấm giờ (15p)' : '⏱️ Chờ bấm giờ (8p)';
+            const mins = phase === 'drawing' ? syncedDurationsMin.drawing : syncedDurationsMin.voting;
+            if (mins === 0) {
+                pill.textContent = '⏱️ Tự do';
                 pill.classList.remove('urgent');
                 return;
             }
-            const rem = E.computePhaseRemainingSeconds(serverConfig);
+            if (!serverConfig.updatedAt) {
+                pill.textContent = `⏱️ Chờ bấm giờ (${mins}p)`;
+                pill.classList.remove('urgent');
+                return;
+            }
+            const rem = E.computePhaseRemainingSeconds(serverConfig, mins * 60);
             pill.textContent = `⏱️ ${E.formatTimer(rem)}`;
             pill.classList.toggle('urgent', rem > 0 && rem <= 120);
         } else if (phase === 'locked') {
@@ -1449,7 +1476,7 @@
     function startLoops() {
         pollServer();
         clearInterval(pollInterval);
-        pollInterval = setInterval(pollServer, 6000);
+        pollInterval = setInterval(pollServer, 4000);
         clearInterval(timerInterval);
         timerInterval = setInterval(updateTimerUI, 1000);
     }
