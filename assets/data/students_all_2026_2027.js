@@ -5477,12 +5477,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
-      "hoTen": "Hình Lê Khánh Vy",
-      "ten": "Khánh Vy",
-      "ngaySinh": "25/04/2018",
-      "gioiTinh": "Nữ"
-    },
-    {
       "hoTen": "Hồ Nhật Vy",
       "ten": "Nhật Vy",
       "ngaySinh": "04/10/2018",
@@ -6287,12 +6281,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nam"
     },
     {
-      "hoTen": "Nguyễn Chí Thiện",
-      "ten": "Thiện",
-      "ngaySinh": "02/01/2018",
-      "gioiTinh": "Nam"
-    },
-    {
       "hoTen": "Trần Trường Quân",
       "ten": "Trường Quân",
       "ngaySinh": "01/02/2018",
@@ -6321,6 +6309,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "ten": "Thi",
       "ngaySinh": "09/08/2018",
       "gioiTinh": "Nữ"
+    },
+    {
+      "hoTen": "Nguyễn Chí Thiện",
+      "ten": "Thiện",
+      "ngaySinh": "02/01/2018",
+      "gioiTinh": "Nam"
     },
     {
       "hoTen": "Nguyễn Hồng Minh Thư",
@@ -6457,6 +6451,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nam"
     },
     {
+      "hoTen": "Nguyễn Phúc Khang Lam",
+      "ten": "Lam",
+      "ngaySinh": "06/08/2016",
+      "gioiTinh": "Nam"
+    },
+    {
       "hoTen": "Trương Trọng Nghĩa",
       "ten": "Nghĩa",
       "ngaySinh": "20/11/2018",
@@ -6587,12 +6587,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "ten": "Ý",
       "ngaySinh": "31/08/2018",
       "gioiTinh": "Nữ"
-    },
-    {
-      "hoTen": "Nguyễn Phúc Khang Lam",
-      "ten": "Lam",
-      "ngaySinh": "06/08/2016",
-      "gioiTinh": "Nam"
     },
     {
       "hoTen": "Huỳnh Hoàng Yến",
@@ -7747,12 +7741,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
-      "hoTen": "Lê Hiếu Hậu",
-      "ten": "Hậu",
-      "ngaySinh": "01/10/2017",
-      "gioiTinh": "Nữ"
-    },
-    {
       "hoTen": "Huỳnh Lê Khả Hân",
       "ten": "Lê Khả Hân",
       "ngaySinh": "20/02/2017",
@@ -7762,6 +7750,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "hoTen": "Nguyễn Gia Hân",
       "ten": "Gia Hân",
       "ngaySinh": "28/03/2017",
+      "gioiTinh": "Nữ"
+    },
+    {
+      "hoTen": "Lê Hiếu Hậu",
+      "ten": "Hậu",
+      "ngaySinh": "01/10/2017",
       "gioiTinh": "Nữ"
     },
     {
@@ -7843,12 +7837,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
-      "hoTen": "Trần Bảo Ngọc",
-      "ten": "Ngọc",
-      "ngaySinh": "25/01/2017",
-      "gioiTinh": "Nữ"
-    },
-    {
       "hoTen": "Danh Ngọc Tường Lam",
       "ten": "Lam",
       "ngaySinh": "12/02/2017",
@@ -7888,6 +7876,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "hoTen": "Võ Hoàng Kim Ngân",
       "ten": "Ngân",
       "ngaySinh": "12/05/2017",
+      "gioiTinh": "Nữ"
+    },
+    {
+      "hoTen": "Trần Bảo Ngọc",
+      "ten": "Ngọc",
+      "ngaySinh": "25/01/2017",
       "gioiTinh": "Nữ"
     },
     {
@@ -8223,6 +8217,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
+      "hoTen": "Nguyễn Hoàng Bảo Trâm",
+      "ten": "Hoàng Bảo Trâm",
+      "ngaySinh": "18/09/2017",
+      "gioiTinh": "Nữ"
+    },
+    {
       "hoTen": "Trần Thị Bảo Trâm",
       "ten": "Thị Bảo Trâm",
       "ngaySinh": "10/01/2017",
@@ -8232,12 +8232,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "hoTen": "Quách Phương Bảo Trân",
       "ten": "Trân",
       "ngaySinh": "24/04/2017",
-      "gioiTinh": "Nữ"
-    },
-    {
-      "hoTen": "Nguyễn Hoàng Bảo Trâm",
-      "ten": "Hoàng Bảo Trâm",
-      "ngaySinh": "18/09/2017",
       "gioiTinh": "Nữ"
     },
     {
@@ -8427,12 +8421,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "ten": "Đại Hưng",
       "ngaySinh": "31/01/2017",
       "gioiTinh": "Nam"
-    },
-    {
-      "hoTen": "Hình Lê Xuân Hương",
-      "ten": "Hương",
-      "ngaySinh": "10/02/2017",
-      "gioiTinh": "Nữ"
     },
     {
       "hoTen": "Ngô Hồ Khả",
@@ -8647,15 +8635,15 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
-      "hoTen": "Danh Ngọc Bích",
-      "ten": "Bích",
-      "ngaySinh": "03/11/2017",
-      "gioiTinh": "Nữ"
-    },
-    {
       "hoTen": "Trần Ngọc Tuyết Băng",
       "ten": "Băng",
       "ngaySinh": "16/06/2017",
+      "gioiTinh": "Nữ"
+    },
+    {
+      "hoTen": "Danh Ngọc Bích",
+      "ten": "Bích",
+      "ngaySinh": "03/11/2017",
       "gioiTinh": "Nữ"
     },
     {
@@ -8701,16 +8689,16 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
-      "hoTen": "Lâm Đức Huy",
-      "ten": "Huy",
-      "ngaySinh": "07/05/2017",
-      "gioiTinh": "Nam"
-    },
-    {
       "hoTen": "Phạm Ngọc Hân",
       "ten": "Ngọc Hân",
       "ngaySinh": "16/04/2017",
       "gioiTinh": "Nữ"
+    },
+    {
+      "hoTen": "Lâm Đức Huy",
+      "ten": "Huy",
+      "ngaySinh": "07/05/2017",
+      "gioiTinh": "Nam"
     },
     {
       "hoTen": "Trần Hoàng Khải",
@@ -8867,7 +8855,7 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "ten": "Yến",
       "ngaySinh": "16/11/2017",
       "gioiTinh": "Nữ"
-    },
+    }
   ],
   "4_6": [
     {
@@ -9073,12 +9061,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "ten": "Thảo",
       "ngaySinh": "04/05/2017",
       "gioiTinh": "Nữ"
-    },
-    {
-      "hoTen": "Trần Mạnh Thắng",
-      "ten": "Thắng",
-      "ngaySinh": "",
-      "gioiTinh": ""
     },
     {
       "hoTen": "Trần Thanh Thời",
@@ -10297,6 +10279,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nam"
     },
     {
+      "hoTen": "Huỳnh Khánh Tường",
+      "ten": "Khánh Tường",
+      "ngaySinh": "17/03/2016",
+      "gioiTinh": "Nam"
+    },
+    {
       "hoTen": "Nguyễn Minh Tường",
       "ten": "Minh Tường",
       "ngaySinh": "30/04/2016",
@@ -10312,12 +10300,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "hoTen": "Trần Vũ",
       "ten": "Vũ",
       "ngaySinh": "06/07/2016",
-      "gioiTinh": "Nam"
-    },
-    {
-      "hoTen": "Huỳnh Khánh Tường",
-      "ten": "Khánh Tường",
-      "ngaySinh": "17/03/2016",
       "gioiTinh": "Nam"
     }
   ],
@@ -10441,6 +10423,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "ten": "Bội Ngọc",
       "ngaySinh": "18/02/2016",
       "gioiTinh": "Nữ"
+    },
+    {
+      "hoTen": "Bùi Khôi Nguyên",
+      "ten": "Bùi Khôi Nguyên",
+      "ngaySinh": "17/09/2016",
+      "gioiTinh": "Nam"
     },
     {
       "hoTen": "Bùi Trương Khôi Nguyên",
@@ -10581,6 +10569,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nam"
     },
     {
+      "hoTen": "Hoàng Nguyễn Minh Tuấn",
+      "ten": "Tuấn",
+      "ngaySinh": "21/10/2016",
+      "gioiTinh": "Nam"
+    },
+    {
       "hoTen": "Lâm Gia Tuệ",
       "ten": "Tuệ",
       "ngaySinh": "09/01/2016",
@@ -10609,18 +10603,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "ten": "Xuyên",
       "ngaySinh": "19/11/2016",
       "gioiTinh": "Nữ"
-    },
-    {
-      "hoTen": "Bùi Khôi Nguyên",
-      "ten": "Bùi Khôi Nguyên",
-      "ngaySinh": "17/09/2016",
-      "gioiTinh": "Nam"
-    },
-    {
-      "hoTen": "Hoàng Nguyễn Minh Tuấn",
-      "ten": "Tuấn",
-      "ngaySinh": "21/10/2016",
-      "gioiTinh": "Nam"
     }
   ],
   "5_4": [
@@ -11059,6 +11041,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
+      "hoTen": "Nguyễn Cao Phương Nguyên",
+      "ten": "Nguyên",
+      "ngaySinh": "21/05/2016",
+      "gioiTinh": "Nữ"
+    },
+    {
       "hoTen": "Nguyễn Thành Phát",
       "ten": "Phát",
       "ngaySinh": "10/08/2016",
@@ -11134,12 +11122,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "hoTen": "Nguyễn Vạn Nhã Yên",
       "ten": "Yên",
       "ngaySinh": "03/07/2016",
-      "gioiTinh": "Nữ"
-    },
-    {
-      "hoTen": "Nguyễn Cao Phương Nguyên",
-      "ten": "Nguyên",
-      "ngaySinh": "21/05/2016",
       "gioiTinh": "Nữ"
     }
   ],
