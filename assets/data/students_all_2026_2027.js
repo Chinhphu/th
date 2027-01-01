@@ -7511,12 +7511,6 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "gioiTinh": "Nữ"
     },
     {
-      "hoTen": "Trần Thiên Như",
-      "ten": "Như",
-      "ngaySinh": "02/02/2017",
-      "gioiTinh": "Nữ"
-    },
-    {
       "hoTen": "Huỳnh Phương Yến Ngọc",
       "ten": "Ngọc",
       "ngaySinh": "13/10/2017",
@@ -7550,6 +7544,12 @@ window.SCHOOL_STUDENTS_2026_2027 = {
       "hoTen": "Lăng Nguyễn Hồng Nhung",
       "ten": "Nhung",
       "ngaySinh": "12/05/2017",
+      "gioiTinh": "Nữ"
+    },
+    {
+      "hoTen": "Trần Thiên Như",
+      "ten": "Như",
+      "ngaySinh": "02/02/2017",
       "gioiTinh": "Nữ"
     },
     {
